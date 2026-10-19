@@ -45,7 +45,8 @@ The GitHub MCP has no label-write tool, so use `gh` for this step.
 
 Pitfalls:
 
-- `gh` can return `HTTP 401: Bad credentials` while the MCP works — switch to the MCP.
+- `gh` can return `HTTP 401: Bad credentials` because of a stale `GH_TOKEN` in the environment — retry with `env -u GH_TOKEN gh …` (the keyring login then works) before falling back to the MCP.
+- GitHub MCP PR searches can return tens of KB; prefer `gh … --json … --jq` for PR, check-run, and label lookups.
 - The GitHub MCP can return 404 for `almacareer/*` repositories while `gh` works — switch to `gh`.
 - A PR search can return several PRs mentioning the key (earlier drafts, related tickets). Match on the `Issue reference` in the PR body.
 - The PR named in a ticket comment may be closed unmerged, with the work landed by a different PR.
@@ -97,6 +98,12 @@ Pitfalls:
 
 - Playwright's bundled browser is often not downloaded in this repository — the script launches the locally installed Google Chrome (`channel: 'chrome'`) and falls back to the bundled one.
 - Storybook never reaches `networkidle` — navigate with `load` and wait for the element instead.
+- A real-input scroll check (bugs like "cannot scroll with wheel/touch") — drive the page with Playwright's `page.mouse.move` + `page.mouse.wheel(0, 200)` over the scroller, and for touch use a mobile context (`hasTouch`, `isMobile`, 375px) with CDP `Input.synthesizeScrollGesture` (`gestureSourceType: 'touch'`, negative `yDistance`). Read `scrollTop` after a ~600ms wait. Run the same script against production and the PR preview and print both.
+- Demo modals: after closing one dialog, wait for `dialog[open]` to detach (plus ~500ms for the animation) before clicking the next trigger, otherwise the old dialog "intercepts pointer events".
+- Run ad-hoc Playwright scripts from inside the repo (copy to a throwaway file, delete after) so `@playwright/test` resolves; from the scratchpad it does not. Pass URL and label as separate arguments.
+- A browser MCP that fails with "The browser is already running for <profile dir>" has a stale Chrome holding its dedicated profile. Kill only that profile's Chrome (e.g. `pkill -f "<profile-dir-name>"`), never the user's personal browser, then retry.
+- Browser MCP screenshot tools may refuse to write outside their configured workspace roots ("not within any of the configured workspace roots"). Do not fight it: either save somewhere the tool allows, or use `verify.mjs --screenshot`. If no screenshot can be saved, drop the "Screenshots attached" line from the Jira comment and write "No screenshots attached" under Not verified.
+- A one-shot `evaluate_script` that returns headings, links, and element counts (`h1`, `h2`, `a[href="#"]`, `document.querySelectorAll(...).length`) is enough evidence for text and link claims; no screenshot needed.
 - Prefer text output (computed values, accessibility tree) over screenshots; take screenshots only for the 1–2 most visual criteria.
 
 ### Link Checks (Product Tickets)
