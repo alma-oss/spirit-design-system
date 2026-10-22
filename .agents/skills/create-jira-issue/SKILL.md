@@ -26,6 +26,8 @@ Operations that are not primary tools (`createJiraIssueLink`, `uploadAttachmentT
 - **Don't prescribe an API that hasn't been designed yet.** If the concrete shape (function signatures, type interfaces) is part of the ticket's own work, describe capabilities and cite external prior art instead of inventing code blocks that look decided. Only write out concrete signatures if the user has actually agreed on them in conversation first — never default to inventing one.
 - **Implementation notes carry the depth — gate the structure on actual complexity, not habit.** If the work is simple enough to explain in a flat list, use one `## Implementation notes` with up to ~5 plain bullets — don't manufacture sub-headings to fill a template. If the work genuinely spans multiple files/layers, draws on external prior art, or needs to separate current-state from approach from scope, split into `###` sub-headings: "What exists today" (evidence, file references), "Model to draw from" (the reasoning/prior art being drawn from), and "Scope of the work" (explicit bullets). Judge which shape fits from what you actually know about the work — don't default to the heavier one just because it's more thorough-looking.
 - **References are opt-in, not a template fixture.** Only add a References list of external links when prior art genuinely changes how someone would implement this — verify every link actually resolves (fetch/open it) before including it, never paste an unverified URL. Skip it entirely for internal-only or straightforward work.
+- **Check what already exists before drafting.** Read the code or the parent ticket for what is already done, and write acceptance criteria only for the remaining work.
+- **The preview must match what you claim.** If you say you removed or changed something, re-read the draft before sending it.
 - **Always preview before writing.** Show the full drafted text to the user before calling `createJiraIssue` or `editJiraIssue`. Iterate until approved.
 
 ---
@@ -88,7 +90,7 @@ The response is not proof. Re-read the issue with `getJiraIssue` (`view: "eviden
 - `parent` holds the epic, when one was set,
 - `issuelinks` holds the links you created.
 
-Fix a mismatch with `editJiraIssue` (fields are set, not appended) and read it again.
+Fix a mismatch with `editJiraIssue` (fields are set, not appended) and read it again. A generic tool error does not prove a link was not created; re-read the issue links before retrying.
 
 ### Step 7: Report Back
 
