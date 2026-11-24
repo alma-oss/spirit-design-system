@@ -2,13 +2,20 @@
 
 ## Component Folder
 
-A component lives in `src/scss/components/<Component>/`. Use `Button` as the reference:
+A component lives in `src/scss/components/<Component>/`. Use `Button` as the reference.
 
-- `_<Component>.scss` with styles and `_theme.scss` with theme tokens
-- `index.scss` forwards the partials; register the component in `src/scss/components/index.scss`
-- `README.md` documents the markup; keep its examples identical to the `web-react` package README
-- `preview.html` holds the bare demo content, the docsite reads it directly
-- `index.html` is only the layout shell that includes the preview through a Handlebars partial
+Example of the component folder:
+
+```text
+<Component>/
+├── _<Component>.scss   # styles
+├── _theme.scss         # theme tokens (optional)
+├── _tools.scss         # the component's mixins (optional)
+├── index.scss          # forwards the partials; register the component in src/scss/components/index.scss
+├── README.md           # documents the markup; keep its examples identical to the web-react package README
+├── preview.html        # bare demo content, the docsite reads it directly
+└── index.html          # layout shell that includes the preview through a Handlebars partial
+```
 
 Do not add new JS plugins. Interactivity for live examples goes into a demo script next to the component,
 for example `UNSTABLE_Combobox/combobox-demo.mjs`.
