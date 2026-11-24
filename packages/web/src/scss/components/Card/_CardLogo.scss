@@ -1,6 +1,8 @@
 @use '@tokens' as tokens;
+@use '../../settings/feature-flags';
 @use '../../tools/breakpoint';
 @use 'theme';
+@use 'tools';
 
 .CardLogo {
     display: inline-flex;
@@ -25,8 +27,12 @@
         .Card--#{$infix}vertical > .CardLogo {
             --#{tokens.$css-variable-prefix}card-logo-grid-area: media;
             --#{tokens.$css-variable-prefix}card-logo-place-self: end;
-            --#{tokens.$css-variable-prefix}card-logo-margin-right: #{theme.$logo-offset-horizontal};
+            --#{tokens.$css-variable-prefix}card-logo-margin-right: 0;
             --#{tokens.$css-variable-prefix}card-logo-margin-bottom: #{theme.$logo-vertical-margin-bottom};
+        }
+
+        .Card--#{$infix}vertical:has(.CardArtwork, .CardMedia) > .CardLogo {
+            --#{tokens.$css-variable-prefix}card-logo-margin-right: #{theme.$logo-offset-horizontal};
         }
 
         :is(.Card--#{$infix}horizontal, .Card--#{$infix}horizontalReversed) > .CardLogo {
@@ -36,4 +42,18 @@
             --#{tokens.$css-variable-prefix}card-logo-margin-bottom: #{theme.$gap};
         }
     }
+}
+
+// @deprecated The feature flag will be removed in the next major version.
+// Migration: delete this feature flag and apply the mobile position of `CardLogo` by default.
+// @see https://almacareer.atlassian.net/browse/DS-2957
+@if feature-flags.$enable-v6-card-logo-mobile-position {
+    @include tools.logo-mobile-position();
+}
+
+// @deprecated The feature flag will be removed in the next major version.
+// Migration: delete this feature flag and apply the mobile position of `CardLogo` by default.
+// @see https://almacareer.atlassian.net/browse/DS-2957
+.spirit-feature-enable-v6-card-logo-mobile-position {
+    @include tools.logo-mobile-position();
 }
