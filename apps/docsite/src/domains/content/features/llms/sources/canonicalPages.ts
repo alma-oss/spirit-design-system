@@ -1,8 +1,8 @@
-import { isDocSection, type DocSection } from '../../../constants';
-import { type NavNode, listSectionNav } from '../../../contentNavigation';
-import { readAllowedMarkdown, resolveCanonicalFile } from '../../../contentRepository';
-import { slugToDisplayName, titleForSiblingPage } from '../../../pageTitle';
-import { parseCanonicalFrontmatter } from '../../../parseFrontmatter';
+import { isDocSection, type DocSection } from '@local/domains/content/constants';
+import { type NavNode, listSectionNav } from '@local/domains/content/contentNavigation';
+import { readAllowedMarkdown, resolveCanonicalFile } from '@local/domains/content/contentRepository';
+import { slugToDisplayName, titleForSiblingPage } from '@local/domains/content/pageTitle';
+import { parseCanonicalFrontmatter } from '@local/domains/content/parseFrontmatter';
 import { bulletList, pageFromSource, pagePath, type DocumentedPage, type Roots } from './page';
 
 const findNavNode = (nodes: NavNode[], href: string): NavNode | undefined => {

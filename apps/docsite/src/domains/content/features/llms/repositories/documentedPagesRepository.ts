@@ -1,6 +1,6 @@
-import { DOCUMENTATION_MENU } from '../../../../routing/documentationMenu';
-import { isDocSection } from '../../../constants';
-import { listDocSlugs } from '../../../contentNavigation';
+import { isDocSection } from '@local/domains/content/constants';
+import { listDocSlugs } from '@local/domains/content/contentNavigation';
+import { DOCUMENTATION_MENU } from '@local/domains/routing/documentationMenu';
 import { collectCanonicalPages } from '../sources/canonicalPages';
 import { collectComponentPages } from '../sources/componentPages';
 import { collectInventoryPage } from '../sources/inventoryPages';
