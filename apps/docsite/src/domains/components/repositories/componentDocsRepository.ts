@@ -1,8 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { getRepoRoot } from '@local/config/paths';
+import { componentDocsDirectory, componentDocTabs, type ComponentDocTab } from '@local/domains/routing/routes';
 import { fileExists } from '@local/utils/fileExists';
-import { componentDocsDirectory, componentDocTabs, type ComponentDocTab } from '../../routing/routes';
 import { getComponentPlayground } from '../features/component-playground/repositories/componentPlaygroundRepository';
 import { isValidComponentSlug, slugToComponentName } from '../utils/componentSlug';
 

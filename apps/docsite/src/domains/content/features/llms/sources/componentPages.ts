@@ -5,14 +5,14 @@ import {
   getComponentTabAvailability,
   isComponentTabHidden,
   resolveComponentTabFile,
-} from '../../../../components/repositories/componentDocsRepository';
+} from '@local/domains/components/repositories/componentDocsRepository';
 import {
   componentNameToSlug,
   isValidComponentSlug,
   slugToComponentName,
-} from '../../../../components/utils/componentSlug';
-import { componentDocsDirectory } from '../../../../routing/routes';
-import { readAllowedMarkdown } from '../../../contentRepository';
+} from '@local/domains/components/utils/componentSlug';
+import { readAllowedMarkdown } from '@local/domains/content/contentRepository';
+import { componentDocsDirectory } from '@local/domains/routing/routes';
 import { bulletList, pageFromSource, type DocumentedPage, type Roots } from './page';
 
 const COMPONENT_TAB_ORDER = ['design', 'accessibility', 'figma', 'web', 'react'] as const;

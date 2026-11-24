@@ -1,5 +1,5 @@
 import { getContentRoot, getRepoRoot } from '@local/config/paths';
-import { type DocumentedPageSection } from '../../../../routing/documentationMenu';
+import { type DocumentedPageSection } from '@local/domains/routing/documentationMenu';
 import { firstProseSentence, renderMarkdownDocument } from '../markdownProse';
 
 export type { DocumentedPageSection };
