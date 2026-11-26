@@ -8,6 +8,7 @@ import {
   stylePropsTest,
   validHtmlAttributesTest,
 } from '@local/tests';
+import { TextHyphens, TextWordBreaks } from '../../../constants';
 import { ContextPropsProvider } from '../../../context';
 import { ControlButton } from '../../ControlButton';
 import { Dropdown, DropdownPopover, DropdownTrigger } from '../../Dropdown';
@@ -49,6 +50,20 @@ describe('UNSTABLE_SplitTag', () => {
     );
 
     expect(screen.getByText('Prague')).toHaveClass('Tag--selected', 'Tag--small');
+  });
+
+  it('should pass textHyphens and textWordBreak to nested Tags as defaults', () => {
+    render(
+      <UNSTABLE_SplitTag textHyphens={TextHyphens.AUTO} textWordBreak={TextWordBreaks.LONG_WORDS}>
+        <Tag>Prague</Tag>
+        <Tag textHyphens={TextHyphens.MANUAL} textWordBreak={TextWordBreaks.ANYWHERE}>
+          Brno
+        </Tag>
+      </UNSTABLE_SplitTag>,
+    );
+
+    expect(screen.getByText('Prague')).toHaveClass('text-hyphens-auto', 'text-word-break-long-words');
+    expect(screen.getByText('Brno')).toHaveClass('text-hyphens-manual', 'text-word-break-anywhere');
   });
 
   it('should pass tag props to nested Tags and ControlButtons as defaults', () => {
