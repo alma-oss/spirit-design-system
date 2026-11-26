@@ -14,6 +14,9 @@ Post a short comment on an implemented DS issue, update any criterion a review c
 mention, the README rendered on the branch, one preview link per implementation the PR touched, and
 the PR itself — entry points, not an essay. The PR body already carries the reasoning.
 
+Wherever this skill says "ask the user", use your environment's question tool when it has one, otherwise
+plain text, and wait for the answer.
+
 ## Principles
 
 - **The mention is always the product manager, or nobody.** Acceptance is their call. The reporter is
@@ -66,7 +69,7 @@ everything outside those criteria is unchanged. No such thread → go on.
 
 Never carry a name in this skill — a stale username mentions the wrong person silently. Resolve in
 order: whoever the user named in the conversation → the DS project lead, the closest API-resolvable
-proxy → ask with `AskUserQuestion`, offering the lead as the first option and **No mention** as the
+proxy → ask the user to choose, offering the lead as the first option and **No mention** as the
 last. When there is no product manager to accept the work, the user picks **No mention** and the
 comment opens with the component line, without the mention.
 
