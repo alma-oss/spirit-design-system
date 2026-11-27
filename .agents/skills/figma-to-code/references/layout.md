@@ -17,13 +17,16 @@ Breakpoints: `mobile` from `0`, `tablet` from `48rem`, `desktop` from `80rem`. R
 | Equal-width columns in one row           | `Grid`       |
 | Vertical list, optional dividers         | `Stack`      |
 | Overflow region (horizontal or vertical) | `ScrollView` |
-| Surface only (color, padding, border)    | `Box`        |
-| Page/region with optional max-width      | `Section`    |
+| Local surface (color, padding, border)   | `Box`        |
+| Layout band (padding, background, width) | `Section`    |
 | Width constraint without Section         | `Container`  |
 
+A full-width frame that is a direct child of the page is a band: use `Section`, including when it
+renders `div`. A frame inside a band or another component is a local surface: use `Box`.
+
 Do not copy every Figma autolayout frame into a Spirit node. Skip frames that only name, clip, or
-group for the designer. Keep wrappers that create a real gap, alignment, max-width, or semantic
-region.
+group for the designer. Keep wrappers that create a real gap, alignment, max-width, padding,
+background, or semantic region.
 
 ## Flex
 
@@ -135,26 +138,24 @@ Box does not lay out children. Combine with Flex or Grid:
 
 ## Section and Container
 
-Section defaults: `elementType="section"`, `hasContainer={true}`. Container default size is
-`xlarge`. Section `backgroundColor` is only `primary` | `secondary` | `tertiary`.
+A layer named Section or Container is usually a detached or expanded Design block: a ready-made
+composition of `Section` and `Container`. Use that name to pick the component.
 
+Section defaults: `elementType="section"`, `hasContainer={true}`. Container default size is
+`xlarge`. Section `backgroundColor` is only `primary` | `secondary` | `tertiary`. Omit
+`elementType` when `<section>` is the right element.
+
+Choose `elementType` from what the band contains. Keep `<section>` for a headed region worth
+jumping to. Set `elementType="div"` for any other band, including the one that holds the page
+`h1`, and leave that heading inside the `Section`. How to name the region is in
+[Section semantics][section-semantics].
+
+- Keep sibling bands as siblings. A nested Figma frame is not a reason to nest `Section`.
 - One container layer: keep the default inner Container. If the layer is not XLarge, set
   `containerProps={{ size: 'medium' }}` (or the named size). Omit `containerProps` for XLarge.
 - Two or more Container layers with **distinct** widths: `hasContainer={false}` and render that many
   `Container` components. Do not nest a second Container inside Section’s default one.
 - Full-bleed backgrounds stay on Section; constrained content goes in Container.
-
-## Multiple Sections on a Page
-
-A Figma frame named "Section" is not automatically a Spirit `Section`. `Section` defaults to
-`<section>` and is a landmark only when it has an accessible name (usually its heading).
-
-- Keep the page's `h1` out of an anonymous `<section>`. If the title is the document heading, render
-  it outside `Section`, or use `elementType="div"` for a visual-only wrapper.
-- Sibling Figma Section frames that are distinct regions become sibling Spirit `Section`s, each
-  with its own heading (`h2`+). Do not nest them just to match Figma's layer tree.
-- One full-page "Section" frame with a background is often a visual wrapper — `Box` or a single
-  `Section` with `elementType="div"` — not a landmark around the whole page.
 
 ## Spacing
 
@@ -198,3 +199,5 @@ ActionGroup is Flex with opinionated defaults: `direction={{ mobile: 'vertical',
 and `alignmentX={{ mobile: 'stretch', tablet: 'left' }}`. Use it for button clusters instead of a
 one-off Flex unless the design differs. For a reversed cluster, also set `alignmentX` to `right` on
 tablet+. For submit/cancel, put submit first in DOM and reverse on tablet+. See [Forms](forms.md).
+
+[section-semantics]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/src/components/Section/README.md#semantics
