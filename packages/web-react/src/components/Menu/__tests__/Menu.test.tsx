@@ -200,6 +200,32 @@ describe('Menu', () => {
     expect(screen.getByRole('menuitem', { name: 'Preview' })).toHaveAttribute('tabindex', '0');
   });
 
+  it('should not let a menu item button submit a form', () => {
+    render(
+      <Menu aria-label="Options">
+        <Item>Edit</Item>
+        <Item elementType="a" href="#">
+          Preview
+        </Item>
+      </Menu>,
+    );
+
+    expect(screen.getByRole('menuitem', { name: 'Edit' })).toHaveAttribute('type', 'button');
+    expect(screen.getByRole('menuitem', { name: 'Preview' })).not.toHaveAttribute('type');
+  });
+
+  it('should forward the ref of an item and keep it in the menu', () => {
+    const ref = createRef<HTMLButtonElement>();
+    render(
+      <Menu aria-label="Options">
+        <Item<'button'> ref={ref}>Edit</Item>
+      </Menu>,
+    );
+
+    expect(ref.current).toBe(screen.getByRole('menuitem', { name: 'Edit' }));
+    expect(ref.current).toHaveAttribute('tabindex', '0');
+  });
+
   it('should forward the ref of the menu', () => {
     const ref = createRef<HTMLDivElement>();
     render(<Menu aria-label="Options" ref={ref} />);

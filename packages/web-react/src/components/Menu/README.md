@@ -50,6 +50,7 @@ Each `Item` inside the `Menu` joins the menu. The `Menu` passes `elementType="bu
 through the `item` [context props][readme-props-context] namespace. A direct `elementType` prop overrides it, for
 example `elementType="a"` for an item that navigates.
 
+- An item button gets `type="button"`, so it does not submit a surrounding form.
 - Activating an item closes the menu and returns focus to the trigger.
 - Disabled items are skipped by the arrow keys and typeahead.
 
