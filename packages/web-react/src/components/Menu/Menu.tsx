@@ -13,7 +13,7 @@ const MENU_ITEM_PROPS = { elementType: 'button', role: 'menuitem' };
 const _Menu = (props: SpiritMenuProps, ref: ForwardedRef<HTMLDivElement>) => {
   const { children, id: idProp, onClick, onFocus, onKeyDown, ...restProps } = props;
   const menuRef = useRef<HTMLDivElement | null>(null);
-  const tabOutTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
+  const tabOutTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const generatedId = useId();
   const id = idProp ?? generatedId;
   const { isOpen, menuFocusRef, onClose, registerMenu } = useDropdownContext();
