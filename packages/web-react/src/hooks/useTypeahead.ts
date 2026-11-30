@@ -60,7 +60,7 @@ export const getTypeaheadMatch = (
  */
 export const useTypeahead = (): UseTypeaheadReturn => {
   const queryRef = useRef('');
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
+  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(timeoutRef.current), []);
 
