@@ -60,8 +60,11 @@ const getMenuItems = (menu: HTMLElement) =>
 // In an open menu, items hidden by CSS or by an ancestor are skipped too, as they cannot take focus.
 const getVisibleMenuItems = (menu: HTMLElement) => getMenuItems(menu).filter(isVisible);
 
-const setActiveMenuItem = (items: HTMLElement[], activeItem: HTMLElement) => {
-  items.forEach((item) => item.setAttribute('tabindex', item === activeItem ? '0' : '-1'));
+// Every item, disabled ones included, leaves the tab order, so the menu stays a single tab stop.
+const setActiveMenuItem = (menu: HTMLElement, activeItem: HTMLElement | null) => {
+  SelectorEngine.findAll(SELECTOR_MENU_ITEM, menu).forEach((item) => {
+    item.setAttribute('tabindex', item === activeItem ? '0' : '-1');
+  });
 };
 
 type MenuFocus = 'first' | 'last';
@@ -303,7 +306,7 @@ class Dropdown extends BaseComponent {
 
     if (nextItem) {
       event.preventDefault();
-      setActiveMenuItem(items, nextItem);
+      setActiveMenuItem(menu, nextItem);
       nextItem.focus();
     }
   }
@@ -317,7 +320,7 @@ class Dropdown extends BaseComponent {
     const item = focus === 'last' ? items[items.length - 1] : items[0];
 
     if (item) {
-      setActiveMenuItem(items, item);
+      setActiveMenuItem(this.menu, item);
       item.focus();
     }
   }
@@ -343,11 +346,7 @@ class Dropdown extends BaseComponent {
       this.element.setAttribute(ARIA_CONTROLS_ATTRIBUTE, menu.id);
     }
 
-    const items = getMenuItems(menu);
-
-    if (items.length) {
-      setActiveMenuItem(items, items[0]);
-    }
+    setActiveMenuItem(menu, getMenuItems(menu)[0] ?? null);
 
     EventHandler.on(menu, 'click', this.onMenuClick);
   }

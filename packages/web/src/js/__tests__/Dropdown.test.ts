@@ -455,6 +455,23 @@ describe('Dropdown', () => {
       expect(getItem('Duplicate').getAttribute('tabindex')).toBe('-1');
     });
 
+    it('should take disabled items out of the tab order', () => {
+      fixtureEl.innerHTML = `
+        <button type="button" data-spirit-toggle="dropdown" data-spirit-target="#disabled-menu">Actions</button>
+        <div class="DropdownPopover" role="presentation" id="disabled-menu">
+          <div role="menu" aria-label="Options">
+            <button type="button" role="menuitem">Edit</button>
+            <a href="#" role="menuitem" aria-disabled="true">Preview</a>
+          </div>
+        </div>
+      `;
+      const trigger = fixtureEl.querySelector('[data-spirit-toggle="dropdown"]') as HTMLElement;
+
+      Dropdown.getOrCreateInstance(trigger);
+
+      expect(fixtureEl.querySelector('a[role="menuitem"]')?.getAttribute('tabindex')).toBe('-1');
+    });
+
     it('should focus the first item when opened', () => {
       const { dropdown, getItem } = buildMenu();
 

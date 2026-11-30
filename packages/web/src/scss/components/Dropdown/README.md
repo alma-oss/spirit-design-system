@@ -306,10 +306,10 @@ other content, keep the dialog.
     id="dropdown-menu"
   >
     <div role="menu" aria-label="Actions" aria-orientation="vertical" id="dropdown-menu-list">
-      <button role="menuitem" class="Item Item--medium" tabindex="0">
+      <button type="button" role="menuitem" class="Item Item--medium" tabindex="0">
         <span class="Item__content" role="presentation">Edit</span>
       </button>
-      <button role="menuitem" class="Item Item--medium" tabindex="-1">
+      <button type="button" role="menuitem" class="Item Item--medium" tabindex="-1">
         <span class="Item__content" role="presentation">Download</span>
       </button>
     </div>
