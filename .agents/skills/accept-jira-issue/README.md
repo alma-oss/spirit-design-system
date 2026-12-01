@@ -21,7 +21,7 @@ Use when you need to:
 ## What It Does
 
 1. Reads the ticket, splits the acceptance criteria into numbered items, and writes the expected observation for each one before looking at the implementation
-2. Finds the implementing PR (Jira key search, branch name, `#DS-XXXX` commits) and checks its state
+2. Finds the implementing PR (Jira key search, branch name, `#DS-XXXX` commits), checks its state, and notes any criterion its review threads agreed to change
 3. Finds the deployment — the Netlify deploy previews from the PR, or the staging URL from the ticket — and checks the preview was built from the PR head
 4. Verifies every criterion in a real browser (computed styles, DOM, HTTP status) at the relevant breakpoints and in both web and web-react
 5. Re-verifies borderline results in a fresh context to counter confirmation bias
@@ -65,6 +65,7 @@ The skill works in any agent that reads `.agents/skills`. It needs:
 
 - **Observed evidence only.** Code and PR descriptions are not evidence; computed values on the deployment are.
 - **Never round up.** Missing evidence means Not verifiable, never Met.
+- **Review agreements count.** A criterion changed in review is checked against the agreed outcome and asked about (CLARIFY), never failed for the old wording.
 - **Acceptance happens before merge.** An open PR is expected; a stale preview is not.
 - **No write without approval.** The comment and the Accept / Deny transition always wait for you.
 

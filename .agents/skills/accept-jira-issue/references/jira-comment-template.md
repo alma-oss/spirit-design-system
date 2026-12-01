@@ -68,7 +68,9 @@ be edited in place with its `commentId`.
 <p>Screenshots attached: DS-2774-shadow-web.png</p>
 ```
 
-For CLARIFY, change the heading to `Acceptance review: CLARIFY (3 met, 1 not verifiable)` and add an `<h3>Open questions</h3>` section listing what is missing to decide, and who can provide it.
+For CLARIFY, change the heading to `Acceptance review: CLARIFY (3 met, 1 not verifiable)` and add an `<h3>Open questions</h3>` section listing what is missing to decide, and who can provide it. A criterion changed in review goes there as "Accept the change agreed in <thread link>?".
+
+On ACCEPT, list a criterion changed in review as `AC3 Met (changed in review): <observed evidence>, approved by <user>, see <thread link>`.
 
 ## Decline Template (DECLINE)
 
