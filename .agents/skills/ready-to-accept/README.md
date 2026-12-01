@@ -18,14 +18,16 @@ Run it on the branch whose PR is ready. Use when you need to:
 ## What It Does
 
 1. Finds the branch's PR and the `DS-XXXX` key, and reads the issue
-2. Resolves the product manager at run time — from the conversation, the DS project lead, or by
+2. Reads the PR's review threads and, after your approval, updates any criterion a review agreed to change,
+   linking the thread, so acceptance checks the agreed version
+3. Resolves the product manager at run time — from the conversation, the DS project lead, or by
    asking — and looks up their Atlassian account ID, or skips the mention when there is no product
    manager
-3. Builds the README and preview links from what the PR touched, adding Storybook only when a story
+4. Builds the README and preview links from what the PR touched, adding Storybook only when a story
    actually changed, and verifies each one resolves and is built from the current branch head
-4. Shows the comment for approval, then posts it through the Atlassian MCP as HTML so links and the
+5. Shows the comment for approval, then posts it through the Atlassian MCP as HTML so links and the
    mention survive intact
-5. Transitions the issue from `Testing` to `Done` (usually done by the responsible person), asking before
+6. Transitions the issue from `Testing` to `Done` (usually done by the responsible person), asking before
    asserting any quality gate it cannot evidence
 
 ## Output
@@ -44,13 +46,13 @@ Run it on the branch whose PR is ready. Use when you need to:
 Each bullet text is a link to the URL shown under it, and the mention is a real Jira mention. The comment itself is
 posted as HTML; the exact markup is in `SKILL.md`.
 
-Plus a report: new status, comment ID, whom you mentioned and how, which gate statuses were set, which
+Plus a report: criteria changed in review, new status, comment ID, whom you mentioned and how, which gate statuses were set, which
 fields were left empty, and anything still open on the PR.
 
 ## Setup
 
-- **Atlassian MCP server**, signed in to `almacareer.atlassian.net`. It reads the issue, posts the comment
-  and runs the transition; no API token or shell environment variable is needed.
+- **Atlassian MCP server**, signed in to `almacareer.atlassian.net`. It reads the issue, edits its description,
+  posts the comment and runs the transition; no API token or shell environment variable is needed.
 - **`gh` CLI**, authenticated, for the PR and the README existence check.
 - Outbound HTTP for the preview checks. Without it the skill asks for the links instead of guessing.
 

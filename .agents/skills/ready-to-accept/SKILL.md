@@ -10,7 +10,7 @@ description: >-
 
 # Ready to Accept
 
-Post a short comment on an implemented DS issue and move it to `Done`. The comment is the
+Post a short comment on an implemented DS issue, update any criterion a review changed, and move it to `Done`. The comment is the
 mention, the README rendered on the branch, one preview link per implementation the PR touched, and
 the PR itself — entry points, not an essay. The PR body already carries the reasoning.
 
@@ -43,7 +43,26 @@ nothing to accept — stop and say so. Read the issue with
 The responsible person usually moves the issue to `Done` — if that is not the user, say so before going on
 (see [`references/quality-gates.md`](references/quality-gates.md)).
 
-### Step 2: Resolve the Product Manager
+### Step 2: Reconcile Criteria Changed in Review
+
+A review can settle on a different outcome than a criterion states: moved, narrowed or dropped. Unless the issue
+says so, acceptance checks the old wording and fails the agreed work. Read every review thread, resolved ones
+included, and the review bodies:
+
+```bash
+gh api "repos/alma-oss/spirit-design-system/pulls/<PR>/comments" --paginate \
+  --jq '.[] | {id, in_reply_to_id, user: .user.login, body, url: .html_url}'
+gh pr view <PR> --json reviews --jq '.reviews[] | {author: .author.login, body}'
+```
+
+For each thread where the reviewer and the author agreed on such an outcome, draft the criterion's new wording (for
+a dropped criterion, strike it through), followed by "Changed in review: was <old wording>, see <thread link>." Show
+every edit, then ask the user to choose: **Update the issue**, **Edit first** or **Skip**. To update, read the
+description with `getJiraIssue` (`responseContentFormat: "html"`), change only those criteria, and write it back with
+`editJiraIssue` (`contentFormat: "html"`; Markdown drops inline media and mentions). Read it back and check that
+everything outside those criteria is unchanged. No such thread → go on.
+
+### Step 3: Resolve the Product Manager
 
 Never carry a name in this skill — a stale username mentions the wrong person silently. Resolve in
 order: whoever the user named in the conversation → the DS project lead, the closest API-resolvable
@@ -62,7 +81,7 @@ or a guessed ID:
 <span data-type="mention" data-user-id="<accountId>">@<displayName></span>
 ```
 
-### Step 3: Collect the Links
+### Step 4: Collect the Links
 
 | Link               | Shape                                                                                                 | When                             |
 | ------------------ | ----------------------------------------------------------------------------------------------------- | -------------------------------- |
@@ -92,7 +111,7 @@ preview by fetching it _and_ by checking the Netlify bot's "Latest commit" match
 a stale preview shows the component as it was. If a preview cannot be verified, ask per link whether
 to use the derived URL, take one you paste, or drop that bullet.
 
-### Step 4: Draft, Confirm, Post
+### Step 5: Draft, Confirm, Post
 
 Show the comment as it will render and as the exact HTML body, and wait for approval. Then post it with
 `addOrEditJiraIssueComment` and `contentFormat: "html"` — Jira Cloud stores comments as ADF, so links
@@ -102,18 +121,19 @@ Read the comment back with `listJiraIssueComments` (`responseContentFormat: "htm
 stored body matches what was approved. A wrong comment can be corrected in place by calling
 `addOrEditJiraIssueComment` again with its `commentId` and the full corrected body.
 
-### Step 5: Transition to Done
+### Step 6: Transition to Done
 
 "Ready for acceptance" is the transition named `Done`, targeting status `Done` — there is no status
 called "To Accept". Resolve its ID by target status every time, fill the quality gates the validator
 demands, and verify the result. Both are in
 [`references/quality-gates.md`](references/quality-gates.md) — read it before transitioning.
 
-### Step 6: Report
+### Step 7: Report
 
-Give the new status, the comment ID, whom you mentioned and how you resolved them, which gate statuses
-you set, which fields you left empty, and any link that went in unverified. Flag what the accepting
-party is about to walk into: unanswered reviewer questions, failing checks, an unmerged base PR.
+Give the new status, the comment ID, whom you mentioned and how you resolved them, the criteria changed in
+review, which gate statuses you set, which fields you left empty, and any link that went in unverified.
+Flag what the accepting party is about to walk into: unanswered reviewer questions, failing checks, an
+unmerged base PR.
 
 ---
 
@@ -124,13 +144,15 @@ party is about to walk into: unanswered reviewer questions, failing checks, an u
 <ul>
   <li>Documentation: <a href="<README html_url>"><Component> README on the branch</a></li>
   <li>Demo: <a href="<preview url>"><Component> on the deploy preview</a></li>
+  <li>Changed in review: AC<n>, see <a href="<thread url>">the review thread</a></li>
   <li>Pull request: <a href="<PR url>">#<PR></a></li>
 </ul>
 ```
 
 With both implementations in scope, label the bullets so each says what it opens — `Documentation`,
 `Documentation (React)`, `Demo (vanilla CSS)`, `Demo (React)`, `Storybook`, `Pull request` — rather
-than several bullets all reading "Demo". With **No mention**, drop the mention span and keep the rest.
+than several bullets all reading "Demo". Add one `Changed in review` bullet per criterion updated in Step 2,
+and none when nothing changed. With **No mention**, drop the mention span and keep the rest.
 Use plain `<a href>` links, not smart-link cards, so the anchor text stays readable in the sentence.
 
 ---
@@ -144,4 +166,5 @@ Use plain `<a href>` links, not smart-link cards, so the anchor text stays reada
 | ❌ **Storybook by scope**      | A Storybook link because the issue involves React, on a PR that touched no story.                                                  |
 | ❌ **Markdown comment**        | A comment posted with the default Markdown format — a `@name` stays literal text and notifies nobody.                              |
 | ❌ **Guessed account ID**      | A mention built from an email or a remembered ID. Resolve it with `listJiraProjects` or `lookupJiraAccountId`.                     |
+| ❌ **Silent scope change**     | Handing over an issue whose criterion still names what a review thread agreed to change. Update it in Step 2.                      |
 | ❌ **Asserting a gate**        | Setting `Manual tests status = Passed` because the transition refused to go through otherwise. Ask instead.                        |
