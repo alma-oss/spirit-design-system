@@ -78,7 +78,6 @@ const nextConfig: NextConfig = {
     globalNotFound: true,
   },
   sassOptions: {
-    fiber: false,
     implementation: 'sass-embedded',
     quietDeps: true,
     loadPaths: [
