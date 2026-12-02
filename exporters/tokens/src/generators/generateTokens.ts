@@ -70,15 +70,3 @@ export function* generateTokens(
     }
   }
 }
-
-/**
- * Generates all output files, in both syntaxes, of the tokens of a collection.
- *
- * @deprecated A compatibility call until the entries use `generateTokens` and a writer.
- * @param collection
- * @param options
- */
-export const generateOutputFilesByThemes = (
-  collection: TokenCollection,
-  options: Pick<GenerateTokensOptions, 'fontReplacements'> = {},
-): OutputFile[] => Array.from(generateTokens(collection, options));
