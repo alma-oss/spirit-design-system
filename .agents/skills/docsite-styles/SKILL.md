@@ -14,7 +14,7 @@ Styling-only limits are in [Known Spirit Limits](#known-spirit-limits) below.
 
 ## Stylesheets
 
-- The existing `*.module.scss` files (`domains/content/ui/`, `app/(documentation)/[...slug]/layout.module.scss`) are legacy.
+- The existing `*.module.scss` files (`domains/content/ui/`) are legacy.
   Convert one to plain SCSS when you refactor that component.
 
 ## Imports
