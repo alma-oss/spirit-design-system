@@ -1,10 +1,11 @@
 import { AnyOutputFile, PulsarContext, Supernova } from '@supernovaio/sdk-exporters';
 import { SupernovaAdapter } from '../adapters/supernova/SupernovaAdapter';
 import { type ExporterConfiguration } from '../../config';
-import { generateOutputFilesByThemes } from '../generators/generateTokens';
+import { type OutputFile } from '../core/types';
+import { generateTokens } from '../generators/generateTokens';
 import { safeStringify } from '../helpers/safeStringify';
 import { getReplacements } from '../helpers/stringHelper';
-import { textFileWriter } from '../adapters/supernova/fileWriter';
+import { supernovaWriter } from '../adapters/supernova/fileWriter';
 
 // https://github.com/Supernova-Studio/exporters/issues/4
 // @ts-ignore-next-line
@@ -23,24 +24,26 @@ Pulsar.export(async (sdk: Supernova, context: PulsarContext): Promise<Array<AnyO
     filters: { brandId: brandId ?? undefined },
   });
 
-  const outputFiles = generateOutputFilesByThemes(collection, {
+  const outputFiles = generateTokens(collection, {
     fontReplacements: getReplacements(configuration, 'Font'),
   });
 
   // Export the original data only if 'generateOriginalDataFiles' is set to true in config.local.json
-  if (configuration.generateOriginalDataFiles) {
-    outputFiles.push({
-      path: './original-data/',
-      fileName: '_original-tokens.json',
-      content: safeStringify(collection.tokens),
-    });
-    outputFiles.push({
-      path: './original-data/',
-      fileName: '_original-groups.json',
-      content: JSON.stringify(collection.groups, null, 2),
-    });
-  }
+  const originalDataFiles: OutputFile[] = configuration.generateOriginalDataFiles
+    ? [
+        {
+          path: './original-data/',
+          fileName: '_original-tokens.json',
+          content: safeStringify(collection.tokens),
+        },
+        {
+          path: './original-data/',
+          fileName: '_original-groups.json',
+          content: JSON.stringify(collection.groups, null, 2),
+        },
+      ]
+    : [];
 
   // Write all output files
-  return textFileWriter(outputFiles);
+  return supernovaWriter.write([...outputFiles, ...originalDataFiles]);
 });
