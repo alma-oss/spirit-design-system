@@ -45,10 +45,15 @@
 
 @include breakpoint.up(tokens.$breakpoint-desktop) {
     .ComponentGrid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
     }
 
-    .ComponentGrid > li:nth-child(2n):not(:nth-child(4n)) {
+    .ComponentGrid > li:not(:nth-child(3n)) {
         border-right: 1px solid var(--spirit-color-border-basic);
+    }
+
+    // The tablet rule gives a right line to odd cells, so remove it from the last cell of each row.
+    .ComponentGrid > li:nth-child(3n) {
+        border-right: 0;
     }
 }
