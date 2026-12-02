@@ -1,9 +1,9 @@
 import { PX_UNIT } from '../../../constants';
-import { mapComposite, mapLayers, mapNumber, mapPoint } from './valueBuilders';
+import { mapComposite, mapLayers, mapNumber, mapPoint, withReference } from './valueBuilders';
 import { CollectionKind, type DesignToken, type TokenValue, TokenTypeEnum } from '../../../core/types';
 import { splitPath } from '../naming';
 import type { FigmaEffect, FigmaPaint, FigmaStyle, FigmaTextStyle } from '../types';
-import { buildDesignToken, mapColor, withReference, type MapContext } from './context';
+import { buildDesignToken, mapColor, type MapContext } from './context';
 
 const PERCENT_UNIT = '%';
 const DEFAULT_FROM = { x: 0.5, y: 0 };
@@ -25,7 +25,7 @@ const GRADIENT_TYPES: Record<string, string> = {
  * @param alias
  */
 const mapDimension = (value: number, unit: string, alias: string | undefined): TokenValue =>
-  withReference(mapNumber(value, unit), alias);
+  withReference(alias, mapNumber(value, unit));
 
 const mapTextStyle = (style: FigmaTextStyle): TokenValue => {
   const { lineHeight } = style;
@@ -56,7 +56,7 @@ const isShadowEffect = (effect: FigmaEffect): boolean =>
   (effect.type === 'DROP_SHADOW' || effect.type === 'INNER_SHADOW') && effect.visible !== false;
 
 const mapColorWithBinding = (color: FigmaEffect['color'], alias: string | undefined): TokenValue =>
-  withReference(mapColor(color ?? BLACK), alias);
+  withReference(alias, mapColor(color ?? BLACK));
 
 const mapShadowLayer = (effect: FigmaEffect): TokenValue =>
   mapComposite({

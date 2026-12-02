@@ -1,10 +1,10 @@
 import { type CollectionKind, type DesignToken, type TokenValue, TokenTypeEnum } from '../../../core/types';
-import { mapNumber } from './valueBuilders';
+import { mapNumber, withReference } from './valueBuilders';
 import { isAlias, isRgba, rawValue, resolveVariableValue } from '../aliases';
 import { classifyVariable } from '../conventions';
 import { splitPath } from '../naming';
 import type { FigmaVariable, FigmaVariableValue } from '../types';
-import { buildDesignToken, mapColor, withReference, type MapContext } from './context';
+import { buildDesignToken, mapColor, type MapContext } from './context';
 
 const mapValue = (type: TokenTypeEnum, unit: string | undefined, raw: FigmaVariableValue | undefined) => {
   if (raw === undefined) {
@@ -56,14 +56,14 @@ export const mapVariable = (
     return undefined;
   }
 
-  const resolved = mapValue(
-    classification.type,
-    classification.unit,
-    resolveVariableValue(variable, modeId, variablesById, diagnostics),
-  );
+  const resolvedValue = resolveVariableValue(variable, modeId, variablesById, diagnostics);
+  const resolved = mapValue(classification.type, classification.unit, resolvedValue);
 
   if (!resolved) {
-    diagnostics.error(`Variable ${variable.name} could not be resolved for mode ${modeId}.`);
+    // An undefined value has already been reported by `resolveVariableValue`; only a type mismatch is new here.
+    if (resolvedValue !== undefined) {
+      diagnostics.error(`Variable ${variable.name} could not be resolved for mode ${modeId}.`);
+    }
 
     return undefined;
   }
@@ -78,7 +78,7 @@ export const mapVariable = (
       // Only colors keep the alias: numbers and strings are plain values in the model, like Supernova hands them over.
       value:
         classification.type === TokenTypeEnum.Color
-          ? withReference(resolved, isAlias(raw) ? raw.id : undefined)
+          ? withReference(isAlias(raw) ? raw.id : undefined, resolved)
           : resolved,
       originalId: variable.id,
       originalType: variable.resolvedType,

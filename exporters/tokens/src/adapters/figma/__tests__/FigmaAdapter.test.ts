@@ -304,12 +304,14 @@ describe('FigmaAdapter', () => {
       );
     });
 
-    it('should report skipped collections and unused styles as warnings', async () => {
+    it('should skip the Primitives collection silently and report unused styles as warnings', async () => {
       const onWarning = jest.fn();
 
       await fetchTokens(createFigmaFetch(), onWarning);
 
-      expect(onWarning).toHaveBeenCalledWith(expect.stringContaining(`Skipping collection "${COLLECTION_PRIMITIVES}"`));
+      expect(onWarning).not.toHaveBeenCalledWith(
+        expect.stringContaining(`Skipping collection "${COLLECTION_PRIMITIVES}"`),
+      );
       expect(onWarning).toHaveBeenCalledWith(expect.stringContaining('Skipping unused effect style Shadow/Unused'));
     });
 

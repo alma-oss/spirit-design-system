@@ -14,6 +14,7 @@ import { toParamCase } from '../../helpers/stringHelper';
 import type { AdapterConfig, SourceAdapter } from '../SourceAdapter';
 import { indexVariables } from './aliases';
 import { parseSourceConfig } from './config';
+import { COLLECTION_PRIMITIVES } from './constants';
 import { type CollectionFamily, collectionFamily } from './conventions';
 import { DiagnosticCollector } from './diagnostics';
 import { FigmaApiError } from './FigmaApiError';
@@ -146,7 +147,8 @@ export const mapFigmaSource = (
     const family = collectionFamily(collection.name);
 
     if (family === 'other') {
-      if (!skippedCollections.has(collection.name)) {
+      // Primitives are a known lookup-only source for aliases, so skipping them is not worth a warning.
+      if (collection.name !== COLLECTION_PRIMITIVES && !skippedCollections.has(collection.name)) {
         skippedCollections.add(collection.name);
         diagnostics.warn(`Skipping collection "${collection.name}" (not in the Global/Theme/Device export contract).`);
       }

@@ -1,5 +1,5 @@
 import { type CollectionKind, type DesignToken, type TokenTypeEnum, type TokenValue } from '../../../core/types';
-import { mapHexColor, withReference as wrapReference } from './valueBuilders';
+import { mapHexColor } from './valueBuilders';
 import type { DiagnosticCollector } from '../diagnostics';
 import type { FigmaRgba, FigmaVariable } from '../types';
 
@@ -23,19 +23,6 @@ const toChannel = (channel: number): number => Math.min(1, Math.max(0, channel))
  */
 export const mapColor = (color: FigmaRgba): TokenValue =>
   mapHexColor({ r: toChannel(color.r), g: toChannel(color.g), b: toChannel(color.b), a: toChannel(color.a) });
-
-/**
- * Wraps a value in a reference when it came from an alias, keeping the value computed from the Figma data as
- * `resolved` (it wins over the referenced token's own value). A token id is the id of its variable, whatever the mode:
- * the value of a mode is carried by the themed and device tokens of the collection.
- *
- * The target may live in a collection that is not exported (Primitives); `keepKnownReferences` later replaces such a
- * reference with its `resolved` value.
- *
- * @param value
- * @param alias - Figma id of the aliased variable, if any
- */
-export const withReference = (value: TokenValue, alias: string | undefined): TokenValue => wrapReference(alias, value);
 
 export type TokenParts = {
   id: string;
