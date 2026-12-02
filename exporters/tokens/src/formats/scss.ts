@@ -1,6 +1,17 @@
 import { commonThemedFilesData } from '../config/fileConfig';
-import { INDEX_SCSS_FILE, SCSS_DIRECTORY, THEMES_DIRECTORY, THEMES_SCSS_FILE, TOKENS_SCSS_FILE } from '../constants';
+import {
+  COLOR_SCSS_SUFFIX,
+  INDEX_SCSS_FILE,
+  SCSS_DIRECTORY,
+  THEMES_DIRECTORY,
+  THEMES_SCSS_FILE,
+  TOKENS_SCSS_FILE,
+} from '../constants';
 import type { OutputFile } from '../core/types';
+import { indentAndFormat } from '../formatters/stylesFormatter';
+import { formatTypographyStyle } from '../formatters/typographyFormatter';
+import { generateScssObjectOutput } from '../generators/contentGenerator';
+import { generateMixinFromTokens } from '../generators/mixinGenerator';
 import { generateBarrelFile, generateFiles, generateThemesRootFile } from '../generators/fileGenerator';
 import type { FormatGenerator } from './Format';
 import { outputPath } from './paths';
@@ -11,6 +22,17 @@ const toPartials = (files: Array<{ fileName: string; content: string }>, path: s
 /** SCSS partials with `@forward` barrel files. */
 export const scssFormat: FormatGenerator = {
   directory: SCSS_DIRECTORY,
+  colorGroupSuffix: COLOR_SCSS_SUFFIX,
+  outputName: (name) => name,
+  variableName: (name) => `$${name}`,
+  rootKey: (name) => `$${name}`,
+  deviceName: (name) => name.toLowerCase(),
+  declaration: (name, value) => `$${name}: ${value} !default;`,
+  referenceDeclaration: (name, reference) => `$${name}: ${reference};`,
+  formatCode: (content) => indentAndFormat(content, false),
+  typographyStyle: (style) => formatTypographyStyle(style, false),
+  objectsOutput: generateScssObjectOutput,
+  generateMixin: generateMixinFromTokens,
 
   generateSection: ({ tokens, filesData, segments }, context) => {
     const path = outputPath(SCSS_DIRECTORY, ...segments);

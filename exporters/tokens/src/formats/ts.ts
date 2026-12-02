@@ -1,6 +1,10 @@
 import { commonThemedFilesData } from '../config/fileConfig';
-import { INDEX_TS_FILE, JS_DIRECTORY, THEMES_DIRECTORY } from '../constants';
+import { COLOR_JS_SUFFIX, INDEX_TS_FILE, JS_DIRECTORY, THEMES_DIRECTORY } from '../constants';
 import type { OutputFile } from '../core/types';
+import { indentAndFormat } from '../formatters/stylesFormatter';
+import { formatTypographyStyle } from '../formatters/typographyFormatter';
+import { generateJsObjectOutput } from '../generators/contentGenerator';
+import { toCamelCase } from '../helpers/stringHelper';
 import { generateBarrelFile, generateFiles, generateThemesRootFile } from '../generators/fileGenerator';
 import type { FormatGenerator } from './Format';
 import { outputPath } from './paths';
@@ -11,6 +15,18 @@ const toModules = (files: Array<{ fileName: string; content: string }>, path: st
 /** TypeScript modules with `export *` barrel files. */
 export const tsFormat: FormatGenerator = {
   directory: JS_DIRECTORY,
+  colorGroupSuffix: COLOR_JS_SUFFIX,
+  outputName: toCamelCase,
+  variableName: toCamelCase,
+  rootKey: (name) => name,
+  deviceName: toCamelCase,
+  declaration: (name, value) =>
+    `export const ${toCamelCase(name)} = ${typeof value === 'number' ? value : `'${value}'`};`,
+  referenceDeclaration: (name, reference) => tsFormat.declaration(name, reference),
+  formatCode: (content) => indentAndFormat(content, true),
+  typographyStyle: (style) => formatTypographyStyle(style, true),
+  objectsOutput: generateJsObjectOutput,
+  generateMixin: () => '',
 
   generateSection: ({ tokens, filesData, segments }, context) => {
     const path = outputPath(JS_DIRECTORY, ...segments);
