@@ -1,16 +1,41 @@
 import { commonThemedFilesData } from '../config/fileConfig';
 import { COLOR_JS_SUFFIX, INDEX_TS_FILE, JS_DIRECTORY, THEMES_DIRECTORY } from '../constants';
-import type { OutputFile } from '../core/types';
+import type { OutputFile, Theme } from '../core/types';
 import { formattingConfig, indentAndFormat } from '../formatters/stylesFormatter';
 import { formatJsTypographyStyle } from '../formatters/typographyFormatter';
 import { generateJsObjectOutput } from '../generators/contentGenerator';
+import { generateFiles } from '../generators/fileGenerator';
 import { toCamelCase } from '../helpers/stringHelper';
-import { generateBarrelFile, generateFiles, generateThemesRootFile } from '../generators/fileGenerator';
+import { generateBarrelContent } from './barrel';
 import type { FormatGenerator } from './Format';
 import { outputPath } from './paths';
 
+/** The part of a theme the generated files need. */
+type ThemeName = Pick<Theme, 'name'>;
+
+type NamedFile = { fileName: string };
+
 const toModules = (files: Array<{ fileName: string; content: string }>, path: string): OutputFile[] =>
   files.map(({ fileName, content }) => ({ path, fileName: `${fileName}.ts`, content }));
+
+export const generateTsBarrelFile = (files: NamedFile[]): string =>
+  generateBarrelContent(files, 'ts', (baseName) => `export * from './${baseName}';`);
+
+export const jsImportStatement = (name: string): string => `import * as ${toCamelCase(name)} from './${name}';`;
+
+export const generateTsRootThemesFileImports = (themes: ThemeName[]): string =>
+  themes.map((theme) => jsImportStatement(theme.name)).join('\n');
+
+export const generateTsRootThemesFileContent = (themes: ThemeName[]): string =>
+  themes.map(({ name }) => `${toCamelCase(name)}: {\ntokens: ${toCamelCase(name)},\n},`).join('\n');
+
+export const generateTsThemesRootFile = (themes: ThemeName[]): string => {
+  const defaultThemeNote = '// The first theme is the default theme, as the left column in the Figma table.';
+  const imports = generateTsRootThemesFileImports(themes);
+  const content = `${imports}\n\n${defaultThemeNote}\nexport const themes = {\n${generateTsRootThemesFileContent(themes)}\n};\n`;
+
+  return indentAndFormat(content, formattingConfig.js);
+};
 
 /** TypeScript modules with `export *` barrel files. */
 export const tsFormat: FormatGenerator = {
@@ -32,19 +57,13 @@ export const tsFormat: FormatGenerator = {
     const path = outputPath(JS_DIRECTORY, ...segments);
     const files = generateFiles({ tokens, filesData, format: tsFormat, ...context });
 
-    return [
-      ...toModules(files, path),
-      { path, fileName: INDEX_TS_FILE, content: generateBarrelFile(files, { hasJsOutput: true }) },
-    ];
+    return [...toModules(files, path), { path, fileName: INDEX_TS_FILE, content: generateTsBarrelFile(files) }];
   },
 
   generateRootBarrel: (directories) => ({
     path: outputPath(JS_DIRECTORY),
     fileName: INDEX_TS_FILE,
-    content: generateBarrelFile(
-      directories.map((fileName) => ({ fileName, content: '' })),
-      { hasJsOutput: true },
-    ),
+    content: generateTsBarrelFile(directories.map((fileName) => ({ fileName }))),
   }),
 
   generateCommonThemeFiles: (themes, colorTokens, context) => {
@@ -56,10 +75,7 @@ export const tsFormat: FormatGenerator = {
       ...context,
     });
     // The themes root file and the barrel of the common files share the one `index.ts`
-    const indexContent = [
-      generateThemesRootFile(themes, { hasJsOutput: true }),
-      generateBarrelFile(files, { hasJsOutput: true }),
-    ].join('\n');
+    const indexContent = [generateTsThemesRootFile(themes), generateTsBarrelFile(files)].join('\n');
 
     return [{ path: themesPath, fileName: INDEX_TS_FILE, content: indexContent }, ...toModules(files, themesPath)];
   },
