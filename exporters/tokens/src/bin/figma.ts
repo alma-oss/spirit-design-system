@@ -14,7 +14,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FigmaAdapter } from '../adapters/figma';
-import { generateOutputFilesByThemes } from '../generators/fileGenerator';
+import { generateOutputFilesByThemes } from '../generators/generateTokens';
 
 const { log: logInfo, warn: logWarning, error: logError } = console;
 

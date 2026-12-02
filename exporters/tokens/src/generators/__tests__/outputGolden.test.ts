@@ -1,6 +1,7 @@
 import { FigmaAdapter } from '../../adapters/figma/FigmaAdapter';
 import { createFigmaFetch } from '../../adapters/figma/__fixtures__/figma';
-import { generateOutputFilesByThemes } from '../fileGenerator';
+import { sortOutputFiles } from '../__fixtures__/sortOutputFiles';
+import { generateOutputFilesByThemes } from '../generateTokens';
 
 /**
  * Golden test of the whole generated output (every file of both syntaxes) for a realistic collection. It guards the
@@ -13,15 +14,17 @@ describe('generated output', () => {
     });
 
   it('should match the snapshot of all generated files', async () => {
-    const files = generateOutputFilesByThemes(await fetchCollection());
+    const files = sortOutputFiles(generateOutputFilesByThemes(await fetchCollection()));
 
     expect(files).toMatchSnapshot();
   });
 
   it('should match the snapshot of all generated files with font replacements', async () => {
-    const files = generateOutputFilesByThemes(await fetchCollection(), {
-      fontReplacements: [{ search: 'Inter', replace: 'Replaced Sans' }],
-    });
+    const files = sortOutputFiles(
+      generateOutputFilesByThemes(await fetchCollection(), {
+        fontReplacements: [{ search: 'Inter', replace: 'Replaced Sans' }],
+      }),
+    );
 
     expect(files).toMatchSnapshot();
   });

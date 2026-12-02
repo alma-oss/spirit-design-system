@@ -1,7 +1,7 @@
 import { AnyOutputFile, PulsarContext, Supernova } from '@supernovaio/sdk-exporters';
 import { SupernovaAdapter } from '../adapters/supernova/SupernovaAdapter';
 import { type ExporterConfiguration } from '../../config';
-import { generateOutputFilesByThemes } from '../generators/fileGenerator';
+import { generateOutputFilesByThemes } from '../generators/generateTokens';
 import { safeStringify } from '../helpers/safeStringify';
 import { getReplacements } from '../helpers/stringHelper';
 import { textFileWriter } from '../adapters/supernova/fileWriter';

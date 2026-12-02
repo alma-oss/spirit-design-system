@@ -8,13 +8,14 @@ import { nonThemedFilesData } from '../../config/fileConfig';
 import {
   generateBarrelFile,
   generateFiles,
-  generateOutputFilesByThemes,
   generateRootThemesFileContent,
   generateRootThemesFileImports,
   generateThemesRootFile,
   jsImportStatement,
   scssImportStatement,
 } from '../fileGenerator';
+import { sortOutputFiles } from '../__fixtures__/sortOutputFiles';
+import { generateOutputFilesByThemes } from '../generateTokens';
 
 const mockedExpectedResult = fs.readFileSync(
   path.join(__dirname, '../../../tests/fixtures/exampleFileContent.scss'),
@@ -171,63 +172,65 @@ describe('fileGenerator', () => {
       };
       const outputFiles = generateOutputFilesByThemes(collection);
 
-      expect(outputFiles).toStrictEqual([
-        // Global files
-        { path: './scss/global-tokens/', fileName: '_borders.scss', content: emptyFile },
-        { path: './scss/global-tokens/', fileName: '_other.scss', content: mockedExpectedResult },
-        { path: './scss/global-tokens/', fileName: '_radii.scss', content: emptyFile },
-        { path: './scss/global-tokens/', fileName: '_spacing.scss', content: emptyFile },
-        { path: './scss/global-tokens/', fileName: '_shadows.scss', content: emptyFile },
-        { path: './scss/global-tokens/', fileName: '_gradients.scss', content: emptyFile },
-        { path: './scss/global-tokens/', fileName: '_typography.scss', content: emptyFile },
-        { path: './js/global-tokens/', fileName: 'borders.ts', content: emptyFile },
-        { path: './js/global-tokens/', fileName: 'other.ts', content: mockedTsFile },
-        { path: './js/global-tokens/', fileName: 'radii.ts', content: emptyFile },
-        { path: './js/global-tokens/', fileName: 'spacing.ts', content: emptyFile },
-        { path: './js/global-tokens/', fileName: 'shadows.ts', content: emptyFile },
-        { path: './js/global-tokens/', fileName: 'gradients.ts', content: emptyFile },
-        { path: './js/global-tokens/', fileName: 'typography.ts', content: emptyFile },
-        // Global barrel files
-        { path: './scss/global-tokens/', fileName: 'index.scss', content: barrelFile },
-        { path: './js/global-tokens/', fileName: 'index.ts', content: barrelJsFile },
-        // Root barrel files
-        {
-          path: './scss/',
-          fileName: '@tokens.scss',
-          content: "@forward 'devices';\n@forward 'global-tokens';\n@forward 'themes';\n",
-        },
-        {
-          path: './js/',
-          fileName: 'index.ts',
-          content: "export * from './devices';\nexport * from './global-tokens';\nexport * from './themes';\n",
-        },
-        // Themes files
-        { path: './scss/themes/theme-light/', fileName: '_colors.scss', content: mockedColorTokensFile },
-        { path: './scss/themes/theme-light/', fileName: '_shadows.scss', content: mockedShadowTokensFile },
-        { path: './js/themes/theme-light/', fileName: 'colors.ts', content: emptyFile },
-        { path: './js/themes/theme-light/', fileName: 'shadows.ts', content: emptyFile },
-        { path: './scss/themes/theme-light/', fileName: 'index.scss', content: barrelThemeFile },
-        { path: './js/themes/theme-light/', fileName: 'index.ts', content: barrelJsThemeFile },
-        { path: './scss/themes/theme-light-inverted/', fileName: '_colors.scss', content: mockedColorTokensFile },
-        { path: './scss/themes/theme-light-inverted/', fileName: '_shadows.scss', content: mockedShadowTokensFile },
-        { path: './js/themes/theme-light-inverted/', fileName: 'colors.ts', content: emptyFile },
-        { path: './js/themes/theme-light-inverted/', fileName: 'shadows.ts', content: emptyFile },
-        { path: './scss/themes/theme-light-inverted/', fileName: 'index.scss', content: barrelThemeFile },
-        { path: './js/themes/theme-light-inverted/', fileName: 'index.ts', content: barrelJsThemeFile },
-        // Themes root barrel files
-        { path: './scss/', fileName: '@themes.scss', content: mockedRootThemeFile },
-        { path: './js/themes/', fileName: 'index.ts', content: mockedRootThemeJsFile },
-        { path: './scss/themes/', fileName: 'index.scss', content: barrelColorTokensFile },
-        { path: './scss/themes/', fileName: '_color-tokens.scss', content: emptyFile },
-        { path: './scss/themes/', fileName: '_shadow-tokens.scss', content: emptyFile },
-        { path: './js/themes/', fileName: 'colorTokens.ts', content: emptyFile },
-        { path: './js/themes/', fileName: 'shadowTokens.ts', content: emptyFile },
-        // Devices root barrel files
-        { path: './scss/devices/', fileName: '_devices.scss', content: mockedExpectedDeviceResult },
-        { path: './js/devices/', fileName: 'devices.ts', content: mockedDeviceTsFile },
-        { path: './scss/devices/', fileName: 'index.scss', content: "@forward 'devices';\n" },
-        { path: './js/devices/', fileName: 'index.ts', content: "export * from './devices';\n" },
-      ]);
+      expect(sortOutputFiles(outputFiles)).toStrictEqual(
+        sortOutputFiles([
+          // Global files
+          { path: './scss/global-tokens/', fileName: '_borders.scss', content: emptyFile },
+          { path: './scss/global-tokens/', fileName: '_other.scss', content: mockedExpectedResult },
+          { path: './scss/global-tokens/', fileName: '_radii.scss', content: emptyFile },
+          { path: './scss/global-tokens/', fileName: '_spacing.scss', content: emptyFile },
+          { path: './scss/global-tokens/', fileName: '_shadows.scss', content: emptyFile },
+          { path: './scss/global-tokens/', fileName: '_gradients.scss', content: emptyFile },
+          { path: './scss/global-tokens/', fileName: '_typography.scss', content: emptyFile },
+          { path: './js/global-tokens/', fileName: 'borders.ts', content: emptyFile },
+          { path: './js/global-tokens/', fileName: 'other.ts', content: mockedTsFile },
+          { path: './js/global-tokens/', fileName: 'radii.ts', content: emptyFile },
+          { path: './js/global-tokens/', fileName: 'spacing.ts', content: emptyFile },
+          { path: './js/global-tokens/', fileName: 'shadows.ts', content: emptyFile },
+          { path: './js/global-tokens/', fileName: 'gradients.ts', content: emptyFile },
+          { path: './js/global-tokens/', fileName: 'typography.ts', content: emptyFile },
+          // Global barrel files
+          { path: './scss/global-tokens/', fileName: 'index.scss', content: barrelFile },
+          { path: './js/global-tokens/', fileName: 'index.ts', content: barrelJsFile },
+          // Root barrel files
+          {
+            path: './scss/',
+            fileName: '@tokens.scss',
+            content: "@forward 'devices';\n@forward 'global-tokens';\n@forward 'themes';\n",
+          },
+          {
+            path: './js/',
+            fileName: 'index.ts',
+            content: "export * from './devices';\nexport * from './global-tokens';\nexport * from './themes';\n",
+          },
+          // Themes files
+          { path: './scss/themes/theme-light/', fileName: '_colors.scss', content: mockedColorTokensFile },
+          { path: './scss/themes/theme-light/', fileName: '_shadows.scss', content: mockedShadowTokensFile },
+          { path: './js/themes/theme-light/', fileName: 'colors.ts', content: emptyFile },
+          { path: './js/themes/theme-light/', fileName: 'shadows.ts', content: emptyFile },
+          { path: './scss/themes/theme-light/', fileName: 'index.scss', content: barrelThemeFile },
+          { path: './js/themes/theme-light/', fileName: 'index.ts', content: barrelJsThemeFile },
+          { path: './scss/themes/theme-light-inverted/', fileName: '_colors.scss', content: mockedColorTokensFile },
+          { path: './scss/themes/theme-light-inverted/', fileName: '_shadows.scss', content: mockedShadowTokensFile },
+          { path: './js/themes/theme-light-inverted/', fileName: 'colors.ts', content: emptyFile },
+          { path: './js/themes/theme-light-inverted/', fileName: 'shadows.ts', content: emptyFile },
+          { path: './scss/themes/theme-light-inverted/', fileName: 'index.scss', content: barrelThemeFile },
+          { path: './js/themes/theme-light-inverted/', fileName: 'index.ts', content: barrelJsThemeFile },
+          // Themes root barrel files
+          { path: './scss/', fileName: '@themes.scss', content: mockedRootThemeFile },
+          { path: './js/themes/', fileName: 'index.ts', content: mockedRootThemeJsFile },
+          { path: './scss/themes/', fileName: 'index.scss', content: barrelColorTokensFile },
+          { path: './scss/themes/', fileName: '_color-tokens.scss', content: emptyFile },
+          { path: './scss/themes/', fileName: '_shadow-tokens.scss', content: emptyFile },
+          { path: './js/themes/', fileName: 'colorTokens.ts', content: emptyFile },
+          { path: './js/themes/', fileName: 'shadowTokens.ts', content: emptyFile },
+          // Devices root barrel files
+          { path: './scss/devices/', fileName: '_devices.scss', content: mockedExpectedDeviceResult },
+          { path: './js/devices/', fileName: 'devices.ts', content: mockedDeviceTsFile },
+          { path: './scss/devices/', fileName: 'index.scss', content: "@forward 'devices';\n" },
+          { path: './js/devices/', fileName: 'index.ts', content: "export * from './devices';\n" },
+        ]),
+      );
     });
   });
 
