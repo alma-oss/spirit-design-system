@@ -1,5 +1,7 @@
 import fs from 'fs';
 import path from 'path';
+import { scssFormat } from '../../formats/scss';
+import { tsFormat } from '../../formats/ts';
 import { type DesignToken, TokenTypeEnum } from '../../core/types';
 import { createTokenIndex } from '../../core/tokenIndex';
 import { exampleDimensionAndStringTokens } from '../../../tests/fixtures/internal-model/exampleDimensionAndStringTokens';
@@ -41,7 +43,7 @@ describe('contentGenerator', () => {
         tokens,
         tokenIndex,
         fileData,
-        hasJsOutput: false,
+        format: scssFormat,
         deviceDimensions: undefined,
         fontSizeBaseMapOverride: undefined,
       });
@@ -81,7 +83,7 @@ describe('contentGenerator', () => {
             hasParentPrefix: true,
             sortByNumValue: false,
           },
-          hasJsOutput: false,
+          format: scssFormat,
         });
 
         expect(content).toContain('columns');
@@ -98,7 +100,7 @@ describe('contentGenerator', () => {
       {
         description: 'theme-collection lengths of any shadow with a single css variables mixin',
         fileData: findFileData(themedFilesData, 'shadows'),
-        hasJsOutput: false,
+        format: scssFormat,
         expectedContent: `$elevation-100-offset-y-01: 0.25rem !default;
 
 $focus-ring-spread-radius-01: 0.125rem !default;
@@ -119,7 +121,7 @@ $shadow-100-offset-y-02: 0.25rem !default;
       {
         description: 'theme-collection shadow lengths with js output',
         fileData: findFileData(themedFilesData, 'shadows'),
-        hasJsOutput: true,
+        format: tsFormat,
         expectedContent: `export const elevation100OffsetY01 = '0.25rem';
 
 export const focusRingSpreadRadius01 = '0.125rem';
@@ -132,7 +134,7 @@ export const shadow100OffsetY02 = '0.25rem';
       {
         description: 'references to shadow length css variables',
         fileData: findFileData(commonThemedFilesData, 'shadow-tokens'),
-        hasJsOutput: false,
+        format: scssFormat,
         expectedContent: `$elevation-100-offset-y-01: var(--spirit-elevation-100-offset-y-01);
 
 $focus-ring-spread-radius-01: var(--spirit-focus-ring-spread-radius-01);
@@ -145,7 +147,7 @@ $shadow-100-offset-y-02: var(--spirit-shadow-100-offset-y-02);
       {
         description: 'references to shadow length css variables with js output',
         fileData: findFileData(commonThemedFilesData, 'shadow-tokens'),
-        hasJsOutput: true,
+        format: tsFormat,
         expectedContent: `export const elevation100OffsetY01 = 'var(--spirit-elevation-100-offset-y-01)';
 
 export const focusRingSpreadRadius01 = 'var(--spirit-focus-ring-spread-radius-01)';
@@ -157,13 +159,13 @@ export const shadow100OffsetY02 = 'var(--spirit-shadow-100-offset-y-02)';
       },
     ];
 
-    it.each(dataProvider)('should generate $description', ({ fileData, hasJsOutput, expectedContent }) => {
+    it.each(dataProvider)('should generate $description', ({ fileData, format, expectedContent }) => {
       const { content } = generateFileContent({
         tokens: Array.from(exampleThemeShadowTokens.values()),
         tokenIndex,
         fileData,
         fontSizeBaseMapOverride: createDefaultFontSizeBaseMap(),
-        hasJsOutput,
+        format,
       });
 
       expect(content).toBe(addDisclaimer(expectedContent));

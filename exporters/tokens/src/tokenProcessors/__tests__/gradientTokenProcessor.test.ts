@@ -1,3 +1,5 @@
+import { scssFormat } from '../../formats/scss';
+import { tsFormat } from '../../formats/ts';
 import { exampleGradientTokens } from '../../../tests/fixtures/internal-model/exampleGradientTokens';
 import { createTokenIndex } from '../../core/tokenIndex';
 import { processGradientToken } from '../gradientTokenProcessor';
@@ -10,7 +12,7 @@ describe('gradientTokenProcessor', () => {
       const token = exampleGradientTokens.get('gradientRef')!;
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         tokenPrefix: 'spirit-',
         tokenIndex,
       };
@@ -25,7 +27,7 @@ describe('gradientTokenProcessor', () => {
       const token = exampleGradientTokens.get('gradientRef')!;
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: true,
+        format: tsFormat,
         tokenPrefix: 'spirit-',
         tokenIndex,
       };
@@ -39,7 +41,7 @@ describe('gradientTokenProcessor', () => {
       const token = exampleGradientTokens.get('gradientRef')!;
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         tokenPrefix: 'spirit-',
         tokenIndex,
       };
@@ -53,7 +55,7 @@ describe('gradientTokenProcessor', () => {
       const token = exampleGradientTokens.get('gradientRef')!;
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         tokenPrefix: 'spirit-',
         tokenIndex,
       };
@@ -67,7 +69,7 @@ describe('gradientTokenProcessor', () => {
       const token = exampleGradientTokens.get('gradientRef')!;
       const ctx = {
         hasParentPrefix: true,
-        hasJsOutput: false,
+        format: scssFormat,
         tokenPrefix: 'spirit-',
         tokenIndex,
       };

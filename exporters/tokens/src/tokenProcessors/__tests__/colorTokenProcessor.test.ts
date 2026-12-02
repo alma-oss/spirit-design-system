@@ -1,3 +1,5 @@
+import { scssFormat } from '../../formats/scss';
+import { tsFormat } from '../../formats/ts';
 import { exampleColorsTokens } from '../../../tests/fixtures/internal-model/exampleColorTokens';
 import { createTokenIndex } from '../../core/tokenIndex';
 import { processColorToken } from '../colorTokenProcessor';
@@ -10,7 +12,7 @@ describe('colorTokenProcessor', () => {
       const token = exampleColorsTokens.get('backgroundColorRef')!;
       const ctx = {
         hasParentPrefix: true,
-        hasJsOutput: false,
+        format: scssFormat,
         tokenIndex,
       };
 
@@ -24,7 +26,7 @@ describe('colorTokenProcessor', () => {
       const token = exampleColorsTokens.get('backgroundColorRef')!;
       const ctx = {
         hasParentPrefix: true,
-        hasJsOutput: true,
+        format: tsFormat,
         tokenIndex,
       };
 

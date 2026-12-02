@@ -1,8 +1,8 @@
 import { commonThemedFilesData } from '../config/fileConfig';
 import { COLOR_JS_SUFFIX, INDEX_TS_FILE, JS_DIRECTORY, THEMES_DIRECTORY } from '../constants';
 import type { OutputFile } from '../core/types';
-import { indentAndFormat } from '../formatters/stylesFormatter';
-import { formatTypographyStyle } from '../formatters/typographyFormatter';
+import { formattingConfig, indentAndFormat } from '../formatters/stylesFormatter';
+import { formatJsTypographyStyle } from '../formatters/typographyFormatter';
 import { generateJsObjectOutput } from '../generators/contentGenerator';
 import { toCamelCase } from '../helpers/stringHelper';
 import { generateBarrelFile, generateFiles, generateThemesRootFile } from '../generators/fileGenerator';
@@ -23,14 +23,14 @@ export const tsFormat: FormatGenerator = {
   declaration: (name, value) =>
     `export const ${toCamelCase(name)} = ${typeof value === 'number' ? value : `'${value}'`};`,
   referenceDeclaration: (name, reference) => tsFormat.declaration(name, reference),
-  formatCode: (content) => indentAndFormat(content, true),
-  typographyStyle: (style) => formatTypographyStyle(style, true),
+  formatCode: (content) => indentAndFormat(content, formattingConfig.js),
+  typographyStyle: formatJsTypographyStyle,
   objectsOutput: generateJsObjectOutput,
   generateMixin: () => '',
 
   generateSection: ({ tokens, filesData, segments }, context) => {
     const path = outputPath(JS_DIRECTORY, ...segments);
-    const files = generateFiles({ tokens, filesData, hasJsOutput: true, ...context });
+    const files = generateFiles({ tokens, filesData, format: tsFormat, ...context });
 
     return [
       ...toModules(files, path),
@@ -52,7 +52,7 @@ export const tsFormat: FormatGenerator = {
     const files = generateFiles({
       tokens: colorTokens,
       filesData: commonThemedFilesData,
-      hasJsOutput: true,
+      format: tsFormat,
       ...context,
     });
     // The themes root file and the barrel of the common files share the one `index.ts`

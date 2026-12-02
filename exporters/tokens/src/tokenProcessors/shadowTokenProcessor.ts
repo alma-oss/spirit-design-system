@@ -1,3 +1,4 @@
+import type { FormatGenerator } from '../formats';
 import { CSS_LAYER_SEPARATOR } from '../constants';
 import type { DesignToken, TokenIndex, FontSizeBaseMap } from '../core/types';
 import { formatTokenStyleByOutput, getOriginName, getTokenGroup, tokenVariableName } from '../helpers/tokenHelper';
@@ -10,7 +11,7 @@ import { getFontSizeBaseForBreakpoint } from '../helpers/unitHelper';
 
 type ShadowTokenProcessorContext = {
   hasParentPrefix: boolean;
-  hasJsOutput: boolean;
+  format: FormatGenerator;
   tokenPrefix: string;
   tokenIndex: TokenIndex;
   fontSizeBaseMap: FontSizeBaseMap;
@@ -90,7 +91,7 @@ export const transformShadowLengthsToVariables = (name: string, shadow: string, 
  * @returns {string|null} Formatted token style string or null
  */
 export const processShadowToken = (shadowToken: DesignToken, ctx: ShadowTokenProcessorContext): string | null => {
-  const { hasParentPrefix, hasJsOutput, tokenPrefix, tokenIndex, fontSizeBaseMap } = ctx;
+  const { hasParentPrefix, format, tokenPrefix, tokenIndex, fontSizeBaseMap } = ctx;
   const name = tokenVariableName(shadowToken, hasParentPrefix);
 
   const designToken = resolveTokenReferences(shadowToken, tokenIndex);
@@ -105,5 +106,5 @@ export const processShadowToken = (shadowToken: DesignToken, ctx: ShadowTokenPro
   const baseFontSize = getBaseFontSize(fontSizeBaseMap, shadowToken);
   shadow = replacePxWithRem(shadow, baseFontSize); // replace px with rem units
 
-  return formatTokenStyleByOutput(name, shadow, hasJsOutput);
+  return formatTokenStyleByOutput(name, shadow, format);
 };

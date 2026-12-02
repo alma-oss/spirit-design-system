@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { scssFormat } from '../../formats/scss';
 import { exampleDeviceTokens } from '../../../tests/fixtures/internal-model/exampleDeviceTokens';
 import { exampleDimensionAndStringTokens } from '../../../tests/fixtures/internal-model/exampleDimensionAndStringTokens';
 import { createTokenIndex } from '../../core/tokenIndex';
@@ -241,6 +242,7 @@ describe('fileGenerator', () => {
         tokens,
         tokenIndex: createTokenIndex([]),
         filesData: nonThemedFilesData,
+        format: scssFormat,
       });
 
       expect(files).toStrictEqual([

@@ -1,3 +1,5 @@
+import { scssFormat } from '../../formats/scss';
+import { tsFormat } from '../../formats/ts';
 import { exampleDimensionAndStringTokens } from '../../../tests/fixtures/internal-model/exampleDimensionAndStringTokens';
 import { createDesignToken } from '../../../tests/helpers/createDesignToken';
 import { type FontSizeBaseMap, TokenTypeEnum } from '../../core/types';
@@ -15,7 +17,7 @@ describe('numericTokenProcessor', () => {
       const token = exampleDimensionAndStringTokens.get('dimensionRef')!;
       const ctx = {
         hasParentPrefix: true,
-        hasJsOutput: false,
+        format: scssFormat,
         fontSizeBaseMap,
       };
 
@@ -28,7 +30,7 @@ describe('numericTokenProcessor', () => {
       const token = exampleDimensionAndStringTokens.get('dimensionRef')!;
       const ctx = {
         hasParentPrefix: true,
-        hasJsOutput: true,
+        format: tsFormat,
         fontSizeBaseMap,
       };
 
@@ -45,7 +47,7 @@ describe('numericTokenProcessor', () => {
       );
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         fontSizeBaseMap,
       };
 
@@ -63,7 +65,7 @@ describe('numericTokenProcessor', () => {
       );
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         fontSizeBaseMap,
       };
 
@@ -81,7 +83,7 @@ describe('numericTokenProcessor', () => {
       );
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         fontSizeBaseMap,
       };
 
@@ -99,7 +101,7 @@ describe('numericTokenProcessor', () => {
       );
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         fontSizeBaseMap,
       };
 
@@ -117,7 +119,7 @@ describe('numericTokenProcessor', () => {
       );
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         fontSizeBaseMap,
       };
 
@@ -135,7 +137,7 @@ describe('numericTokenProcessor', () => {
       );
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         fontSizeBaseMap,
       };
 
@@ -152,7 +154,7 @@ describe('numericTokenProcessor', () => {
       } as const;
       const ctx = {
         hasParentPrefix: true,
-        hasJsOutput: false,
+        format: scssFormat,
         fontSizeBaseMap,
       };
 
@@ -168,7 +170,7 @@ describe('numericTokenProcessor', () => {
       } as const;
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         fontSizeBaseMap,
       };
 

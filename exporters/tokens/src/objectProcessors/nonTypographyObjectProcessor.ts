@@ -1,6 +1,7 @@
+import type { FormatGenerator } from '../formats';
 import { getTokenAlias, normalizeFirstNamePart } from '../helpers/objectHelper';
 import { tokenVariableName } from '../helpers/tokenHelper';
-import { toCamelCase, toOutputName, toPlural } from '../helpers/stringHelper';
+import { toPlural } from '../helpers/stringHelper';
 import type { DesignToken, StylesObjectType } from '../core/types';
 
 export const handleNonTypographyTokens = (
@@ -8,21 +9,18 @@ export const handleNonTypographyTokens = (
   token: DesignToken,
   hasParentPrefix: boolean,
   stylesObjectRef: StylesObjectType,
-  hasJsOutput = false,
+  format: FormatGenerator,
 ): void => {
   let currentObject = stylesObjectRef;
 
   tokenNameParts.forEach((part, index) => {
-    const modifiedPart = index === 0 ? normalizeFirstNamePart(part, token.type, hasJsOutput) : part;
+    const modifiedPart = index === 0 ? normalizeFirstNamePart(part, token.type, format) : part;
 
     if (index === tokenNameParts.length - 1) {
-      const tokenValue = hasJsOutput
-        ? `${toCamelCase(tokenVariableName(token, hasParentPrefix))}`
-        : `$${tokenVariableName(token, hasParentPrefix)}`;
-      const tokenAlias = getTokenAlias(token, hasJsOutput);
-      const rootTokenAlias = hasJsOutput ? toPlural(tokenAlias) : `$${toPlural(tokenAlias)}`;
-      const device = token.metadata.device ?? '';
-      const devicePart = hasJsOutput ? toCamelCase(device) : device.toLowerCase();
+      const tokenValue = format.variableName(tokenVariableName(token, hasParentPrefix));
+      const tokenAlias = getTokenAlias(token, format);
+      const rootTokenAlias = format.rootKey(toPlural(tokenAlias));
+      const devicePart = format.deviceName(token.metadata.device ?? '');
 
       if (devicePart !== '') {
         currentObject[index === 0 ? rootTokenAlias : tokenAlias] = { [devicePart]: tokenValue };
@@ -30,7 +28,7 @@ export const handleNonTypographyTokens = (
         currentObject[tokenAlias] = tokenValue;
       }
     } else {
-      const key = toOutputName(modifiedPart, hasJsOutput);
+      const key = format.outputName(modifiedPart);
       currentObject[key] = currentObject[modifiedPart] || {};
       currentObject = currentObject[key] as StylesObjectType;
     }

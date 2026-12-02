@@ -8,8 +8,8 @@ import {
   TOKENS_SCSS_FILE,
 } from '../constants';
 import type { OutputFile } from '../core/types';
-import { indentAndFormat } from '../formatters/stylesFormatter';
-import { formatTypographyStyle } from '../formatters/typographyFormatter';
+import { formattingConfig, indentAndFormat } from '../formatters/stylesFormatter';
+import { formatScssTypographyStyle } from '../formatters/typographyFormatter';
 import { generateScssObjectOutput } from '../generators/contentGenerator';
 import { generateMixinFromTokens } from '../generators/mixinGenerator';
 import { generateBarrelFile, generateFiles, generateThemesRootFile } from '../generators/fileGenerator';
@@ -29,14 +29,14 @@ export const scssFormat: FormatGenerator = {
   deviceName: (name) => name.toLowerCase(),
   declaration: (name, value) => `$${name}: ${value} !default;`,
   referenceDeclaration: (name, reference) => `$${name}: ${reference};`,
-  formatCode: (content) => indentAndFormat(content, false),
-  typographyStyle: (style) => formatTypographyStyle(style, false),
+  formatCode: (content) => indentAndFormat(content, formattingConfig.scss),
+  typographyStyle: formatScssTypographyStyle,
   objectsOutput: generateScssObjectOutput,
   generateMixin: generateMixinFromTokens,
 
   generateSection: ({ tokens, filesData, segments }, context) => {
     const path = outputPath(SCSS_DIRECTORY, ...segments);
-    const files = generateFiles({ tokens, filesData, ...context });
+    const files = generateFiles({ tokens, filesData, format: scssFormat, ...context });
 
     return [...toPartials(files, path), { path, fileName: INDEX_SCSS_FILE, content: generateBarrelFile(files) }];
   },
@@ -49,7 +49,12 @@ export const scssFormat: FormatGenerator = {
 
   generateCommonThemeFiles: (themes, colorTokens, context) => {
     const themesPath = outputPath(SCSS_DIRECTORY, THEMES_DIRECTORY);
-    const files = generateFiles({ tokens: colorTokens, filesData: commonThemedFilesData, ...context });
+    const files = generateFiles({
+      tokens: colorTokens,
+      filesData: commonThemedFilesData,
+      format: scssFormat,
+      ...context,
+    });
 
     return [
       { path: outputPath(SCSS_DIRECTORY), fileName: THEMES_SCSS_FILE, content: generateThemesRootFile(themes) },

@@ -1,3 +1,5 @@
+import { scssFormat } from '../../formats/scss';
+import { tsFormat } from '../../formats/ts';
 import { TokenTypeEnum } from '../../core/types';
 import { deepMergeObjects, passObjectKeyValueToCallback, getTokenAlias, normalizeFirstNamePart } from '../objectHelper';
 import { exampleTypographyTokens } from '../../../tests/fixtures/internal-model/exampleTypographyTokens';
@@ -82,23 +84,23 @@ describe('objectHelper', () => {
     it('should return token alias for non-numeric', () => {
       const token = exampleTypographyTokens.get('typographyRef2')!;
 
-      expect(getTokenAlias(token, false)).toBe('bold-link');
+      expect(getTokenAlias(token, scssFormat)).toBe('bold-link');
     });
 
     it('should return token alias for non-numeric with js output', () => {
       const token = exampleTypographyTokens.get('typographyRef2')!;
 
-      expect(getTokenAlias(token, true)).toBe('boldLink');
+      expect(getTokenAlias(token, tsFormat)).toBe('boldLink');
     });
   });
 
   describe('normalizeFirstNamePart', () => {
     it('should return correct first part name for token type dimension', () => {
-      expect(normalizeFirstNamePart('grid', TokenTypeEnum.Dimension, false)).toBe('$grids');
+      expect(normalizeFirstNamePart('grid', TokenTypeEnum.Dimension, scssFormat)).toBe('$grids');
     });
 
     it('should return correct first part name for token type color', () => {
-      expect(normalizeFirstNamePart('action', TokenTypeEnum.Color, false)).toBe('$action-colors');
+      expect(normalizeFirstNamePart('action', TokenTypeEnum.Color, scssFormat)).toBe('$action-colors');
     });
   });
 

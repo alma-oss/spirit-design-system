@@ -1,3 +1,5 @@
+import { scssFormat } from '../../formats/scss';
+import { tsFormat } from '../../formats/ts';
 import { exampleShadowTokens } from '../../../tests/fixtures/internal-model/exampleShadowTokens';
 import { createTokenIndex } from '../../core/tokenIndex';
 import { processShadowToken, transformShadowLengthsToVariables } from '../shadowTokenProcessor';
@@ -39,7 +41,7 @@ describe('shadowTokenProcessor', () => {
       const token = exampleShadowTokens.get('shadowRef')!;
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         tokenPrefix: 'spirit-',
         tokenIndex,
         fontSizeBaseMap,
@@ -56,7 +58,7 @@ describe('shadowTokenProcessor', () => {
       const token = exampleShadowTokens.get('shadowRef')!;
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: true,
+        format: tsFormat,
         tokenPrefix: 'spirit-',
         tokenIndex,
         fontSizeBaseMap,
@@ -73,7 +75,7 @@ describe('shadowTokenProcessor', () => {
       const token = exampleShadowTokens.get('shadowRef')!;
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         tokenPrefix: 'spirit-',
         tokenIndex,
         fontSizeBaseMap,
@@ -88,7 +90,7 @@ describe('shadowTokenProcessor', () => {
       const token = exampleShadowTokens.get('shadowRef')!;
       const ctx = {
         hasParentPrefix: true,
-        hasJsOutput: false,
+        format: scssFormat,
         tokenPrefix: 'spirit-',
         tokenIndex,
         fontSizeBaseMap,

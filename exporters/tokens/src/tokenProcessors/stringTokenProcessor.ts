@@ -1,10 +1,11 @@
+import type { FormatGenerator } from '../formats';
 import type { DesignToken } from '../core/types';
 import { formatTokenStyleByOutput, tokenVariableName } from '../helpers/tokenHelper';
 import { handleSpecialCase } from '../helpers/specialCaseHelper';
 
 type StringTokenProcessorContext = {
   hasParentPrefix: boolean;
-  hasJsOutput: boolean;
+  format: FormatGenerator;
 };
 
 /**
@@ -18,7 +19,7 @@ type StringTokenProcessorContext = {
  * @returns {string|null} Formatted token style string or null
  */
 export const processStringToken = (stringToken: DesignToken, ctx: StringTokenProcessorContext): string | null => {
-  const { hasParentPrefix, hasJsOutput } = ctx;
+  const { hasParentPrefix, format } = ctx;
   const name = tokenVariableName(stringToken, hasParentPrefix);
 
   if (stringToken.value.type !== 'string') {
@@ -27,5 +28,5 @@ export const processStringToken = (stringToken: DesignToken, ctx: StringTokenPro
 
   const value = handleSpecialCase(name, stringToken.value.value);
 
-  return formatTokenStyleByOutput(name, value, hasJsOutput);
+  return formatTokenStyleByOutput(name, value, format);
 };

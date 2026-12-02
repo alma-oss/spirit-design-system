@@ -1,3 +1,4 @@
+import type { FormatGenerator } from '../formats';
 import {
   type DesignToken,
   type DeviceDimensionMap,
@@ -20,7 +21,7 @@ export const createStylesObjectStructureFromTokenNameParts = (
   token: DesignToken,
   hasParentPrefix: boolean,
   stylesObjectRef: StylesObjectType,
-  hasJsOutput: boolean,
+  format: FormatGenerator,
   deviceDimensions?: DeviceDimensionMap,
   fontSizeBaseMap?: FontSizeBaseMap,
   tokenIndex?: TokenIndex,
@@ -46,14 +47,14 @@ export const createStylesObjectStructureFromTokenNameParts = (
       token,
       hasParentPrefix,
       stylesObjectRef,
-      hasJsOutput,
+      format,
       deviceDimensions,
       fontSizeBaseMap,
       tokenIndex,
       fontReplacements,
     );
   } else {
-    handleNonTypographyTokens(tokenNameParts, token, hasParentPrefix, stylesObjectRef, hasJsOutput);
+    handleNonTypographyTokens(tokenNameParts, token, hasParentPrefix, stylesObjectRef, format);
   }
 
   return stylesObjectRef;
@@ -62,7 +63,7 @@ export const createStylesObjectStructureFromTokenNameParts = (
 export const generateStylesObjectFromTokens = (
   tokens: Array<DesignToken>,
   hasParentPrefix: boolean,
-  hasJsOutput: boolean,
+  format: FormatGenerator,
   sortByNumValue: boolean,
   deviceDimensions?: DeviceDimensionMap,
   fontSizeBaseMap?: FontSizeBaseMap,
@@ -75,7 +76,7 @@ export const generateStylesObjectFromTokens = (
       token,
       hasParentPrefix,
       {},
-      hasJsOutput,
+      format,
       deviceDimensions,
       fontSizeBaseMap,
       tokenIndex,
@@ -87,8 +88,8 @@ export const generateStylesObjectFromTokens = (
   }, {} as StylesObjectType);
 
   // Add global colors object if there are any color keys
-  const stylesObjectWithColors = addGlobalColorsToStylesObject(stylesObject, hasJsOutput);
+  const stylesObjectWithColors = addGlobalColorsToStylesObject(stylesObject, format);
 
   // Add global typography object if there are any typography keys
-  return addGlobalTypographyToStylesObject(stylesObjectWithColors, hasJsOutput);
+  return addGlobalTypographyToStylesObject(stylesObjectWithColors, format);
 };

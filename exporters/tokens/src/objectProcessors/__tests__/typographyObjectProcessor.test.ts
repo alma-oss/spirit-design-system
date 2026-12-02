@@ -1,3 +1,5 @@
+import { scssFormat } from '../../formats/scss';
+import { tsFormat } from '../../formats/ts';
 import { exampleTypographyTokens } from '../../../tests/fixtures/internal-model/exampleTypographyTokens';
 import { renderTypographyLeaves } from '../../../tests/fixtures/renderTypographyLeaves';
 import { createDesignToken } from '../../../tests/helpers/createDesignToken';
@@ -17,7 +19,7 @@ describe('typographyObjectProcessor', () => {
       const token = exampleTypographyTokens.get('typographyRef1')!;
       const stylesObject: StylesObjectType = {};
 
-      handleTypographyTokens(['Heading', 'XLarge', 'Bold'], token, true, stylesObject, false);
+      handleTypographyTokens(['Heading', 'XLarge', 'Bold'], token, true, stylesObject, scssFormat);
 
       expect(stylesObject).toHaveProperty('$heading-xlarge-bold');
       expect(stylesObject['$heading-xlarge-bold']).toHaveProperty('mobile');
@@ -54,13 +56,13 @@ describe('typographyObjectProcessor', () => {
         token,
         true,
         stylesObject,
-        false,
+        scssFormat,
         deviceDimensions,
         undefined,
         tokenIndex,
       );
 
-      expect(renderTypographyLeaves(stylesObject, false)).toStrictEqual({
+      expect(renderTypographyLeaves(stylesObject, scssFormat)).toStrictEqual({
         '$heading-xlarge-bold': {
           mobile:
             '(\nfont-family: "\'Inter\', sans-serif",\nfont-size: 32px,\nfont-style: normal,\nfont-weight: 700,\nline-height: 1.5,\n)',
@@ -77,9 +79,9 @@ describe('typographyObjectProcessor', () => {
         ['font-size-id', { mobile: { measure: 36, unit: 'px' }, desktop: { measure: 40, unit: 'px' } }],
       ]);
 
-      handleTypographyTokens(['Heading', 'XLarge', 'Bold'], token, true, stylesObject, false, deviceDimensions);
+      handleTypographyTokens(['Heading', 'XLarge', 'Bold'], token, true, stylesObject, scssFormat, deviceDimensions);
 
-      expect(renderTypographyLeaves(stylesObject, false)).toStrictEqual({
+      expect(renderTypographyLeaves(stylesObject, scssFormat)).toStrictEqual({
         '$heading-xlarge-bold': {
           mobile:
             '(\nfont-family: "\'Inter\', sans-serif",\nfont-size: 36px,\nfont-style: normal,\nfont-weight: 700,\nline-height: 1.4444,\n)',
@@ -103,7 +105,7 @@ describe('typographyObjectProcessor', () => {
         ],
       ]);
 
-      handleTypographyTokens(['Heading', 'XLarge', 'Bold'], token, true, stylesObject, false, deviceDimensions);
+      handleTypographyTokens(['Heading', 'XLarge', 'Bold'], token, true, stylesObject, scssFormat, deviceDimensions);
 
       expect(Object.keys(stylesObject['$heading-xlarge-bold'] as object)).toEqual(['mobile', 'tablet', 'desktop']);
     });
@@ -123,9 +125,9 @@ describe('typographyObjectProcessor', () => {
       };
       const stylesObject: StylesObjectType = {};
 
-      handleTypographyTokens(['Caption'], token, true, stylesObject, true, new Map());
+      handleTypographyTokens(['Caption'], token, true, stylesObject, tsFormat, new Map());
 
-      expect(renderTypographyLeaves(stylesObject, true)).toStrictEqual({
+      expect(renderTypographyLeaves(stylesObject, tsFormat)).toStrictEqual({
         caption: {
           mobile:
             "{\nfontFamily: \"'Inter', sans-serif\",\nfontSize: '14px',\nfontStyle: 'normal',\nfontWeight: 700,\nlineHeight: 1.4286,\n}",
@@ -141,10 +143,10 @@ describe('typographyObjectProcessor', () => {
         createDesignToken(TokenTypeEnum.String, { type: 'string', value: 'x' }, { id: 'x' }),
         true,
         stylesObject,
-        false,
+        scssFormat,
       );
 
-      expect(renderTypographyLeaves(stylesObject, false)).toStrictEqual({});
+      expect(renderTypographyLeaves(stylesObject, scssFormat)).toStrictEqual({});
     });
 
     it('should handle typography token with fontSizeBaseMap', () => {
@@ -161,7 +163,7 @@ describe('typographyObjectProcessor', () => {
         token,
         true,
         stylesObject,
-        false,
+        scssFormat,
         undefined,
         fontSizeBaseMap,
       );
@@ -177,7 +179,7 @@ describe('typographyObjectProcessor', () => {
       const token = exampleTypographyTokens.get('typographyRef1')!;
       const stylesObject: StylesObjectType = {};
 
-      handleTypographyTokens(['Heading', 'XLarge', 'Bold'], token, true, stylesObject, true);
+      handleTypographyTokens(['Heading', 'XLarge', 'Bold'], token, true, stylesObject, tsFormat);
 
       expect(stylesObject).toHaveProperty('headingXlargeBold');
       expect(stylesObject).not.toHaveProperty('$heading-xlarge-bold');
@@ -187,12 +189,12 @@ describe('typographyObjectProcessor', () => {
       const token = exampleTypographyTokens.get('typographyRef1')!;
       const stylesObject: StylesObjectType = {};
 
-      handleTypographyTokens(['Heading', 'XLarge', 'Bold-Italic'], token, true, stylesObject, false);
+      handleTypographyTokens(['Heading', 'XLarge', 'Bold-Italic'], token, true, stylesObject, scssFormat);
 
       expect(stylesObject).toHaveProperty('$heading-xlarge-bold-italic');
 
       const typographyObj = stylesObject['$heading-xlarge-bold-italic'] as { [key: string]: unknown };
-      const mobileValue = renderTypographyLeaves(typographyObj.mobile, false) as string;
+      const mobileValue = renderTypographyLeaves(typographyObj.mobile, scssFormat) as string;
 
       expect(mobileValue).toContain('italic');
     });
@@ -201,7 +203,7 @@ describe('typographyObjectProcessor', () => {
       const token = exampleTypographyTokens.get('typographyRef1')!;
       const stylesObject: StylesObjectType = {};
 
-      handleTypographyTokens(['Typography', 'Heading', 'XLarge', 'Bold'], token, true, stylesObject, false);
+      handleTypographyTokens(['Typography', 'Heading', 'XLarge', 'Bold'], token, true, stylesObject, scssFormat);
 
       expect(Object.keys(stylesObject).length).toBeGreaterThan(0);
 

@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { indentAndFormat } from '../stylesFormatter';
+import { formattingConfig, indentAndFormat } from '../stylesFormatter';
 
 const mockedUnformattedCSS = fs.readFileSync(
   path.join(__dirname, '../../../src/formatters/__fixtures__/unformattedExample.scss'),
@@ -24,10 +24,10 @@ const mockedUnformattedJS = fs.readFileSync(
 
 describe('indentAndFormat', () => {
   it('should correctly indent and format CSS output', () => {
-    expect(indentAndFormat(mockedUnformattedCSS, false)).toBe(mockedFormattedCSS);
+    expect(indentAndFormat(mockedUnformattedCSS, formattingConfig.scss)).toBe(mockedFormattedCSS);
   });
 
   it('should correctly indent and format JS output', () => {
-    expect(indentAndFormat(mockedUnformattedJS, true)).toBe(mockedFormattedJS);
+    expect(indentAndFormat(mockedUnformattedJS, formattingConfig.js)).toBe(mockedFormattedJS);
   });
 });

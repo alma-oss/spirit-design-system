@@ -1,3 +1,5 @@
+import { scssFormat } from '../../formats/scss';
+import { tsFormat } from '../../formats/ts';
 import { getAliasName, getDesignTokenVariableName, getVariableName, TokenNamingError } from '../namingHelper';
 import { type DesignToken, TokenTypeEnum } from '../../core/types';
 
@@ -56,13 +58,13 @@ describe('naming', () => {
 
   describe('getAliasName', () => {
     it.each([
-      ['100', false, false, '100'],
-      ['Primary-100', true, false, 'primary-100'],
-      ['radius-full', false, false, 'full'],
-      ['radius-full', false, true, 'full'],
-      ['some-name', false, true, 'someName'],
-    ])('should return the alias for %s (color: %s, js: %s) -> %s', (name, isColor, hasJsOutput, expected) => {
-      expect(getAliasName(name, isColor, hasJsOutput)).toBe(expected);
+      ['100', false, scssFormat, '100'],
+      ['Primary-100', true, scssFormat, 'primary-100'],
+      ['radius-full', false, scssFormat, 'full'],
+      ['radius-full', false, tsFormat, 'full'],
+      ['some-name', false, tsFormat, 'someName'],
+    ])('should return the alias for %s (color: %s, format: %s) -> %s', (name, isColor, format, expected) => {
+      expect(getAliasName(name, isColor, format)).toBe(expected);
     });
   });
 });

@@ -1,5 +1,6 @@
 import {
-  formatTypographyStyle,
+  formatJsTypographyStyle,
+  formatScssTypographyStyle,
   jsKeyValueTemplate,
   jsObjectTemplate,
   scssKeyValueTemplate,
@@ -36,13 +37,13 @@ describe('typographyFormatter', () => {
     const style = { fontFamily: "'Inter', sans-serif", fontSize: "'1rem'", fontStyle: "'normal'", fontWeight: 400 };
 
     it('should render an SCSS map', () => {
-      expect(formatTypographyStyle(style, false)).toBe(
+      expect(formatScssTypographyStyle(style)).toBe(
         '(\nfont-family: "\'Inter\', sans-serif",\nfont-size: 1rem,\nfont-style: normal,\nfont-weight: 400,\n)',
       );
     });
 
     it('should render a JS object', () => {
-      expect(formatTypographyStyle({ ...style, lineHeight: '1.5' }, true)).toBe(
+      expect(formatJsTypographyStyle({ ...style, lineHeight: '1.5' })).toBe(
         "{\nfontFamily: \"'Inter', sans-serif\",\nfontSize: '1rem',\nfontStyle: 'normal',\nfontWeight: 400,\nlineHeight: 1.5,\n}",
       );
     });

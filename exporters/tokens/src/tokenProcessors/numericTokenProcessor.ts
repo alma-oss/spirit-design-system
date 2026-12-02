@@ -1,3 +1,4 @@
+import type { FormatGenerator } from '../formats';
 import type { DesignToken, NumberValue, FontSizeBaseMap } from '../core/types';
 import { formatTokenStyleByOutput, getOriginName, tokenVariableName } from '../helpers/tokenHelper';
 import { handleSpecialCase } from '../helpers/specialCaseHelper';
@@ -7,7 +8,7 @@ import { TransformationEngine, pxToRemRule } from '../transformations';
 
 type NumericTokenProcessorContext = {
   hasParentPrefix: boolean;
-  hasJsOutput: boolean;
+  format: FormatGenerator;
   fontSizeBaseMap: FontSizeBaseMap;
 };
 
@@ -89,7 +90,7 @@ const formatNumberValue = (value: NumberValue, isZeroSource: boolean): string | 
  * @returns {string|null} Formatted token style string or null
  */
 export const processNumericToken = (numericToken: DesignToken, ctx: NumericTokenProcessorContext): string | null => {
-  const { hasParentPrefix, hasJsOutput, fontSizeBaseMap } = ctx;
+  const { hasParentPrefix, format, fontSizeBaseMap } = ctx;
 
   if (numericToken.value.type !== 'number') {
     return null;
@@ -111,5 +112,5 @@ export const processNumericToken = (numericToken: DesignToken, ctx: NumericToken
   const formattedValue =
     transformed.value.type === 'number' ? formatNumberValue(transformed.value, specialCasedValue === 0) : undefined;
 
-  return formattedValue === undefined ? null : formatTokenStyleByOutput(name, formattedValue, hasJsOutput);
+  return formattedValue === undefined ? null : formatTokenStyleByOutput(name, formattedValue, format);
 };

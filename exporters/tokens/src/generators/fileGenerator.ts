@@ -1,7 +1,8 @@
 import { FileData } from '../config/fileConfig';
 import { THEMES_DIRECTORY } from '../constants';
-import { indentAndFormat } from '../formatters/stylesFormatter';
-import { toCamelCase, toOutputName } from '../helpers/stringHelper';
+import { formattingConfig, indentAndFormat } from '../formatters/stylesFormatter';
+import { toCamelCase } from '../helpers/stringHelper';
+import type { FormatGenerator } from '../formats';
 import type {
   FontReplacement,
   FontSizeBaseMap,
@@ -23,7 +24,7 @@ type GenerateFilesOptions = {
   tokenIndex: TokenIndex;
   filesData: FileData[];
   deviceDimensions?: DeviceDimensionMap;
-  hasJsOutput?: boolean;
+  format: FormatGenerator;
   fontSizeBaseMap?: FontSizeBaseMap;
   fontReplacements?: FontReplacement[];
 };
@@ -33,7 +34,7 @@ export const generateFiles = ({
   tokenIndex,
   filesData,
   deviceDimensions,
-  hasJsOutput = false,
+  format,
   fontSizeBaseMap,
   fontReplacements,
 }: GenerateFilesOptions) => {
@@ -42,12 +43,12 @@ export const generateFiles = ({
       tokens,
       tokenIndex,
       fileData,
-      hasJsOutput,
+      format,
       deviceDimensions,
       fontSizeBaseMapOverride: fontSizeBaseMap,
       fontReplacements,
     });
-    const fileName = toOutputName(fileData.fileName, hasJsOutput);
+    const fileName = format.outputName(fileData.fileName);
 
     return {
       fileName,
@@ -115,5 +116,5 @@ export const generateThemesRootFile = (
   const sassMetaImport = hasJsOutput ? '' : "@use 'sass:meta';\n";
   const content = `${sassMetaImport}${imports}\n\n${defaultThemeNote}\n${stylesObjectWrapper}${themesContent}\n${hasJsOutput ? '};\n' : ');\n'}`;
 
-  return indentAndFormat(content, hasJsOutput);
+  return indentAndFormat(content, hasJsOutput ? formattingConfig.js : formattingConfig.scss);
 };

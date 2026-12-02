@@ -1,7 +1,8 @@
 import type { DesignToken } from '../core/types';
+import type { FormatGenerator } from '../formats';
 import { getDeviceTokenValue } from './deviceHelpers';
 import { handleInvariantTokenAlias } from './specialCaseHelper';
-import { toOutputName, toParamCase } from './stringHelper';
+import { toParamCase } from './stringHelper';
 import type { NameableToken } from './types';
 
 export class TokenNamingError extends Error {
@@ -64,9 +65,9 @@ export const getDesignTokenVariableName = (token: DesignToken, hasParentPrefix: 
  *
  * @param name
  * @param isColor
- * @param hasJsOutput
+ * @param format
  */
-export const getAliasName = (name: string, isColor: boolean, hasJsOutput: boolean): string => {
+export const getAliasName = (name: string, isColor: boolean, format: FormatGenerator): string => {
   const numericPart = name.match(/\d+/)?.[0];
 
   if (!isColor && numericPart) {
@@ -75,5 +76,5 @@ export const getAliasName = (name: string, isColor: boolean, hasJsOutput: boolea
 
   const nonNumericPart = handleInvariantTokenAlias(name.toLowerCase());
 
-  return toOutputName(nonNumericPart, hasJsOutput);
+  return format.outputName(nonNumericPart);
 };
