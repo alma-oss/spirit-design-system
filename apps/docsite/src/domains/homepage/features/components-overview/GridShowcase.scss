@@ -23,7 +23,7 @@ $_section-band: rgb(35 204 223 / 14%);
 .GridShowcase__band {
     // Width is required. Auto margins would otherwise shrink this grid item to the intro.
     width: 100%;
-    max-width: tokens.$container-xlarge-max-width;
+    max-width: docsite.$container-max-width;
     padding-inline: tokens.$container-padding-mobile;
     margin-inline: auto;
 
