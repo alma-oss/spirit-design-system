@@ -1,0 +1,17 @@
+@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@tokens' as tokens;
+
+// A grid item is as wide as its tracks, and long code or tables must scroll inside it instead of widening the page.
+.PageShell__content {
+    min-width: 0;
+}
+
+// `GridItem` has no sticky position, so the side columns stick through their own wrapper.
+.PageShell__sticky {
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        position: sticky;
+        top: tokens.$space-900;
+        max-height: calc(100vh - #{2 * tokens.$space-900});
+        overflow-y: auto;
+    }
+}
