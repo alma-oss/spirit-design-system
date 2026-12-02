@@ -11,7 +11,7 @@ const WINDOW_WIDTH = 884;
 const WINDOW_VISIBLE_HEIGHT = 394;
 const BROWSER_WIDTH = 880;
 // The page is rendered with real Spirit components at a virtual width and scaled down into the browser window.
-// With the container being 1280 px wide (xlarge), 1474 px puts the container edges where the design has them.
+// With the container pinned to 1280 px (xlarge) in the stylesheet, 1474 px puts the container edges where the design has them.
 const PAGE_WIDTH = 1474;
 const PAGE_SCALE = BROWSER_WIDTH / PAGE_WIDTH;
 const COLUMNS = Array.from({ length: 12 }, (_, index) => index + 1);

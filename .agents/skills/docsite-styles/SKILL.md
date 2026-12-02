@@ -39,6 +39,8 @@ and files in another domain's `ui/` use `../../homepage/ui/docsite-tokens`.
   Styles on other pages `@use` that partial instead of inlining hex.
   These are temporary docsite values, not Spirit tokens. Do not add them to `@alma-oss/spirit-design-tokens`.
 - Lengths use `units.px-to-rem()`, not hardcoded rem. See the [Units guide][units].
+- Styles that follow the container edges (rails, bands) use `docsite.$container-max-width`, not `tokens.$container-xlarge-max-width`.
+  Every stylesheet loads its own copy of the Spirit tokens with the 80rem default, so the token would silently give the Spirit width.
 
 ## Interaction and Motion
 
@@ -85,7 +87,7 @@ This applies to the homepage only. Homepage sections draw decorative rails and a
 - The line color is `docsite.$section-line`, not a Spirit border (see [Known Spirit Limits](#known-spirit-limits)).
 - The lines are drawn in `domains/homepage/ui/PageSection.scss` (`PageSection--rails`, `PageSection--topLine`),
   set through the `hasRails` (default `true`) and `hasTopLine` props of `PageSection`.
-- Rails follow the xlarge container edges and run the full section height, including section padding, so they meet the top rule.
+- Rails follow the docsite container edges and run the full section height, including section padding, so they meet the top rule.
 - The hero opts out of the rails (`hasRails={false}`).
 
 ## Known Spirit Limits

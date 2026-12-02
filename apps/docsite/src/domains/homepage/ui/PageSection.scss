@@ -9,9 +9,9 @@
     &::before {
         content: '';
         position: absolute;
-        inset-inline-start: max(0px, calc((100% - #{tokens.$container-xlarge-max-width}) / 2));
+        inset-inline-start: max(0px, calc((100% - #{docsite.$container-max-width}) / 2));
         inset-block: 0;
-        inline-size: min(100%, #{tokens.$container-xlarge-max-width});
+        inline-size: min(100%, #{docsite.$container-max-width});
         border-inline: tokens.$border-width-100 solid #{docsite.$section-line};
         pointer-events: none;
     }
