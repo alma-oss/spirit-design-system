@@ -201,11 +201,11 @@ describe('UNSTABLE_Picker', () => {
       <TestPicker
         selectedKeys={['cs']}
         tagProps={{ UNSAFE_className: 'custom-tag-class' }}
-        renderTags={() => <div data-testid="custom-tags">Custom tags</div>}
+        renderTags={() => <div>Custom tags</div>}
       />,
     );
 
-    expect(screen.getByTestId('custom-tags')).toBeInTheDocument();
+    expect(screen.getByText('Custom tags')).toBeInTheDocument();
     expect(screen.queryByRole('row')).not.toBeInTheDocument();
   });
 
@@ -254,9 +254,9 @@ describe('UNSTABLE_Picker', () => {
   });
 
   it('should render custom tags when renderTags is provided', () => {
-    render(<TestPicker selectedKeys={['cs']} renderTags={() => <div data-testid="custom-tags">Custom tags</div>} />);
+    render(<TestPicker selectedKeys={['cs']} renderTags={() => <div>Custom tags</div>} />);
 
-    expect(screen.getByTestId('custom-tags')).toBeInTheDocument();
+    expect(screen.getByText('Custom tags')).toBeInTheDocument();
   });
 
   it('should move roving focus between custom tag rows with arrow keys', () => {

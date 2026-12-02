@@ -15,12 +15,8 @@ describe('UncontrolledTooltip', () => {
   restPropsTest(UncontrolledTooltip, 'div');
 
   it('should render text children', () => {
-    render(
-      <UncontrolledTooltip data-testid="test-tooltip" id="uncontrolled-tooltip">
-        Hello World
-      </UncontrolledTooltip>,
-    );
+    render(<UncontrolledTooltip id="uncontrolled-tooltip">Hello World</UncontrolledTooltip>);
 
-    expect(screen.getByTestId('test-tooltip')).toHaveTextContent('Hello World');
+    expect(screen.getByText('Hello World')).toBeInTheDocument();
   });
 });

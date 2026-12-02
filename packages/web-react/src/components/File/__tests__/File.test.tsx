@@ -105,23 +105,23 @@ describe('File', () => {
   });
 
   it('should render previewSlot instead of default file icon', () => {
-    renderInList(<File {...defaultProps} previewSlot={<span data-testid="custom-file-preview">Custom</span>} />);
+    renderInList(<File {...defaultProps} previewSlot={<span>Custom</span>} />);
 
-    expect(screen.getByTestId('custom-file-preview')).toHaveTextContent('Custom');
+    expect(screen.getByText('Custom')).toBeInTheDocument();
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 
   it('should render children below the file name instead of helper text', () => {
     renderInList(
       <File {...defaultProps} helperText="Uploading…">
-        <span data-testid="file-children">Progress</span>
+        <span>Progress</span>
       </File>,
     );
 
     const name = screen.getByText(defaultProps.label);
-    const extraContent = screen.getByTestId('file-children');
+    const extraContent = screen.getByText('Progress');
 
-    expect(extraContent).toHaveTextContent('Progress');
+    expect(extraContent).toBeInTheDocument();
     expect(screen.queryByText('Uploading…')).not.toBeInTheDocument();
 
     const text = extraContent.parentElement;

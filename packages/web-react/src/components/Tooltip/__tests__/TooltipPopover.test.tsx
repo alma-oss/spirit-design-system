@@ -28,9 +28,9 @@ describe('TooltipPopover', () => {
   it('should render tooltip popover', () => {
     const popoverText = 'TooltipPopover';
 
-    render(<TooltipPopover data-testid="test-tooltipPopover">{popoverText}</TooltipPopover>);
+    render(<TooltipPopover>{popoverText}</TooltipPopover>);
 
-    expect(screen.getByTestId('test-tooltipPopover').textContent).toBe(popoverText);
-    expect(screen.getByTestId('test-tooltipPopover')).toHaveClass('color-scheme-on-neutral-basic');
+    expect(screen.getByText(popoverText)).toBeInTheDocument();
+    expect(screen.getByText(popoverText)).toHaveClass('color-scheme-on-neutral-basic');
   });
 });

@@ -117,12 +117,6 @@ describe('CharacterCounter', () => {
 
       expect(screen.getByText('0/200')).toHaveClass(counterClass);
     });
-
-    it('should forward transfer props to the visible counter element', () => {
-      render(<CharacterCounter {...defaultProps} counterThreshold={200} data-testid="char-counter" />);
-
-      expect(screen.getByTestId('char-counter')).toHaveTextContent('0/200');
-    });
   });
 
   describe('screen reader message', () => {

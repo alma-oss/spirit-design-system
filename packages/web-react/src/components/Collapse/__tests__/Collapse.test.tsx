@@ -46,7 +46,7 @@ describe('Collapse', () => {
 
       return (
         <>
-          <Button type="button" data-testid="toggle-button" onClick={() => setIsOpen(!isOpen)}>
+          <Button type="button" onClick={() => setIsOpen(!isOpen)}>
             Toggle Collapse
           </Button>
           <Collapse id="collapse" isOpen={isOpen} data-testid="collapse-element">
@@ -58,7 +58,7 @@ describe('Collapse', () => {
 
     render(<RenderCollapse />);
 
-    const toggleButton = screen.getByTestId('toggle-button');
+    const toggleButton = screen.getByRole('button', { name: 'Toggle Collapse' });
     const collapseElement = screen.getByTestId('collapse-element');
 
     expect(collapseElement).not.toHaveClass('is-open');
@@ -76,7 +76,7 @@ describe('Collapse', () => {
 
       return (
         <>
-          <Button type="button" data-testid="toggle-button" onClick={() => setIsOpen(!isOpen)}>
+          <Button type="button" onClick={() => setIsOpen(!isOpen)}>
             Toggle Collapse
           </Button>
           <Collapse id="collapse" isOpen={isOpen} transitionDuration={duration} data-testid="collapse-element">
@@ -90,7 +90,7 @@ describe('Collapse', () => {
 
     render(<RenderCollapse duration={transitionDuration} />);
 
-    const toggleButton = screen.getByTestId('toggle-button');
+    const toggleButton = screen.getByRole('button', { name: 'Toggle Collapse' });
     const collapseElement = screen.getByTestId('collapse-element');
 
     expect(collapseElement).not.toHaveClass('is-open');
@@ -152,14 +152,14 @@ describe('Collapse', () => {
         <div data-testid="container">
           <span>Before text </span>
           <Collapse id="collapse" isOpen elementType="span">
-            <span data-testid="inner-content">Inline content</span>
+            <span>Inline content</span>
           </Collapse>
           <span> after text</span>
         </div>,
       );
 
       const container = screen.getByTestId('container');
-      const innerContent = screen.getByTestId('inner-content');
+      const innerContent = screen.getByText('Inline content');
 
       expect(container).toContainElement(innerContent);
       expect(container).toHaveTextContent('Before text Inline content after text');
@@ -170,14 +170,14 @@ describe('Collapse', () => {
         <div data-testid="container">
           <span>Before text </span>
           <Collapse id="collapse" isOpen={false} elementType="span" data-testid="collapse-span">
-            <span data-testid="inner-content">Hidden content</span>
+            <span>Hidden content</span>
           </Collapse>
           <span> after text</span>
         </div>,
       );
 
       const collapseElement = screen.getByTestId('collapse-span');
-      const innerContent = screen.getByTestId('inner-content');
+      const innerContent = screen.getByText('Hidden content');
 
       expect(collapseElement).toContainElement(innerContent);
     });
@@ -189,7 +189,7 @@ describe('Collapse', () => {
         return (
           <div data-testid="container">
             <span>Before text </span>
-            <button type="button" data-testid="toggle-button" onClick={() => setIsOpen(!isOpen)}>
+            <button type="button" onClick={() => setIsOpen(!isOpen)}>
               Toggle
             </button>
             <Collapse id="collapse" isOpen={isOpen} elementType="span" data-testid="collapse-span">
@@ -203,7 +203,7 @@ describe('Collapse', () => {
       render(<RenderCollapse />);
 
       const container = screen.getByTestId('container');
-      const toggleButton = screen.getByTestId('toggle-button');
+      const toggleButton = screen.getByRole('button', { name: 'Toggle' });
       const collapseElement = screen.getByTestId('collapse-span');
 
       expect(collapseElement).not.toHaveClass('is-open');
@@ -221,14 +221,14 @@ describe('Collapse', () => {
         <div data-testid="container">
           <span>Before text </span>
           <Collapse id="collapse" isOpen elementType="div" data-testid="collapse-div">
-            <span data-testid="inner-content">Block content</span>
+            <span>Block content</span>
           </Collapse>
           <span> after text</span>
         </div>,
       );
 
       const collapseElement = screen.getByTestId('collapse-div');
-      const innerContent = screen.getByTestId('inner-content');
+      const innerContent = screen.getByText('Block content');
 
       expect(collapseElement).toContainElement(innerContent);
       expect(collapseElement).toHaveClass('is-open');

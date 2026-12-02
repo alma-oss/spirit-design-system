@@ -12,20 +12,12 @@ describe('UncontrolledTabs', () => {
   const tabs = (
     <>
       <TabList>
-        <TabItem forTabPane={1} data-testid="item-1">
-          Item Selected
-        </TabItem>
-        <TabItem forTabPane={2} data-testid="item-2">
-          Item Not Selected
-        </TabItem>
+        <TabItem forTabPane={1}>Item Selected</TabItem>
+        <TabItem forTabPane={2}>Item Not Selected</TabItem>
       </TabList>
       <TabContent>
-        <TabPane id={1} data-testid="pane-1">
-          Pane 1
-        </TabPane>
-        <TabPane id={2} data-testid="pane-2">
-          Pane 2
-        </TabPane>
+        <TabPane id={1}>Pane 1</TabPane>
+        <TabPane id={2}>Pane 2</TabPane>
       </TabContent>
     </>
   );
@@ -33,9 +25,9 @@ describe('UncontrolledTabs', () => {
   it('should open default tab', () => {
     render(<UncontrolledTabs defaultSelectedTab={1}>{tabs}</UncontrolledTabs>);
 
-    const tabItem1 = screen.getByTestId('item-1');
-    const tabItem2 = screen.getByTestId('item-2');
-    const tabPane1 = screen.getByTestId('pane-1');
+    const tabItem1 = screen.getByRole('tab', { name: 'Item Selected' });
+    const tabItem2 = screen.getByRole('tab', { name: 'Item Not Selected' });
+    const tabPane1 = screen.getByRole('tabpanel', { name: 'Item Selected' });
 
     expect(tabItem1).toHaveClass('is-selected');
     expect(tabItem2).not.toHaveClass('is-selected');
@@ -45,9 +37,9 @@ describe('UncontrolledTabs', () => {
   it('should switch tabs by click', async () => {
     render(<UncontrolledTabs defaultSelectedTab={1}>{tabs}</UncontrolledTabs>);
 
-    const tabItem1 = screen.getByTestId('item-1');
-    const tabItem2 = screen.getByTestId('item-2');
-    const tabPane1 = screen.getByTestId('pane-1');
+    const tabItem1 = screen.getByRole('tab', { name: 'Item Selected' });
+    const tabItem2 = screen.getByRole('tab', { name: 'Item Not Selected' });
+    const tabPane1 = screen.getByRole('tabpanel', { name: 'Item Selected' });
 
     expect(tabItem1).toHaveClass('is-selected');
     expect(tabItem2).not.toHaveClass('is-selected');
@@ -58,7 +50,7 @@ describe('UncontrolledTabs', () => {
     await waitFor(() => {
       expect(tabItem1).not.toHaveClass('is-selected');
       expect(tabItem2).toHaveClass('is-selected');
-      expect(screen.getByTestId('pane-2')).toHaveClass('is-selected');
+      expect(screen.getByRole('tabpanel', { name: 'Item Not Selected' })).toHaveClass('is-selected');
     });
   });
 });

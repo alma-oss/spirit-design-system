@@ -957,9 +957,9 @@ describe('UNSTABLE_Combobox', () => {
   });
 
   it('should render custom tags when renderTags is provided', () => {
-    render(<TestCombobox selectedKeys={['cs']} renderTags={() => <div data-testid="custom-tags">Custom tags</div>} />);
+    render(<TestCombobox selectedKeys={['cs']} renderTags={() => <div>Custom tags</div>} />);
 
-    expect(screen.getByTestId('custom-tags')).toBeInTheDocument();
+    expect(screen.getByText('Custom tags')).toBeInTheDocument();
     expect(screen.queryByRole('row', { name: 'Czech' })).not.toBeInTheDocument();
   });
 
