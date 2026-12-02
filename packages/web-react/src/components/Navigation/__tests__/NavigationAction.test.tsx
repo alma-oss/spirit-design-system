@@ -115,35 +115,31 @@ describe('NavigationAction', () => {
 
   it('should render start slot', () => {
     render(
-      <NavigationAction href="/" startSlot={<span data-testid="start-slot">Start</span>}>
+      <NavigationAction href="/" startSlot={<span>Start</span>}>
         Content
       </NavigationAction>,
     );
 
-    expect(screen.getByTestId('start-slot')).toBeInTheDocument();
+    expect(screen.getByText('Start')).toBeInTheDocument();
     expect(screen.getByRole('link')).toHaveTextContent('Start');
     expect(screen.getByRole('link')).toHaveTextContent('Content');
   });
 
   it('should render end slot', () => {
     render(
-      <NavigationAction href="/" endSlot={<span data-testid="end-slot">End</span>}>
+      <NavigationAction href="/" endSlot={<span>End</span>}>
         Content
       </NavigationAction>,
     );
 
-    expect(screen.getByTestId('end-slot')).toBeInTheDocument();
+    expect(screen.getByText('End')).toBeInTheDocument();
     expect(screen.getByRole('link')).toHaveTextContent('Content');
     expect(screen.getByRole('link')).toHaveTextContent('End');
   });
 
   it('should apply slot wrapper classnames', () => {
     render(
-      <NavigationAction
-        href="/"
-        startSlot={<span data-testid="start-slot">Start</span>}
-        endSlot={<span data-testid="end-slot">End</span>}
-      >
+      <NavigationAction href="/" startSlot={<span>Start</span>} endSlot={<span>End</span>}>
         Content
       </NavigationAction>,
     );
