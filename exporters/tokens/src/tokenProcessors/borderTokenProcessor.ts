@@ -1,10 +1,11 @@
+import type { FormatGenerator } from '../formats';
 import type { DesignToken } from '../core/types';
 import { formatTokenStyleByOutput, tokenVariableName } from '../helpers/tokenHelper';
 import { handleSpecialCase } from '../helpers/specialCaseHelper';
 
 type BorderTokenProcessorContext = {
   hasParentPrefix: boolean;
-  hasJsOutput: boolean;
+  format: FormatGenerator;
 };
 
 /**
@@ -17,7 +18,7 @@ type BorderTokenProcessorContext = {
  * @returns {string|null} Formatted token style string or null
  */
 export const processBorderToken = (borderToken: DesignToken, ctx: BorderTokenProcessorContext): string | null => {
-  const { hasParentPrefix, hasJsOutput } = ctx;
+  const { hasParentPrefix, format } = ctx;
   const name = tokenVariableName(borderToken, hasParentPrefix);
 
   if (borderToken.value.type !== 'number') {
@@ -27,5 +28,5 @@ export const processBorderToken = (borderToken: DesignToken, ctx: BorderTokenPro
   const { value, unit } = borderToken.value;
   const processedNumber = handleSpecialCase(name, value);
 
-  return formatTokenStyleByOutput(name, processedNumber, hasJsOutput, unit, false);
+  return formatTokenStyleByOutput(name, processedNumber, format, unit, false);
 };

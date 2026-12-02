@@ -16,7 +16,7 @@ import {
 import { compareDevices, getOriginName, tokenVariableName } from '../helpers/tokenHelper';
 import { formatTypographyName, getBreakpoint, typographyStyle } from '../helpers/typographyHelper';
 import { getFontSizeBaseForBreakpoint, isPxValue } from '../helpers/unitHelper';
-import { toCamelCase } from '../helpers/stringHelper';
+import type { FormatGenerator } from '../formats';
 
 const toNumberValue = ({ measure, unit }: DeviceDimensionEntries[string]): NumberValue => ({
   type: 'number',
@@ -173,7 +173,7 @@ const shouldCreateDeviceVariations = (
  * @param token
  * @param hasParentPrefix
  * @param stylesObjectRef
- * @param hasJsOutput
+ * @param format
  * @param deviceDimensions
  * @param fontSizeBaseMap
  * @param tokenIndex Index used to resolve references in the typography value (e.g. to font size or line height tokens)
@@ -184,7 +184,7 @@ export const handleTypographyTokens = (
   token: DesignToken,
   hasParentPrefix: boolean,
   stylesObjectRef: StylesObjectType,
-  hasJsOutput: boolean,
+  format: FormatGenerator,
   deviceDimensions?: DeviceDimensionMap,
   fontSizeBaseMap?: FontSizeBaseMap,
   tokenIndex?: TokenIndex,
@@ -217,7 +217,7 @@ export const handleTypographyTokens = (
     return;
   }
 
-  const objectKey = hasJsOutput ? toCamelCase(name) : `$${name}`;
+  const objectKey = format.variableName(name);
   const targetObject = (stylesObjectRef[objectKey] = stylesObjectRef[objectKey] || {}) as StylesObjectType;
 
   if (!shouldCreateVariations) {

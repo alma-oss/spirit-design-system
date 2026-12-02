@@ -1,7 +1,7 @@
 import { DEVICE_ORDER, FONT_SIZE_BASE_DEFAULT } from '../constants';
 import { type DesignToken, TokenTypeEnum } from '../core/types';
 import { getDesignTokenVariableName } from './namingHelper';
-import { toCamelCase } from './stringHelper';
+import type { FormatGenerator } from '../formats';
 import { makeRelativeUnit } from './unitHelper';
 
 /**
@@ -55,25 +55,18 @@ export const normalizeZeroValueWithUnit = (
 export const formatTokenStyleByOutput = (
   name: string,
   value: string | number,
-  hasJsOutput: boolean,
+  format: FormatGenerator,
   unit?: string,
   isRelative?: boolean,
   baseFontSize: number = FONT_SIZE_BASE_DEFAULT,
 ) => {
   const normalizedValue = unit ? normalizeZeroValueWithUnit(value, unit, isRelative ?? false, baseFontSize) : value;
 
-  if (hasJsOutput) {
-    return `export const ${toCamelCase(name)} = ${typeof normalizedValue === 'number' ? normalizedValue : `'${normalizedValue}'`};`;
-  }
-
-  return `$${name}: ${normalizedValue} !default;`;
+  return format.declaration(name, normalizedValue);
 };
 
 export const cssVariableReference = (tokenPrefix: string, cssVariablePrefix: string, name: string): string =>
   `var(--${tokenPrefix}${cssVariablePrefix}${name})`;
-
-export const formatCssVariableReference = (name: string, reference: string, hasJsOutput: boolean): string =>
-  hasJsOutput ? formatTokenStyleByOutput(name, reference, true) : `$${name}: ${reference};`;
 
 const NUMERIC_SORT_TOKEN_TYPES = [
   TokenTypeEnum.Dimension,

@@ -1,3 +1,4 @@
+import type { FormatGenerator } from '../formats';
 import type { DesignToken, TokenIndex } from '../core/types';
 import { formatTokenStyleByOutput, tokenVariableName } from '../helpers/tokenHelper';
 import { handleSpecialCase } from '../helpers/specialCaseHelper';
@@ -7,7 +8,7 @@ import { resolveTokenReferences } from '../transformations';
 
 type ColorTokenProcessorContext = {
   hasParentPrefix: boolean;
-  hasJsOutput: boolean;
+  format: FormatGenerator;
   tokenIndex: TokenIndex;
 };
 
@@ -23,7 +24,7 @@ type ColorTokenProcessorContext = {
  * @returns {string|null} Formatted token style string or null
  */
 export const processColorToken = (colorToken: DesignToken, ctx: ColorTokenProcessorContext): string | null => {
-  const { hasParentPrefix, hasJsOutput, tokenIndex } = ctx;
+  const { hasParentPrefix, format, tokenIndex } = ctx;
   const name = tokenVariableName(colorToken, hasParentPrefix);
 
   const designToken = resolveTokenReferences(colorToken, tokenIndex);
@@ -32,5 +33,5 @@ export const processColorToken = (colorToken: DesignToken, ctx: ColorTokenProces
   const hex = formatColorValue(designToken.value).slice(1);
   const value = handleSpecialCase(name, normalizeColor(hex));
 
-  return formatTokenStyleByOutput(name, value, hasJsOutput);
+  return formatTokenStyleByOutput(name, value, format);
 };

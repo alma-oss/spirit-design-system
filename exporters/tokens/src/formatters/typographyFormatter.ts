@@ -31,12 +31,17 @@ export const scssKeyValueTemplate: KeyValueTemplateCallback = (key, value) => {
 };
 
 /**
- * Renders a typography style as an SCSS map or a JS object.
+ * Renders a typography style as an SCSS map.
  *
  * @param style
- * @param hasJsOutput - JS object instead of SCSS map
  */
-export const formatTypographyStyle = (style: TypographyStyle, hasJsOutput: boolean): string =>
-  hasJsOutput
-    ? jsObjectTemplate(passObjectKeyValueToCallback<TypographyStyle>(style, jsKeyValueTemplate))
-    : scssObjectTemplate(passObjectKeyValueToCallback<TypographyStyle>(style, scssKeyValueTemplate));
+export const formatScssTypographyStyle = (style: TypographyStyle): string =>
+  scssObjectTemplate(passObjectKeyValueToCallback<TypographyStyle>(style, scssKeyValueTemplate));
+
+/**
+ * Renders a typography style as a JS object.
+ *
+ * @param style
+ */
+export const formatJsTypographyStyle = (style: TypographyStyle): string =>
+  jsObjectTemplate(passObjectKeyValueToCallback<TypographyStyle>(style, jsKeyValueTemplate));

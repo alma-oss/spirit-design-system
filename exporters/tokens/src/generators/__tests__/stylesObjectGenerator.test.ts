@@ -1,3 +1,5 @@
+import { scssFormat } from '../../formats/scss';
+import { tsFormat } from '../../formats/ts';
 import { renderTypographyLeaves } from '../../../tests/fixtures/renderTypographyLeaves';
 import { exampleColorsTokens } from '../../../tests/fixtures/internal-model/exampleColorTokens';
 import {
@@ -68,7 +70,7 @@ describe('stylesObjectGenerator', () => {
         tokens: exampleDimensionAndStringTokens,
         expectedStyles: { $grids: { columns: '$grid-columns', spacing: { desktop: '$grid-spacing-desktop' } } },
         description: 'should generate object from tokens',
-        hasJsOutput: false,
+        format: scssFormat,
       },
       {
         tokens: exampleColorsTokens,
@@ -78,13 +80,13 @@ describe('stylesObjectGenerator', () => {
           $colors: { action: '$action-colors', background: '$background-colors' },
         },
         description: 'should generate object from tokens with colors',
-        hasJsOutput: false,
+        format: scssFormat,
       },
       {
         tokens: exampleDimensionAndStringTokens,
         expectedStyles: { grids: { columns: 'gridColumns', spacing: { desktop: 'gridSpacingDesktop' } } },
         description: 'should generate object from tokens with js output',
-        hasJsOutput: true,
+        format: tsFormat,
       },
       {
         tokens: exampleColorsTokens,
@@ -105,7 +107,7 @@ describe('stylesObjectGenerator', () => {
           },
         },
         description: 'should generate object from tokens with colors with js output',
-        hasJsOutput: true,
+        format: tsFormat,
       },
       {
         tokens: exampleTypographyTokens,
@@ -120,7 +122,7 @@ describe('stylesObjectGenerator', () => {
           },
         },
         description: 'should generate object from typography tokens',
-        hasJsOutput: false,
+        format: scssFormat,
       },
       {
         tokens: exampleTypographyTokens,
@@ -135,85 +137,85 @@ describe('stylesObjectGenerator', () => {
           },
         },
         description: 'should generate object from typography tokens with js output',
-        hasJsOutput: true,
+        format: tsFormat,
       },
       {
         tokens: exampleDeviceUpdatedTokens,
         expectedStyles: { $grids: { spacing: { mobile: '$grid-spacing-mobile' } } },
         description: 'should generate device object from tokens',
-        hasJsOutput: false,
+        format: scssFormat,
       },
       {
         tokens: exampleDeviceUpdatedTokens,
         expectedStyles: { grids: { spacing: { mobile: 'gridSpacingMobile' } } },
         description: 'should generate device object from tokens with js output',
-        hasJsOutput: true,
+        format: tsFormat,
       },
       {
         tokens: exampleDeviceTokenBreakpoint,
         expectedStyles: { $breakpoints: { mobile: '$breakpoint-mobile' } },
         description: 'should generate device breakpoint object from tokens',
-        hasJsOutput: false,
+        format: scssFormat,
       },
       {
         tokens: exampleDeviceTokenBreakpoint,
         expectedStyles: { breakpoints: { mobile: 'breakpointMobile' } },
         description: 'should generate device breakpoint object from tokens with js output',
-        hasJsOutput: true,
+        format: tsFormat,
       },
       {
         tokens: exampleDeviceTokenMultiWord,
         expectedStyles: { '$breakpoint-tests': { mobile: '$breakpoint-test-mobile' } },
         description: 'should generate device root multi-word object from tokens',
-        hasJsOutput: false,
+        format: scssFormat,
       },
       {
         tokens: exampleDeviceTokenMultiWord,
         expectedStyles: { breakpointTests: { mobile: 'breakpointTestMobile' } },
         description: 'should generate device root multi-word object from tokens with js object',
-        hasJsOutput: true,
+        format: tsFormat,
       },
       {
         tokens: exampleDeviceTokenBreakpointCustom,
         expectedStyles: { $breakpoints: { 'mobile-custom': '$breakpoint-mobile-custom' } },
         description: 'should generate custom device object from tokens',
-        hasJsOutput: false,
+        format: scssFormat,
       },
       {
         tokens: exampleDeviceTokenBreakpointCustom,
         expectedStyles: { breakpoints: { mobileCustom: 'breakpointMobileCustom' } },
         description: 'should generate custom device object from tokens with js output',
-        hasJsOutput: true,
+        format: tsFormat,
       },
     ];
 
-    it.each(dataProvider)('$description', ({ tokens, expectedStyles, hasJsOutput }) => {
+    it.each(dataProvider)('$description', ({ tokens, expectedStyles, format }) => {
       const filteredTokens = filterExcludedTokens(Array.from(tokens.values()));
       const styles = generateStylesObjectFromTokens(
         filteredTokens,
         true,
-        hasJsOutput,
+        format,
         false,
         undefined,
         undefined,
         undefined,
       );
 
-      expect(renderTypographyLeaves(styles, hasJsOutput)).toStrictEqual(expectedStyles);
+      expect(renderTypographyLeaves(styles, format)).toStrictEqual(expectedStyles);
     });
 
     it('should generate flat typography tokens and include them in styles', () => {
       const styles = generateStylesObjectFromTokens(
         [flatCaptionTypographyToken],
         true,
-        false,
+        scssFormat,
         false,
         undefined,
         undefined,
         undefined,
       );
 
-      expect(renderTypographyLeaves(styles, false)).toStrictEqual({
+      expect(renderTypographyLeaves(styles, scssFormat)).toStrictEqual({
         $caption: {
           mobile:
             '(\nfont-family: "\'Inter\', sans-serif",\nfont-size: 14px,\nfont-style: normal,\nfont-weight: 400,\nline-height: 1.4286,\n)',
@@ -229,14 +231,14 @@ describe('stylesObjectGenerator', () => {
       const styles = generateStylesObjectFromTokens(
         [flatCaptionTypographyToken],
         true,
-        true,
+        tsFormat,
         false,
         undefined,
         undefined,
         undefined,
       );
 
-      expect(renderTypographyLeaves(styles, true)).toStrictEqual({
+      expect(renderTypographyLeaves(styles, tsFormat)).toStrictEqual({
         caption: {
           mobile:
             "{\nfontFamily: \"'Inter', sans-serif\",\nfontSize: '14px',\nfontStyle: 'normal',\nfontWeight: 400,\nlineHeight: 1.4286,\n}",
@@ -252,14 +254,14 @@ describe('stylesObjectGenerator', () => {
       const styles = generateStylesObjectFromTokens(
         [flatEyebrowTypographyToken],
         true,
-        false,
+        scssFormat,
         false,
         undefined,
         undefined,
         undefined,
       );
 
-      expect(renderTypographyLeaves(styles, false)).toStrictEqual({
+      expect(renderTypographyLeaves(styles, scssFormat)).toStrictEqual({
         $eyebrow: {
           mobile:
             '(\nfont-family: "\'Inter\', sans-serif",\nfont-size: 12px,\nfont-style: normal,\nfont-weight: 700,\nline-height: 1.3333,\n)',
@@ -280,7 +282,7 @@ describe('stylesObjectGenerator', () => {
         { name: 'small', metadata: { groupPath: ['Spacing'], namePath: ['Spacing'] } },
       );
 
-      const styles = createStylesObjectStructureFromTokenNameParts(token, true, {}, false);
+      const styles = createStylesObjectStructureFromTokenNameParts(token, true, {}, scssFormat);
 
       expect(styles).toStrictEqual({ $spaces: { small: '$spacing-small' } });
     });
@@ -292,7 +294,7 @@ describe('stylesObjectGenerator', () => {
         { name: 'small', metadata: { groupPath: ['Spacing'], namePath: [], device: 'Mobile' } },
       );
 
-      const styles = createStylesObjectStructureFromTokenNameParts(token, true, {}, false);
+      const styles = createStylesObjectStructureFromTokenNameParts(token, true, {}, scssFormat);
 
       expect(styles).toStrictEqual({ $smalls: { mobile: '$small-mobile' } });
     });
@@ -304,7 +306,7 @@ describe('stylesObjectGenerator', () => {
         { name: 'small', metadata: { originName: 'small', groupPath: [] } },
       );
 
-      expect(createStylesObjectStructureFromTokenNameParts(token, true, {}, false)).toStrictEqual({});
+      expect(createStylesObjectStructureFromTokenNameParts(token, true, {}, scssFormat)).toStrictEqual({});
     });
   });
 
@@ -315,14 +317,14 @@ describe('stylesObjectGenerator', () => {
         expectedObject: { $grids: { columns: '$grid-columns', spacing: { desktop: '$grid-spacing-desktop' } } },
         description: 'should create object structure from dimension token name parts',
         stylesObjectRef: { $grids: { columns: '$grid-columns' } } as StylesObjectType,
-        hasJsOutput: false,
+        format: scssFormat,
       },
       {
         token: exampleDimensionAndStringTokens.get('dimensionRef') as DesignToken,
         expectedObject: { grids: { columns: 'gridColumns', spacing: { desktop: 'gridSpacingDesktop' } } },
         description: 'should create object structure from dimension token name parts with js output',
         stylesObjectRef: { grids: { columns: 'gridColumns' } } as StylesObjectType,
-        hasJsOutput: true,
+        format: tsFormat,
       },
       {
         token: exampleColorsTokens.get('backgroundColorRef') as DesignToken,
@@ -336,7 +338,7 @@ describe('stylesObjectGenerator', () => {
         stylesObjectRef: {
           actionColors: { button: { primary: { active: 'actionButtonPrimaryActive' } } },
         } as StylesObjectType,
-        hasJsOutput: true,
+        format: tsFormat,
       },
       {
         token: exampleTypographyTokens.get('typographyRef1') as DesignToken,
@@ -353,7 +355,7 @@ describe('stylesObjectGenerator', () => {
               '(\nfont-family: "\'Inter\', sans-serif",\nfont-size: 2rem,\nfont-style: normal,\nfont-weight: 500,\nline-height: 1,\n)',
           },
         } as StylesObjectType,
-        hasJsOutput: false,
+        format: scssFormat,
       },
       {
         token: exampleTypographyTokens.get('typographyRef1') as DesignToken,
@@ -370,22 +372,22 @@ describe('stylesObjectGenerator', () => {
               "{\nfontFamily: \"'Inter', sans-serif\",\nfontSize: '2rem',\nfontStyle: 'normal',\nfontWeight: 500,\nlineHeight: 1,\n}",
           },
         } as StylesObjectType,
-        hasJsOutput: true,
+        format: tsFormat,
       },
     ];
 
-    it.each(dataProvider)('$description', ({ token, expectedObject, stylesObjectRef, hasJsOutput }) => {
+    it.each(dataProvider)('$description', ({ token, expectedObject, stylesObjectRef, format }) => {
       const cssObject = createStylesObjectStructureFromTokenNameParts(
         token,
         true,
         stylesObjectRef,
-        hasJsOutput,
+        format,
         undefined,
         undefined,
         undefined,
       );
 
-      expect(renderTypographyLeaves(cssObject, hasJsOutput)).toStrictEqual(expectedObject);
+      expect(renderTypographyLeaves(cssObject, format)).toStrictEqual(expectedObject);
     });
   });
 
@@ -402,7 +404,7 @@ describe('stylesObjectGenerator', () => {
           exampleRef: 'exampleRef',
         },
         description: 'should generate object from typography tokens',
-        hasJsOutput: false,
+        format: scssFormat,
       },
       {
         tokens: exampleTypographyTokens.get('typographyRef1') as DesignToken,
@@ -415,7 +417,7 @@ describe('stylesObjectGenerator', () => {
           },
         },
         description: 'should generate object from typography tokens with js output',
-        hasJsOutput: true,
+        format: tsFormat,
       },
       {
         tokens: exampleTypographyTokens.get('typographyRef1') as DesignToken,
@@ -432,7 +434,7 @@ describe('stylesObjectGenerator', () => {
           },
         },
         description: 'should generate per-breakpoint rem values when font-size-base differs',
-        hasJsOutput: true,
+        format: tsFormat,
         fontSizeBaseMap: new Map([
           ['mobile', 14],
           ['tablet', 16],
@@ -441,28 +443,25 @@ describe('stylesObjectGenerator', () => {
       },
     ];
 
-    it.each(dataProvider)(
-      '$description',
-      ({ tokens, tokenNameParts, expectedStyles, hasJsOutput, fontSizeBaseMap }) => {
-        const stylesObjectRef = { exampleRef: 'exampleRef' };
-        handleTypographyTokens(tokenNameParts, tokens, true, stylesObjectRef, hasJsOutput, undefined, fontSizeBaseMap);
+    it.each(dataProvider)('$description', ({ tokens, tokenNameParts, expectedStyles, format, fontSizeBaseMap }) => {
+      const stylesObjectRef = { exampleRef: 'exampleRef' };
+      handleTypographyTokens(tokenNameParts, tokens, true, stylesObjectRef, format, undefined, fontSizeBaseMap);
 
-        expect(renderTypographyLeaves(stylesObjectRef, hasJsOutput)).toStrictEqual(expectedStyles);
-      },
-    );
+      expect(renderTypographyLeaves(stylesObjectRef, format)).toStrictEqual(expectedStyles);
+    });
   });
 
   describe('createGlobalColorsObject', () => {
     it('should create global colors object', () => {
       const colorKeys = ['$action-colors', '$background-colors'];
-      const colorsObject = createGlobalColorsObject(colorKeys, false);
+      const colorsObject = createGlobalColorsObject(colorKeys, scssFormat);
 
       expect(colorsObject).toStrictEqual({ action: '$action-colors', background: '$background-colors' });
     });
 
     it('should create global colors object with js output', () => {
       const colorKeys = ['actionColors', 'backgroundColors'];
-      const colorsObject = createGlobalColorsObject(colorKeys, true);
+      const colorsObject = createGlobalColorsObject(colorKeys, tsFormat);
 
       expect(colorsObject).toStrictEqual({ action: 'actionColors', background: 'backgroundColors' });
     });
@@ -482,11 +481,11 @@ describe('stylesObjectGenerator', () => {
 
   describe('parseGroupName', () => {
     it('should parse group name', () => {
-      expect(parseGroupName('$background-colors', false)).toBe('background');
+      expect(parseGroupName('$background-colors', scssFormat.colorGroupSuffix)).toBe('background');
     });
 
     it('should parse group name with js output', () => {
-      expect(parseGroupName('backgroundColors', true)).toBe('background');
+      expect(parseGroupName('backgroundColors', tsFormat.colorGroupSuffix)).toBe('background');
     });
   });
 

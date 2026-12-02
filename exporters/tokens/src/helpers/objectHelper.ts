@@ -1,7 +1,8 @@
 import { getAliasName } from './namingHelper';
 import { type DesignToken, isTypographyStyleLeaf, type StylesObjectType, TokenTypeEnum } from '../core/types';
 import type { KeyValueTemplateCallback } from './types';
-import { toCamelCase, toPlural } from './stringHelper';
+import type { FormatGenerator } from '../formats';
+import { toPlural } from './stringHelper';
 import { COLOR_SCSS_SUFFIX } from '../constants';
 
 export const deepMergeObjects = (obj1: StylesObjectType, obj2: StylesObjectType): StylesObjectType => {
@@ -48,17 +49,17 @@ export const deepMergeObjects = (obj1: StylesObjectType, obj2: StylesObjectType)
   return { ...finalObject, ...endObject };
 };
 
-export const getTokenAlias = (token: DesignToken, hasJsOutput: boolean): string =>
-  getAliasName(token.name, token.type === TokenTypeEnum.Color, hasJsOutput);
+export const getTokenAlias = (token: DesignToken, format: FormatGenerator): string =>
+  getAliasName(token.name, token.type === TokenTypeEnum.Color, format);
 
-export const normalizeFirstNamePart = (part: string, tokenType: TokenTypeEnum, hasJsOutput: boolean): string => {
+export const normalizeFirstNamePart = (part: string, tokenType: TokenTypeEnum, format: FormatGenerator): string => {
   if (tokenType === TokenTypeEnum.Color) {
     const partNameWithColorSuffix = `${part.toLowerCase()}${COLOR_SCSS_SUFFIX}`;
 
-    return hasJsOutput ? toCamelCase(partNameWithColorSuffix) : `$${partNameWithColorSuffix}`;
+    return format.variableName(partNameWithColorSuffix);
   }
 
-  return hasJsOutput ? toPlural(part.toLowerCase()) : `$${toPlural(part.toLowerCase())}`;
+  return format.rootKey(toPlural(part.toLowerCase()));
 };
 
 /**

@@ -1,3 +1,5 @@
+import { scssFormat } from '../../formats/scss';
+import { tsFormat } from '../../formats/ts';
 import { createTokenIndex } from '../../core/tokenIndex';
 import { createDesignToken } from '../../../tests/helpers/createDesignToken';
 import { type DesignToken, TokenTypeEnum, FontSizeBaseMap } from '../../core/types';
@@ -28,7 +30,7 @@ describe('stylesGenerator', () => {
         token: exampleDimensionAndStringTokens.get('dimensionRef') as DesignToken,
         description: 'dimension type token with parent prefix',
         hasParentPrefix: true,
-        hasJsOutput: false,
+        format: scssFormat,
         hasTokenPrefix: true,
         expectedStyles: '$grid-spacing-desktop: 1.7778rem !default;',
       },
@@ -36,7 +38,7 @@ describe('stylesGenerator', () => {
         token: exampleDimensionAndStringTokens.get('dimensionRef') as DesignToken,
         description: 'dimension type token without parent prefix',
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         hasTokenPrefix: true,
         expectedStyles: '$desktop: 1.7778rem !default;',
       },
@@ -44,7 +46,7 @@ describe('stylesGenerator', () => {
         token: exampleDimensionAndStringTokens.get('stringRef') as DesignToken,
         description: 'string type token with parent prefix',
         hasParentPrefix: true,
-        hasJsOutput: false,
+        format: scssFormat,
         hasTokenPrefix: true,
         expectedStyles: '$grid-columns: 12 !default;',
       },
@@ -52,7 +54,7 @@ describe('stylesGenerator', () => {
         token: exampleDimensionAndStringTokens.get('stringRef') as DesignToken,
         description: 'string type token without parent prefix',
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         hasTokenPrefix: false,
         expectedStyles: '$columns: 12 !default;',
       },
@@ -63,7 +65,7 @@ describe('stylesGenerator', () => {
         },
         description: 'unsupported token type',
         hasParentPrefix: true,
-        hasJsOutput: false,
+        format: scssFormat,
         hasTokenPrefix: false,
         expectedStyles: null,
       },
@@ -71,7 +73,7 @@ describe('stylesGenerator', () => {
         token: exampleDimensionAndStringTokens.get('dimensionRef') as DesignToken,
         description: 'dimension type token with parent prefix and js output',
         hasParentPrefix: true,
-        hasJsOutput: true,
+        format: tsFormat,
         hasTokenPrefix: false,
         expectedStyles: "export const gridSpacingDesktop = '1.7778rem';",
       },
@@ -79,7 +81,7 @@ describe('stylesGenerator', () => {
         token: exampleDimensionAndStringTokens.get('dimensionRef') as DesignToken,
         description: 'dimension type token without parent prefix and js output',
         hasParentPrefix: false,
-        hasJsOutput: true,
+        format: tsFormat,
         hasTokenPrefix: false,
         expectedStyles: "export const desktop = '1.7778rem';",
       },
@@ -87,7 +89,7 @@ describe('stylesGenerator', () => {
         token: exampleDimensionAndStringTokens.get('stringRef') as DesignToken,
         description: 'string type token with parent prefix and js output',
         hasParentPrefix: true,
-        hasJsOutput: true,
+        format: tsFormat,
         hasTokenPrefix: false,
         expectedStyles: "export const gridColumns = '12';",
       },
@@ -95,7 +97,7 @@ describe('stylesGenerator', () => {
         token: exampleDimensionAndStringTokens.get('stringRef') as DesignToken,
         description: 'string type token without parent prefix and js output',
         hasParentPrefix: false,
-        hasJsOutput: true,
+        format: tsFormat,
         hasTokenPrefix: false,
         expectedStyles: "export const columns = '12';",
       },
@@ -103,7 +105,7 @@ describe('stylesGenerator', () => {
         token: exampleShadowTokens.get('shadowRef') as DesignToken,
         description: 'shadow type token without parent prefix',
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         hasTokenPrefix: true,
         expectedStyles:
           '$shadow-100: var(--spirit-shadow-100-offset-x-01, 0) var(--spirit-shadow-100-offset-y-01, 0.1429rem) ' +
@@ -114,7 +116,7 @@ describe('stylesGenerator', () => {
         token: exampleShadowTokens.get('shadowRef') as DesignToken,
         description: 'shadow type token without parent prefix',
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         hasTokenPrefix: false,
         expectedStyles:
           '$shadow-100: var(--shadow-100-offset-x-01, 0) var(--shadow-100-offset-y-01, 0.1429rem) ' +
@@ -125,7 +127,7 @@ describe('stylesGenerator', () => {
         token: exampleGradientTokens.get('gradientRef') as DesignToken,
         description: 'gradient type token without parent prefix',
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         hasTokenPrefix: true,
         expectedStyles:
           '$basic-overlay: linear-gradient(var(--gradient-angle, 90deg), var(--spirit-color-gradient-basic-overlay-color-01, #fff) 0%, var(--spirit-color-gradient-basic-overlay-color-02, #fff0) 100%) !default;',
@@ -134,7 +136,7 @@ describe('stylesGenerator', () => {
         token: exampleGradientTokens.get('gradientRef') as DesignToken,
         description: 'gradient type token without parent prefix',
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
         hasTokenPrefix: false,
         expectedStyles:
           '$basic-overlay: linear-gradient(var(--gradient-angle, 90deg), var(--color-gradient-basic-overlay-color-01, #fff) 0%, var(--color-gradient-basic-overlay-color-02, #fff0) 100%) !default;',
@@ -143,17 +145,10 @@ describe('stylesGenerator', () => {
 
     it.each(dataProvider)(
       'should correctly generate styles for $description',
-      ({ token, expectedStyles, hasParentPrefix, hasTokenPrefix, hasJsOutput }) => {
+      ({ token, expectedStyles, hasParentPrefix, hasTokenPrefix, format }) => {
         const prefixTokens = Array.from(examplePrefixToken.values());
         const tokenPrefix = hasTokenPrefix ? findTokenPrefix(prefixTokens) : '';
-        const styles = tokenToStyleByType(
-          token,
-          tokenIndex,
-          tokenPrefix,
-          hasParentPrefix,
-          hasJsOutput,
-          fontSizeBaseMap,
-        );
+        const styles = tokenToStyleByType(token, tokenIndex, tokenPrefix, hasParentPrefix, format, fontSizeBaseMap);
 
         expect(styles).toBe(expectedStyles);
       },
@@ -172,7 +167,14 @@ describe('stylesGenerator', () => {
     } as DesignToken;
 
     it('should keep the value the adapter already resolved', () => {
-      const styles = tokenToStyleByType(aliasWithResolved, createTokenIndex([]), '', false, false, fontSizeBaseMap);
+      const styles = tokenToStyleByType(
+        aliasWithResolved,
+        createTokenIndex([]),
+        '',
+        false,
+        scssFormat,
+        fontSizeBaseMap,
+      );
 
       expect(styles).toContain('0.5714rem');
     });
@@ -182,7 +184,7 @@ describe('stylesGenerator', () => {
     const dataProvider = [
       {
         tokens: exampleDimensionAndStringTokens,
-        hasJsOutput: false,
+        format: scssFormat,
         hasParentPrefix: true,
         hasTokenPrefix: false,
         description: 'should generate styles from tokens',
@@ -190,7 +192,7 @@ describe('stylesGenerator', () => {
       },
       {
         tokens: exampleDimensionAndStringTokens,
-        hasJsOutput: true,
+        format: tsFormat,
         hasParentPrefix: true,
         hasTokenPrefix: false,
         description: 'should generate styles from tokens with js output',
@@ -198,7 +200,7 @@ describe('stylesGenerator', () => {
       },
       {
         tokens: exampleColorsTokens,
-        hasJsOutput: false,
+        format: scssFormat,
         hasParentPrefix: false,
         hasTokenPrefix: false,
         description: 'should generate styles from tokens with colors',
@@ -206,7 +208,7 @@ describe('stylesGenerator', () => {
       },
       {
         tokens: exampleColorsTokens,
-        hasJsOutput: true,
+        format: tsFormat,
         hasParentPrefix: false,
         hasTokenPrefix: false,
         description: 'should generate styles from tokens with colors with js output',
@@ -214,7 +216,7 @@ describe('stylesGenerator', () => {
       },
       {
         tokens: exampleShadowTokens,
-        hasJsOutput: false,
+        format: scssFormat,
         hasParentPrefix: false,
         hasTokenPrefix: true,
         description: 'should generate styles from tokens with shadows',
@@ -225,7 +227,7 @@ describe('stylesGenerator', () => {
       },
       {
         tokens: exampleShadowTokens,
-        hasJsOutput: false,
+        format: scssFormat,
         hasParentPrefix: false,
         hasTokenPrefix: false,
         description: 'should generate styles from tokens with shadows',
@@ -236,7 +238,7 @@ describe('stylesGenerator', () => {
       },
       {
         tokens: exampleGradientTokens,
-        hasJsOutput: false,
+        format: scssFormat,
         hasParentPrefix: false,
         hasTokenPrefix: true,
         description: 'should generate styles from tokens with gradients',
@@ -245,7 +247,7 @@ describe('stylesGenerator', () => {
       },
       {
         tokens: exampleGradientTokens,
-        hasJsOutput: false,
+        format: scssFormat,
         hasParentPrefix: false,
         hasTokenPrefix: false,
         description: 'should generate styles from tokens with gradients',
@@ -254,37 +256,34 @@ describe('stylesGenerator', () => {
       },
     ];
 
-    it.each(dataProvider)(
-      '$description',
-      ({ tokens, hasJsOutput, hasParentPrefix, hasTokenPrefix, expectedStyles }) => {
-        const prefixTokens = Array.from(examplePrefixToken.values());
-        const tokenPrefix = hasTokenPrefix ? findTokenPrefix(prefixTokens) : '';
-        const filteredTokens = filterExcludedTokens(Array.from(tokens.values()));
-        const styles = generateStylesFromTokens(
-          filteredTokens,
-          tokenIndex,
-          tokenPrefix,
-          hasParentPrefix,
-          false,
-          hasJsOutput,
-          fontSizeBaseMap,
-        );
+    it.each(dataProvider)('$description', ({ tokens, format, hasParentPrefix, hasTokenPrefix, expectedStyles }) => {
+      const prefixTokens = Array.from(examplePrefixToken.values());
+      const tokenPrefix = hasTokenPrefix ? findTokenPrefix(prefixTokens) : '';
+      const filteredTokens = filterExcludedTokens(Array.from(tokens.values()));
+      const styles = generateStylesFromTokens(
+        filteredTokens,
+        tokenIndex,
+        tokenPrefix,
+        hasParentPrefix,
+        false,
+        format,
+        fontSizeBaseMap,
+      );
 
-        expect(styles).toBe(expectedStyles);
-      },
-    );
+      expect(styles).toBe(expectedStyles);
+    });
   });
 
   describe('generateCssVariableReferencesFromTokens', () => {
     const dataProvider = [
       {
-        hasJsOutput: false,
+        format: scssFormat,
         hasTokenPrefix: true,
         description: 'should generate references to css variables',
         expectedStyles: '$active: var(--spirit-color-active);\n\n$primary: var(--spirit-color-primary);',
       },
       {
-        hasJsOutput: true,
+        format: tsFormat,
         hasTokenPrefix: false,
         description: 'should generate references to css variables with js output',
         expectedStyles:
@@ -292,7 +291,7 @@ describe('stylesGenerator', () => {
       },
     ];
 
-    it.each(dataProvider)('$description', ({ hasJsOutput, hasTokenPrefix, expectedStyles }) => {
+    it.each(dataProvider)('$description', ({ format, hasTokenPrefix, expectedStyles }) => {
       const prefixTokens = Array.from(examplePrefixToken.values());
       const tokenPrefix = hasTokenPrefix ? findTokenPrefix(prefixTokens) : '';
       const filteredTokens = filterExcludedTokens(Array.from(exampleColorsTokens.values()));
@@ -302,7 +301,7 @@ describe('stylesGenerator', () => {
         'color-',
         false,
         false,
-        hasJsOutput,
+        format,
       );
 
       expect(styles).toBe(expectedStyles);

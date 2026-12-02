@@ -1,3 +1,4 @@
+import type { FormatGenerator } from '../formats';
 import {
   type DesignToken,
   type DeviceDimensionMap,
@@ -8,14 +9,12 @@ import {
   type FontSizeBaseMap,
 } from '../core/types';
 import { FileData } from '../config/fileConfig';
-import { indentAndFormat } from '../formatters/stylesFormatter';
 import { convertToJs, convertToScss } from '../formatters/stylesObjectFormatter';
 import { deepMergeObjects } from '../helpers/objectHelper';
 import { generateCssVariableReferencesFromTokens, generateStylesFromTokens } from './stylesGenerator';
 import { generateStylesObjectFromTokens } from './stylesObjectGenerator';
 import { findTokenPrefix } from '../helpers/findTokenPrefix';
 import { filterExcludedTokens } from '../filters/excludedTokens';
-import { generateMixinFromTokens } from './mixinGenerator';
 import { getFontSizeBaseMap } from '../helpers/unitHelper';
 import { getTokenGroup } from '../helpers/tokenHelper';
 
@@ -96,7 +95,7 @@ const processTokensForType = (
   tokenPrefix: string,
   hasParentPrefix: boolean,
   sortByNumValue: boolean,
-  hasJsOutput: boolean,
+  format: FormatGenerator,
   fontSizeBaseMap: FontSizeBaseMap,
   hasCssVariableReferences: boolean,
   cssVariablePrefix: string,
@@ -114,7 +113,7 @@ const processTokensForType = (
           cssVariablePrefix,
           hasParentPrefix,
           sortByNumValue,
-          hasJsOutput,
+          format,
         )
       : generateStylesFromTokens(
           filteredTokens,
@@ -122,7 +121,7 @@ const processTokensForType = (
           tokenPrefix,
           hasParentPrefix,
           sortByNumValue,
-          hasJsOutput,
+          format,
           fontSizeBaseMap,
         );
     if (generatedStyles) {
@@ -135,7 +134,7 @@ const processTokensForType = (
   const groupStylesObject = generateStylesObjectFromTokens(
     filteredTokens,
     hasParentPrefix,
-    hasJsOutput,
+    format,
     sortByNumValue,
     deviceDimensions,
     fontSizeBaseMap,
@@ -216,7 +215,7 @@ export interface GenerateFileContent {
   /** Id-addressable view of all tokens, to follow the references between them. */
   tokenIndex: TokenIndex;
   fileData: FileData;
-  hasJsOutput: boolean;
+  format: FormatGenerator;
   deviceDimensions?: DeviceDimensionMap;
   fontSizeBaseMapOverride?: FontSizeBaseMap;
   /** Replacements of the font family of the typography styles. */
@@ -227,7 +226,7 @@ export const generateFileContent = ({
   tokens,
   tokenIndex,
   fileData,
-  hasJsOutput,
+  format,
   deviceDimensions,
   fontSizeBaseMapOverride,
   fontReplacements,
@@ -293,7 +292,7 @@ export const generateFileContent = ({
         tokenPrefix,
         hasParentPrefix,
         sortByNumValue,
-        hasJsOutput,
+        format,
         fontSizeBaseMap,
         hasCssVariableReferences,
         cssVariablePrefix,
@@ -313,7 +312,7 @@ export const generateFileContent = ({
 
   // convert css object to scss or js structure based on file extension
   if (hasStylesObject) {
-    const objectOutput = hasJsOutput ? generateJsObjectOutput(stylesObject) : generateScssObjectOutput(stylesObject);
+    const objectOutput = format.objectsOutput(stylesObject);
     // Add newline separator only if there's existing content
     if (content) {
       content += '\n\n';
@@ -321,22 +320,20 @@ export const generateFileContent = ({
     content += objectOutput;
   }
 
-  if (!hasJsOutput && mixinName) {
+  const mixin = mixinName
+    ? format.generateMixin(mixinTokens, tokenPrefix, hasParentPrefix, sortByNumValue, mixinName, cssVariablePrefix)
+    : '';
+
+  // A format without mixins generates none
+  if (mixin) {
     // Add newline separator only if there's existing content
     if (content) {
       content += '\n\n';
     }
-    content += generateMixinFromTokens(
-      mixinTokens,
-      tokenPrefix,
-      hasParentPrefix,
-      sortByNumValue,
-      mixinName,
-      cssVariablePrefix,
-    );
+    content += mixin;
   }
 
   return {
-    content: addDisclaimer(indentAndFormat(content, hasJsOutput)),
+    content: addDisclaimer(format.formatCode(content)),
   };
 };

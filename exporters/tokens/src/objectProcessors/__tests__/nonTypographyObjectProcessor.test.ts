@@ -1,3 +1,5 @@
+import { scssFormat } from '../../formats/scss';
+import { tsFormat } from '../../formats/ts';
 import { exampleDimensionAndStringTokens } from '../../../tests/fixtures/internal-model/exampleDimensionAndStringTokens';
 import { createDesignToken } from '../../../tests/helpers/createDesignToken';
 import { type StylesObjectType, TokenTypeEnum } from '../../core/types';
@@ -9,7 +11,7 @@ describe('nonTypographyObjectProcessor', () => {
       const token = exampleDimensionAndStringTokens.get('dimensionRef')!;
       const stylesObject: StylesObjectType = {};
 
-      handleNonTypographyTokens(['Grid', 'spacing', 'desktop'], token, true, stylesObject, false);
+      handleNonTypographyTokens(['Grid', 'spacing', 'desktop'], token, true, stylesObject, scssFormat);
 
       expect(stylesObject).toHaveProperty('$grids');
 
@@ -42,7 +44,7 @@ describe('nonTypographyObjectProcessor', () => {
 
       const stylesObject: StylesObjectType = {};
 
-      handleNonTypographyTokens(['Grid', 'spacing'], token, true, stylesObject, false);
+      handleNonTypographyTokens(['Grid', 'spacing'], token, true, stylesObject, scssFormat);
 
       expect(stylesObject).toHaveProperty('$grids');
 
@@ -61,7 +63,7 @@ describe('nonTypographyObjectProcessor', () => {
       const token = exampleDimensionAndStringTokens.get('stringRef')!;
       const stylesObject: StylesObjectType = {};
 
-      handleNonTypographyTokens(['Grid', 'Columns'], token, true, stylesObject, false);
+      handleNonTypographyTokens(['Grid', 'Columns'], token, true, stylesObject, scssFormat);
 
       expect(stylesObject).toHaveProperty('$grids');
 
@@ -76,7 +78,7 @@ describe('nonTypographyObjectProcessor', () => {
       const token = exampleDimensionAndStringTokens.get('dimensionRef')!;
       const stylesObject: StylesObjectType = {};
 
-      handleNonTypographyTokens(['Grid', 'spacing', 'desktop'], token, true, stylesObject, true);
+      handleNonTypographyTokens(['Grid', 'spacing', 'desktop'], token, true, stylesObject, tsFormat);
 
       expect(stylesObject).toHaveProperty('grids');
       expect(stylesObject).not.toHaveProperty('$grids');
@@ -99,7 +101,7 @@ describe('nonTypographyObjectProcessor', () => {
 
       const stylesObject: StylesObjectType = {};
 
-      handleNonTypographyTokens(['spacing'], token, true, stylesObject, false);
+      handleNonTypographyTokens(['spacing'], token, true, stylesObject, scssFormat);
 
       expect(Object.keys(stylesObject).length).toBeGreaterThan(0);
     });
@@ -113,7 +115,7 @@ describe('nonTypographyObjectProcessor', () => {
 
       const stylesObject: StylesObjectType = {};
 
-      handleNonTypographyTokens(['Colors', 'Background', 'primary'], token, true, stylesObject, false);
+      handleNonTypographyTokens(['Colors', 'Background', 'primary'], token, true, stylesObject, scssFormat);
 
       expect(Object.keys(stylesObject).length).toBeGreaterThan(0);
 
@@ -126,7 +128,7 @@ describe('nonTypographyObjectProcessor', () => {
       const token = exampleDimensionAndStringTokens.get('dimensionRef')!;
       const stylesObject: StylesObjectType = {};
 
-      handleNonTypographyTokens(['Grid', 'spacing', 'desktop'], token, false, stylesObject, false);
+      handleNonTypographyTokens(['Grid', 'spacing', 'desktop'], token, false, stylesObject, scssFormat);
 
       expect(stylesObject).toHaveProperty('$grids');
 

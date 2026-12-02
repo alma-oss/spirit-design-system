@@ -1,3 +1,5 @@
+import { scssFormat } from '../../formats/scss';
+import { tsFormat } from '../../formats/ts';
 import { exampleDimensionAndStringTokens } from '../../../tests/fixtures/internal-model/exampleDimensionAndStringTokens';
 import { createDesignToken } from '../../../tests/helpers/createDesignToken';
 import { TokenTypeEnum } from '../../core/types';
@@ -9,7 +11,7 @@ describe('stringTokenProcessor', () => {
       const token = exampleDimensionAndStringTokens.get('stringRef')!;
       const ctx = {
         hasParentPrefix: true,
-        hasJsOutput: false,
+        format: scssFormat,
       };
 
       const result = processStringToken(token, ctx);
@@ -21,7 +23,7 @@ describe('stringTokenProcessor', () => {
       const token = exampleDimensionAndStringTokens.get('stringRef')!;
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
       };
 
       const result = processStringToken(token, ctx);
@@ -33,7 +35,7 @@ describe('stringTokenProcessor', () => {
       const token = exampleDimensionAndStringTokens.get('stringRef')!;
       const ctx = {
         hasParentPrefix: true,
-        hasJsOutput: true,
+        format: tsFormat,
       };
 
       const result = processStringToken(token, ctx);
@@ -49,7 +51,7 @@ describe('stringTokenProcessor', () => {
       );
       const ctx = {
         hasParentPrefix: true,
-        hasJsOutput: false,
+        format: scssFormat,
       };
 
       const result = processStringToken(token, ctx);
@@ -60,7 +62,7 @@ describe('stringTokenProcessor', () => {
     it('should return null for a value that is not a string', () => {
       const token = createDesignToken(TokenTypeEnum.String, { type: 'number', value: 12, unit: '' }, { id: '1' });
 
-      expect(processStringToken(token, { hasParentPrefix: true, hasJsOutput: false })).toBeNull();
+      expect(processStringToken(token, { hasParentPrefix: true, format: scssFormat })).toBeNull();
     });
   });
 });

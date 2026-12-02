@@ -8,7 +8,7 @@ export const formatLinesAtEndOfTheFile = (css: string): string => {
   return css.replace(/\n{2,}$/, '\n');
 };
 
-const formattingConfig = {
+export const formattingConfig = {
   js: {
     indentation: JS_INDENTATION,
     openingBracket: '{',
@@ -21,9 +21,9 @@ const formattingConfig = {
   },
 };
 
-export const indentAndFormat = (css: string, hasJsOutput: boolean): string => {
-  const fileType = hasJsOutput ? 'js' : 'scss';
-  const { indentation, openingBracket, closingBracket } = formattingConfig[fileType];
+export type Formatting = (typeof formattingConfig)[keyof typeof formattingConfig];
+
+export const indentAndFormat = (css: string, { indentation, openingBracket, closingBracket }: Formatting): string => {
   let indentationLevel = 0;
   let formattedCSS = '';
 

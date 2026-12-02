@@ -3,7 +3,7 @@ import {
   exampleTypographyTokens,
   expectedTypographyValue,
 } from '../../../tests/fixtures/internal-model/exampleTypographyTokens';
-import { formatTypographyStyle } from '../../formatters/typographyFormatter';
+import { formatScssTypographyStyle } from '../../formatters/typographyFormatter';
 import { formatTypographyName, getBreakpoint, typographyStyle } from '../typographyHelper';
 
 const pixels = (value: number): TokenValue => ({ type: 'number', value, unit: 'px' });
@@ -30,7 +30,7 @@ describe('typographyHelper', () => {
   describe('typographyStyle', () => {
     it('should return the expected typography value', () => {
       const mockedToken = exampleTypographyTokens.get('typographyRef1')!;
-      const tokenValue = formatTypographyStyle(typographyStyle(mockedToken.value, true), false);
+      const tokenValue = formatScssTypographyStyle(typographyStyle(mockedToken.value, true));
 
       expect(tokenValue).toBe(expectedTypographyValue);
     });
@@ -57,12 +57,11 @@ describe('typographyHelper', () => {
         expectedLineHeight: '1',
       },
     ])('should format line-height as $expectedLineHeight', ({ fontSize, lineHeight, expectedLineHeight }) => {
-      const tokenValue = formatTypographyStyle(
+      const tokenValue = formatScssTypographyStyle(
         typographyStyle(
           typographyModel({ fontSize: pixels(fontSize), lineHeight: pixels(lineHeight), fontWeight: 'Regular' }),
           false,
         ),
-        false,
       );
 
       expect(tokenValue).toContain(`line-height: ${expectedLineHeight}`);
@@ -76,9 +75,8 @@ describe('typographyHelper', () => {
       { fontWeight: 'Extra Light', expectedFontWeight: 200 },
       { fontWeight: '500', expectedFontWeight: 500 },
     ])('should format font-weight "$fontWeight" as $expectedFontWeight', ({ fontWeight, expectedFontWeight }) => {
-      const tokenValue = formatTypographyStyle(
+      const tokenValue = formatScssTypographyStyle(
         typographyStyle(typographyModel({ fontSize: pixels(16), fontWeight }), false),
-        false,
       );
 
       expect(tokenValue).toContain(`font-weight: ${expectedFontWeight}`);

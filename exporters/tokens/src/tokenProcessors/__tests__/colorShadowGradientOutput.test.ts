@@ -1,3 +1,5 @@
+import { scssFormat } from '../../formats/scss';
+import { tsFormat } from '../../formats/ts';
 import { createTokenIndex } from '../../core/tokenIndex';
 import { type DesignToken, type FontSizeBaseMap, TokenTypeEnum, type TokenValue } from '../../core/types';
 import { createDesignToken } from '../../../tests/helpers/createDesignToken';
@@ -140,9 +142,9 @@ const tokenIndex = createTokenIndex([referencedToken]);
 
 describe('color, shadow and gradient output', () => {
   describe('processColorToken', () => {
-    const ctx = (hasJsOutput = false) => ({
+    const ctx = (format = scssFormat) => ({
       hasParentPrefix: true,
-      hasJsOutput,
+      format,
       tokenIndex,
     });
 
@@ -182,7 +184,7 @@ describe('color, shadow and gradient output', () => {
     });
 
     it('should process color with js output', () => {
-      expect(processColorToken(colorToken('c', 'primary', { r: 202, g: 32, b: 38 }), ctx(true))).toBe(
+      expect(processColorToken(colorToken('c', 'primary', { r: 202, g: 32, b: 38 }), ctx(tsFormat))).toBe(
         "export const backgroundPrimary = '#ca2026';",
       );
     });
@@ -195,9 +197,9 @@ describe('color, shadow and gradient output', () => {
   });
 
   describe('processShadowToken', () => {
-    const ctx = (hasJsOutput = false, tokenPrefix = 'spirit-') => ({
+    const ctx = (format = scssFormat, tokenPrefix = 'spirit-') => ({
       hasParentPrefix: false,
-      hasJsOutput,
+      format,
       tokenPrefix,
       tokenIndex,
       fontSizeBaseMap,
@@ -220,7 +222,7 @@ describe('color, shadow and gradient output', () => {
         shadowLayer({ r: 17, g: 34, b: 51 }, { x: -1.5, y: 0.5, radius: 3.25, spread: 2, opacity: 0.75 }),
       ]);
 
-      expect(processShadowToken(token, ctx(true, ''))).toBe(
+      expect(processShadowToken(token, ctx(tsFormat, ''))).toBe(
         "export const shadow300 = 'var(--shadow-300-offset-x-01, -0.1071rem) var(--shadow-300-offset-y-01, 0.0357rem) var(--shadow-300-blur-radius-01, 0.2321rem) var(--shadow-300-spread-radius-01, 0.1429rem) var(--color-shadows-shadow-300-color-01, #112233bf)';",
       );
     });
@@ -235,9 +237,9 @@ describe('color, shadow and gradient output', () => {
   });
 
   describe('processGradientToken', () => {
-    const ctx = (hasJsOutput = false) => ({
+    const ctx = (format = scssFormat) => ({
       hasParentPrefix: false,
-      hasJsOutput,
+      format,
       tokenPrefix: 'spirit-',
       tokenIndex,
     });
@@ -287,7 +289,7 @@ describe('color, shadow and gradient output', () => {
         { position: 1, color: { r: 1, g: 2, b: 3 } },
       ]);
 
-      expect(processGradientToken(gradientToken('g', 'basic-overlay', [layer]), ctx(true))).toBe(
+      expect(processGradientToken(gradientToken('g', 'basic-overlay', [layer]), ctx(tsFormat))).toBe(
         "export const basicOverlay = 'linear-gradient(var(--gradient-angle, 90deg), var(--spirit-color-gradient-basic-overlay-color-01, #090807) 0%, var(--spirit-color-gradient-basic-overlay-color-02, #010203) 100%)';",
       );
     });

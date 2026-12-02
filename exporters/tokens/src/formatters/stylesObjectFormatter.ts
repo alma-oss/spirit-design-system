@@ -1,5 +1,5 @@
 import { isTypographyStyleLeaf, type StylesObjectType } from '../core/types';
-import { formatTypographyStyle } from './typographyFormatter';
+import { formatJsTypographyStyle, formatScssTypographyStyle } from './typographyFormatter';
 
 /**
  * Renders the styles object as the body of an SCSS map. Typography styles are rendered here, the writer is the one
@@ -11,7 +11,7 @@ export function convertToScss(obj: StylesObjectType): string {
   return Object.entries(obj)
     .map(([key, value]) => {
       if (isTypographyStyleLeaf(value)) {
-        return `${key}: ${formatTypographyStyle(value.style, false)},\n`;
+        return `${key}: ${formatScssTypographyStyle(value.style)},\n`;
       }
 
       if (typeof value === 'object' && value !== null) {
@@ -40,7 +40,7 @@ export const convertToJs = (obj: StylesObjectType): string => {
       let resultEntry = `${newKey}: ${value},\n`;
 
       if (isTypographyStyleLeaf(value)) {
-        resultEntry = `${newKey}: ${formatTypographyStyle(value.style, true)},\n`;
+        resultEntry = `${newKey}: ${formatJsTypographyStyle(value.style)},\n`;
       } else if (typeof value === 'object' && value !== null) {
         const nestedObject = convertToJs(value as StylesObjectType);
 

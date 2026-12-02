@@ -10,11 +10,11 @@
  *
  *   yarn workspace @alma-oss/spirit-tokens-exporter export:figma <fileKey> [brandId]
  */
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { FigmaAdapter } from '../adapters/figma';
-import { generateOutputFilesByThemes } from '../generators/fileGenerator';
+import { generateTokens } from '../generators/generateTokens';
+import { createFileSystemWriter } from '../writers/FileSystemWriter';
 
 const { log: logInfo, warn: logWarning, error: logError } = console;
 
@@ -33,18 +33,13 @@ const main = async (): Promise<void> => {
   const collection = await new FigmaAdapter({ token, onWarning: (message) => warnings.push(message) }).fetchTokens({
     source: { fileKey, brandId },
   });
-  const files = generateOutputFilesByThemes(collection);
 
   rmSync(OUTPUT_DIRECTORY, { recursive: true, force: true });
-  files.forEach(({ path, fileName, content }) => {
-    const target = join(OUTPUT_DIRECTORY, path, fileName);
-
-    mkdirSync(dirname(target), { recursive: true });
-    writeFileSync(target, content);
-  });
+  // The files are written one by one as they are generated
+  const fileCount = createFileSystemWriter(OUTPUT_DIRECTORY).write(generateTokens(collection));
 
   logInfo(
-    `${files.length} files in ${OUTPUT_DIRECTORY}: ${collection.tokens.length} tokens, ` +
+    `${fileCount} files in ${OUTPUT_DIRECTORY}: ${collection.tokens.length} tokens, ` +
       `${collection.themedTokens.length} themes, ${collection.devices.length} devices.`,
   );
   warnings.forEach((warning) => logWarning(`warning: ${warning}`));

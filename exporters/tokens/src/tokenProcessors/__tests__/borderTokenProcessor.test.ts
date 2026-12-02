@@ -1,3 +1,5 @@
+import { scssFormat } from '../../formats/scss';
+import { tsFormat } from '../../formats/ts';
 import { createDesignToken } from '../../../tests/helpers/createDesignToken';
 import { TokenTypeEnum } from '../../core/types';
 import { processBorderToken } from '../borderTokenProcessor';
@@ -12,7 +14,7 @@ describe('borderTokenProcessor', () => {
       );
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
       };
 
       const result = processBorderToken(token, ctx);
@@ -29,7 +31,7 @@ describe('borderTokenProcessor', () => {
       );
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
       };
 
       const result = processBorderToken(token, ctx);
@@ -46,7 +48,7 @@ describe('borderTokenProcessor', () => {
       );
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: true,
+        format: tsFormat,
       };
 
       const result = processBorderToken(token, ctx);
@@ -63,7 +65,7 @@ describe('borderTokenProcessor', () => {
       );
       const ctx = {
         hasParentPrefix: false,
-        hasJsOutput: false,
+        format: scssFormat,
       };
 
       const result = processBorderToken(token, ctx);

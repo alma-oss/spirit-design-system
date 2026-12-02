@@ -1,7 +1,7 @@
 import { type OutputTextFile } from '@supernovaio/sdk-exporters';
 import { FileHelper } from '@supernovaio/export-helpers';
 import { type OutputFile } from '../../../core/types';
-import { textFileWriter } from '../fileWriter';
+import { supernovaWriter, textFileWriter } from '../fileWriter';
 
 // Mock the FileHelper from @supernovaio/export-helpers
 jest.mock('@supernovaio/export-helpers', () => ({
@@ -120,6 +120,29 @@ describe('fileWriter', () => {
       const result = textFileWriter(files);
 
       expect(result).toEqual(mockOutputs);
+    });
+  });
+
+  describe('supernovaWriter', () => {
+    beforeEach(() => {
+      mockCreateTextFile.mockClear();
+    });
+
+    it('should collect the files of a lazy source as text files', () => {
+      function* generate(): Generator<OutputFile> {
+        yield createMockOutputFile('path1', 'file1.css', 'content1');
+        yield createMockOutputFile('path2', 'file2.css', 'content2');
+      }
+
+      mockCreateTextFile.mockImplementation(
+        ({ fileName }) => ({ name: fileName, type: 'text' }) as unknown as OutputTextFile,
+      );
+
+      expect(supernovaWriter.write(generate())).toEqual([
+        { name: 'file1.css', type: 'text' },
+        { name: 'file2.css', type: 'text' },
+      ]);
+      expect(mockCreateTextFile).toHaveBeenCalledTimes(2);
     });
   });
 });

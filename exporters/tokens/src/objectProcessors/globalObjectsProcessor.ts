@@ -1,15 +1,19 @@
-import { COLOR_JS_SUFFIX, COLOR_KEY, COLOR_SCSS_SUFFIX, TYPOGRAPHY_KEY } from '../constants';
+import { COLOR_KEY, COLOR_SCSS_SUFFIX, TYPOGRAPHY_KEY } from '../constants';
 import { isTypographyStyleLeaf, type StylesObjectType } from '../core/types';
+import type { FormatGenerator } from '../formats';
 
-export const parseGroupName = (colorVariable: string, hasJsOutput: boolean) => {
-  const suffix = hasJsOutput ? COLOR_JS_SUFFIX : COLOR_SCSS_SUFFIX;
-
-  return colorVariable.replace(suffix, '').replace('$', '');
-};
+/**
+ * Name of a group out of the name of its variable: without the suffix of the color groups and without the `$`.
+ *
+ * @param colorVariable
+ * @param suffix - Suffix of the color groups of a format, see `colorGroupSuffix` of a format
+ */
+export const parseGroupName = (colorVariable: string, suffix: string) =>
+  colorVariable.replace(suffix, '').replace('$', '');
 
 export const colorGroupsReducer = (accumulatedColorKeys: { [key: string]: string }, currentColorKey: string) => ({
   ...accumulatedColorKeys,
-  [parseGroupName(currentColorKey, false)]: currentColorKey,
+  [parseGroupName(currentColorKey, COLOR_SCSS_SUFFIX)]: currentColorKey,
 });
 
 export const typographyGroupReducer = (
@@ -17,14 +21,14 @@ export const typographyGroupReducer = (
   currentTypographyKey: string,
 ) => ({
   ...accumulatedTypographyKeys,
-  [parseGroupName(currentTypographyKey, false)]: currentTypographyKey,
+  [parseGroupName(currentTypographyKey, COLOR_SCSS_SUFFIX)]: currentTypographyKey,
 });
 
-export const createGlobalColorsObject = (colorKeys: Array<string>, hasJsOutput: boolean) => {
+export const createGlobalColorsObject = (colorKeys: Array<string>, format: FormatGenerator) => {
   return colorKeys.reduce((accumulatedColorKeys: { [key: string]: string }, currentColorKey: string) => {
     return {
       ...accumulatedColorKeys,
-      [parseGroupName(currentColorKey, hasJsOutput)]: currentColorKey,
+      [parseGroupName(currentColorKey, format.colorGroupSuffix)]: currentColorKey,
     };
   }, {});
 };
@@ -47,25 +51,22 @@ const hasTypographyDeclaration = (value: unknown): boolean => {
 
 export const addGlobalColorsToStylesObject = (
   stylesObject: StylesObjectType,
-  hasJsOutput: boolean,
+  format: FormatGenerator,
 ): StylesObjectType => {
-  const colorKeys = Object.keys(stylesObject).filter((key) => {
-    return key.endsWith(hasJsOutput ? COLOR_JS_SUFFIX : COLOR_SCSS_SUFFIX);
-  });
+  const colorKeys = Object.keys(stylesObject).filter((key) => key.endsWith(format.colorGroupSuffix));
 
   if (colorKeys.length === 0) {
     return stylesObject;
   }
 
-  const colorsObject = createGlobalColorsObject(colorKeys, hasJsOutput);
-  const key = hasJsOutput ? COLOR_KEY : `$${COLOR_KEY}`;
+  const colorsObject = createGlobalColorsObject(colorKeys, format);
 
-  return { ...stylesObject, [key]: colorsObject };
+  return { ...stylesObject, [format.rootKey(COLOR_KEY)]: colorsObject };
 };
 
 export const addGlobalTypographyToStylesObject = (
   stylesObject: StylesObjectType,
-  hasJsOutput: boolean,
+  format: FormatGenerator,
 ): StylesObjectType => {
   const typographyKeys = Object.entries(stylesObject)
     .filter(([, value]) => hasTypographyDeclaration(value))
@@ -76,11 +77,10 @@ export const addGlobalTypographyToStylesObject = (
   }
 
   const typographyObject = createGlobalTypographyObject(typographyKeys);
-  const key = hasJsOutput ? TYPOGRAPHY_KEY : `$${TYPOGRAPHY_KEY}`;
 
   // Typography has multiple groups, which creates multiple '$styles' objects.
   // After merging the '$styles' objects together, they remain in the middle of the tokens,
   // so we need to move them to the end of the file using the 'moveToTheEnd' flag,
   // which will be removed in the final output.
-  return { ...stylesObject, [key]: { ...typographyObject, moveToTheEnd: 'true' } };
+  return { ...stylesObject, [format.rootKey(TYPOGRAPHY_KEY)]: { ...typographyObject, moveToTheEnd: 'true' } };
 };

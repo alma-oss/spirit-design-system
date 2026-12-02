@@ -73,9 +73,38 @@ The exporter pipeline is split into a source adapter and a source-agnostic core:
    resolves the themes and devices, and maps everything to the internal model (`src/core/types`).
 2. Everything after the adapter (token processors, object processors, generators, filters and helpers)
    works only with the internal model (`TokenCollection`, `DesignToken`) and never imports the SDK types.
-3. The adapter also turns the generated files into the files of its tool (`src/adapters/supernova/fileWriter.ts`).
+3. `generateTokens` (`src/generators/generateTokens.ts`) turns a collection into files, one output format at a time.
+   It yields the files lazily, one by one, as an `Iterable<OutputFile>`.
+4. A writer (`src/writers`) takes the files and puts them where they belong:
+   `createFileSystemWriter` writes them to a directory as they are generated (the `export:figma` script),
+   and `supernovaWriter` (`src/adapters/supernova/fileWriter.ts`) collects them as the files of the Supernova SDK.
+
+```ts
+const collection = await adapter.fetchTokens(config); // source -> internal model
+const files = generateTokens(collection, { formats: ['scss', 'ts'], fontReplacements }); // model -> files
+createFileSystemWriter(directory).write(files); // files -> destination
+```
 
 To support another source, implement the `SourceAdapter` interface (`src/adapters/SourceAdapter.ts`).
+To write the files somewhere else, implement the `Writer` interface (`src/writers/Writer.ts`).
+
+### Output Formats
+
+The `formats` option is a list of names from the registry in `src/formats`, both `scss` and `ts` by default.
+An unknown name fails before any file is generated.
+
+A format (a `FormatGenerator`) owns everything that differs between the output syntaxes:
+the names of the files and directories, the barrel files, the themes root file, and the syntax of the declarations,
+names and objects. What is shared (splitting the tokens into global, theme and device sections and deciding which files
+exist) is done once for all the formats in `generateTokens`, so the token and object processors never check which
+format they generate.
+
+To add a format, for example `json`:
+
+1. Implement `FormatGenerator` (`src/formats/Format.ts`) in `src/formats/json.ts`, see `scss.ts` and `ts.ts`.
+2. Add it to the `formats` registry in `src/formats/index.ts`.
+3. Add tests of its syntax methods and extend the golden snapshot (`src/generators/__tests__/outputGolden.test.ts`),
+   which guards the generated output of the whole pipeline.
 
 ## Sorting
 

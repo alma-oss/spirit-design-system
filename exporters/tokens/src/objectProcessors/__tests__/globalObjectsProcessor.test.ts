@@ -1,3 +1,5 @@
+import { scssFormat } from '../../formats/scss';
+import { tsFormat } from '../../formats/ts';
 import { type StylesObjectType, typographyStyleLeaf } from '../../core/types';
 import {
   addGlobalColorsToStylesObject,
@@ -12,18 +14,18 @@ import {
 describe('globalObjectsProcessor', () => {
   describe('parseGroupName', () => {
     it('should parse SCSS color group name', () => {
-      expect(parseGroupName('$background-colors', false)).toBe('background');
-      expect(parseGroupName('$action-colors', false)).toBe('action');
+      expect(parseGroupName('$background-colors', scssFormat.colorGroupSuffix)).toBe('background');
+      expect(parseGroupName('$action-colors', scssFormat.colorGroupSuffix)).toBe('action');
     });
 
     it('should parse JS color group name', () => {
-      expect(parseGroupName('backgroundColors', true)).toBe('background');
-      expect(parseGroupName('actionColors', true)).toBe('action');
+      expect(parseGroupName('backgroundColors', tsFormat.colorGroupSuffix)).toBe('background');
+      expect(parseGroupName('actionColors', tsFormat.colorGroupSuffix)).toBe('action');
     });
 
     it('should handle name without suffix', () => {
-      expect(parseGroupName('background', false)).toBe('background');
-      expect(parseGroupName('background', true)).toBe('background');
+      expect(parseGroupName('background', scssFormat.colorGroupSuffix)).toBe('background');
+      expect(parseGroupName('background', tsFormat.colorGroupSuffix)).toBe('background');
     });
   });
 
@@ -70,7 +72,7 @@ describe('globalObjectsProcessor', () => {
   describe('createGlobalColorsObject', () => {
     it('should create global colors object for SCSS', () => {
       const colorKeys = ['$action-colors', '$background-colors'];
-      const result = createGlobalColorsObject(colorKeys, false);
+      const result = createGlobalColorsObject(colorKeys, scssFormat);
 
       expect(result).toEqual({
         action: '$action-colors',
@@ -80,7 +82,7 @@ describe('globalObjectsProcessor', () => {
 
     it('should create global colors object for JS', () => {
       const colorKeys = ['actionColors', 'backgroundColors'];
-      const result = createGlobalColorsObject(colorKeys, true);
+      const result = createGlobalColorsObject(colorKeys, tsFormat);
 
       expect(result).toEqual({
         action: 'actionColors',
@@ -89,7 +91,7 @@ describe('globalObjectsProcessor', () => {
     });
 
     it('should handle empty array', () => {
-      const result = createGlobalColorsObject([], false);
+      const result = createGlobalColorsObject([], scssFormat);
 
       expect(result).toEqual({});
     });
@@ -121,7 +123,7 @@ describe('globalObjectsProcessor', () => {
         '$other-token': 'value',
       };
 
-      const result = addGlobalColorsToStylesObject(stylesObject, false);
+      const result = addGlobalColorsToStylesObject(stylesObject, scssFormat);
 
       expect(result).toHaveProperty('$colors');
       // eslint-disable-next-line dot-notation -- $colors contains special character
@@ -139,7 +141,7 @@ describe('globalObjectsProcessor', () => {
         otherToken: 'value',
       };
 
-      const result = addGlobalColorsToStylesObject(stylesObject, true);
+      const result = addGlobalColorsToStylesObject(stylesObject, tsFormat);
 
       expect(result).toHaveProperty('colors');
       expect(result.colors).toEqual({
@@ -155,7 +157,7 @@ describe('globalObjectsProcessor', () => {
         '$another-token': 'another-value',
       };
 
-      const result = addGlobalColorsToStylesObject(stylesObject, false);
+      const result = addGlobalColorsToStylesObject(stylesObject, scssFormat);
 
       expect(result).not.toHaveProperty('$colors');
       expect(result).toEqual(stylesObject);
@@ -164,7 +166,7 @@ describe('globalObjectsProcessor', () => {
     it('should handle empty styles object', () => {
       const stylesObject: StylesObjectType = {};
 
-      const result = addGlobalColorsToStylesObject(stylesObject, false);
+      const result = addGlobalColorsToStylesObject(stylesObject, scssFormat);
 
       expect(result).not.toHaveProperty('$colors');
       expect(result).toEqual({});
@@ -186,7 +188,7 @@ describe('globalObjectsProcessor', () => {
         '$other-token': 'value',
       };
 
-      const result = addGlobalTypographyToStylesObject(stylesObject, false);
+      const result = addGlobalTypographyToStylesObject(stylesObject, scssFormat);
 
       expect(result).toHaveProperty('$styles');
 
@@ -208,7 +210,7 @@ describe('globalObjectsProcessor', () => {
         otherToken: 'value',
       };
 
-      const result = addGlobalTypographyToStylesObject(stylesObject, true);
+      const result = addGlobalTypographyToStylesObject(stylesObject, tsFormat);
 
       expect(result).toHaveProperty('styles');
 
@@ -228,7 +230,7 @@ describe('globalObjectsProcessor', () => {
         '$another-token': 'another-value',
       };
 
-      const result = addGlobalTypographyToStylesObject(stylesObject, false);
+      const result = addGlobalTypographyToStylesObject(stylesObject, scssFormat);
 
       expect(result).not.toHaveProperty('$styles');
       expect(result).toEqual(stylesObject);
@@ -237,7 +239,7 @@ describe('globalObjectsProcessor', () => {
     it('should handle empty styles object', () => {
       const stylesObject: StylesObjectType = {};
 
-      const result = addGlobalTypographyToStylesObject(stylesObject, false);
+      const result = addGlobalTypographyToStylesObject(stylesObject, scssFormat);
 
       expect(result).not.toHaveProperty('$styles');
       expect(result).toEqual({});
@@ -251,7 +253,7 @@ describe('globalObjectsProcessor', () => {
         '$not-typography': 'value',
       };
 
-      const result = addGlobalTypographyToStylesObject(stylesObject, false);
+      const result = addGlobalTypographyToStylesObject(stylesObject, scssFormat);
 
       expect(result).toHaveProperty('$styles');
 

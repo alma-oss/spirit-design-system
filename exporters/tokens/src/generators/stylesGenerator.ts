@@ -1,9 +1,9 @@
+import type { FormatGenerator } from '../formats';
 import { withResolvedValue } from '../core/resolveToken';
 import { type DesignToken, type TokenIndex, TokenTypeEnum, type FontSizeBaseMap } from '../core/types';
 import {
   addEmptyLineBetweenTokenGroups,
   cssVariableReference,
-  formatCssVariableReference,
   getGroupKey,
   sortTokens,
   tokenVariableName,
@@ -23,12 +23,12 @@ export const tokenToStyleByType = (
   tokenIndex: TokenIndex,
   tokenPrefix: string,
   hasParentPrefix: boolean,
-  hasJsOutput: boolean,
+  format: FormatGenerator,
   fontSizeBaseMap: FontSizeBaseMap,
 ): string | null => {
   const processorContext = {
     hasParentPrefix,
-    hasJsOutput,
+    format,
     fontSizeBaseMap,
     tokenPrefix,
     tokenIndex,
@@ -65,7 +65,7 @@ export const generateCssVariableReferencesFromTokens = (
   cssVariablePrefix: string,
   hasParentPrefix: boolean,
   sortByNumValue: boolean,
-  hasJsOutput: boolean,
+  format: FormatGenerator,
 ): string => {
   const sortedTokens = sortTokens(tokens, hasParentPrefix, sortByNumValue);
 
@@ -73,7 +73,7 @@ export const generateCssVariableReferencesFromTokens = (
     const name = tokenVariableName(token, hasParentPrefix);
 
     return {
-      css: formatCssVariableReference(name, cssVariableReference(tokenPrefix, cssVariablePrefix, name), hasJsOutput),
+      css: format.referenceDeclaration(name, cssVariableReference(tokenPrefix, cssVariablePrefix, name)),
       parentGroupId: getGroupKey(token),
     };
   });
@@ -87,13 +87,13 @@ export const generateStylesFromTokens = (
   tokenPrefix: string,
   hasParentPrefix: boolean,
   sortByNumValue: boolean,
-  hasJsOutput: boolean,
+  format: FormatGenerator,
   fontSizeBaseMap: FontSizeBaseMap = createDefaultFontSizeBaseMap(),
 ): string => {
   const sortedTokens = sortTokens(tokens, hasParentPrefix, sortByNumValue);
 
   const cssTokens = sortedTokens.map((token) => ({
-    css: tokenToStyleByType(token, tokenIndex, tokenPrefix, hasParentPrefix, hasJsOutput, fontSizeBaseMap),
+    css: tokenToStyleByType(token, tokenIndex, tokenPrefix, hasParentPrefix, format, fontSizeBaseMap),
     parentGroupId: getGroupKey(token),
   }));
 

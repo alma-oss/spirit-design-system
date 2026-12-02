@@ -1,3 +1,5 @@
+import { scssFormat } from '../../formats/scss';
+import { tsFormat } from '../../formats/ts';
 import { type DesignToken, TokenTypeEnum } from '../../core/types';
 import {
   exampleDeviceTokenDimension,
@@ -59,7 +61,7 @@ describe('tokenHelper', () => {
       const value = 32;
       const unit = 'px';
 
-      const result = formatTokenStyleByOutput(name, value, false, unit);
+      const result = formatTokenStyleByOutput(name, value, scssFormat, unit);
 
       expect(result).toBe('$grid-spacing-desktop: 32px !default;');
     });
@@ -68,7 +70,7 @@ describe('tokenHelper', () => {
       const name = 'grid-columns';
       const value = 12;
 
-      const result = formatTokenStyleByOutput(name, value, false);
+      const result = formatTokenStyleByOutput(name, value, scssFormat);
 
       expect(result).toBe('$grid-columns: 12 !default;');
     });
@@ -78,7 +80,7 @@ describe('tokenHelper', () => {
       const value = 32;
       const unit = 'px';
 
-      const result = formatTokenStyleByOutput(name, value, true, unit);
+      const result = formatTokenStyleByOutput(name, value, tsFormat, unit);
 
       expect(result).toBe("export const gridSpacingDesktop = '32px';");
     });
@@ -87,7 +89,7 @@ describe('tokenHelper', () => {
       const name = 'grid-columns';
       const value = 12;
 
-      const result = formatTokenStyleByOutput(name, value, true);
+      const result = formatTokenStyleByOutput(name, value, tsFormat);
 
       expect(result).toBe('export const gridColumns = 12;');
     });
@@ -97,7 +99,7 @@ describe('tokenHelper', () => {
       const value = 0;
       const unit = 'px';
 
-      const result = formatTokenStyleByOutput(name, value, false, unit);
+      const result = formatTokenStyleByOutput(name, value, scssFormat, unit);
 
       expect(result).toBe('$grid-columns: 0 !default;');
     });
@@ -107,7 +109,7 @@ describe('tokenHelper', () => {
       const value = 0;
       const unit = 'px';
 
-      const result = formatTokenStyleByOutput(name, value, true, unit);
+      const result = formatTokenStyleByOutput(name, value, tsFormat, unit);
 
       expect(result).toBe('export const gridColumns = 0;');
     });

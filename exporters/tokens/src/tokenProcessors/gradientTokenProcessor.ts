@@ -1,3 +1,4 @@
+import type { FormatGenerator } from '../formats';
 import type { DesignToken, TokenIndex } from '../core/types';
 import {
   addAngleVarToGradient,
@@ -11,7 +12,7 @@ import { resolveTokenReferences } from '../transformations';
 
 type GradientTokenProcessorContext = {
   hasParentPrefix: boolean;
-  hasJsOutput: boolean;
+  format: FormatGenerator;
   tokenPrefix: string;
   tokenIndex: TokenIndex;
 };
@@ -28,7 +29,7 @@ type GradientTokenProcessorContext = {
  * @returns {string|null} Formatted token style string or null
  */
 export const processGradientToken = (gradientToken: DesignToken, ctx: GradientTokenProcessorContext): string | null => {
-  const { hasParentPrefix, hasJsOutput, tokenPrefix, tokenIndex } = ctx;
+  const { hasParentPrefix, format, tokenPrefix, tokenIndex } = ctx;
   const name = tokenVariableName(gradientToken, hasParentPrefix);
   const groupName = hasParentPrefix ? undefined : getTokenGroup(gradientToken);
 
@@ -40,5 +41,5 @@ export const processGradientToken = (gradientToken: DesignToken, ctx: GradientTo
   gradient = transformColorsToVariables(name, gradient, tokenPrefix, groupName); // add color variables
   gradient = findAllHexColorsInStringAndNormalize(gradient); // find hex codes and normalize them
 
-  return formatTokenStyleByOutput(name, gradient, hasJsOutput);
+  return formatTokenStyleByOutput(name, gradient, format);
 };
