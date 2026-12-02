@@ -10,9 +10,9 @@ import { fetchComponentCategories } from '@local/domains/components/repositories
 import { fetchAllComponents } from '@local/domains/components/repositories/componentsRepository';
 import React, { Suspense } from 'react';
 
-const ComponentsPage = () => {
+const ComponentsPage = async () => {
   const components: string[] = fetchAllComponents();
-  const catalog = fetchComponentsCatalog(components);
+  const catalog = await fetchComponentsCatalog(components);
   const categories = fetchComponentCategories(components);
 
   // The query-state hooks (nuqs) read search params, so this page needs its own Suspense boundary.

@@ -149,6 +149,22 @@ describe('getComponentDescription', () => {
       'Combobox is a form control built on Dropdown.',
     );
   });
+
+  it('does not end the sentence at an abbreviation', async () => {
+    const root = await writeReadme(
+      '# CharacterCounter\n\nRenders the count for a textarea (e.g. `5/200`), i.e. the length. More text.\n',
+    );
+
+    await expect(getComponentDescription('button', root)).resolves.toBe(
+      'Renders the count for a textarea (e.g. 5/200), i.e. the length.',
+    );
+  });
+
+  it('keeps the underscore in a component name and removes underscore emphasis', async () => {
+    const root = await writeReadme('# Tile\n\n`UNSTABLE_Tile` is a _decorated_ surface.\n');
+
+    await expect(getComponentDescription('button', root)).resolves.toBe('UNSTABLE_Tile is a decorated surface.');
+  });
 });
 
 describe('getComponentPageLinks', () => {

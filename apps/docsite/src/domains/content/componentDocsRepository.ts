@@ -66,8 +66,13 @@ const stripMarkdown = (text: string) =>
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/\[([^\]]+)\]\[[^\]]*\]/g, '$1')
     .replace(/\[([^\]]+)\]/g, '$1')
-    .replace(/[`*_]/g, '')
+    .replace(/[`*]/g, '')
+    // Only an underscore that wraps a word is emphasis. The one inside a name like `UNSTABLE_Tile` stays.
+    .replace(/(^|[^\w])_+([^_]+?)_+(?=[^\w]|$)/g, '$1$2')
     .trim();
+
+// The first sentence ends at `.`, `!` or `?` followed by a space. An abbreviation like "e.g." does not end it.
+const FIRST_SENTENCE = /^(?:\b(?:e\.g|i\.e|etc|vs)\.|.)*?[.!?](?=\s|$)/i;
 
 // A list item, a table row (`|`), or a blockquote (`>`). None of these is a description.
 const isSkippedIntroLine = (text: string) => LIST_ITEM.test(text) || text.startsWith('|') || text.startsWith('>');
@@ -168,7 +173,7 @@ export const getComponentDescription = async (slug: string, repoRoot = getRepoRo
 
     const text = stripMarkdown(paragraph);
 
-    return text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;
+    return text.match(FIRST_SENTENCE)?.[0] ?? text;
   } catch {
     return '';
   }
