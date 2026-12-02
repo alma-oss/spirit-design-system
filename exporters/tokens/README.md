@@ -68,7 +68,7 @@ The exporter processes these tokens to ensure they are updated with the device t
 
 The exporter pipeline is split into a source adapter and a source-agnostic core:
 
-1. The entry (`src/index.ts`) calls a source adapter, currently `SupernovaAdapter` (`src/adapters/supernova`).
+1. The entry (`src/index.ts`, which loads `src/bin/supernova.ts`) calls a source adapter, currently `SupernovaAdapter` (`src/adapters/supernova`).
    The adapter is the only place that uses the Supernova SDK types: it fetches tokens, groups and themes,
    resolves the themes and devices, and maps everything to the internal model (`src/core/types`).
 2. Everything after the adapter (token processors, object processors, generators, filters and helpers)
