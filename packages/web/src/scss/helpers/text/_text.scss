@@ -1,3 +1,5 @@
+@use '../../tools/breakpoint';
+
 // 1. We need the old flexbox syntax to make the trick work.
 // 2. Repeat the selector to override typography tokens that set `font-style: normal`.
 
@@ -28,4 +30,16 @@
 // 2.
 .text-italic.text-italic {
     font-style: italic;
+}
+
+@include breakpoint.print() {
+    .text-truncate,
+    .text-truncate-multiline {
+        display: block;
+        overflow: visible;
+        text-overflow: unset;
+        white-space: normal;
+        -webkit-line-clamp: unset;
+        -webkit-box-orient: unset;
+    }
 }
