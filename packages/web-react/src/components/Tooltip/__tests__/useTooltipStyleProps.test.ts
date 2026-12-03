@@ -1,4 +1,5 @@
 import { renderHook } from '@testing-library/react';
+import { withClassNamePrefix } from '@local/tests';
 import { type TooltipStyleProps } from '../../..';
 import { useTooltipStyleProps } from '../useTooltipStyleProps';
 
@@ -22,5 +23,15 @@ describe('useTooltipStyleProps', () => {
 
     expect(result.current.classProps.popoverClassName).toContain('placement-top-start');
     expect(result.current.classProps.popoverClassName).toContain('placement-controlled');
+  });
+
+  it('should prefix the color scheme and placement classes', () => {
+    const { result } = renderHook(() => useTooltipStyleProps({ placement: 'top' } as TooltipStyleProps), {
+      wrapper: withClassNamePrefix('test-prefix'),
+    });
+
+    expect(result.current.classProps.popoverClassName).toBe(
+      'test-prefix-TooltipPopover test-prefix-color-scheme-on-neutral-basic test-prefix-placement-top test-prefix-placement-controlled',
+    );
   });
 });
