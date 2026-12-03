@@ -13,6 +13,7 @@ import {
   validHtmlAttributesTest,
 } from '@local/tests';
 import { renderWithIcons as render } from '@local/tests/testUtils/testIcons';
+import { ClassNamePrefixProvider } from '../../../context';
 import File from '../File';
 
 const defaultProps = {
@@ -73,6 +74,18 @@ describe('File', () => {
   });
 
   iconNamePropTest(File, 'iconName', defaultProps);
+
+  it('should prefix the word break utility class of the label', () => {
+    render(
+      <ClassNamePrefixProvider value="test-prefix">
+        <ul>
+          <File {...defaultProps} />
+        </ul>
+      </ClassNamePrefixProvider>,
+    );
+
+    expect(screen.getByText('document.pdf')).toHaveClass('test-prefix-text-word-break-long-words');
+  });
 
   it('should render dismiss button with accessible name', () => {
     render(
