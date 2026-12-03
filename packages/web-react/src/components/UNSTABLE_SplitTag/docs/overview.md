@@ -22,9 +22,9 @@ Up to date
 
 ### **Design Usage**
 
-**UNSTABLE\_SplitTag** visually joins multiple related \*\***Tag**\*\* segments into one compact control — for example, a location filter paired with a selectable distance radius dropdown and a remove action ("Prague" | "+5 km ▾" | "×").
+**UNSTABLE_SplitTag** visually joins multiple related **Tag** segments into one compact control — for example, a location filter paired with a selectable distance radius dropdown and a remove action ("Prague" | "+5 km ▾" | "×").
 
-Wrapper-level color, size, isSubtle, and isDisabled props are passed down as context defaults to nested **Tag**, **Item**, and **ControlButton** elements while keeping all segments visually unified.
+Wrapper-level color, size, isSubtle, and isDisabled props are passed down as context defaults to nested **Tag** elements. Nested **Item** and **ControlButton** elements inherit size and isDisabled defaults, with ControlButton sizes mapped to the SplitTag size.
 
 ---
 
@@ -48,7 +48,7 @@ UNSTABLE\_SplitTag is an experimental component. Its API and composition pattern
 
 - For a **single static or removable label** – use [**Tag**](/components/tag).
 
-- For **primary or secondary action buttons with a menu**\*– use [**Split Button**](/components/split-button).
+- For **primary or secondary action buttons with a menu** – use [**Split Button**](/components/split-button).
 
 - For **mutually exclusive view switchers** – use [**Segmented Control**](/components/segmented-control).
 

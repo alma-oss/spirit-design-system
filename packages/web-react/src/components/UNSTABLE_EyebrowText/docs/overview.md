@@ -60,8 +60,8 @@ There are general recommendations which doesn’t have to be tightly coupled to 
 
 - Keep eyebrow text **short and concise** (typically 1–3 words) so it supports the heading rather than competing with it.
 
-- Keep the default \*\***elementType="p"**\*\* in most layouts; use span in phrasing contexts (e.g., inside links) and a heading element only when it genuinely belongs in the document outline.
+- Keep the default **elementType="p"** in most layouts; use span in phrasing contexts (e.g., inside links) and a heading element only when it genuinely belongs in the document outline.
 
-- Pair eyebrow text with a clear \*\***Heading**\*\* directly beneath it to establish visual and semantic hierarchy.
+- Pair eyebrow text with a clear **Heading** directly beneath it to establish visual and semantic hierarchy.
 
 - Use isTextBalanced if an eyebrow label can wrap onto two lines on narrow screens.

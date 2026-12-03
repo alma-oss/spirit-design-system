@@ -22,7 +22,7 @@ The majority of accessibility issues are already guaranteed by implementation. I
 
 - Ensure borders, shadows, and nested content meet **WCAG AA** contrast requirements, including when backgroundColor is set to secondary or tertiary.
 
-- Keep the tile itself non-focusable unless it is explicitly interactive; focus rings on nested controls must remain clearly visible and unclipped./
+- Keep the tile itself non-focusable unless it is explicitly interactive; focus rings on nested controls must remain clearly visible and unclipped.
 
 ### **Responsiveness**
 
