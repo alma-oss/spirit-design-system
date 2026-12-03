@@ -2,6 +2,7 @@ import '@testing-library/jest-dom';
 import { render, screen, within } from '@testing-library/react';
 import React, { type ComponentProps } from 'react';
 import { restPropsTest, stylePropsTest, validHtmlAttributesTest } from '@local/tests';
+import { ClassNamePrefixProvider } from '../../../context';
 import { PickerContextProvider } from '../PickerContext';
 import UNSTABLE_PickerTag from '../UNSTABLE_PickerTag';
 
@@ -31,6 +32,16 @@ describe('UNSTABLE_PickerTag', () => {
   restPropsTest(PickerTagTest, 'div');
 
   validHtmlAttributesTest(PickerTagTest);
+
+  it('should prefix the display utility class of the grid cell', () => {
+    render(
+      <ClassNamePrefixProvider value="test-prefix">
+        <PickerTagTest />
+      </ClassNamePrefixProvider>,
+    );
+
+    expect(screen.getByRole('gridcell')).toHaveClass('test-prefix-d-contents');
+  });
 
   it('should render tag row and close button', () => {
     render(

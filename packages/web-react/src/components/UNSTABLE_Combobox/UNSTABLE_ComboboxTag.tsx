@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo } from 'react';
-import { useI18n } from '../../hooks';
+import { useClassNamePrefix, useI18n } from '../../hooks';
 import { resolveComponentString } from '../../translations';
 import { CloseButton } from '../CloseButton';
 import { Tag } from '../Tag';
@@ -20,6 +20,7 @@ const UNSTABLE_ComboboxTag = ({
 }: SpiritUnstableComboboxTagProps) => {
   const { t } = useI18n();
   const { tagDescriptionId } = useComboboxContext();
+  const displayContentsClass = useClassNamePrefix('d-contents');
 
   const removeButtonAriaLabel = resolveComponentString(removeLabel ?? { key: 'combobox.tag.removeAria' }, t, {
     itemLabel: getNodeText(label),
@@ -48,7 +49,7 @@ const UNSTABLE_ComboboxTag = ({
       {...tagKeyboardEventProps}
       {...(tagDescriptionId ? { 'aria-describedby': tagDescriptionId } : {})}
     >
-      <div role="gridcell" aria-colindex={1} className="d-contents">
+      <div role="gridcell" aria-colindex={1} className={displayContentsClass}>
         {children ?? <span>{label}</span>}
         <CloseButton
           strings={{ closeAria: removeButtonAriaLabel }}

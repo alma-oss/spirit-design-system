@@ -3,7 +3,7 @@
 import React, { type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { SizesExtended } from '../../constants';
 import { ContextPropsProvider } from '../../context';
-import type { SelectionGridRowProps } from '../../hooks';
+import { type SelectionGridRowProps, useClassNamePrefix } from '../../hooks';
 import type { StyleProps, TranslatableString } from '../../types';
 import { InputContainer } from '../InputContainer';
 import { VisuallyHidden } from '../VisuallyHidden';
@@ -94,6 +94,8 @@ const ComboboxInput = (props: ComboboxInputProps) => {
     tagProps,
   } = props;
 
+  const displayContentsClass = useClassNamePrefix('d-contents');
+
   const selectionContent = (() => {
     if (!selectedItems.length) {
       return null;
@@ -133,7 +135,7 @@ const ComboboxInput = (props: ComboboxInputProps) => {
           ref={selectionGridRef}
           role={selectedItems.length ? 'grid' : 'group'}
           id={selectionId}
-          className="d-contents"
+          className={displayContentsClass}
           aria-label={selectionAriaLabel}
           aria-live="off"
           aria-atomic={false}

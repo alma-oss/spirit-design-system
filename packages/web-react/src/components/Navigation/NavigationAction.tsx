@@ -2,7 +2,7 @@
 
 import React, { type ElementType, forwardRef } from 'react';
 import { ShapeVariants } from '../../constants';
-import { useStyleProps } from '../../hooks';
+import { useClassNamePrefix, useStyleProps } from '../../hooks';
 import {
   type NavigationActionProps,
   type PolymorphicComponent,
@@ -36,11 +36,12 @@ const _NavigationAction = <E extends ElementType = 'a'>(
   const { classProps, props: modifiedProps } = useNavigationStyleProps(restProps);
   const { styleProps, props: otherProps } = useStyleProps(modifiedProps);
   const mergedStyleProps = mergeStyleProps(ElementTag, { classProps: classProps.action, styleProps, otherProps });
+  const textWordBreakClass = useClassNamePrefix('text-word-break-long-words');
 
   return (
     <ElementTag {...otherProps} {...navigationActionProps} {...mergedStyleProps} ref={ref}>
       {startSlot != null && <span className={classProps.slot}>{startSlot}</span>}
-      <span className="text-word-break-long-words">{children}</span>
+      <span className={textWordBreakClass}>{children}</span>
       {endSlot != null && <span className={classProps.slot}>{endSlot}</span>}
     </ElementTag>
   );

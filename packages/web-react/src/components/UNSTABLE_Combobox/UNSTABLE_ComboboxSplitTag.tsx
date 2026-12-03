@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { useClassNamePrefix } from '../../hooks';
 import { ControlButton } from '../ControlButton';
 import { Dropdown, DropdownPopover, DropdownTrigger } from '../Dropdown';
 import { Icon } from '../Icon';
@@ -48,6 +49,7 @@ const UNSTABLE_ComboboxSplitTag = (props: SpiritUnstableComboboxSplitTagProps) =
     selectedLabelText,
     selectedOptionLabel,
   } = useComboboxSplitTag(props);
+  const displayContentsClass = useClassNamePrefix('d-contents');
 
   return (
     <div
@@ -55,7 +57,7 @@ const UNSTABLE_ComboboxSplitTag = (props: SpiritUnstableComboboxSplitTagProps) =
       aria-label={`${labelText}, ${selectedLabelText}`}
       {...(isDisabled ? { tabIndex: -1 } : rowKeyboardProps)}
     >
-      <div role="gridcell" aria-colindex={1} className="d-contents">
+      <div role="gridcell" aria-colindex={1} className={displayContentsClass}>
         <UNSTABLE_SplitTag
           role="group"
           aria-label={`${labelText} filter, ${selectedLabelText}`}
