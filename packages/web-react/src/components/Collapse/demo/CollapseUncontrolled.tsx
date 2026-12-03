@@ -20,7 +20,11 @@ const UncontrolledCollapseDemo = () => {
       {content}
       <UncontrolledCollapse
         id="uncontrolled-collapse-id"
-        renderTrigger={(props) => <Button {...props}>… more</Button>}
+        renderTrigger={(props) => (
+          <Button {...props} UNSAFE_className="d-print-none">
+            … more
+          </Button>
+        )}
         isDisposable
       >
         {content}

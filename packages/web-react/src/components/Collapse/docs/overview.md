@@ -65,3 +65,5 @@ There are general recommendations which doesn’t have to be tightly coupled to 
 - Avoid deeply nested Collapse inside Accordions or other Collapses — it complicates scanning.
 
 - Use for **secondary content**; don’t hide key tasks or primary information.
+
+- When printing, Collapse content is revealed automatically; hide the toggle with `d-print-none`.

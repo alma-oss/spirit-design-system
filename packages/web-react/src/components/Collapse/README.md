@@ -113,6 +113,11 @@ Important Notes:
 - Use `elementType="span"` for inline behavior (currently the only supported inline element)
 - The collapse element is removed from the DOM when open to prevent content duplication
 
+## Printing
+
+Closed Collapse panels open automatically when printing so show-more content is included.
+Hide disposable show-more triggers with the [`d-print-none`][utilities-display] utility.
+
 ## API
 
 | Name                      | Type                                 | Default | Required | Description                                 |
@@ -198,3 +203,4 @@ and [escape hatches][readme-escape-hatches].
 [readme-additional-attributes]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#additional-attributes
 [readme-escape-hatches]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#escape-hatches
 [readme-style-props]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#style-props
+[utilities-display]: https://github.com/alma-oss/spirit-design-system/blob/main/docs/development/utilities.md#display
