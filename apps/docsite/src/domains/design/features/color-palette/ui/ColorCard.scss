@@ -3,9 +3,14 @@
 @use '@alma-oss/spirit-web/src/scss/tools/units';
 @use '@tokens' as tokens;
 
-$_row-padding: tokens.$space-400;
+$_row-padding: tokens.$space-500;
 $_sample-line: color-mix(in srgb, tokens.$text-primary 12%, transparent);
 $_checker-size: units.px-to-rem(10);
+
+// Cards in a list have the same room above and below. `ColorCardList` puts a `Divider` between them.
+.ColorCardList > .ColorCard {
+    padding-block: tokens.$space-1000;
+}
 
 .ColorCard__list {
     @include reset.list();
@@ -15,7 +20,7 @@ $_checker-size: units.px-to-rem(10);
 .ColorCard__row {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
-    column-gap: tokens.$space-700;
+    column-gap: tokens.$space-900;
     align-items: center;
     padding-block: $_row-padding;
 }
