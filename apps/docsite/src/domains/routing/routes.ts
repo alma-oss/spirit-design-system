@@ -19,6 +19,14 @@ export const componentSegments = {
   reactPreview: 'react-preview',
 };
 
+const designRoute = `${ROUTE_DELIMITER}design`;
+
+const designSegments = {
+  colorPalette: 'color-palette',
+};
+
+const designPageRoute = (segment: string) => `${designRoute}${ROUTE_DELIMITER}${segment}`;
+
 const componentsRoute = `${ROUTE_DELIMITER}components`;
 
 const componentRoute = (componentName: string) => `${componentsRoute}/${componentNameToSlug(componentName)}`;
@@ -29,7 +37,10 @@ const componentTabRoute = (componentName: string, segment: string) =>
 export const routes = {
   homepage: ROUTE_DELIMITER,
   introduction: `${ROUTE_DELIMITER}introduction`,
-  design: `${ROUTE_DELIMITER}design`,
+  design: designRoute,
+  designPages: {
+    colorPalette: designPageRoute(designSegments.colorPalette),
+  },
   components: componentsRoute,
   icons: `${ROUTE_DELIMITER}icons`,
   helpers: `${ROUTE_DELIMITER}helpers`,

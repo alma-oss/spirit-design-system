@@ -1,5 +1,14 @@
 ---
-title: Palette
+title: Color Palette
+cover: [Orange, Red, Yellow, Blue, Green, Cloudy, Purple]
+descriptions:
+  Cloudy: Neutral color for backgrounds, borders, and text.
+  Purple: Brand color for primary actions and selected states.
+  Green: Suitable for success messages and positive actions.
+  Orange: Suitable for warnings and things that need attention.
+  Blue: Suitable for informative messages and links.
+  Red: Suitable for essential, critical, and destructive actions.
+  Yellow: Suitable for highlights and promoted content.
 ---
 
 These raw values are mapped to design tokens, which are then used throughout the system to ensure consistency. Palette is entirely under the user’s control, allowing you to define and adjust them to align with your brand’s unique requirements.
