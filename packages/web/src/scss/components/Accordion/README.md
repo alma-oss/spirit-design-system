@@ -234,6 +234,21 @@ Then link it using the `data-spirit-parent` attribute on individual Collapse ite
 <!-- More Accordion items here… -->
 ```
 
+### Open on Print
+
+By default, closed Accordion items stay closed when printing. Add the `is-open-on-print` class to the `.Collapse`
+element to opt in:
+
+```html
+<div id="example-1-item-1-collapse" class="Collapse is-open-on-print" aria-labelledby="example-1-item-1-header">
+  <div class="Collapse__content">
+    <div class="Accordion__content">
+      <!-- Item content -->
+    </div>
+  </div>
+</div>
+```
+
 ## Attributes
 
 All attributes are inherited from the [**Collapse** component][collapse].
