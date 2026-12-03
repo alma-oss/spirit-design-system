@@ -7,7 +7,10 @@ name: 🕵 Code Review
 
 on:
   # Runs the workflow definition from the default branch, so a pull request cannot change the prompt,
-  # the helper or the permissions before it receives the secrets. The pull request code is never checked out
+  # the helper or the permissions before it receives the secrets. The pull request code is never checked out.
+  # GitHub blocks this event on a public repository unless the Actions policy
+  # "Allow pull_request_target for code review" allows it for this file. That policy is an allowlist, so it
+  # also names issue_comment and workflow_dispatch. A new trigger has to be added there too.
   pull_request_target:
     types: [opened]
   # Runs from the default branch. Fires when the status comment is edited, that is, when the checkbox is ticked
