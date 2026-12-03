@@ -3,9 +3,9 @@ import { formatColorValue } from '../formatColorValue';
 describe('formatColorValue', () => {
   it.each([
     ['#7847ff', { label: '#7847FF', hasOpacity: false }],
-    ['rgba(26,27,27,0.15)', { label: '#1A1B1B (15%)', hasOpacity: true }],
-    ['rgba(255, 255, 255, 0.5)', { label: '#FFFFFF (50%)', hasOpacity: true }],
-    ['rgba(26,27,27,0)', { label: '#1A1B1B (0%)', hasOpacity: true }],
+    ['rgba(26,27,27,0.15)', { label: '(15%) #1A1B1B', hasOpacity: true }],
+    ['rgba(255, 255, 255, 0.5)', { label: '(50%) #FFFFFF', hasOpacity: true }],
+    ['rgba(26,27,27,0)', { label: '(0%) #1A1B1B', hasOpacity: true }],
     ['rgb(26,27,27)', { label: '#1A1B1B', hasOpacity: false }],
     ['transparent', { label: 'transparent', hasOpacity: false }],
   ])('should format %s', (value, expected) => {
