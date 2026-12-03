@@ -1,9 +1,21 @@
 import { renderHook } from '@testing-library/react';
+import { withClassNamePrefix } from '@local/tests';
 import { type SpiritButtonProps } from '../../../types';
 import { getColorSchemeClassName } from '../../../utils';
 import { useButtonLinkStyleProps } from '../useButtonLinkStyleProps';
 
 describe('useButtonLinkStyleProps', () => {
+  it('should prefix the color scheme class', () => {
+    const props = { color: 'danger', size: 'medium' } as SpiritButtonProps;
+    const { result } = renderHook(() => useButtonLinkStyleProps(props), {
+      wrapper: withClassNamePrefix('test-prefix'),
+    });
+
+    expect(result.current.classProps).toBe(
+      'test-prefix-Button test-prefix-Button--danger test-prefix-color-scheme-on-emotion-danger-basic test-prefix-Button--medium',
+    );
+  });
+
   it.each([
     // color, size, isDisabled, isLoading, isSymmetrical, expectedClasses
     ['primary', 'medium', false, false, false, 'Button Button--primary Button--medium'],

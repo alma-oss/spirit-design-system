@@ -1,4 +1,5 @@
 import { renderHook } from '@testing-library/react';
+import { withClassNamePrefix } from '@local/tests';
 import { EmotionColors } from '../../../constants';
 import { type SpiritPillProps } from '../../../types';
 import { getColorSchemeClassName } from '../../../utils';
@@ -40,6 +41,15 @@ describe('usePillStyleProps', () => {
         color: 'success',
         isSubtle: true,
       })} Pill--subtle`,
+    );
+  });
+
+  it('should prefix the color scheme class', () => {
+    const props = { color: 'success' } as SpiritPillProps;
+    const { result } = renderHook(() => usePillStyleProps(props), { wrapper: withClassNamePrefix('test-prefix') });
+
+    expect(result.current.classProps).toBe(
+      'test-prefix-Pill test-prefix-Pill--success test-prefix-color-scheme-on-emotion-success-basic',
     );
   });
 });

@@ -1,7 +1,6 @@
 import classNames from 'classnames';
-import { useClassNamePrefix } from '../../hooks';
+import { useClassNamePrefix, useColorSchemeClassName } from '../../hooks';
 import { type AlertBaseProps, type AlertProps } from '../../types';
-import { getColorSchemeClassName } from '../../utils';
 
 export interface AlertStyle {
   /** className props */
@@ -16,7 +15,7 @@ export function useAlertStyleProps<C = void>(props: AlertProps<C>): AlertStyle {
   const alertClass = useClassNamePrefix('Alert');
   const alertColorClass = `${alertClass}--${color}`;
   const alertCenteredClass = `${alertClass}--center`;
-  const alertColorSchemeClass = getColorSchemeClassName({ color: String(color), isSubtle: true });
+  const alertColorSchemeClass = useColorSchemeClassName({ color: String(color), isSubtle: true });
 
   return {
     classProps: classNames(alertClass, {

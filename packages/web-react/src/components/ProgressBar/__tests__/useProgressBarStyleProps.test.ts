@@ -1,4 +1,5 @@
 import { renderHook } from '@testing-library/react';
+import { withClassNamePrefix } from '@local/tests';
 import { EmotionColors } from '../../../constants';
 import { getColorSchemeClassName } from '../../../utils';
 import { ProgressBarColorsExtended } from '../constants';
@@ -75,5 +76,16 @@ describe('useProgressBarStyleProps', () => {
     const { result } = renderHook(() => useProgressBarStyleProps(props));
 
     expect(result.current.styleProps).toEqual({ '--progress-bar-value': '20%' });
+  });
+
+  it('should prefix the color scheme class', () => {
+    const props = { color: 'informative', value: 4 } as SpiritProgressBarProps;
+    const { result } = renderHook(() => useProgressBarStyleProps(props), {
+      wrapper: withClassNamePrefix('test-prefix'),
+    });
+
+    expect(result.current.classProps.root).toBe(
+      'test-prefix-ProgressBar test-prefix-color-scheme-on-emotion-informative-subtle',
+    );
   });
 });

@@ -1,9 +1,9 @@
 import classNames from 'classnames';
 import { type CSSProperties, type ElementType } from 'react';
 import { CLASS_NAME_DISABLED } from '../../constants';
-import { useClassNamePrefix, useSpacingStyle, useSymmetry } from '../../hooks';
+import { useClassNamePrefix, useColorSchemeClassName, useSpacingStyle, useSymmetry } from '../../hooks';
 import { type ButtonColor, type ButtonSize, type SpacingType, type SpiritButtonProps } from '../../types';
-import { getColorSchemeClassName, getEmotionColorNames } from '../../utils';
+import { getEmotionColorNames } from '../../utils';
 import { applyColor, applySize } from '../../utils/classname';
 import { compose } from '../../utils/compose';
 
@@ -37,9 +37,8 @@ export function useButtonStyleProps<T extends ElementType = 'button', C = void, 
 
   const buttonClass = useClassNamePrefix('Button');
   const buttonLoadingClass = `${buttonClass}--loading`;
-  const buttonColorSchemeClass = emotionColorNames.includes(colorAsString)
-    ? getColorSchemeClassName({ color: colorAsString, isSubtle: false })
-    : undefined;
+  const colorSchemeClass = useColorSchemeClassName({ color: colorAsString, isSubtle: false });
+  const buttonColorSchemeClass = emotionColorNames.includes(colorAsString) ? colorSchemeClass : undefined;
 
   const { symmetricalClassName } = useSymmetry(buttonClass, isSymmetrical);
 

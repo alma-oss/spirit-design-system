@@ -1,9 +1,8 @@
 import classNames from 'classnames';
 import { CLASS_NAME_DISABLED } from '../../constants';
-import { useAlignmentClass } from '../../hooks';
+import { useAlignmentClass, useColorSchemeClassName } from '../../hooks';
 import { useClassNamePrefix } from '../../hooks/useClassNamePrefix';
 import { type ItemAlignmentYType, type ItemStyleProps } from '../../types';
-import { getColorSchemeClassName } from '../../utils';
 
 export interface ItemStyles {
   /** className props */
@@ -20,7 +19,7 @@ export function useItemStyleProps<P extends ItemStyleProps>(props: P): ItemStyle
   const { alignmentY, isDisabled, isSelected, size, ...restProps } = props;
   const itemClass = useClassNamePrefix('Item');
   const itemSizeClass = `${itemClass}--${size}`;
-  const itemSelectedColorSchemeClass = getColorSchemeClassName({ color: 'selected', isSubtle: true });
+  const itemSelectedColorSchemeClass = useColorSchemeClassName({ color: 'selected', isSubtle: true });
   const bgColorSchemeClass = useClassNamePrefix('bg-color-scheme');
   const textColorSchemeClass = useClassNamePrefix('text-color-scheme');
   const itemContentClass = `${itemClass}__content`;

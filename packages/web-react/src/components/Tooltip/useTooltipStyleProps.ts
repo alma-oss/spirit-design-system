@@ -2,9 +2,8 @@
 
 import classNames from 'classnames';
 import { useMemo } from 'react';
-import { useClassNamePrefix } from '../../hooks';
+import { useClassNamePrefix, useColorSchemeClassName, usePlacementClassName } from '../../hooks';
 import { type PlacementDictionaryType, type StyleProps } from '../../types';
-import { getColorSchemeClassName, getPlacementClassName } from '../../utils';
 import { DEFAULT_TOOLTIP_COLOR } from './constants';
 
 interface UseTooltipStyleProps extends StyleProps {
@@ -19,13 +18,13 @@ export const useTooltipStyleProps = (props: UseTooltipStyleProps) => {
   const tooltipPopoverClass = `${tooltipClass}Popover`;
   const arrowClass = `${tooltipPopoverClass}__arrow`;
   const dismissibleClass = `${tooltipPopoverClass}--dismissible`;
-  const colorSchemeClass = getColorSchemeClassName({
+  const colorSchemeClass = useColorSchemeClassName({
     color: DEFAULT_TOOLTIP_COLOR,
   });
   const hiddenClass = 'is-hidden';
 
   const isHiddenClass = useMemo(() => isOpen === false, [isOpen]);
-  const placementClassName = getPlacementClassName(placement, { isControlled: true });
+  const placementClassName = usePlacementClassName(placement, { isControlled: true });
 
   return {
     classProps: {

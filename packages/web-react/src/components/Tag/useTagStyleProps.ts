@@ -1,8 +1,7 @@
 import classNames from 'classnames';
 import { CLASS_NAME_DISABLED } from '../../constants';
-import { useClassNamePrefix } from '../../hooks';
+import { useClassNamePrefix, useColorSchemeClassName } from '../../hooks';
 import { type TagProps } from '../../types';
-import { getColorSchemeClassName } from '../../utils';
 
 export interface TagStyles {
   /** className props */
@@ -18,7 +17,8 @@ export function useTagStyleProps<C = void, S = void>(props: TagProps<C, S>) {
   const tagColorClass = `${tagClass}--${color}`;
   const tagSizeClass = `${tagClass}--${size}`;
   const tagSubtleClass = `${tagClass}--subtle`;
-  const tagColorSchemeClass = color && !isDisabled ? getColorSchemeClassName({ color: color as string, isSubtle }) : '';
+  const colorSchemeClass = useColorSchemeClassName({ color: color as string, isSubtle });
+  const tagColorSchemeClass = color && !isDisabled ? colorSchemeClass : '';
 
   return {
     classProps: classNames(

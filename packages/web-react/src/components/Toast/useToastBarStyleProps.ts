@@ -1,7 +1,6 @@
 import classNames from 'classnames';
-import { useClassNamePrefix } from '../../hooks';
+import { useClassNamePrefix, useColorSchemeClassName } from '../../hooks';
 import { type ToastBarProps } from '../../types';
-import { getColorSchemeClassName } from '../../utils';
 import { ToastColorsExtended } from '.';
 
 export const useToastBarStyleProps = (props: ToastBarProps) => {
@@ -16,6 +15,7 @@ export const useToastBarStyleProps = (props: ToastBarProps) => {
   const toastBarColorClass = `${toastBarClass}--${color || ToastColorsExtended.NEUTRAL}`;
   const toastBarDismissibleClass = `${toastBarClass}--dismissible`;
   const resolvedColor = color ?? ToastColorsExtended.NEUTRAL;
+  const toastBarColorSchemeClass = useColorSchemeClassName({ color: String(resolvedColor), isSubtle: false });
 
   return {
     classProps: {
@@ -23,7 +23,7 @@ export const useToastBarStyleProps = (props: ToastBarProps) => {
         toastBarClass,
         toastBarColorClass,
         isDismissible && toastBarDismissibleClass,
-        getColorSchemeClassName({ color: String(resolvedColor), isSubtle: false }),
+        toastBarColorSchemeClass,
       ),
       box: toastBarBoxClass,
       container: toastBarContainerClass,
