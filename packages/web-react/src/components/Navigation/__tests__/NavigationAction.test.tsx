@@ -9,6 +9,7 @@ import {
   stylePropsTest,
   validHtmlAttributesTest,
 } from '@local/tests';
+import { ClassNamePrefixProvider } from '../../../context';
 import { Icon } from '../../Icon';
 import NavigationAction from '../NavigationAction';
 
@@ -24,6 +25,16 @@ describe('NavigationAction', () => {
   ariaAttributesTest(NavigationAction);
 
   elementTypePropsTest(NavigationAction);
+
+  it('should prefix the word break utility class of the content', () => {
+    render(
+      <ClassNamePrefixProvider value="test-prefix">
+        <NavigationAction href="/">Content</NavigationAction>
+      </ClassNamePrefixProvider>,
+    );
+
+    expect(screen.getByText('Content')).toHaveClass('test-prefix-text-word-break-long-words');
+  });
 
   it('should have default classname', () => {
     render(<NavigationAction href="/">Content</NavigationAction>);

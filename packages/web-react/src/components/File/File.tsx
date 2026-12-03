@@ -3,7 +3,7 @@
 import classNames from 'classnames';
 import React, { type ElementType } from 'react';
 import { ContextPropsProvider } from '../../context';
-import { useDeprecationMessage, useStringsProp, useStyleProps } from '../../hooks';
+import { useClassNamePrefix, useDeprecationMessage, useStringsProp, useStyleProps } from '../../hooks';
 import { CloseButton } from '../CloseButton';
 import { ControlButton } from '../ControlButton';
 import { Flex } from '../Flex';
@@ -49,6 +49,7 @@ const File = <E extends ElementType = 'li'>(props: SpiritFileProps<E>): React.JS
   });
   const { classProps } = useFileStyleProps({ isDisabled, validationState });
   const { styleProps, props: transferProps } = useStyleProps(restProps);
+  const textWordBreakClass = useClassNamePrefix('text-word-break-long-words');
   const validationTextRole = useValidationTextRole({
     validationState,
     validationText,
@@ -102,7 +103,7 @@ const File = <E extends ElementType = 'li'>(props: SpiritFileProps<E>): React.JS
         <div className={classProps.content}>
           <div className={classProps.text}>
             <span className={classProps.name}>
-              <Truncate limit={1} UNSAFE_className="text-word-break-long-words">
+              <Truncate limit={1} UNSAFE_className={textWordBreakClass}>
                 {label}
               </Truncate>
             </span>

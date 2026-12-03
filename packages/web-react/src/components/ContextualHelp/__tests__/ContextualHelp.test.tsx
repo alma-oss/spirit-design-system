@@ -2,7 +2,7 @@ import '@testing-library/jest-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { restPropsTest, stylePropsTest } from '@local/tests';
-import { ContextPropsProvider } from '../../../context';
+import { ClassNamePrefixProvider, ContextPropsProvider } from '../../../context';
 import { useIcon } from '../../../hooks/useIcon';
 import { ContextualHelp } from '..';
 
@@ -69,6 +69,16 @@ describe('ContextualHelp', () => {
     );
 
     expect(screen.getByRole('button', { name: 'More information' })).toHaveAttribute('id', 'languages-help');
+  });
+
+  it('should prefix the display utility class of the trigger', () => {
+    render(
+      <ClassNamePrefixProvider value="test-prefix">
+        <ContextualHelp>Help content</ContextualHelp>
+      </ClassNamePrefixProvider>,
+    );
+
+    expect(screen.getByRole('button', { name: 'More information' })).toHaveClass('test-prefix-d-flex');
   });
 
   it('should generate an id when used standalone', () => {
