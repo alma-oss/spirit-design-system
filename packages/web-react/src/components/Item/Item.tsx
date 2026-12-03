@@ -34,6 +34,8 @@ const Item = <E extends ElementType = 'div'>(props: SpiritItemProps<E>): React.J
   const { styleProps, props: otherProps } = useStyleProps(modifiedProps);
   const mergedStyleProps = mergeStyleProps(Component, { classProps: classProps.root, styleProps, otherProps });
 
+  const isButtonElement = Component === 'button';
+
   return (
     <ContextPropsProvider
       value={{
@@ -43,9 +45,10 @@ const Item = <E extends ElementType = 'div'>(props: SpiritItemProps<E>): React.J
     >
       <UniversalProvider values={[[InlineElementsContext, { elementType: 'span' }]]}>
         <Component
+          {...(isButtonElement && { type: 'button' })}
           {...filterDOMProps(otherProps)}
           {...mergedStyleProps}
-          disabled={!!isDisabled && Component === 'button'}
+          disabled={!!isDisabled && isButtonElement}
         >
           {startSlot && (
             <span className={classProps.slot} role="presentation">
