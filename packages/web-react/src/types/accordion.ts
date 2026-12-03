@@ -31,7 +31,10 @@ export interface AccordionHeaderProps extends AccordionBaseProps {
   slot?: ReactNode;
 }
 export interface AccordionItemProps extends AccordionBaseProps, AccordionItemContextProps {}
-export interface AccordionContentProps extends AccordionBaseProps {}
+export interface AccordionContentProps extends AccordionBaseProps {
+  /** Open uncollapsed panel content when printing. Default: `false`. */
+  isOpenOnPrint?: boolean;
+}
 /**
  * Props for UncontrolledAccordion component.
  * Similar structure to AccordionProps but uses uncontrolled-specific props instead of state props.

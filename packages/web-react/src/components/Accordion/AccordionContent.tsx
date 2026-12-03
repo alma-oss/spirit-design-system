@@ -10,7 +10,7 @@ import { useAccordionAriaProps } from './useAccordionAriaProps';
 import { useAccordionStyleProps } from './useAccordionStyleProps';
 import { useOpenItem } from './useOpenItem';
 
-const AccordionContent = ({ children, ...restProps }: AccordionContentProps) => {
+const AccordionContent = ({ children, isOpenOnPrint = false, ...restProps }: AccordionContentProps) => {
   const { classProps } = useAccordionStyleProps();
   const { id } = useAccordionItemContext();
   const { styleProps, props: transferProps } = useStyleProps(restProps);
@@ -18,7 +18,7 @@ const AccordionContent = ({ children, ...restProps }: AccordionContentProps) => 
   const { contentProps } = useAccordionAriaProps({ id, isOpen });
 
   return (
-    <Collapse isOpen={isOpen} {...contentProps}>
+    <Collapse isOpen={isOpen} isOpenOnPrint={isOpenOnPrint} {...contentProps}>
       <div {...transferProps} {...styleProps} className={classNames(classProps.content, styleProps.className)}>
         {children}
       </div>

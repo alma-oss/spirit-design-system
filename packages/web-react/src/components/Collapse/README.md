@@ -113,15 +113,32 @@ Important Notes:
 - Use `elementType="span"` for inline behavior (currently the only supported inline element)
 - The collapse element is removed from the DOM when open to prevent content duplication
 
+## Open on Print
+
+By default, closed Collapse panels stay closed when printing. Pass `isOpenOnPrint` to opt in (adds the
+`is-open-on-print` class). When set, that panel reveals its content in print — including `span` show-more
+tails and SSR panels that use the native `hidden` attribute. Hide disposable show-more triggers with the
+[`d-print-none`][utilities-display] utility.
+
+```tsx
+<Button {...ariaProps.trigger} UNSAFE_className="d-print-none">
+  … more
+</Button>
+<Collapse {...ariaProps.panel} isOpen={isOpen} isOpenOnPrint>
+  …
+</Collapse>
+```
+
 ## API
 
-| Name                      | Type                                 | Default | Required | Description                                 |
-| ------------------------- | ------------------------------------ | ------- | -------- | ------------------------------------------- |
-| `collapsibleToBreakpoint` | \[`mobile` \| `tablet` \| `desktop`] | —       | ✕        | Handle for responsive breakpoint            |
-| `elementType`             | \[`span` \| `div`]                   | `div`   | ✕        | Type of element used as wrapper and content |
-| `id`                      | `string`                             | —       | ✓        | Component id                                |
-| `isOpen`                  | `bool`                               | —       | ✕        | Is open on initialization                   |
-| `transitionDuration`      | `number`                             | `250`   | ✕        | Transition duration in miliseconds          |
+| Name                      | Type                                 | Default | Required | Description                                  |
+| ------------------------- | ------------------------------------ | ------- | -------- | -------------------------------------------- |
+| `collapsibleToBreakpoint` | \[`mobile` \| `tablet` \| `desktop`] | —       | ✕        | Handle for responsive breakpoint             |
+| `elementType`             | \[`span` \| `div`]                   | `div`   | ✕        | Type of element used as wrapper and content  |
+| `id`                      | `string`                             | —       | ✓        | Component id                                 |
+| `isOpen`                  | `bool`                               | —       | ✕        | Is open on initialization                    |
+| `isOpenOnPrint`           | `bool`                               | `false` | ✕        | Open uncollapsed panel content when printing |
+| `transitionDuration`      | `number`                             | `250`   | ✕        | Transition duration in miliseconds           |
 
 On top of the API options, the components accept [additional attributes][readme-additional-attributes].
 If you need more control over the styling of a component, you can use [style props][readme-style-props]
@@ -198,3 +215,4 @@ and [escape hatches][readme-escape-hatches].
 [readme-additional-attributes]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#additional-attributes
 [readme-escape-hatches]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#escape-hatches
 [readme-style-props]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#style-props
+[utilities-display]: https://github.com/alma-oss/spirit-design-system/blob/main/docs/development/utilities.md#display

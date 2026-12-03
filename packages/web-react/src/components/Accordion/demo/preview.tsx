@@ -8,6 +8,7 @@ import DocsSection from '../../../../docs/DocsSection';
 import { IconsProvider } from '../../../context';
 import AccordionBasic from './AccordionBasic';
 import AccordionOneItemOpenAtATime from './AccordionOneItemOpenAtATime';
+import AccordionOpenOnPrint from './AccordionOpenOnPrint';
 
 export const Preview = () => (
   <StrictMode>
@@ -17,6 +18,9 @@ export const Preview = () => (
       </DocsSection>
       <DocsSection title="One Item Open at a Time">
         <AccordionOneItemOpenAtATime />
+      </DocsSection>
+      <DocsSection title="Open on Print" tag="Print preview to test" UNSAFE_className="hide-from-visual-tests">
+        <AccordionOpenOnPrint />
       </DocsSection>
     </IconsProvider>
   </StrictMode>
