@@ -22,10 +22,10 @@ interface ColorCardProps {
 // A list of colors under a heading: a sample, a name, and the value in every row.
 // The values of one card share a column as wide as the widest of them.
 const ColorCard = ({ title, description = '', groups, id = undefined }: ColorCardProps) => (
-  <div id={id}>
-    <Stack spacing="space-700">
+  <div id={id} className="ColorCard">
+    <Stack spacing="space-900">
       <Stack spacing="space-400">
-        <Heading elementType="h2" size="xsmall">
+        <Heading elementType="h2" size="small">
           {title}
         </Heading>
         {description && (

@@ -1,16 +1,28 @@
-import { Section, Stack } from '@alma-oss/spirit-web-react';
+import { Section } from '@alma-oss/spirit-web-react';
 import { routes } from '@local/domains/routing/routes';
 import { PageHero } from '@local/ui/PageHero';
 import { PageShell, TableOfContents } from '@local/ui/PageShell';
 import { fetchColorPalette } from './colorPaletteRepository';
 import { type ColorScale, getBaseColors, toSlug } from './parseColorPalette';
 import ColorCard, { type ColorCardGroup } from './ui/ColorCard';
+import ColorCardList from './ui/ColorCardList';
 import ColorPaletteCover from './ui/ColorPaletteCover';
 
 const COLOR_PALETTE_ROUTE = `${routes.design}/color-palette`;
 
 // The order of the circles in the cover art. Colors that the palette does not have are left out.
 const COVER_COLORS = ['Orange', 'Red', 'Yellow', 'Blue', 'Green', 'Cloudy', 'Purple', 'Magenta'];
+
+// Placeholder texts until the palette Page describes its colors itself.
+const COLOR_DESCRIPTIONS: Record<string, string> = {
+  Cloudy: 'Neutral color for backgrounds, borders, and text.',
+  Purple: 'Brand color for primary actions and selected states.',
+  Green: 'Suitable for success messages and positive actions.',
+  Orange: 'Suitable for warnings and things that need attention.',
+  Blue: 'Suitable for informative messages and links.',
+  Red: 'Suitable for essential, critical, and destructive actions.',
+  Yellow: 'Suitable for highlights and promoted content.',
+};
 
 interface ColorCardData {
   id: string;
@@ -39,7 +51,12 @@ const toColorCards = (scales: ColorScale[]): ColorCardData[] =>
             description: group.description,
             groups: [{ title: name, id: slug, colors: shades, namePrefix: name }],
           }
-        : { id: slug, title: name, groups: [{ colors: shades, namePrefix: name }] },
+        : {
+            id: slug,
+            title: name,
+            description: COLOR_DESCRIPTIONS[name],
+            groups: [{ colors: shades, namePrefix: name }],
+          },
     ];
   }, []);
 
@@ -64,12 +81,12 @@ const ColorPalettePage = async () => {
         />
       </Section>
       <PageShell aside={<TableOfContents contentSelector=".PageShell__content" />}>
-        <Stack spacing="space-1400">
+        <ColorCardList>
           <ColorCard title={palette.title} description={baseDescription} groups={[{ colors: baseColors }]} />
           {cards.map((card) => (
             <ColorCard key={card.id} {...card} />
           ))}
-        </Stack>
+        </ColorCardList>
       </PageShell>
     </div>
   );
