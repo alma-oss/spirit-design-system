@@ -105,6 +105,28 @@ describe('Item', () => {
     expect(screen.getByRole('button', { name: label })).toBeInTheDocument();
   });
 
+  it('should render type="button" on a button element by default', () => {
+    render(<Item elementType="button">{renderItemContent()}</Item>);
+
+    expect(screen.getByRole('button', { name: 'Item label' })).toHaveAttribute('type', 'button');
+  });
+
+  it('should prefer an explicit type on a button element', () => {
+    render(
+      <Item elementType="button" type="submit">
+        {renderItemContent()}
+      </Item>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Item label' })).toHaveAttribute('type', 'submit');
+  });
+
+  it.each(['div', 'a', 'li'] as const)('should not render type attribute on %s element', (elementType) => {
+    render(<Item elementType={elementType}>{renderItemContent()}</Item>);
+
+    expect(screen.getByText('Item label').closest('.Item')).not.toHaveAttribute('type');
+  });
+
   it('should render helperText', () => {
     const helperText = 'Helper text';
     render(<Item>{renderItemContent('Item label', helperText)}</Item>);
