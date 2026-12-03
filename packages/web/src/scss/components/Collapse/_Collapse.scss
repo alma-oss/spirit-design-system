@@ -45,10 +45,13 @@
     }
 }
 
+// 1. Print must override closed state and JS inline height.
+// 2. Reveal closed SSR panels that use the native `hidden` attribute (`useDisclosureAria`).
+// 3. Reveal inline show-more tails that use `elementType="span"`.
 @include breakpoint.print() {
     .Collapse {
-        /* stylelint-disable declaration-no-important -- Print must override closed state and JS inline height */
-        height: auto !important;
+        /* stylelint-disable declaration-no-important -- 1. */
+        height: auto !important; // 1.
         /* stylelint-enable declaration-no-important */
         overflow: visible;
         visibility: visible;
@@ -58,7 +61,12 @@
             transition: none;
         }
 
-        /* Reveal inline show-more tails that use elementType="span" */
+        // 2.
+        &:where([hidden]) {
+            display: block;
+        }
+
+        // 3.
         &:is(span) {
             display: inline;
         }
