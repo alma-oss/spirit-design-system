@@ -233,6 +233,11 @@ jobs:
             the severity table, the findings without an inline anchor, and the warnings. `comments` has one entry
             for each finding that anchors to a changed line: `path`, `line` on the new side of the diff,
             an optional `start_line` for a range, and the rendered finding as `body`.
+            Each Bash call is one command and must start with git log, git diff, git show, git grep, git fetch,
+            git merge-base, git rev-parse, gh pr view, gh pr diff, gh pr checks, or gh api. Do not pipe, loop,
+            cd, sed, cat, or ls: a compound command is denied. Read, Grep, and Glob open files in this checkout,
+            including the skill references. Read a pull request file with one `git show origin/pr-<number>:<path>`.
+            Filter gh JSON with --jq.
           claude_args: >-
             --model ${{ steps.decide.outputs.model }}
             ${{ steps.decide.outputs.effort-args }}
