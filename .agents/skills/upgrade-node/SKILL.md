@@ -20,6 +20,9 @@ Do **not** modify [`docs/decisions/002-node-version.md`](docs/decisions/002-node
 It documents the general Node.js policy and may be read for context; version-specific details belong
 in migration guides.
 
+Wherever this skill says "ask the user", use your environment's question tool when it has one, otherwise
+plain text, and wait for the answer.
+
 ## Principles
 
 - **Scan first.** Always run `scan-node-refs.mjs` before asking questions or editing files.
@@ -48,7 +51,7 @@ If the script fails, fall back to grep for `engines.node`, `.nvmrc`, and `node-v
 Research the [Node.js release schedule](https://nodejs.org/en/about/releases/) (web search or
 Context7 MCP) to propose the next LTS major after `summary.minEngineMajor` from the scan.
 
-Use `AskQuestion` (or conversation context) to confirm anything not already known:
+Ask the user to confirm anything the conversation has not already settled:
 
 | Input                 | Source / default                                                          |
 | --------------------- | ------------------------------------------------------------------------- |
@@ -90,11 +93,8 @@ Typical changes to expect:
 
 Show a table of planned edits: file → old value → new value.
 
-Use `AskQuestion`:
-
-1. **Apply changes** — proceed with the upgrade
-2. **Edit first** — user adjusts inputs
-3. **Cancel** — do not modify files
+Ask the user to choose: **Apply changes** (proceed with the upgrade), **Edit first** (adjust the inputs)
+or **Cancel** (modify no files).
 
 ### Step 5: Apply Changes
 

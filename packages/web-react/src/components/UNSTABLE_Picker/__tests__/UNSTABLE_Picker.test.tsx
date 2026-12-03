@@ -187,12 +187,18 @@ describe('UNSTABLE_Picker', () => {
   });
 
   it('should forward tagProps to Tag elements', () => {
-    render(<TestPicker selectedKeys={['cs', 'dk']} tagProps={{ UNSAFE_className: 'custom-tag-class' }} />);
+    render(
+      <TestPicker
+        selectedKeys={['cs', 'dk']}
+        tagProps={{ UNSAFE_className: 'custom-tag-class', textWordBreak: 'anywhere' }}
+      />,
+    );
 
     const tags = screen.getAllByRole('row');
 
     tags.forEach((tag) => {
-      expect(tag).toHaveClass('custom-tag-class');
+      expect(tag).toHaveClass('custom-tag-class', 'text-word-break-anywhere');
+      expect(tag).not.toHaveClass('text-word-break-long-words');
     });
   });
 
@@ -201,11 +207,11 @@ describe('UNSTABLE_Picker', () => {
       <TestPicker
         selectedKeys={['cs']}
         tagProps={{ UNSAFE_className: 'custom-tag-class' }}
-        renderTags={() => <div data-testid="custom-tags">Custom tags</div>}
+        renderTags={() => <div>Custom tags</div>}
       />,
     );
 
-    expect(screen.getByTestId('custom-tags')).toBeInTheDocument();
+    expect(screen.getByText('Custom tags')).toBeInTheDocument();
     expect(screen.queryByRole('row')).not.toBeInTheDocument();
   });
 
@@ -254,9 +260,9 @@ describe('UNSTABLE_Picker', () => {
   });
 
   it('should render custom tags when renderTags is provided', () => {
-    render(<TestPicker selectedKeys={['cs']} renderTags={() => <div data-testid="custom-tags">Custom tags</div>} />);
+    render(<TestPicker selectedKeys={['cs']} renderTags={() => <div>Custom tags</div>} />);
 
-    expect(screen.getByTestId('custom-tags')).toBeInTheDocument();
+    expect(screen.getByText('Custom tags')).toBeInTheDocument();
   });
 
   it('should move roving focus between custom tag rows with arrow keys', () => {

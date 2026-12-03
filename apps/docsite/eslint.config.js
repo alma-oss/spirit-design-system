@@ -118,6 +118,28 @@ export default [
       'no-plusplus': ['error', { allowForLoopAfterthoughts: true }],
       // allow reassign in properties
       'no-param-reassign': ['warn', { props: false }],
+      /**
+       * Shared code does not import domains or app routes.
+       * App routes use the llms feature only through its public index.
+       *
+       * @see { @link https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/no-restricted-paths.md }
+       */
+      'import/no-restricted-paths': [
+        'error',
+        {
+          zones: [
+            { target: './src/config', from: './src/domains' },
+            { target: './src/config', from: './src/app' },
+            { target: './src/utils', from: './src/domains' },
+            { target: './src/utils', from: './src/app' },
+            {
+              target: './src/app',
+              from: './src/domains/content/features/llms',
+              except: ['./index.ts'],
+            },
+          ],
+        },
+      ],
       // support monorepos
       'import/no-extraneous-dependencies': [
         'error',

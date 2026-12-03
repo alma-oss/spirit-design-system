@@ -28,6 +28,8 @@ Pitfalls:
 | Find PR for a ticket | search pull requests `<KEY> repo:<owner>/<repo>` | `gh pr list --repo <owner>/<repo> --state all --search "<KEY>"`         |
 | PR state, head SHA   | pull request read `get`                          | `gh pr view <N> --repo <owner>/<repo> --json state,headRefOid,mergedAt` |
 | Changed files        | pull request read `get_files`                    | `gh pr view <N> --repo <owner>/<repo> --json files`                     |
+| Review threads       | pull request read `get_review_comments`          | `gh api repos/<owner>/<repo>/pulls/<N>/comments --paginate`             |
+| Review bodies        | pull request read `get_reviews`                  | `gh pr view <N> --repo <owner>/<repo> --json reviews`                   |
 | Netlify bot comments | pull request read `get_comments`                 | `gh pr view <N> --repo <owner>/<repo> --comments`                       |
 | Commits for a ticket | list commits / search                            | `git log origin/main --oneline --grep "#<KEY>"`                         |
 
