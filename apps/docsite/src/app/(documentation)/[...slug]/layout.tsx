@@ -4,9 +4,8 @@ import { listSectionNav } from '@local/domains/content/contentNavigation';
 import { resolveCanonicalFile } from '@local/domains/content/contentRepository';
 import { slugToDisplayName, titleForSiblingPage } from '@local/domains/content/pageTitle';
 import { parseCanonicalFrontmatter } from '@local/domains/content/parseFrontmatter';
-import Cover from '@local/domains/content/ui/Cover';
 import Sidebar from '@local/domains/content/ui/Sidebar';
-import { PageShell, PageShellSidebar, TableOfContents } from '@local/ui/PageShell';
+import { PageIntro, PageShell, PageShellSidebar, TableOfContents } from '@local/ui/PageShell';
 import { notFound } from 'next/navigation';
 import { type ReactNode } from 'react';
 
@@ -48,21 +47,19 @@ const DocsSlugLayout = async ({ children, params }: DocsSlugLayoutProps) => {
   }));
 
   return (
-    <>
-      <Cover title={title} breadcrumbs={breadcrumbs} />
-      <PageShell
-        sidebar={
-          nav.length > 0 && (
-            <PageShellSidebar label={slugToDisplayName(section)}>
-              <Sidebar nodes={nav} currentPath={currentPath} />
-            </PageShellSidebar>
-          )
-        }
-        aside={<TableOfContents contentSelector=".PageShell__content" />}
-      >
-        {children}
-      </PageShell>
-    </>
+    <PageShell
+      sidebar={
+        nav.length > 0 && (
+          <PageShellSidebar label={slugToDisplayName(section)}>
+            <Sidebar nodes={nav} currentPath={currentPath} />
+          </PageShellSidebar>
+        )
+      }
+      aside={<TableOfContents contentSelector=".PageShell__content" />}
+    >
+      <PageIntro title={title} breadcrumbs={breadcrumbs} />
+      {children}
+    </PageShell>
   );
 };
 
