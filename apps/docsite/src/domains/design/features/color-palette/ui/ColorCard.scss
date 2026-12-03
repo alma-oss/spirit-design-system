@@ -95,4 +95,9 @@ $_checker-size: units.px-to-rem(10);
     .ColorCard__value {
         grid-area: auto;
     }
+
+    // The opacity comes before the color, so the colors end on one line.
+    .ColorCard__value {
+        text-align: end;
+    }
 }
