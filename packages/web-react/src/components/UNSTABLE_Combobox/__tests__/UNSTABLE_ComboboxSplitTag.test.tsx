@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import React, { type ComponentProps, useState } from 'react';
 import '@testing-library/jest-dom';
+import { ClassNamePrefixProvider } from '../../../context';
 import { type SelectionGridRowProps, useDisclosureState } from '../../../hooks';
 import { UNSTABLE_Combobox, UNSTABLE_ComboboxOption, UNSTABLE_ComboboxSplitTag } from '..';
 
@@ -98,6 +99,39 @@ const TestComboboxWithSplitTags = ({
 };
 
 describe('UNSTABLE_ComboboxSplitTag', () => {
+  it('should prefix display utility classes of the selection grid and tags', () => {
+    const { container } = render(
+      <ClassNamePrefixProvider value="test-prefix">
+        <TestComboboxWithSplitTags />
+        <UNSTABLE_Combobox
+          id="test-combobox-default-tags-prefix"
+          label="Cities"
+          isOpen={false}
+          onToggle={() => {}}
+          selectedKeys={['prague']}
+          onSelectionChange={() => {}}
+          inputValue=""
+          onInputChange={() => {}}
+        >
+          <UNSTABLE_ComboboxOption value="prague" label="Praha">
+            Praha
+          </UNSTABLE_ComboboxOption>
+        </UNSTABLE_Combobox>
+      </ClassNamePrefixProvider>,
+    );
+
+    const grids = screen.getAllByRole('grid');
+
+    expect(grids).toHaveLength(2);
+
+    grids.forEach((grid) => {
+      expect(grid).toHaveClass('test-prefix-d-contents');
+      expect(grid.querySelector('[aria-colindex="1"]')).toHaveClass('test-prefix-d-contents');
+    });
+
+    expect(container.querySelector('.d-contents')).not.toBeInTheDocument();
+  });
+
   it('should use strings.splitTag as the default accessible names', () => {
     render(
       <UNSTABLE_Combobox

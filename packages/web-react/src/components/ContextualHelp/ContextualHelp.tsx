@@ -2,7 +2,7 @@
 
 import React, { useId } from 'react';
 import { useContextProps } from '../../context';
-import { useI18n, useStyleProps } from '../../hooks';
+import { useClassNamePrefix, useI18n, useStyleProps } from '../../hooks';
 import { filterDOMProps, mergeStyleProps } from '../../utils';
 import { ControlButton } from '../ControlButton';
 import { Icon } from '../Icon';
@@ -28,6 +28,7 @@ const ContextualHelp = (props: SpiritContextualHelpProps) => {
   const id = idFromContext ?? generatedId;
   const { styleProps, props: otherProps } = useStyleProps(restProps);
   const mergedStyleProps = mergeStyleProps(UncontrolledTooltip, { styleProps, otherProps });
+  const displayFlexClass = useClassNamePrefix('d-flex');
 
   return (
     <UncontrolledTooltip
@@ -44,7 +45,7 @@ const ContextualHelp = (props: SpiritContextualHelpProps) => {
         isSymmetrical
         size={size}
         // Flex display centers the icon and keeps the visually hidden label from affecting button layout.
-        UNSAFE_className="d-flex"
+        UNSAFE_className={displayFlexClass}
       >
         <Icon name={DEFAULT_ICON_NAME} {...iconProps} />
         <VisuallyHidden>{label}</VisuallyHidden>

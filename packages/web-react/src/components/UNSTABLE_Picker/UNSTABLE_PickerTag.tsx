@@ -2,7 +2,7 @@
 
 import React, { useMemo } from 'react';
 import { Sizes } from '../../constants';
-import { useI18n } from '../../hooks';
+import { useClassNamePrefix, useI18n } from '../../hooks';
 import { resolveComponentString } from '../../translations';
 import { CloseButton } from '../CloseButton';
 import { Tag } from '../Tag';
@@ -22,6 +22,7 @@ const UNSTABLE_PickerTag = ({
 }: SpiritUnstablePickerTagProps) => {
   const { t } = useI18n();
   const { size = Sizes.MEDIUM, tagDescriptionId } = usePickerContext();
+  const displayContentsClass = useClassNamePrefix('d-contents');
 
   const removeButtonLabel = resolveComponentString(removeLabel ?? { key: 'picker.tag.removeAria' }, t, {
     itemLabel: getNodeText(label),
@@ -52,7 +53,7 @@ const UNSTABLE_PickerTag = ({
       {...tagKeyboardEventProps}
       {...(tagDescriptionId ? { 'aria-describedby': tagDescriptionId } : {})}
     >
-      <div role="gridcell" aria-colindex={1} className="d-contents">
+      <div role="gridcell" aria-colindex={1} className={displayContentsClass}>
         {children ?? <span>{label}</span>}
         <CloseButton
           isDisabled={isDisabled}

@@ -1,8 +1,18 @@
 import { renderHook } from '@testing-library/react';
+import { withClassNamePrefix } from '@local/tests';
 import { type SpiritItemProps } from '../../../types';
 import { useItemStyleProps } from '../useItemStyleProps';
 
 describe('useItemStyleProps', () => {
+  it('should prefix the selected color scheme class', () => {
+    const props = { isSelected: true } as SpiritItemProps;
+    const { result } = renderHook(() => useItemStyleProps(props), { wrapper: withClassNamePrefix('test-prefix') });
+
+    expect(result.current.classProps.root).toBe(
+      'test-prefix-Item test-prefix-color-scheme-on-selected-subtle test-prefix-bg-color-scheme',
+    );
+  });
+
   it('should return defaults', () => {
     const props = {};
     const { result } = renderHook(() => useItemStyleProps(props));

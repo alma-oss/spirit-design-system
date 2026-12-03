@@ -23,4 +23,10 @@ describe('getPlacementClassName', () => {
       expect(getPlacementClassName(placement, { isControlled: true })).toBe(expected);
     },
   );
+
+  it('should prefix every class when prefix is set', () => {
+    expect(getPlacementClassName('top', { isControlled: true, prefix: 'test-prefix' })).toBe(
+      'test-prefix-placement-top test-prefix-placement-controlled',
+    );
+  });
 });

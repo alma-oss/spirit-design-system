@@ -1,7 +1,6 @@
 import classNames from 'classnames';
-import { useClassNamePrefix } from '../../hooks';
+import { useClassNamePrefix, useColorSchemeClassName } from '../../hooks';
 import { type PillProps } from '../../types';
-import { getColorSchemeClassName } from '../../utils';
 import { PillColorsExtended } from './constants';
 
 export interface PillStyles {
@@ -18,7 +17,7 @@ export function usePillStyleProps(props: PillProps): PillStyles {
   const pillClass = useClassNamePrefix('Pill');
   const pillColorClass = `${pillClass}--${resolvedColor}`;
   const pillSubtleClass = `${pillClass}--subtle`;
-  const pillColorSchemeClass = getColorSchemeClassName({
+  const pillColorSchemeClass = useColorSchemeClassName({
     color: resolvedColor as string,
     isSubtle,
   });
