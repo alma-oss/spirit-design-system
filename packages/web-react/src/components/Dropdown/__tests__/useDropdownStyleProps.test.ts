@@ -1,8 +1,16 @@
 import { renderHook } from '@testing-library/react';
+import { withClassNamePrefix } from '@local/tests';
 import { type SpiritDropdownProps } from '../../../types';
 import { useDropdownStyleProps } from '../useDropdownStyleProps';
 
 describe('useDropdownStyleProps', () => {
+  it('should prefix the placement class', () => {
+    const props = { placement: 'bottom-start' } as SpiritDropdownProps;
+    const { result } = renderHook(() => useDropdownStyleProps(props), { wrapper: withClassNamePrefix('test-prefix') });
+
+    expect(result.current.classProps.popover).toBe('test-prefix-DropdownPopover test-prefix-placement-bottom-start');
+  });
+
   it('should return defaults', () => {
     const { result } = renderHook(() => useDropdownStyleProps());
 

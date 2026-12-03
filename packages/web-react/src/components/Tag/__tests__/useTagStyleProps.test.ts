@@ -1,8 +1,18 @@
 import { renderHook } from '@testing-library/react';
+import { withClassNamePrefix } from '@local/tests';
 import { type SpiritTagProps } from '../../../types';
 import { useTagStyleProps } from '../useTagStyleProps';
 
 describe('useTagStyleProps', () => {
+  it('should prefix the color scheme class', () => {
+    const props = { color: 'informative' } as SpiritTagProps;
+    const { result } = renderHook(() => useTagStyleProps(props), { wrapper: withClassNamePrefix('test-prefix') });
+
+    expect(result.current.classProps).toBe(
+      'test-prefix-Tag test-prefix-Tag--informative test-prefix-color-scheme-on-emotion-informative-basic',
+    );
+  });
+
   it('should return defaults', () => {
     const props = {};
     const { result } = renderHook(() => useTagStyleProps(props));

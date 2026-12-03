@@ -1,9 +1,19 @@
 import { renderHook } from '@testing-library/react';
+import { withClassNamePrefix } from '@local/tests';
 import { type SpiritToastBarProps } from '../../../types';
 import { getColorSchemeClassName } from '../../../utils';
 import { useToastBarStyleProps } from '../useToastBarStyleProps';
 
 describe('useToastBarStyleProps', () => {
+  it('should prefix the color scheme class', () => {
+    const props = { color: 'danger' } as SpiritToastBarProps;
+    const { result } = renderHook(() => useToastBarStyleProps(props), { wrapper: withClassNamePrefix('test-prefix') });
+
+    expect(result.current.classProps.root).toBe(
+      'test-prefix-ToastBar test-prefix-ToastBar--danger test-prefix-color-scheme-on-emotion-danger-basic',
+    );
+  });
+
   it('should return default classes', () => {
     const props = { isOpen: true } as SpiritToastBarProps;
     const { result } = renderHook(() => useToastBarStyleProps(props));

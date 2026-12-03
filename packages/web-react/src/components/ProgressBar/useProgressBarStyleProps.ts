@@ -1,7 +1,6 @@
 import classNames from 'classnames';
 import { type CSSProperties } from 'react';
-import { useClassNamePrefix } from '../../hooks';
-import { getColorSchemeClassName } from '../../utils';
+import { useClassNamePrefix, useColorSchemeClassName } from '../../hooks';
 import { type ProgressBarProps } from './types';
 
 interface ProgressBarCSSProperties extends CSSProperties {
@@ -31,8 +30,8 @@ export function useProgressBarStyleProps(props: ProgressBarProps): ProgressBarSt
   const progressBarClass = useClassNamePrefix('ProgressBar');
   const disabledColorSchemeClass = useClassNamePrefix('color-scheme-on-disabled');
   const textColorSchemeClass = useClassNamePrefix('text-color-scheme');
-  const colorSchemeClass =
-    !isDisabled && color ? getColorSchemeClassName({ color: String(color), isSubtle: true }) : '';
+  const emotionColorSchemeClass = useColorSchemeClassName({ color: String(color), isSubtle: true });
+  const colorSchemeClass = !isDisabled && color ? emotionColorSchemeClass : '';
   const hasValueLabel = valueLabel != null;
   const activeColorSchemeClass = isDisabled ? disabledColorSchemeClass : colorSchemeClass;
 
