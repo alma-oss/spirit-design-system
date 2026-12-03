@@ -20,7 +20,7 @@ const SidebarItem = ({ node, currentPath }: { node: NavNode; currentPath: string
     <NavigationItem>
       <NavigationAction
         elementType={NextLink}
-        href={node.href}
+        href={node.target ?? node.href}
         isSelected={selected}
         {...(selected ? { 'aria-current': 'page' as const } : {})}
         endSlot={hasChildren ? <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} /> : undefined}

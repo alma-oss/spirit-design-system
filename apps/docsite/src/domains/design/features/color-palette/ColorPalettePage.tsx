@@ -1,17 +1,13 @@
-import { Section } from '@alma-oss/spirit-web-react';
 import { routes } from '@local/domains/routing/routes';
-import { PageHero } from '@local/ui/PageHero';
-import { PageShell, TableOfContents } from '@local/ui/PageShell';
+import { PageIntro, PageShell, TableOfContents } from '@local/ui/PageShell';
+import ColorCard, { type ColorCardGroup } from '../../ui/ColorCard';
+import ColorCardList from '../../ui/ColorCardList';
+import DesignSidebar from '../../ui/DesignSidebar';
 import { fetchColorPalette } from './colorPaletteRepository';
-import { type ColorScale, getBaseColors, toSlug } from './parseColorPalette';
-import ColorCard, { type ColorCardGroup } from './ui/ColorCard';
-import ColorCardList from './ui/ColorCardList';
-import ColorPaletteCover from './ui/ColorPaletteCover';
+import { type ColorScale, type ColorShade, getBaseColors, toSlug } from './parseColorPalette';
 
-const COLOR_PALETTE_ROUTE = `${routes.design}/color-palette`;
-
-// The order of the circles in the cover art. Colors that the palette does not have are left out.
-const COVER_COLORS = ['Orange', 'Red', 'Yellow', 'Blue', 'Green', 'Cloudy', 'Purple', 'Magenta'];
+const COLORS_ROUTE = `${routes.design}/colors`;
+const COLOR_PALETTE_ROUTE = `${COLORS_ROUTE}/primitives`;
 
 // Placeholder texts until the palette Page describes its colors itself.
 const COLOR_DESCRIPTIONS: Record<string, string> = {
@@ -31,13 +27,16 @@ interface ColorCardData {
   groups: ColorCardGroup[];
 }
 
+const toRows = (shades: ColorShade[], namePrefix = '') =>
+  shades.map(({ shade, value }) => ({ name: namePrefix ? `${namePrefix}-${shade}` : shade, values: [value] }));
+
 // A solid scale is a card of its own. The scales of one group (Alpha) share a card and are its subgroups.
 const toColorCards = (scales: ColorScale[]): ColorCardData[] =>
   scales.reduce<ColorCardData[]>((cards, { name, slug, group, shades }) => {
     const groupCard = group && cards.find(({ title }) => title === group.name);
 
     if (groupCard) {
-      groupCard.groups.push({ title: name, id: slug, colors: shades, namePrefix: name });
+      groupCard.groups.push({ title: name, id: slug, rows: toRows(shades, name) });
 
       return cards;
     }
@@ -49,13 +48,13 @@ const toColorCards = (scales: ColorScale[]): ColorCardData[] =>
             id: toSlug(group.name),
             title: group.name,
             description: group.description,
-            groups: [{ title: name, id: slug, colors: shades, namePrefix: name }],
+            groups: [{ title: name, id: slug, rows: toRows(shades, name) }],
           }
         : {
             id: slug,
             title: name,
             description: COLOR_DESCRIPTIONS[name],
-            groups: [{ colors: shades, namePrefix: name }],
+            groups: [{ rows: toRows(shades, name) }],
           },
     ];
   }, []);
@@ -65,30 +64,28 @@ const ColorPalettePage = async () => {
   const baseColors = getBaseColors(palette);
   const [description = '', baseDescription = ''] = palette.intro;
   const cards = toColorCards(palette.scales);
-  const coverColors = COVER_COLORS.flatMap((name) => baseColors.find(({ shade }) => shade === name)?.value ?? []);
 
   return (
-    <div>
-      <Section paddingTop="space-900" hasContainer={false}>
-        <PageHero
-          title={palette.title}
-          description={description}
-          breadcrumbs={[
-            { name: 'Design', href: routes.design },
-            { name: palette.title, href: COLOR_PALETTE_ROUTE },
-          ]}
-          cover={<ColorPaletteCover colors={coverColors} />}
-        />
-      </Section>
-      <PageShell aside={<TableOfContents contentSelector=".PageShell__content" />}>
-        <ColorCardList>
-          <ColorCard title={palette.title} description={baseDescription} groups={[{ colors: baseColors }]} />
-          {cards.map((card) => (
-            <ColorCard key={card.id} {...card} />
-          ))}
-        </ColorCardList>
-      </PageShell>
-    </div>
+    <PageShell
+      sidebar={<DesignSidebar currentPath={COLOR_PALETTE_ROUTE} />}
+      aside={<TableOfContents contentSelector=".PageShell__content" />}
+    >
+      <PageIntro
+        title={palette.title}
+        description={description}
+        breadcrumbs={[
+          { name: 'Design', href: routes.design },
+          { name: 'Colors', href: COLORS_ROUTE },
+          { name: palette.title, href: COLOR_PALETTE_ROUTE },
+        ]}
+      />
+      <ColorCardList>
+        <ColorCard title={palette.title} description={baseDescription} groups={[{ rows: toRows(baseColors) }]} />
+        {cards.map((card) => (
+          <ColorCard key={card.id} {...card} />
+        ))}
+      </ColorCardList>
+    </PageShell>
   );
 };
 
