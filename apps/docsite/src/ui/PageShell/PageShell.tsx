@@ -1,4 +1,4 @@
-import { Grid, GridItem, Section } from '@alma-oss/spirit-web-react';
+import { Section } from '@alma-oss/spirit-web-react';
 import { type ReactNode } from 'react';
 import './PageShell.scss';
 
@@ -10,32 +10,33 @@ interface PageShellProps {
   children: ReactNode;
 }
 
-// The columns of a documentation page on the 12-column grid:
+// The columns of a documentation page:
 //
-// | Breakpoint | Sidebar | Content | Gap | Aside  |
-// | ---------- | ------- | ------- | --- | ------ |
-// | mobile     | 12      | 12      | —   | hidden |
-// | tablet     | 12      | 12      | —   | hidden |
-// | desktop    | 3       | 6       | 1   | 2      |
+// | Breakpoint | Sidebar     | Content                      | Aside       |
+// | ---------- | ----------- | ---------------------------- | ----------- |
+// | mobile     | full width  | full width                   | hidden      |
+// | tablet     | full width  | full width                   | hidden      |
+// | desktop    | fixed width | the rest, centered, with cap | fixed width |
 //
-// The content keeps its place on desktop even when a side column is missing, so pages stay aligned.
+// The page spans the whole window (see the stylesheet). The side columns keep their width so the navigation never wraps or stretches with the screen, and the content
+// stops growing so lines of text stay comfortable to read. The Spirit `Grid` cannot mix fixed and fluid columns.
 const PageShell = ({ sidebar = null, aside = null, children }: PageShellProps) => (
   <Section size="xlarge">
-    <Grid spacingY="space-1000">
+    <div className="PageShell">
       {sidebar && (
-        <GridItem columnStart={1} columnEnd={{ mobile: 13, desktop: 4 }}>
+        <div className="PageShell__sidebar">
           <div className="PageShell__sticky">{sidebar}</div>
-        </GridItem>
+        </div>
       )}
-      <GridItem columnStart={{ mobile: 1, desktop: 4 }} columnEnd={{ mobile: 13, desktop: 10 }}>
+      <div className="PageShell__main">
         <div className="PageShell__content">{children}</div>
-      </GridItem>
+      </div>
       {aside && (
-        <GridItem hideOn={['mobile', 'tablet']} columnStart={11} columnEnd={13}>
+        <div className="PageShell__aside">
           <div className="PageShell__sticky">{aside}</div>
-        </GridItem>
+        </div>
       )}
-    </Grid>
+    </div>
   </Section>
 );
 
