@@ -3,7 +3,7 @@
 @use '@alma-oss/spirit-web/src/scss/tools/units';
 @use '@tokens' as tokens;
 
-$_row-padding: tokens.$space-600;
+$_row-padding: tokens.$space-400;
 $_sample-line: color-mix(in srgb, tokens.$text-primary 12%, transparent);
 $_checker-size: units.px-to-rem(10);
 
@@ -11,28 +11,13 @@ $_checker-size: units.px-to-rem(10);
     @include reset.list();
 }
 
-// A row is a button with a sample, a name, a value, and a copy icon.
-// On mobile the value sits under the name, between the sample and the icon.
-// The padding makes room for the hover background. The negative margin puts it outside the column,
-// so the sample stays on one line with the heading above.
-.ColorCard__item {
-    @include reset.button();
-
+// A row has a sample, a name, and a value. On mobile the value sits under the name.
+.ColorCard__row {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    grid-template-columns: max-content minmax(0, 1fr);
     column-gap: tokens.$space-700;
     align-items: center;
-    width: calc(100% + #{2 * $_row-padding});
-    padding: $_row-padding;
-    margin-inline: -$_row-padding;
-    text-align: start;
-    border-radius: tokens.$radius-400;
-    cursor: pointer;
-}
-
-.ColorCard__item:focus-visible {
-    outline: 0;
-    box-shadow: tokens.$focus-ring;
+    padding-block: $_row-padding;
 }
 
 // The sample shows a color from the content, so it comes in as a custom property instead of a token.
@@ -64,27 +49,6 @@ $_checker-size: units.px-to-rem(10);
     white-space: nowrap;
 }
 
-// It is always visible, so the rows have a right edge, and it gets darker on the row in use.
-.ColorCard__copy {
-    display: flex;
-    grid-area: 1 / 3 / 3 / 4;
-    color: tokens.$text-tertiary;
-}
-
-.ColorCard__item:focus-visible .ColorCard__copy {
-    color: tokens.$text-secondary;
-}
-
-@media (hover: hover) {
-    .ColorCard__item:hover {
-        background-color: tokens.$background-interactive-state-hover;
-    }
-
-    .ColorCard__item:hover .ColorCard__copy {
-        color: tokens.$text-secondary;
-    }
-}
-
 // A group title belongs to the rows under it: more room above, less below.
 .ColorCard__groupTitle {
     padding-block: tokens.$space-1000 tokens.$space-500;
@@ -100,14 +64,13 @@ $_checker-size: units.px-to-rem(10);
 @include breakpoint.up(tokens.$breakpoint-tablet) {
     .ColorCard__groups {
         display: grid;
-        grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
+        grid-template-columns: max-content minmax(0, 1fr) max-content;
         column-gap: tokens.$space-900;
     }
 
     .ColorCard__group,
     .ColorCard__list,
-    .ColorCard__row,
-    .ColorCard__item {
+    .ColorCard__row {
         display: grid;
         grid-template-columns: subgrid;
         grid-column: 1 / -1;
@@ -118,15 +81,13 @@ $_checker-size: units.px-to-rem(10);
     }
 
     // A subgrid keeps its own gap, so the row repeats the gap of the card.
-    .ColorCard__item {
+    .ColorCard__row {
         column-gap: tokens.$space-900;
-        width: auto;
     }
 
     .ColorCard__sample,
     .ColorCard__name,
-    .ColorCard__value,
-    .ColorCard__copy {
+    .ColorCard__value {
         grid-area: auto;
     }
 }

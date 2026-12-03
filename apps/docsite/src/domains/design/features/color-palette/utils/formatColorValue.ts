@@ -1,8 +1,6 @@
 export interface FormattedColorValue {
   /** The value as shown in the palette, e.g. `#7847FF` or `#1A1B1B (15%)`. */
   label: string;
-  /** The value for the clipboard: a hex color, with the opacity as its last two digits when it has one. */
-  copyValue: string;
   /** True when the color has an opacity, so its sample needs a backdrop to be visible. */
   hasOpacity: boolean;
 }
@@ -32,14 +30,13 @@ export const formatColorValue = (value: string): FormattedColorValue => {
     const hex = `#${[red, green, blue].map((channel) => toHexChannel(Number(channel))).join('')}`;
 
     if (alpha === undefined) {
-      return { label: hex, copyValue: hex, hasOpacity: false };
+      return { label: hex, hasOpacity: false };
     }
 
     const opacity = Math.min(1, Math.max(0, Number(alpha)));
 
     return {
       label: `${hex} (${Math.round(opacity * PERCENT)}%)`,
-      copyValue: `${hex}${toHexChannel(opacity * MAX_CHANNEL)}`,
       hasOpacity: true,
     };
   }
@@ -47,8 +44,8 @@ export const formatColorValue = (value: string): FormattedColorValue => {
   if (HEX.test(value.trim())) {
     const hex = value.trim().toUpperCase();
 
-    return { label: hex, copyValue: hex, hasOpacity: false };
+    return { label: hex, hasOpacity: false };
   }
 
-  return { label: value, copyValue: value, hasOpacity: false };
+  return { label: value, hasOpacity: false };
 };
