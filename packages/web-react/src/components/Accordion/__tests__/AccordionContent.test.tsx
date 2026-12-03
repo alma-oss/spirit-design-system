@@ -27,4 +27,20 @@ describe('AccordionContent', () => {
 
     expect(element.textContent).toBe('Hello World');
   });
+
+  it('should not apply is-open-on-print class by default', () => {
+    const dom = render(<AccordionContent>Hello World</AccordionContent>);
+    const element = dom.container.querySelector('.Collapse') as HTMLElement;
+
+    expect(element).not.toHaveClass('is-open-on-print');
+  });
+
+  it('should apply is-open-on-print class and not pass isOpenOnPrint to the DOM', () => {
+    const dom = render(<AccordionContent isOpenOnPrint>Hello World</AccordionContent>);
+    const collapseElement = dom.container.querySelector('.Collapse') as HTMLElement;
+    const contentElement = dom.container.querySelector('.Accordion__content') as HTMLElement;
+
+    expect(collapseElement).toHaveClass('is-open-on-print');
+    expect(contentElement).not.toHaveAttribute('isOpenOnPrint');
+  });
 });

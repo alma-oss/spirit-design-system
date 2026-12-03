@@ -14,6 +14,12 @@ const meta: Meta<typeof AccordionContent> = {
     children: {
       control: 'text',
     },
+    isOpenOnPrint: {
+      control: 'boolean',
+      table: {
+        defaultValue: { summary: 'false' },
+      },
+    },
   },
   args: {
     children: 'Accordion Content',

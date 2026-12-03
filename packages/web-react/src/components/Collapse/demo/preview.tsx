@@ -9,6 +9,7 @@ import CollapseHelperClass from './CollapseHelperClass';
 import CollapseHideTrigger from './CollapseHideTrigger';
 import CollapseMultipleTriggers from './CollapseMultipleTriggers';
 import CollapseOpenOnInit from './CollapseOpenOnInit';
+import CollapseOpenOnPrint from './CollapseOpenOnPrint';
 import CollapseVisibilityBreakpointDesktop from './CollapseVisibilityBreakpointDesktop';
 import CollapseVisibilityBreakpointTablet from './CollapseVisibilityBreakpointTablet';
 
@@ -35,6 +36,9 @@ export const Preview = () => (
       </DocsSection>
       <DocsSection title="Multiple Triggers">
         <CollapseMultipleTriggers />
+      </DocsSection>
+      <DocsSection title="Open on Print" tag="Print preview to test" UNSAFE_className="hide-from-visual-tests">
+        <CollapseOpenOnPrint />
       </DocsSection>
     </IconsProvider>
   </StrictMode>
