@@ -1,5 +1,5 @@
 export interface FormattedColorValue {
-  /** The value as shown in the palette, e.g. `#7847FF` or `#1A1B1B (15%)`. */
+  /** The value as shown in the palette, e.g. `#7847FF` or `(15%) #1A1B1B`. */
   label: string;
   /** True when the color has an opacity, so its sample needs a backdrop to be visible. */
   hasOpacity: boolean;
@@ -36,7 +36,7 @@ export const formatColorValue = (value: string): FormattedColorValue => {
     const opacity = Math.min(1, Math.max(0, Number(alpha)));
 
     return {
-      label: `${hex} (${Math.round(opacity * PERCENT)}%)`,
+      label: `(${Math.round(opacity * PERCENT)}%) ${hex}`,
       hasOpacity: true,
     };
   }
