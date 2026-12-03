@@ -44,3 +44,23 @@
         }
     }
 }
+
+@include breakpoint.print() {
+    .Collapse {
+        /* stylelint-disable declaration-no-important -- Print must override closed state and JS inline height */
+        height: auto !important;
+        /* stylelint-enable declaration-no-important */
+        overflow: visible;
+        visibility: visible;
+        transition: none;
+
+        &.is-transitioning {
+            transition: none;
+        }
+
+        /* Reveal inline show-more tails that use elementType="span" */
+        &:is(span) {
+            display: inline;
+        }
+    }
+}
