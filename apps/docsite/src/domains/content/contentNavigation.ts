@@ -9,13 +9,35 @@ import { buildAliasNav, collectAliasSlugs, listRepoDocAliases } from './repoAlia
 export interface NavNode {
   title: string;
   href: string;
+  /** Where the item leads when it has no page of its own. The `href` still says which branch the item is. */
+  target?: string;
   children?: NavNode[];
 }
 
+// Folders whose pages have a set order. The listed pages come first, the rest follows by name.
+const NAV_ORDER: Record<string, string[]> = {
+  colors: ['theme-tokens', 'primitives'],
+};
+
+// Folders without a page of their own open one of their pages right away, without a redirect on the way.
+const NAV_TARGET: Record<string, string> = {
+  '/design/colors': '/design/colors/theme-tokens',
+};
+
+const toSlug = (fileName: string) => fileName.replace(/\.md$/u, '');
+
 const listMarkdownAndDirs = async (dir: string) => {
   const entries = await fs.readdir(dir, { withFileTypes: true });
+  const order = NAV_ORDER[path.basename(dir)] ?? [];
+  const rank = (fileName: string) => {
+    const index = order.indexOf(toSlug(fileName));
 
-  return entries.filter((entry) => !entry.name.startsWith('.')).sort((a, b) => a.name.localeCompare(b.name));
+    return index === -1 ? order.length : index;
+  };
+
+  return entries
+    .filter((entry) => !entry.name.startsWith('.'))
+    .sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
 };
 
 const listSectionNavFromDir = async (dir: string, href: string): Promise<NavNode[]> => {
@@ -37,6 +59,7 @@ const listSectionNavFromDir = async (dir: string, href: string): Promise<NavNode
         return {
           title,
           href: childHref,
+          ...(NAV_TARGET[childHref] ? { target: NAV_TARGET[childHref] } : {}),
           ...(children.length > 0 ? { children } : {}),
         };
       }
