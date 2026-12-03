@@ -114,3 +114,12 @@
 
     @return '';
 }
+
+// Mixin to wrap styles in a print media query.
+//
+// Example: print { … } will return @media print { … }
+@mixin print {
+    @media print {
+        @content;
+    }
+}
