@@ -1,0 +1,24 @@
+@use 'true' as test;
+@use '../print';
+
+@include test.describe('print mixin') {
+    @include test.it('should wrap content in a print media query') {
+        @include test.assert() {
+            @include test.output() {
+                @include print.print() {
+                    .selector {
+                        color: #bada55;
+                    }
+                }
+            }
+
+            @include test.expect() {
+                @media print {
+                    .selector {
+                        color: #bada55;
+                    }
+                }
+            }
+        }
+    }
+}

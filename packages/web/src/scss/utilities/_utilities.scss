@@ -8,6 +8,7 @@
 @use '../settings/utilities' as utilities-settings;
 @use '../tools/breakpoint';
 @use '../tools/local';
+@use '../tools/print';
 @use '../tools/utilities';
 
 @each $breakpoint-name, $breakpoint-value in tokens.$breakpoints {
@@ -32,6 +33,11 @@
             @include utilities.generate($utility, '-only-#{$breakpoint-name}');
         }
     }
+}
+
+// Print display utilities (e.g. d-print-none, d-print-block).
+@include print.print() {
+    @include utilities.generate(map.get(utilities-settings.$utilities, 'display'), '-print');
 }
 
 // stylelint-disable declaration-no-important -- Utilities are always !important.
