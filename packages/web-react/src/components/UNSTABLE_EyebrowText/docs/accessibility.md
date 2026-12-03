@@ -20,6 +20,6 @@ The majority of accessibility issues are already guaranteed by implementation. I
 
 ### **Contrast and Readability**
 
-- Ensure eyebrow text meets \*\***WCAG AA**\*\* contrast requirements against its background, particularly when using muted or secondary textColor tokens.
+- Ensure eyebrow text meets **WCAG AA** contrast requirements against its background, particularly when using muted or secondary textColor tokens.
 
 - Keep labels brief and avoid long uppercase or tracked strings that reduce readability.

@@ -50,7 +50,7 @@ It requires an explicit \`elementType\` so visual prominence stays decoupled fro
 
 - For **short labels above headings** – use **UNSTABLE\_EyebrowText** (or CardEyebrow inside a **Card**)
 
-- For \*\***body copy, descriptions, or captions**\*\* – use [**Text**](/components/text) or [**Caption Text**](/components/caption-text).
+- For **body copy, descriptions, or captions** – use [**Text**](/components/text) or [**Caption Text**](/components/caption-text).
 
 - To emphasize inline text inside a paragraph – use standard semantic HTML (\`&lt;strong>\`, \`&lt;em>\`).
 
@@ -62,7 +62,7 @@ There are general recommendations which doesn’t have to be tightly coupled to 
 
 - Use **DisplayHeading sparingly** – typically once per hero or key landing section so visual hierarchy remains clear.
 
-- Always choose \`**elementType**\` **based on document semantics**, not visual size (\`h1\` for the main page title, \`h2\`–\`h6\` for section headings, \`p\` or \`div\` for purely decorative display text).
+- Always choose `elementType` based on document semantics, not visual size (`h1` for the main page title, `h2`–`h6` for section headings, `p` or `div` for purely decorative display text).
 
 - Keep display headlines **short and scannable** – long multi-line sentences lose impact at display scale.
 

@@ -8,15 +8,15 @@ The majority of accessibility issues are already guaranteed by implementation. I
 
 ### Semantics
 
-- Always set **elementType** according to the document outline: use \`h1\`–\`h6\` when the text introduces a page or section, and \`p\` or \`div\` when it is purely decorative display text.
+- Always set **elementType** according to the document outline: use `h1`–`h6` when the text introduces a page or section, and `p` or `div` when it is purely decorative display text.
 
 - **isItalic** changes visual presentation only and does not add semantic emphasis (**&lt;em>**).
 
 ### **Hierarchy**
 
-- Keep **one &lt;h1> per page**\*\* and follow a logical heading sequence without skipping levels arbitrarily.
+- Keep **one &lt;h1> per page** and follow a logical heading sequence without skipping levels arbitrarily.
 
-- Never pick a heading tag just to achieve a visual size — use the \`**size**\` prop (\`**small**\`, \`**medium**\`, \`**large**\`) instead.
+- Never pick a heading tag just to achieve a visual size — use the `size` prop (`small`, `medium`, `large`) instead.
 
 ### **Contrast and Readability**
 
