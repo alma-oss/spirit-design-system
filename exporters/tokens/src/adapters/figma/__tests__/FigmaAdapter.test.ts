@@ -328,6 +328,69 @@ describe('FigmaAdapter', () => {
       expect(onWarning).toHaveBeenCalledWith(expect.stringContaining('Skipping unused effect style Shadow/Unused'));
     });
 
+    it('should fail when a variable references a missing collection', async () => {
+      const variables = createVariables();
+      variables.push(
+        variable({
+          id: 'v-orphan',
+          name: 'Spacing/Orphan',
+          resolvedType: 'FLOAT',
+          variableCollectionId: 'missing-collection',
+          valuesByMode: { g1: 1 },
+          scopes: ['GAP'],
+        }),
+      );
+
+      await expect(fetchTokens(createFigmaFetch({ variables }))).rejects.toThrow(
+        /references missing collection missing-collection/,
+      );
+    });
+
+    it('should warn once when skipping an unknown collection outside the export contract', async () => {
+      const onWarning = jest.fn();
+      const collections = [
+        ...createCollections(),
+        {
+          id: 'c-other',
+          key: 'key-c-other',
+          name: 'Brand',
+          defaultModeId: 'b1',
+          modes: [{ modeId: 'b1', name: 'Mode 1' }],
+        },
+      ];
+      const variables = createVariables();
+      variables.push(
+        variable({
+          id: 'v-brand',
+          name: 'Brand/Accent',
+          resolvedType: 'FLOAT',
+          variableCollectionId: 'c-other',
+          valuesByMode: { b1: 1 },
+          scopes: ['GAP'],
+        }),
+        variable({
+          id: 'v-brand-2',
+          name: 'Brand/Muted',
+          resolvedType: 'FLOAT',
+          variableCollectionId: 'c-other',
+          valuesByMode: { b1: 2 },
+          scopes: ['GAP'],
+        }),
+      );
+
+      const { tokens } = await fetchTokens(createFigmaFetch({ collections, variables }), onWarning);
+      const tokenIds = tokens.map((token) => token.id);
+
+      expect(tokenIds).not.toContain('v-brand');
+      expect(tokenIds).not.toContain('v-brand-2');
+      expect(onWarning).toHaveBeenCalledWith(
+        'Skipping collection "Brand" (not in the Global/Theme/Device export contract).',
+      );
+      expect(
+        onWarning.mock.calls.filter(([message]) => String(message).includes('Skipping collection "Brand"')),
+      ).toHaveLength(1);
+    });
+
     it('should skip remote variables and warn about deleted ones', async () => {
       const onWarning = jest.fn();
       const variables = createVariables();
