@@ -1,4 +1,4 @@
-import { ROOT_CONFIG_FILE, ROOT_CONFIG_FILES } from '../../../constants';
+import { ROOT_CONFIG_FILE, ROOT_CONFIG_FILES } from '../constants';
 import type { ListedRepository } from '../app';
 import { GITHUB_API_URL, GITHUB_API_VERSION, readRepositoryConfigFile } from '../contents';
 
@@ -32,7 +32,7 @@ describe('readRepositoryConfigFile', () => {
           headers: {
             Accept: 'application/vnd.github+json',
             Authorization: 'Bearer token',
-            'User-Agent': 'spirit-assets-exporter',
+            'User-Agent': 'spirit-exporter-github',
             'X-GitHub-Api-Version': GITHUB_API_VERSION,
           },
         }),
@@ -43,7 +43,7 @@ describe('readRepositoryConfigFile', () => {
           headers: {
             Accept: 'application/vnd.github.raw',
             Authorization: 'Bearer token',
-            'User-Agent': 'spirit-assets-exporter',
+            'User-Agent': 'spirit-exporter-github',
             'X-GitHub-Api-Version': GITHUB_API_VERSION,
           },
         }),

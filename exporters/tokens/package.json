@@ -1,7 +1,7 @@
 {
   "name": "@alma-oss/spirit-tokens-exporter",
   "version": "4.5.0",
-  "description": "Spirit Tokens Exporter for Supernova",
+  "description": "Spirit Tokens Exporter (Figma default, Supernova available for rollback)",
   "author": "Spirit Design System Team <team_design_system@almacareer.com>",
   "license": "MIT",
   "main": "generated/exporter.cjs",
@@ -10,20 +10,24 @@
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build",
+    "build:standalone": "vite build --config vite.standalone.config.mts",
     "export:figma": "tsx --env-file-if-exists=.env ./src/bin/figma.ts",
+    "sync:figma": "tsx --env-file-if-exists=.env ./src/bin/standalone.ts sync --repository-root ../..",
     "lint": "eslint ./",
     "lint:fix": "yarn lint --fix",
     "test": "npm-run-all lint test:unit:coverage types",
-    "test:unit": "jest",
+    "test:unit": "yarn build:standalone && jest",
     "test:unit:watch": "yarn test:unit --watchAll",
     "test:unit:coverage": "yarn test:unit --coverage",
     "types": "tsc --noEmit"
   },
   "dependencies": {
     "@alma-oss/spirit-exporter-config": "workspace:^",
+    "@alma-oss/spirit-exporter-github": "workspace:^",
     "@supernovaio/export-helpers": "catalog:design-tools",
     "@supernovaio/sdk-exporters": "catalog:design-tools",
     "change-case": "catalog:design-tools",
+    "sade": "catalog:script",
     "vite": "catalog:build"
   },
   "devDependencies": {

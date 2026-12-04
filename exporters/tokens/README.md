@@ -2,8 +2,8 @@
 
 The Spirit Tokens Exporter is a custom exporter for the Spirit Design System, developed by [Alma Career (formerly LMC)][alma-career],
 to generate SCSS and JavaScript variables and maps for use in your projects.
-Built for seamless integration with [Supernova][supernova-studio], the exporter processes design tokens extracted from Figma through Supernova,
-transforming them into a structured set of reusable styles.
+The default source is Figma (library publish automation and the local `export:figma` / `sync:figma` flows). The
+[Supernova][supernova-studio] adapter remains in the package for rollback until it is removed in a later release.
 
 The exporter performs the following operations to ensure an efficient and organized token structure:
 
@@ -68,12 +68,14 @@ The exporter processes these tokens to ensure they are updated with the device t
 
 The exporter pipeline is split into a source adapter and a source-agnostic core:
 
-1. The entry (`src/index.ts`, which loads `src/bin/supernova.ts`) calls a source adapter, currently `SupernovaAdapter` (`src/adapters/supernova`).
-   The adapter is the only place that uses the Supernova SDK types: it fetches tokens, groups and themes,
-   resolves the themes and devices, and maps everything to the internal model (`src/core/types`).
+1. The library entry (`src/index.ts`) loads `src/bin/figma.ts`, which uses `FigmaAdapter` (`src/adapters/figma`) to
+   fetch tokens from a Figma Config file and write them under `.build-figma/`. That entry also builds
+   `generated/exporter.cjs`. The automation workflows use a separate standalone CLI (`src/bin/standalone.ts` →
+   `dist/standalone.mjs`) that runs `sync` and `deliver` without Pulsar.
 2. Everything after the adapter (token processors, object processors, generators, filters and helpers)
-   works only with the internal model (`TokenCollection`, `DesignToken`) and never imports the SDK types.
-3. The adapter also turns the generated files into the files of its tool (`src/adapters/supernova/fileWriter.ts`).
+   works only with the internal model (`TokenCollection`, `DesignToken`) and never imports the source SDK types.
+3. The Supernova adapter (`src/adapters/supernova`) and `src/bin/supernova.ts` stay in the package for rollback:
+   point `src/index.ts` at `./bin/supernova` and rebuild to restore the Pulsar export until that path is removed.
 
 To support another source, implement the `SourceAdapter` interface (`src/adapters/SourceAdapter.ts`).
 
@@ -101,13 +103,14 @@ Once activated, the original data will be generated alongside other outputs and 
 ## Source Adapters
 
 The exporter reads tokens through a source adapter (`src/adapters`) that maps the source's own format to the internal
-token model (`src/core/types`). The Supernova adapter is the one the pipeline runs on today.
+token model (`src/core/types`). Figma is the default source: the library entry and the automated sync both use
+`FigmaAdapter`. The Supernova adapter remains available for rollback (see [Architecture](#architecture)).
 
 ### Figma Adapter
 
 `FigmaAdapter` (`src/adapters/figma`) reads a Figma Config file through the Figma REST API: local variables, style
-metadata, and the style nodes (properties and variable bindings). One file is one brand. It is not wired into the
-pipeline yet.
+metadata, and the style nodes (properties and variable bindings). One file is one brand. It is the default adapter
+wired into `src/index.ts` and into the `sync` / `export:figma` flows.
 
 ```ts
 const adapter = new FigmaAdapter({ token: process.env.FIGMA_ACCESS_TOKEN, onWarning: console.warn });
@@ -152,6 +155,115 @@ set in the shell or in an `exporters/tokens/.env` file (`FIGMA_ACCESS_TOKEN=...`
 yarn workspace @alma-oss/spirit-tokens-exporter export:figma <fileKey> [brandId]
 
 yarn workspace @alma-oss/spirit-tokens-exporter export:figma BXRF3VABXQm2TGkL0nwS4i # Spirit Config
+```
+
+The `sync:figma` script does what the automation does: it syncs every `tokens.targets` entry of the root Spirit config
+into its `out` directory.
+
+```shell
+yarn workspace @alma-oss/spirit-tokens-exporter sync:figma
+yarn workspace @alma-oss/spirit-tokens-exporter sync:figma --brand Spirit --out packages/design-tokens/src
+```
+
+The `out` directory becomes an exact mirror of the generated files. It must contain only generated files, because
+anything else in that directory is removed:
+
+- new files are added
+- changed files are updated
+- files and nested directories that are no longer generated are deleted
+
+#### Automated Delivery
+
+A Figma library publish of a configured tokens file starts the router workflow `figma-library-publish.yaml` of the Spirit
+repository. It reads `tokens.targets` of each GitHub App repository once, and `figma-tokens-sync.yaml` opens or updates
+one pull request per source whose `fileKey` matches the published file. The pull request lists the changed token files
+and the Figma publish notes. A publish from a file that no repository configures syncs nothing. See [ADR 019][adr-019] for the decision and
+[Connections and Workflow](#connections-and-workflow) for the step-by-step flow.
+
+To add a product:
+
+1. Give the Spirit `FIGMA_ACCESS_TOKEN` access to the product tokens file and the `webhooks:read` and
+   `webhooks:write` scopes.
+2. Install the Spirit GitHub App in the product repository.
+3. Add a `tokens.targets` entry to the `spirit.config.json` of the product repository.
+4. Run the `Figma Webhooks` workflow once to create the library publish webhook of the new file. It defaults to a dry
+   run that only reports what it would create.
+5. Run `Figma Library Publish` with the file key to get the first pull request.
+
+The workflows run a standalone CLI that is built from this package without installing the monorepo:
+
+```shell
+yarn workspace @alma-oss/spirit-tokens-exporter build:standalone
+node exporters/tokens/dist/standalone.mjs sync --repository-root <dir> [--file-key <key> --brand <brand> --out <out>]
+node exporters/tokens/dist/standalone.mjs deliver --help
+```
+
+`--file-key`, `--brand`, and `--out` are used together to select one target. `sync` also takes `--config`,
+`--publish-notes-path`, and `--body-path` for the pull request body. `deliver` commits the `out` directory to the
+automation branch, and opens or updates the pull request as the GitHub App.
+
+#### Connections and Workflow
+
+##### Connections
+
+```mermaid
+flowchart LR
+    subgraph Figma
+        assetsFile[Assets file]
+        tokensFile[Product tokens files]
+    end
+    make[Make scenario]
+    subgraph spirit[Spirit repository]
+        router[figma-library-publish]
+        assetsSync[figma-assets-sync]
+        tokensSync[figma-tokens-sync]
+        webhooks[figma-webhooks]
+    end
+    subgraph products[Product repositories]
+        config[spirit.config.json]
+        assetsPr[Assets pull request]
+        tokensPr[Tokens pull request]
+    end
+
+    assetsFile -- library publish webhook --> make
+    tokensFile -- library publish webhook --> make
+    make -- repository dispatch: file_key, description --> router
+    router -- reads once via GitHub App --> config
+    router --> assetsSync
+    router --> tokensSync
+    assetsSync --> assetsPr
+    tokensSync --> tokensPr
+    webhooks -- creates missing webhooks --> tokensFile
+    webhooks -- creates missing webhooks --> assetsFile
+    webhooks -- reads file keys --> config
+```
+
+##### Workflow
+
+```mermaid
+sequenceDiagram
+    actor Designer
+    participant Figma
+    participant Make
+    participant Router as figma-library-publish
+    participant Sync as assets and tokens sync
+    participant Product as Product repository
+
+    Designer->>Figma: Publish the library
+    Figma->>Make: Webhook with file key and description
+    Make->>Router: Repository dispatch
+    Router->>Product: List repositories, read root spirit.config.json once
+    Router->>Router: Keep the entries matching the file key
+    alt No repository configures the file key
+        Router-->>Make: Nothing to sync
+    else Targets found
+        Router->>Sync: Assets matrix and tokens matrix
+        Sync->>Sync: Build the standalone CLI
+        Sync->>Product: Sparse checkout of the config and the output directory
+        Sync->>Figma: Read the file, fetch the publish notes
+        Sync->>Sync: Mirror the generated files
+        Sync->>Product: Push the automation branch, open or update the pull request
+    end
 ```
 
 ## Naming Rules for Themes
@@ -231,6 +343,40 @@ outputs. Use a single root Spirit config: `spirit.config.json` takes precedence 
 This repository's root `spirit.config.json` uses that pair on the Spirit target so Figma exports keep a monospace
 fallback for Roboto Mono.
 
+#### Token Targets (Spirit Config)
+
+`tokens.targets` lists the Figma tokens files a repository wants to receive, the same way `assets.targets` does for
+assets. A library publish of a file whose key matches a target syncs the generated files into `out`.
+
+```json
+{
+  "tokens": {
+    "targets": [
+      {
+        "fileKey": "BXRF3VABXQm2TGkL0nwS4i",
+        "brand": "Spirit",
+        "out": "packages/design-tokens/src",
+        "fontReplacements": [{ "search": "Inter", "replace": "General Sans" }],
+        "branch": "chore/figma-tokens-sync-{slug}",
+        "commitMessage": "chore(tokens): sync {brand} tokens from Figma",
+        "pullRequestTitle": "chore(tokens): sync {brand} tokens from Figma"
+      }
+    ]
+  }
+}
+```
+
+| Field                                         | Required | Description                                                                          |
+| --------------------------------------------- | -------- | ------------------------------------------------------------------------------------ |
+| `fileKey`                                     | yes      | Figma file key of the tokens file                                                    |
+| `brand`                                       | yes      | Brand to export                                                                      |
+| `out`                                         | yes      | Output directory relative to the repository root, without `.` or `..` segments       |
+| `fontReplacements`                            | no       | Ordered font family replacements for this target                                     |
+| `branch`, `commitMessage`, `pullRequestTitle` | no       | Templates with the placeholders `{brand}`, `{out}`, `{owner}`, `{repo}` and `{slug}` |
+
+The same `fileKey` can appear for several brands, but a `fileKey`, `brand` and `out` combination must be unique.
+`loadRepositoryTokensConfig` validates the section and fails with the config path and the index of the invalid target.
+
 #### Examples
 
 1. **Rename a font to include a dash**:
@@ -258,3 +404,4 @@ fallback for Roboto Mono.
 
 [alma-career]: https://github.com/lmc-eu
 [supernova-studio]: https://github.com/Supernova-Studio
+[adr-019]: ../../docs/decisions/019-figma-library-publish-router.md

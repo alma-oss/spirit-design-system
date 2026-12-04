@@ -1,12 +1,12 @@
 import { writeFile } from 'node:fs/promises';
 
+import { assertFlagsHaveValues, readOption, resolvePublishNotes } from '@alma-oss/spirit-exporter-github';
 import sade from 'sade';
 
 import packageJson from '../../package.json';
 import { filterTargets } from '../config/resolve';
 import { ConfigError } from '../errors';
 import { syncAssets } from '../sync';
-import { resolvePublishNotes } from '../sync/adapters/figma/publishNotes';
 import type { ResolvedAssetsConfig, SyncResult } from '../types';
 
 interface SyncCliOptions {
@@ -39,34 +39,6 @@ export const SYNC_FLAGS_REQUIRING_VALUE = [
   '--out',
   '--publish-notes-path',
 ] as const;
-
-const assertFlagsHaveValues = (argv: string[], flags: readonly string[]): void => {
-  flags.forEach((flag) => {
-    const index = argv.indexOf(flag);
-    const inlineValue = argv.find((argument) => argument.startsWith(`${flag}=`));
-
-    if (inlineValue === `${flag}=`) {
-      throw new ConfigError(`${flag} requires a value.`);
-    }
-
-    if (index !== -1) {
-      const next = argv[index + 1];
-
-      if (next === undefined || next.startsWith('-')) {
-        throw new ConfigError(`${flag} requires a value.`);
-      }
-    }
-  });
-};
-
-const requireStringOption = (value: string | boolean | undefined): string | undefined =>
-  typeof value === 'string' ? value : undefined;
-
-export const readOption = (
-  opts: Record<string, string | boolean | undefined>,
-  camelCaseKey: string,
-  kebabCaseKey: string,
-): string | undefined => requireStringOption(opts[camelCaseKey] ?? opts[kebabCaseKey]);
 
 const printResult = (result: SyncResult, log: (message: string) => void): void => {
   result.targets.forEach((target) => {

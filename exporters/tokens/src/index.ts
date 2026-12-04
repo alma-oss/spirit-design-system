@@ -1,1 +1,1 @@
-import './bin/supernova';
+import './bin/figma';

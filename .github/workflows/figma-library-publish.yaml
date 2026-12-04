@@ -1,0 +1,73 @@
+name: 🎨 Figma Library Publish
+
+# One entry point for every Figma library publish. Make forwards each file webhook as a `figma-library-publish`
+# repository dispatch with `file_key` and `description`, and this workflow routes it to the assets and tokens syncs.
+on:
+  workflow_dispatch:
+    inputs:
+      file_key:
+        description: Figma file key to sync; leave empty to sync every configured file
+        required: false
+        type: string
+  repository_dispatch:
+    types:
+      - figma-library-publish
+
+concurrency:
+  group: figma-library-publish
+  cancel-in-progress: false
+  queue: max
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    name: Discover sync targets
+    runs-on: ubuntu-24.04
+    environment: figma
+    timeout-minutes: 15
+    outputs:
+      has-assets: ${{ steps.discover.outputs.has-assets }}
+      assets-matrix: ${{ steps.discover.outputs.assets-matrix }}
+      has-tokens: ${{ steps.discover.outputs.has-tokens }}
+      tokens-matrix: ${{ steps.discover.outputs.tokens-matrix }}
+
+    steps:
+      - name: Checkout Spirit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node and Install Dependencies
+        uses: ./.github/actions/setup-install
+
+      - name: Discover opted-in repositories
+        id: discover
+        env:
+          DISPATCH_FILE_KEY: ${{ github.event.client_payload.file_key || inputs.file_key }}
+          GH_APP_CLIENT_ID: ${{ secrets.GH_APP_CLIENT_ID }}
+          GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
+        run: yarn workspace @alma-oss/spirit-assets-exporter discover
+
+  assets:
+    name: Assets
+    needs: discover
+    if: ${{ needs.discover.outputs.has-assets == 'true' }}
+    uses: ./.github/workflows/figma-assets-sync.yaml
+    with:
+      matrix: ${{ needs.discover.outputs.assets-matrix }}
+    secrets: inherit
+    permissions:
+      contents: read
+
+  tokens:
+    name: Tokens
+    needs: discover
+    if: ${{ needs.discover.outputs.has-tokens == 'true' }}
+    uses: ./.github/workflows/figma-tokens-sync.yaml
+    with:
+      matrix: ${{ needs.discover.outputs.tokens-matrix }}
+    secrets: inherit
+    permissions:
+      contents: read

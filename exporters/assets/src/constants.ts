@@ -15,16 +15,11 @@ export const CHANGE_TYPES = {
 
 export { CONFIG_MODULE_NAME, ROOT_CONFIG_FILE, ROOT_CONFIG_FILES } from '@alma-oss/spirit-exporter-config';
 
-export const DISCOVERY_CONCURRENCY = 8;
-export const DISCOVERY_TARGET_LIMIT = 128;
-
-export const GIT_TEMPLATE_PLACEHOLDERS = ['brand', 'out', 'owner', 'repo', 'slug'] as const;
-
-export const DEFAULT_GIT_TEMPLATES = {
-  branch: 'chore/figma-icons-sync-{slug}',
-  commitMessage: 'chore(icons): sync {brand} icons from Figma',
-  pullRequestTitle: 'Chore(icons): Sync {brand} icons from Figma',
-} as const;
+export {
+  DISCOVERY_CONCURRENCY,
+  DISCOVERY_TARGET_LIMIT,
+  GIT_TEMPLATE_PLACEHOLDERS,
+} from '@alma-oss/spirit-exporter-github';
 
 export const SVG_EXTENSION = '.svg';
 

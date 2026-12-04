@@ -1,4 +1,4 @@
-import { ROOT_CONFIG_FILES } from '../../constants';
+import { ROOT_CONFIG_FILES } from './constants';
 import type { ListedRepository } from './app';
 
 export const GITHUB_API_URL = 'https://api.github.com';
@@ -16,7 +16,7 @@ export type ReadConfigFile = (repository: ListedRepository) => Promise<Repositor
 const requestHeaders = (repository: ListedRepository, accept: string): Record<string, string> => ({
   Accept: accept,
   Authorization: `Bearer ${repository.token}`,
-  'User-Agent': 'spirit-assets-exporter',
+  'User-Agent': 'spirit-exporter-github',
   'X-GitHub-Api-Version': GITHUB_API_VERSION,
 });
 

@@ -1,7 +1,18 @@
-import { DEFAULT_GIT_TEMPLATES, GIT_TEMPLATE_PLACEHOLDERS } from '../../constants';
-import { ConfigError } from '../../errors';
-import { toTargetSlug } from '../../repository/paths';
-import type { GitTemplates } from '../../types';
+import { GIT_TEMPLATE_PLACEHOLDERS } from './constants';
+import { ConfigError } from './errors';
+import { toTargetSlug } from './paths';
+
+export interface GitTemplates {
+  branch?: string;
+  commitMessage?: string;
+  pullRequestTitle?: string;
+}
+
+export interface DefaultGitTemplates {
+  branch: string;
+  commitMessage: string;
+  pullRequestTitle: string;
+}
 
 const PLACEHOLDER_PATTERN = new RegExp(`\\{(${GIT_TEMPLATE_PLACEHOLDERS.join('|')})\\}`, 'g');
 const SAFE_GIT_BRANCH = /^[A-Za-z0-9._/-]+$/;
@@ -63,14 +74,14 @@ export const hasUniqueGitBranches = (targets: Array<{ branch: string }>): boolea
   new Set(targets.map((target) => target.branch)).size === targets.length;
 
 export const resolveGitTemplates = (
-  assets: GitTemplates,
+  section: GitTemplates,
   target: GitTemplates,
   context: GitTemplateContext,
+  defaults: DefaultGitTemplates,
 ): ResolvedGitTemplates => {
-  const branchTemplate = target.branch ?? assets.branch ?? DEFAULT_GIT_TEMPLATES.branch;
-  const commitMessageTemplate = target.commitMessage ?? assets.commitMessage ?? DEFAULT_GIT_TEMPLATES.commitMessage;
-  const pullRequestTitleTemplate =
-    target.pullRequestTitle ?? assets.pullRequestTitle ?? DEFAULT_GIT_TEMPLATES.pullRequestTitle;
+  const branchTemplate = target.branch ?? section.branch ?? defaults.branch;
+  const commitMessageTemplate = target.commitMessage ?? section.commitMessage ?? defaults.commitMessage;
+  const pullRequestTitleTemplate = target.pullRequestTitle ?? section.pullRequestTitle ?? defaults.pullRequestTitle;
 
   const commitMessage = interpolate(commitMessageTemplate, context).trim();
   const title = interpolate(pullRequestTitleTemplate, context).trim();

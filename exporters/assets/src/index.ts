@@ -12,12 +12,14 @@ export {
 export { AssetDiscoveryError, ConfigError, FigmaApiError } from './errors';
 export {
   createGitHubApp,
+  discoverFileKeys,
+  discoverPublishTargets,
   discoverSyncTargets,
   formatGitHubActionsOutput,
   listAppRepositories,
   readRepositoryConfigFile,
 } from './providers/github';
-export type { DiscoverMatrix, DiscoverTarget, ListedRepository } from './providers/github';
+export type { DiscoverPublishTargets, DiscoverTarget, ListedRepository } from './providers/github';
 export {
   assertContainedInRoot,
   assertNoSymlinkComponents,
