@@ -5,7 +5,6 @@ import { isActiveBranch, isCurrentPath } from '@local/domains/routing/navPath';
 import NextLink from 'next/link';
 import React from 'react';
 import type { NavNode } from '../contentNavigation';
-import styles from './Sidebar.module.scss';
 
 interface DocsSidebarProps {
   nodes: NavNode[];
@@ -42,13 +41,11 @@ const SidebarItem = ({ node, currentPath }: { node: NavNode; currentPath: string
 };
 
 const Sidebar = ({ nodes, currentPath }: DocsSidebarProps) => (
-  <div className={styles.Sidebar}>
-    <Navigation aria-label="Section" direction="vertical">
-      {nodes.map((node) => (
-        <SidebarItem key={node.href} node={node} currentPath={currentPath} />
-      ))}
-    </Navigation>
-  </div>
+  <Navigation aria-label="Section" direction="vertical">
+    {nodes.map((node) => (
+      <SidebarItem key={node.href} node={node} currentPath={currentPath} />
+    ))}
+  </Navigation>
 );
 
 export default Sidebar;
