@@ -1,0 +1,7 @@
+{
+  "name": "@alma-oss/spirit-exporter-config",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "exporters/config/src",
+  "projectType": "library",
+  "targets": {}
+}
