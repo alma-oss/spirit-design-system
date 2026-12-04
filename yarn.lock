@@ -142,15 +142,14 @@ __metadata:
   dependencies:
     "@eslint/compat": "catalog:lint"
     "@eslint/eslintrc": "catalog:lint"
-    "@types/jest": "catalog:types"
     "@types/node": "catalog:types"
     eslint: "catalog:lint"
     eslint-config-spirit: "workspace:^"
-    jest: "catalog:test"
-    jest-config-spirit: "workspace:^"
     npm-run-all2: "catalog:script"
-    ts-node: "catalog:script"
     typescript: "catalog:types"
+    vite: "catalog:build"
+    vitest: "catalog:test"
+    vitest-config-spirit: "workspace:^"
   languageName: unknown
   linkType: soft
 
@@ -35454,7 +35453,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vitest-config-spirit@workspace:configs/vitest-config-spirit":
+"vitest-config-spirit@workspace:^, vitest-config-spirit@workspace:configs/vitest-config-spirit":
   version: 0.0.0-use.local
   resolution: "vitest-config-spirit@workspace:configs/vitest-config-spirit"
   dependencies:
