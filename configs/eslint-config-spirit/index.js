@@ -100,6 +100,17 @@ export default [
   },
 
   {
+    // Test titles start with `should` and describe the expected behavior (see AGENTS.md)
+    // Warn only, existing tests that do not follow the convention are not renamed yet
+    // `describe` titles are not restricted
+    // @see: { @link https://github.com/jest-community/eslint-plugin-jest/blob/main/docs/rules/valid-title.md }
+    files: jestRuleFileGlobs,
+    rules: {
+      'spirit-jest/valid-title': ['warn', { mustMatch: { it: '^should', test: '^should' } }],
+    },
+  },
+
+  {
     // Custom jest matchers/setup code (e.g. `expect.extend(...)`) runs in the jest
     // environment but isn't itself a `*.test.*`/`*.spec.*` file, so it needs the jest
     // globals without the test-file-specific plugin rules above.
