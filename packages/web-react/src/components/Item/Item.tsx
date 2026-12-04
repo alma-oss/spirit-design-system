@@ -43,6 +43,7 @@ const Item = <E extends ElementType = 'div'>(props: SpiritItemProps<E>): React.J
     >
       <UniversalProvider values={[[InlineElementsContext, { elementType: 'span' }]]}>
         <Component
+          type={Component === 'button' ? 'button' : undefined}
           {...filterDOMProps(otherProps)}
           {...mergedStyleProps}
           disabled={!!isDisabled && Component === 'button'}
