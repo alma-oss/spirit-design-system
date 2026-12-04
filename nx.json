@@ -21,6 +21,7 @@
       "{workspaceRoot}/.yarnrc.yml",
       "{workspaceRoot}/lerna.json",
       "{workspaceRoot}/jest.config.*",
+      "{workspaceRoot}/vitest.config.*",
       "{workspaceRoot}/eslint.config.*",
       "{workspaceRoot}/.prettierrc*",
       "{workspaceRoot}/.prettierignore",

@@ -1,5 +1,9 @@
 {
   "extends": "../../configs/typescript-config-spirit/base",
+  "compilerOptions": {
+    "types": ["node", "vitest/globals"],
+    "typeRoots": ["../../node_modules/@types", "../../node_modules"]
+  },
   "include": ["./src/**/*"],
   "exclude": ["./node_modules"]
 }
