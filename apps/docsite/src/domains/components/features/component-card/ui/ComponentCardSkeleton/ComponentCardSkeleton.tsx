@@ -1,9 +1,10 @@
 import { SkeletonShape } from '@alma-oss/spirit-web-react';
 import React from 'react';
+import './ComponentCardSkeleton.scss';
 
 const ComponentCardSkeleton = () => (
-  <li>
-    <SkeletonShape width={0} height={262} borderRadius="0" UNSAFE_style={{ width: '100%' }} />
+  <li className="ComponentCardSkeleton">
+    <SkeletonShape width="100%" height="100%" />
   </li>
 );
 

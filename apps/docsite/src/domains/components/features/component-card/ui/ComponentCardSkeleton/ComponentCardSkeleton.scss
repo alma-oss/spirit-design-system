@@ -1,0 +1,8 @@
+@use '@tokens' as tokens;
+
+// Same tile as the preview of `ComponentCard`. The shape fills it, so the ratio and the radius are set once.
+.ComponentCardSkeleton {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: tokens.$radius-500;
+}

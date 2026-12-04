@@ -1,13 +1,27 @@
 @use '@alma-oss/spirit-web/src/scss/tools/units';
+@use '@tokens' as tokens;
 
 .PreviewFrame {
     display: grid;
     place-items: center;
-    min-height: units.px-to-rem(165); // illustration 156 × 125 px + padding; keeps placeholder cards the same height
-    padding-block: var(--spirit-space-500);
+    min-height: 0;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
+    border-radius: tokens.$radius-500;
+    background-color: tokens.$background-secondary;
     user-select: none;
     pointer-events: none;
+}
+
+.PreviewFrame--outlined {
+    border: tokens.$border-width-100 solid tokens.$border-basic;
+    background-color: tokens.$background-primary;
+}
+
+.PreviewFrame > img {
+    @media (prefers-reduced-motion: no-preference) {
+        transition: transform 0.3s ease-out;
+    }
 }
 
 .PreviewFrame__placeholder {
