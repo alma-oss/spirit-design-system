@@ -1,14 +1,8 @@
 export { exportAssets, exportIcons } from './sync/adapters/figma';
 export { runCli } from './cli';
 export { assertRelativeOutputPath, filterTargets, loadConfig, resolveConfig } from './config';
-export {
-  ASSET_DISCOVERY,
-  ASSET_TYPES,
-  CHANGE_TYPES,
-  CONFIG_MODULE_NAME,
-  ROOT_CONFIG_FILE,
-  ROOT_CONFIG_FILES,
-} from './constants';
+export { ASSET_DISCOVERY, ASSET_TYPES, CHANGE_TYPES } from './constants';
+export { CONFIG_MODULE_NAME, ROOT_CONFIG_FILE, ROOT_CONFIG_FILES } from '@alma-oss/spirit-exporter-shared/config';
 export { AssetDiscoveryError, ConfigError, FigmaApiError } from './errors';
 export {
   createGitHubApp,

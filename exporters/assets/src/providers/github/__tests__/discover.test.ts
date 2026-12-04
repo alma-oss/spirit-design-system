@@ -1,4 +1,4 @@
-import { ROOT_CONFIG_FILE } from '../../../constants';
+import { ROOT_CONFIG_FILE } from '@alma-oss/spirit-exporter-shared/config';
 import { createGitHubApp, listAppRepositories, type GitHubAppLike, type ListedRepository } from '../app';
 import { discoverSyncTargets } from '../discover';
 

@@ -1,4 +1,5 @@
-import { ROOT_CONFIG_FILES } from '../../constants';
+import { ROOT_CONFIG_FILES } from '@alma-oss/spirit-exporter-shared/config';
+
 import type { ListedRepository } from './app';
 
 export const GITHUB_API_URL = 'https://api.github.com';
