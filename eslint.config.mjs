@@ -35,6 +35,7 @@ export default [
       'exporters/assets',
       'exporters/js',
       'exporters/scss',
+      'exporters/shared',
       'exporters/tokens',
       'packages/analytics',
       'packages/codemods',
