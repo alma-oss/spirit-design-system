@@ -94,6 +94,8 @@ describe('runTokensCli', () => {
       await run([
         'sync',
         `--repository-root=${root}`,
+        '--file-key',
+        'file-b',
         '--brand',
         'Other',
         '--out',
@@ -121,6 +123,25 @@ describe('runTokensCli', () => {
     expect(body).toContain('## Changed Token Files');
     expect(body).toContain('`tokens/other/scss/@tokens.scss` (added)');
     expect(body).toContain('## Figma Publish Notes\n\nAdded radius tokens');
+  });
+
+  it('should select a target by file key when brand and output are shared', async () => {
+    await writeFile(
+      path.join(root, 'spirit.config.json'),
+      JSON.stringify({
+        tokens: {
+          targets: [
+            { fileKey: 'file-a', brand: 'Spirit', out: 'tokens/shared' },
+            { fileKey: 'file-b', brand: 'Spirit', out: 'tokens/shared' },
+          ],
+        },
+      }),
+    );
+
+    await run(['sync', `--repository-root=${root}`, '--file-key=file-b', '--brand=Spirit', '--out=tokens/shared']);
+
+    expect(fetchTokens).toHaveBeenCalledTimes(1);
+    expect(fetchTokens).toHaveBeenCalledWith({ fileKey: 'file-b' });
   });
 
   it('should use injected writers and report warnings', async () => {
@@ -170,10 +191,10 @@ describe('runTokensCli', () => {
   it.each([
     [['sync'], '--repository-root is required.'],
     [['sync', '--repository-root'], '--repository-root requires a value.'],
-    [['sync', '--repository-root', '.', '--brand', 'Spirit'], '--brand and --out must be used together.'],
+    [['sync', '--repository-root', '.', '--brand', 'Spirit'], '--file-key, --brand and --out must be used together.'],
     [
-      ['sync', '--repository-root', '.', '--brand', 'Nope', '--out', 'x'],
-      'Unable to find a token target for brand=Nope out=x.',
+      ['sync', '--repository-root', '.', '--file-key', 'missing', '--brand', 'Nope', '--out', 'x'],
+      'Unable to find a token target for fileKey=missing brand=Nope out=x.',
     ],
   ])('should reject %j', async (argv, message) => {
     const resolved = argv.map((argument) => (argument === '.' ? root : argument));

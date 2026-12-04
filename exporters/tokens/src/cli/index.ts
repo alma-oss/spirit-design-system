@@ -40,6 +40,7 @@ const SYNC_FLAGS_REQUIRING_VALUE = [
   '-c',
   '--config',
   '--repository-root',
+  '--file-key',
   '--brand',
   '--out',
   '--publish-notes-path',
@@ -56,19 +57,21 @@ const writeOutputFile = async (filePath: string, contents: string): Promise<void
   await writeFile(filePath, contents);
 };
 
-const selectTargets = (targets: TokenTarget[], brand?: string, out?: string): TokenTarget[] => {
-  if (brand === undefined && out === undefined) {
+const selectTargets = (targets: TokenTarget[], fileKey?: string, brand?: string, out?: string): TokenTarget[] => {
+  if (fileKey === undefined && brand === undefined && out === undefined) {
     return targets;
   }
 
-  if (!brand || !out) {
-    throw new ConfigError('--brand and --out must be used together.');
+  if (!fileKey || !brand || !out) {
+    throw new ConfigError('--file-key, --brand and --out must be used together.');
   }
 
-  const matched = targets.filter((target) => target.brand === brand && target.out === out);
+  const matched = targets.filter(
+    (target) => target.fileKey === fileKey && target.brand === brand && target.out === out,
+  );
 
   if (matched.length !== 1) {
-    throw new ConfigError(`Unable to find a token target for brand=${brand} out=${out}.`);
+    throw new ConfigError(`Unable to find a token target for fileKey=${fileKey} brand=${brand} out=${out}.`);
   }
 
   return matched;
@@ -82,7 +85,12 @@ const runSync = async (opts: SyncCliOptions, options: TokensCliDependencies, log
   }
 
   const config = await loadRepositoryTokensConfig(readOption(opts, 'config', 'c'), path.resolve(repositoryRoot));
-  const targets = selectTargets(config.targets, readOption(opts, 'brand', 'brand'), readOption(opts, 'out', 'out'));
+  const targets = selectTargets(
+    config.targets,
+    readOption(opts, 'fileKey', 'file-key'),
+    readOption(opts, 'brand', 'brand'),
+    readOption(opts, 'out', 'out'),
+  );
   const publishNotesPath = readOption(opts, 'publishNotesPath', 'publish-notes-path');
   const bodyPath = readOption(opts, 'bodyPath', 'body-path');
   const figmaToken = options.token ?? process.env.FIGMA_ACCESS_TOKEN ?? '';
@@ -137,6 +145,7 @@ const createProgram = (options: TokensCliDependencies, log: (message: string) =>
       .describe('Synchronize design tokens from Figma into the configured directories')
       .option('-c, --config', 'Path to the configuration file')
       .option('--repository-root', 'Confine outputs to this repository checkout')
+      .option('--file-key', 'Synchronize only the source with this Figma file key')
       .option('--brand', 'Synchronize only the source with this brand')
       .option('--out', 'Synchronize only the source with this output path')
       .option('--publish-notes-path', 'Write Figma publish notes to this file')
