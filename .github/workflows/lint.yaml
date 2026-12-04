@@ -23,14 +23,14 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@v7.0.1
 
       - name: Setup Node and Install Dependencies
-        uses: ./.github/actions/setup-install
+        uses: $/.github/actions/setup-install
 
       - name: Restore Nx cache
         id: nx_cache
-        uses: ./.github/actions/nx-cache
+        uses: $/.github/actions/nx-cache
         with:
           scope: lint
 
@@ -38,7 +38,7 @@ jobs:
         run: yarn lint:script
 
       - name: Save Nx cache
-        uses: ./.github/actions/nx-cache-save
+        uses: $/.github/actions/nx-cache-save
         with:
           cache-key: ${{ steps.nx_cache.outputs.cache-key }}
           key-prefix: nx-${{ runner.os }}-node22-lint-
@@ -52,14 +52,14 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@v7.0.1
 
       - name: Setup Node and Install Dependencies
-        uses: ./.github/actions/setup-install
+        uses: $/.github/actions/setup-install
 
       - name: Restore Nx cache
         id: nx_cache
-        uses: ./.github/actions/nx-cache
+        uses: $/.github/actions/nx-cache
         with:
           scope: types
 
@@ -67,7 +67,7 @@ jobs:
         run: yarn types
 
       - name: Save Nx cache
-        uses: ./.github/actions/nx-cache-save
+        uses: $/.github/actions/nx-cache-save
         with:
           cache-key: ${{ steps.nx_cache.outputs.cache-key }}
           key-prefix: nx-${{ runner.os }}-node22-types-
@@ -81,10 +81,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@v7.0.1
 
       - name: Setup Node and Install Dependencies
-        uses: ./.github/actions/setup-install
+        uses: $/.github/actions/setup-install
 
       - name: Check Code-Style Format
         run: yarn format:check
