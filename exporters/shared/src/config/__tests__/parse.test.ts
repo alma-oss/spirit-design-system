@@ -6,7 +6,14 @@ const expectedConfig = {
     targets: [{ assets: ['icons'], brand: 'Spirit', out: 'svg' }],
   },
   tokens: {
-    fontReplacements: [{ search: 'Inter', replace: 'General Sans' }],
+    targets: [
+      {
+        fileKey: 'figma-file',
+        brand: 'Spirit',
+        out: 'tokens',
+        font: { replacements: [{ search: 'Inter', replace: 'General Sans' }] },
+      },
+    ],
   },
 };
 
@@ -16,11 +23,11 @@ describe('parseSpiritConfigSource', () => {
     ['.spiritrc.json', JSON.stringify(expectedConfig)],
     [
       'spirit.config.ts',
-      "export default { assets: { fileKey: 'figma-file', targets: [{ assets: ['icons'], brand: 'Spirit', out: 'svg', },], }, tokens: { fontReplacements: [{ search: 'Inter', replace: 'General Sans' }], }, };",
+      "export default { assets: { fileKey: 'figma-file', targets: [{ assets: ['icons'], brand: 'Spirit', out: 'svg', },], }, tokens: { targets: [{ fileKey: 'figma-file', brand: 'Spirit', out: 'tokens', font: { replacements: [{ search: 'Inter', replace: 'General Sans' }] }, },], }, };",
     ],
     [
       'spirit.config.cjs',
-      "module.exports = { assets: { fileKey: 'figma-file', targets: [{ assets: ['icons'], brand: 'Spirit', out: 'svg' }] }, tokens: { fontReplacements: [{ search: 'Inter', replace: 'General Sans' }] } };",
+      "module.exports = { assets: { fileKey: 'figma-file', targets: [{ assets: ['icons'], brand: 'Spirit', out: 'svg' }] }, tokens: { targets: [{ fileKey: 'figma-file', brand: 'Spirit', out: 'tokens', font: { replacements: [{ search: 'Inter', replace: 'General Sans' }] } }] } };",
     ],
   ])('should parse static %s configuration', (configFile, source) => {
     expect(parseSpiritConfigSource(`/repo/${configFile}`, source)).toEqual(expectedConfig);
