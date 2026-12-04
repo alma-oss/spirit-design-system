@@ -1,14 +1,15 @@
 import {
   assertTargetLimit,
+  DEFAULT_ASSETS_GIT_TEMPLATES,
+  DEFAULT_TOKENS_GIT_TEMPLATES,
   inspectRepositories,
   resolveDiscoverTargets,
   type DiscoverRepositoriesOptions,
   type DiscoverTarget,
   type RepositoryInspection,
 } from '@alma-oss/spirit-exporter-github';
-import { DEFAULT_TOKEN_GIT_TEMPLATES, parseTokenSources } from '@alma-oss/spirit-exporter-config';
+import { parseTokenSources } from '@alma-oss/spirit-exporter-config';
 
-import { DEFAULT_GIT_TEMPLATES } from '../../constants';
 import { ConfigError } from '../../errors';
 import { tryParseOptInConfig } from '../../repository/optIn';
 
@@ -37,7 +38,7 @@ const discoverAssetsSection = (inspection: RepositoryInspection, fileKey?: strin
     return [];
   }
 
-  return resolveDiscoverTargets(inspection, optIn.config, optIn.config.targets, DEFAULT_GIT_TEMPLATES);
+  return resolveDiscoverTargets(inspection, optIn.config, optIn.config.targets, DEFAULT_ASSETS_GIT_TEMPLATES);
 };
 
 const discoverTokensSection = (inspection: RepositoryInspection, fileKey?: string): DiscoverTarget[] => {
@@ -63,7 +64,7 @@ const discoverTokensSection = (inspection: RepositoryInspection, fileKey?: strin
     log(`Skipping ${label}: no token source matches the published Figma file.`);
   }
 
-  return resolveDiscoverTargets(inspection, {}, matching, DEFAULT_TOKEN_GIT_TEMPLATES);
+  return resolveDiscoverTargets(inspection, {}, matching, DEFAULT_TOKENS_GIT_TEMPLATES);
 };
 
 /**

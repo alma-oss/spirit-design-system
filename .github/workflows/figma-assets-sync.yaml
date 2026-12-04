@@ -1,26 +1,28 @@
 name: 🎨 Sync Assets
 
+# Reusable workflow called by figma-library-publish.yaml; it is not triggered directly.
 on:
-  workflow_dispatch:
-  repository_dispatch:
-    types:
-      - figma-library-publish
-
-concurrency:
-  group: figma-assets-sync
-  cancel-in-progress: false
+  workflow_call:
+    inputs:
+      matrix:
+        description: Assets sync matrix discovered by the router, as JSON
+        required: true
+        type: string
+    secrets:
+      FIGMA_ACCESS_TOKEN:
+        required: true
+      GH_APP_CLIENT_ID:
+        required: true
+      GH_APP_PRIVATE_KEY:
+        required: true
 
 jobs:
-  discover:
-    name: Discover sync targets
+  build:
+    name: Build sync CLI
     runs-on: ubuntu-24.04
-    environment: figma
     timeout-minutes: 15
     permissions:
       contents: read
-    outputs:
-      has-targets: ${{ steps.discover.outputs.has-targets }}
-      matrix: ${{ steps.discover.outputs.matrix }}
 
     steps:
       - name: Checkout Spirit
@@ -31,20 +33,10 @@ jobs:
       - name: Setup Node and Install Dependencies
         uses: ./.github/actions/setup-install
 
-      - name: Discover opted-in repositories
-        id: discover
-        env:
-          DISPATCH_FILE_KEY: ${{ github.event.client_payload.file_key }}
-          GH_APP_CLIENT_ID: ${{ secrets.GH_APP_CLIENT_ID }}
-          GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
-        run: yarn workspace @alma-oss/spirit-assets-exporter discover
-
       - name: Build sync CLI
-        if: ${{ steps.discover.outputs.has-targets == 'true' }}
         run: yarn workspace @alma-oss/spirit-assets-exporter build
 
       - name: Upload sync CLI
-        if: ${{ steps.discover.outputs.has-targets == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: spirit-assets-cli
@@ -52,15 +44,14 @@ jobs:
 
   sync:
     name: Synchronize assets
-    needs: discover
-    if: ${{ needs.discover.outputs.has-targets == 'true' }}
+    needs: build
     runs-on: ubuntu-24.04
     environment: figma
     timeout-minutes: 15
     strategy:
       fail-fast: false
       max-parallel: 8
-      matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
+      matrix: ${{ fromJSON(inputs.matrix) }}
     permissions:
       contents: read
 
@@ -132,13 +123,14 @@ jobs:
       - name: Sync assets from Figma
         run: |
           node standalone.mjs sync \
-            --config="target/${{ matrix.configFile }}" \
+            --config="target/$CONFIG_FILE" \
             --repository-root=target \
             --brand="$BRAND" \
             --out="$OUT" \
             --publish-notes-path="$NOTES_PATH"
         env:
           BRAND: ${{ matrix.brand }}
+          CONFIG_FILE: ${{ matrix.configFile }}
           DISPATCH_DESCRIPTION: ${{ github.event.client_payload.description }}
           FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
           NOTES_PATH: ${{ runner.temp }}/figma-publish-notes.txt

@@ -9,7 +9,10 @@ export default defineConfig({
       fileName: 'exporter',
       formats: ['cjs'],
     },
+    target: 'node22',
     rollupOptions: {
+      // The exporter runs on Node, so built-in modules must stay external instead of becoming browser stubs.
+      external: [/^node:/],
       output: {
         dir: resolve(__dirname, './generated'),
         banner:

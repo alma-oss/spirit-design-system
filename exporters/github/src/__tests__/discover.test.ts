@@ -19,7 +19,7 @@ const repositories = (...items: ListedRepository[]) =>
 const REF = 'a'.repeat(40);
 
 describe('inspectRepositories', () => {
-  it('reads the config of each repository once and passes it to the inspector', async () => {
+  it('should read the config of each repository once and pass it to the inspector', async () => {
     const readConfigFile = jest
       .fn()
       .mockResolvedValue({ contents: '{"tokens":{}}', path: 'spirit.config.json', ref: REF });
@@ -34,7 +34,7 @@ describe('inspectRepositories', () => {
     expect(results).toEqual([{ config: { tokens: {} }, label: 'org/repo' }]);
   });
 
-  it('redacts the label', async () => {
+  it('should redact the label', async () => {
     const results = await inspectRepositories(
       {
         listRepositories: repositories(repository()),
@@ -47,7 +47,7 @@ describe('inspectRepositories', () => {
     expect(results).toEqual(['repository']);
   });
 
-  it('skips repositories that cannot be inspected', async () => {
+  it('should skip repositories that cannot be inspected', async () => {
     const log = jest.fn();
     const inspect = jest.fn();
     const readConfigFile = jest
@@ -98,13 +98,13 @@ describe('inspectRepositories', () => {
     ]);
   });
 
-  it('requires GitHub App credentials when listing repositories by default', async () => {
+  it('should require GitHub App credentials when listing repositories by default', async () => {
     await expect(inspectRepositories({}, jest.fn())).rejects.toThrow(
       'GH_APP_CLIENT_ID and GH_APP_PRIVATE_KEY are required.',
     );
   });
 
-  it('lists repositories from the GitHub App', async () => {
+  it('should list repositories from the GitHub App', async () => {
     const createApp = jest.fn().mockReturnValue({
       eachRepository: {
         iterator: async function* iterator() {
@@ -129,7 +129,7 @@ describe('inspectRepositories', () => {
     expect(results).toEqual(['repo']);
   });
 
-  it('works without a logger', async () => {
+  it('should work without a logger', async () => {
     await expect(
       inspectRepositories({ listRepositories: repositories(repository({ archived: true })) }, jest.fn()),
     ).resolves.toEqual([]);

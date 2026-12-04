@@ -1,7 +1,7 @@
 import { createGitHubApp, listAppRepositories, type GitHubAppLike } from '../app';
 
 describe('listAppRepositories', () => {
-  it('lists installation repositories with their tokens', async () => {
+  it('should list installation repositories with their tokens', async () => {
     const app: GitHubAppLike = {
       eachRepository: {
         iterator: async function* iterator() {
@@ -35,7 +35,7 @@ describe('listAppRepositories', () => {
 });
 
 describe('createGitHubApp', () => {
-  it('creates a GitHub App with the provided constructor', () => {
+  it('should create a GitHub App with the provided constructor', () => {
     const AppMock = jest.fn();
 
     createGitHubApp('id', 'key', AppMock as never);
@@ -43,7 +43,7 @@ describe('createGitHubApp', () => {
     expect(AppMock).toHaveBeenCalledWith({ appId: 'id', privateKey: 'key' });
   });
 
-  it('uses the default App constructor', () => {
+  it('should use the default App constructor', () => {
     expect(createGitHubApp('id', 'key')).toBeDefined();
   });
 });

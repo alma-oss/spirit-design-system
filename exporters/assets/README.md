@@ -106,8 +106,8 @@ The sync aborts before changing a target when it cannot discover or download the
 
 A Figma library publish starts the router workflow `figma-library-publish.yaml`, which discovers the opted-in
 repositories once and calls this exporter's reusable workflow `figma-assets-sync.yaml` for the assets and the tokens
-exporter's `figma-tokens-sync.yaml` for product tokens. See [ADR 019][adr-019] for the connections and the step-by-step
-workflow. The router can also be started manually, optionally with a Figma file key. Credentials live in the `figma`
+exporter's `figma-tokens-sync.yaml` for product tokens. See [ADR 019][adr-019] for the decision and the
+[tokens exporter README][tokens-readme] for the connections and the step-by-step workflow. The router can also be started manually, optionally with a Figma file key. Credentials live in the `figma`
 GitHub Actions environment.
 
 The router authenticates as the GitHub App and probes the supported root config filenames in each repository the App
@@ -143,7 +143,7 @@ keep these defaults:
 
 - `branch`: `chore/figma-icons-sync-{slug}`
 - `commitMessage`: `chore(icons): sync {brand} icons from Figma`
-- `pullRequestTitle`: `Chore(icons): Sync {brand} icons from Figma`
+- `pullRequestTitle`: `chore(icons): sync {brand} icons from Figma`
 
 Repo-wide defaults live next to `fileKey`. A target may override any of them. `pullRequestTitle` is not copied from
 `commitMessage`.
@@ -154,7 +154,7 @@ Repo-wide defaults live next to `fileKey`. A target may override any of them. `p
     "fileKey": "your-figma-file-key",
     "branch": "chore/figma-icons-sync-{slug}",
     "commitMessage": "chore(icons): sync {brand} icons from Figma",
-    "pullRequestTitle": "Chore(icons): Sync {brand} icons from Figma",
+    "pullRequestTitle": "chore(icons): sync {brand} icons from Figma",
     "targets": [
       {
         "brand": "Jobs",
@@ -204,3 +204,4 @@ yarn workspace @alma-oss/spirit-assets-exporter test
 
 [web-react-figma-config]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/figma.config.json
 [adr-019]: ../../docs/decisions/019-figma-library-publish-router.md
+[tokens-readme]: ../tokens/README.md#connections-and-workflow

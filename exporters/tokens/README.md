@@ -174,8 +174,8 @@ anything else in that directory is removed:
 A Figma library publish of a configured tokens file starts the router workflow `figma-library-publish.yaml` of the Spirit
 repository. It reads `tokens.targets` of each GitHub App repository once, and `figma-tokens-sync.yaml` opens or updates
 one pull request per source whose `fileKey` matches the published file. The pull request lists the changed token files
-and the Figma publish notes. A publish from a file that no repository configures syncs nothing. See
-[ADR 019][adr-019] for the connections and the step-by-step workflow.
+and the Figma publish notes. A publish from a file that no repository configures syncs nothing. See [ADR 019][adr-019] for the decision and
+[Connections and Workflow](#connections-and-workflow) for the step-by-step flow.
 
 To add a product:
 
@@ -196,6 +196,70 @@ node exporters/tokens/dist/standalone.mjs deliver --help
 
 `sync` also takes `--config`, `--publish-notes-path`, and `--body-path` for the pull request body. `deliver` commits the
 `out` directory to the automation branch, and opens or updates the pull request as the GitHub App.
+
+#### Connections and Workflow
+
+##### Connections
+
+```mermaid
+flowchart LR
+    subgraph Figma
+        assetsFile[Assets file]
+        tokensFile[Product tokens files]
+    end
+    make[Make scenario]
+    subgraph spirit[Spirit repository]
+        router[figma-library-publish]
+        assetsSync[figma-assets-sync]
+        tokensSync[figma-tokens-sync]
+        webhooks[figma-webhooks]
+    end
+    subgraph products[Product repositories]
+        config[spirit.config.json]
+        assetsPr[Assets pull request]
+        tokensPr[Tokens pull request]
+    end
+
+    assetsFile -- library publish webhook --> make
+    tokensFile -- library publish webhook --> make
+    make -- repository dispatch: file_key, description --> router
+    router -- reads once via GitHub App --> config
+    router --> assetsSync
+    router --> tokensSync
+    assetsSync --> assetsPr
+    tokensSync --> tokensPr
+    webhooks -- creates missing webhooks --> tokensFile
+    webhooks -- creates missing webhooks --> assetsFile
+    webhooks -- reads file keys --> config
+```
+
+##### Workflow
+
+```mermaid
+sequenceDiagram
+    actor Designer
+    participant Figma
+    participant Make
+    participant Router as figma-library-publish
+    participant Sync as assets and tokens sync
+    participant Product as Product repository
+
+    Designer->>Figma: Publish the library
+    Figma->>Make: Webhook with file key and description
+    Make->>Router: Repository dispatch
+    Router->>Product: List repositories, read root spirit.config.json once
+    Router->>Router: Keep the entries matching the file key
+    alt No repository configures the file key
+        Router-->>Make: Nothing to sync
+    else Targets found
+        Router->>Sync: Assets matrix and tokens matrix
+        Sync->>Sync: Build the standalone CLI
+        Sync->>Product: Sparse checkout of the config and the output directory
+        Sync->>Figma: Read the file, fetch the publish notes
+        Sync->>Sync: Mirror the generated files
+        Sync->>Product: Push the automation branch, open or update the pull request
+    end
+```
 
 ## Naming Rules for Themes
 
@@ -290,7 +354,7 @@ assets. A library publish of a file whose key matches a target syncs the generat
         "fontReplacements": [{ "search": "Inter", "replace": "General Sans" }],
         "branch": "chore/figma-tokens-sync-{slug}",
         "commitMessage": "chore(tokens): sync {brand} tokens from Figma",
-        "pullRequestTitle": "Chore(tokens): Sync {brand} tokens from Figma"
+        "pullRequestTitle": "chore(tokens): sync {brand} tokens from Figma"
       }
     ]
   }
@@ -306,7 +370,7 @@ assets. A library publish of a file whose key matches a target syncs the generat
 | `branch`, `commitMessage`, `pullRequestTitle` | no       | Templates with the placeholders `{brand}`, `{out}`, `{owner}`, `{repo}` and `{slug}` |
 
 The same `fileKey` can appear for several brands, but a `fileKey`, `brand` and `out` combination must be unique.
-`loadTokenSources` validates the section and fails with the config path and the index of the invalid target.
+`loadRepositoryTokensConfig` validates the section and fails with the config path and the index of the invalid target.
 
 #### Examples
 

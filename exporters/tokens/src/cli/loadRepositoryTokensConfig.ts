@@ -1,11 +1,9 @@
-import { loadSpiritConfig, parseTokenSources, type TokenSource } from '@alma-oss/spirit-exporter-config';
+import { loadSpiritConfig } from '@alma-oss/spirit-exporter-config';
 
-import type { FontReplacement } from '../core/types';
-import { readFontReplacements } from '../config/loadFontReplacements';
+import { parseTokenTargets, type TokenSource } from '../config/loadTokenSources';
 
 export type RepositoryTokensConfig = {
   configPath: string;
-  fontReplacements: FontReplacement[];
   sources: TokenSource[];
 };
 
@@ -23,7 +21,6 @@ export const loadRepositoryTokensConfig = async (
 
   return {
     configPath: loaded.filepath,
-    fontReplacements: readFontReplacements(loaded.config, loaded.filepath),
-    sources: parseTokenSources(loaded.config, loaded.filepath),
+    sources: parseTokenTargets(loaded.config, loaded.filepath),
   };
 };

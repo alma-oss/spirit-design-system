@@ -13,7 +13,7 @@ const options = (fetchMock: jest.Mock, extra = {}) => ({
 });
 
 describe('ensureLibraryPublishWebhooks', () => {
-  it('creates the missing webhooks and keeps existing ones', async () => {
+  it('should create the missing webhooks and keep existing ones', async () => {
     const messages: string[] = [];
     const fetchMock = jest.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
@@ -54,7 +54,7 @@ describe('ensureLibraryPublishWebhooks', () => {
     expect(messages.join('\n')).not.toMatch(/a-file|b-file|hook\.example|secret/);
   });
 
-  it('does not create anything in a dry run', async () => {
+  it('should not create anything in a dry run', async () => {
     const messages: string[] = [];
     const fetchMock = jest.fn(async () => json({}));
 
@@ -70,7 +70,7 @@ describe('ensureLibraryPublishWebhooks', () => {
     ]);
   });
 
-  it('works without a logger and with a missing webhook list', async () => {
+  it('should work without a logger and with a missing webhook list', async () => {
     const fetchMock = jest.fn(async () => json({}));
 
     await expect(
@@ -81,7 +81,7 @@ describe('ensureLibraryPublishWebhooks', () => {
     });
   });
 
-  it('requires the credentials', async () => {
+  it('should require the credentials', async () => {
     await expect(ensureLibraryPublishWebhooks(options(jest.fn(), { passcode: ' ' }))).rejects.toThrow(
       'FIGMA_ACCESS_TOKEN, FIGMA_WEBHOOK_ENDPOINT and FIGMA_WEBHOOK_PASSCODE are required.',
     );
@@ -100,7 +100,7 @@ describe('ensureLibraryPublishWebhooks', () => {
     await expect(ensureLibraryPublishWebhooks(options(fetchMock, { fileKeys: ['a-file'] }))).rejects.toThrow(message);
   });
 
-  it('uses the global fetch by default', async () => {
+  it('should use the global fetch by default', async () => {
     const original = global.fetch;
 
     global.fetch = jest.fn(async () =>

@@ -100,7 +100,7 @@ describe('mapPool', () => {
     ).rejects.toThrow('mapper');
   });
 
-  it('stops listing after a mapper failure when the pool is full', async () => {
+  it('should stop listing after a mapper failure when the pool is full', async () => {
     const seen: string[] = [];
 
     await expect(
@@ -120,7 +120,7 @@ describe('mapPool', () => {
     expect(seen).toEqual(['first']);
   });
 
-  it('keeps listing order when the pool is full and nothing fails', async () => {
+  it('should keep listing order when the pool is full and nothing fails', async () => {
     const results = await mapPool(
       (async function* numbers() {
         yield 1;

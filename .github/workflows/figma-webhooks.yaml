@@ -1,0 +1,50 @@
+name: 🎨 Figma Webhooks
+
+# Creates the missing library publish webhook of every Figma file that a repository configures. Run it by hand after
+# adding a product. It never deletes or changes a webhook.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only report the webhooks that would be created
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: figma-webhooks
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  webhooks:
+    name: Ensure library publish webhooks
+    runs-on: ubuntu-24.04
+    environment: figma
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Spirit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node and Install Dependencies
+        uses: ./.github/actions/setup-install
+
+      - name: Ensure webhooks
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
+          FIGMA_WEBHOOK_ENDPOINT: ${{ secrets.FIGMA_WEBHOOK_ENDPOINT }}
+          FIGMA_WEBHOOK_PASSCODE: ${{ secrets.FIGMA_WEBHOOK_PASSCODE }}
+          GH_APP_CLIENT_ID: ${{ secrets.GH_APP_CLIENT_ID }}
+          GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
+        run: |
+          if [ "$DRY_RUN" = 'true' ]; then
+            yarn workspace @alma-oss/spirit-assets-exporter webhooks --dry-run
+          else
+            yarn workspace @alma-oss/spirit-assets-exporter webhooks
+          fi

@@ -21,12 +21,6 @@ export {
   GIT_TEMPLATE_PLACEHOLDERS,
 } from '@alma-oss/spirit-exporter-github';
 
-export const DEFAULT_GIT_TEMPLATES = {
-  branch: 'chore/figma-icons-sync-{slug}',
-  commitMessage: 'chore(icons): sync {brand} icons from Figma',
-  pullRequestTitle: 'Chore(icons): Sync {brand} icons from Figma',
-} as const;
-
 export const SVG_EXTENSION = '.svg';
 
 type DiscoveryAssetType = (typeof ASSET_TYPES)[number];

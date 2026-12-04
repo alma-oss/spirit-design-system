@@ -1,58 +1,10 @@
 import { ConfigError } from './errors';
 
-/** A search-and-replace pair for the font family of a typography style. */
-export type FontReplacement = { search: string; replace: string };
-
 export const TOKEN_GIT_TEMPLATE_PLACEHOLDERS = ['brand', 'out', 'owner', 'repo', 'slug'] as const;
 
-/** Branch, commit and pull request templates used when a repository sets none under `tokens`. */
-export const DEFAULT_TOKEN_GIT_TEMPLATES = {
-  branch: 'chore/figma-tokens-sync-{slug}',
-  commitMessage: 'chore(tokens): sync {brand} tokens from Figma',
-  pullRequestTitle: 'Chore(tokens): Sync {brand} tokens from Figma',
-} as const;
-
-const isFontReplacement = (value: unknown): value is FontReplacement =>
-  typeof value === 'object' &&
-  value !== null &&
-  typeof (value as FontReplacement).search === 'string' &&
-  typeof (value as FontReplacement).replace === 'string';
-
 /**
- * Validates a list of font replacements.
- *
- * @param value - The raw value from the config.
- * @param configPath - Path of the config file, used in error messages.
- * @param label - Config key of the value, used in error messages.
- */
-export const parseFontReplacements = (value: unknown, configPath: string, label: string): FontReplacement[] => {
-  if (!Array.isArray(value) || !value.every(isFontReplacement)) {
-    throw new ConfigError(
-      `Spirit config at ${configPath}: "${label}" must be an array of { search: string, replace: string }.`,
-    );
-  }
-
-  value.forEach(({ search, replace }, index) => {
-    if (!search || !replace) {
-      return;
-    }
-
-    try {
-      // `search` is applied as a regular expression, so a typo should fail here with the config path and index
-      RegExp(search.trim(), 'g');
-    } catch (error) {
-      throw new ConfigError(
-        `Spirit config at ${configPath}: "${label}[${index}].search" is not a valid regular expression: ${String(error)}`,
-        { cause: error },
-      );
-    }
-  });
-
-  return value;
-};
-
-/**
- * One Figma tokens file and where its generated files go in the repository that holds the config.
+ * One Figma tokens file and where its generated files go in the repository that holds the config. Fields only the
+ * tokens exporter applies, such as `fontReplacements`, are not read here.
  */
 export type TokenSource = {
   /** Figma file key of the tokens file; a library publish of this file triggers the sync. */
@@ -60,8 +12,6 @@ export type TokenSource = {
   brand: string;
   /** Output directory relative to the repository root. */
   out: string;
-  /** Ordered font family replacements for this target. */
-  fontReplacements?: FontReplacement[];
   branch?: string;
   commitMessage?: string;
   pullRequestTitle?: string;
@@ -144,10 +94,6 @@ const parseTokenSource = (value: unknown, index: number, configPath: string): To
   assertRelativeOutputPath(out, label, configPath);
 
   const source: TokenSource = { fileKey, brand, out };
-
-  if (value.fontReplacements !== undefined) {
-    source.fontReplacements = parseFontReplacements(value.fontReplacements, configPath, `${label}.fontReplacements`);
-  }
 
   GIT_TEMPLATE_FIELDS.forEach((field) => {
     const template = readTemplate(value, field, label, configPath);

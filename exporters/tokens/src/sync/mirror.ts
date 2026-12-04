@@ -53,6 +53,21 @@ const readIfExists = async (filePath: string): Promise<string | undefined> => {
  * @returns The changes, sorted by path.
  */
 export const mirrorFiles = async (out: string, files: Map<string, string>): Promise<MirrorChange[]> => {
+  // Figma mode names become path segments unchanged, so check every path before the first filesystem change.
+  for (const relative of files.keys()) {
+    const fromOutput = path.relative(out, path.resolve(out, relative));
+
+    if (
+      path.isAbsolute(relative) ||
+      fromOutput === '' ||
+      fromOutput === '..' ||
+      fromOutput.startsWith(`..${path.sep}`) ||
+      path.isAbsolute(fromOutput)
+    ) {
+      throw new ConfigError('Generated token path resolves outside the output directory.');
+    }
+  }
+
   const changes: MirrorChange[] = [];
 
   await mkdir(out, { recursive: true });

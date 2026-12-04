@@ -13,19 +13,19 @@ import {
 } from '../paths';
 
 describe('path helpers', () => {
-  it('treats nested paths as contained and escaped paths as outside', () => {
+  it('should treat nested paths as contained and escaped paths as outside', () => {
     expect(isContainedInRoot('/repo/packages/icons/src/svg', '/repo')).toBe(true);
     expect(isContainedInRoot('/repo', '/repo')).toBe(true);
     expect(isContainedInRoot('/other/svg', '/repo')).toBe(false);
     expect(() => assertContainedInRoot('/other/svg', '/repo', 'Output')).toThrow(/outside the repository/);
   });
 
-  it('builds a stable slug from an output path', () => {
+  it('should build a stable slug from an output path', () => {
     expect(toTargetSlug('packages/icons/src/svg')).toBe('packages-icons-src-svg');
     expect(toTargetSlug('???')).toBe('assets');
   });
 
-  it('ignores missing nested output directories when checking for symlinks', async () => {
+  it('should ignore missing nested output directories when checking for symlinks', async () => {
     const repositoryRoot = await mkdtemp(path.join(os.tmpdir(), 'spirit-assets-paths-'));
 
     try {
@@ -42,7 +42,7 @@ describe('path helpers', () => {
 });
 
 describe('assertRelativeOutputPath', () => {
-  it('rejects absolute and parent-directory output paths', () => {
+  it('should reject absolute and parent-directory output paths', () => {
     expect(() => assertRelativeOutputPath('/tmp/svg')).toThrow(/relative path/);
     expect(() => assertRelativeOutputPath('C:\\Windows\\Temp')).toThrow(/relative path/);
     expect(() => assertRelativeOutputPath('../escape')).toThrow(/\.\./);
@@ -53,7 +53,7 @@ describe('assertRelativeOutputPath', () => {
 });
 
 describe('assertNoSymlinkComponents', () => {
-  it('rejects a symlinked path component', async () => {
+  it('should reject a symlinked path component', async () => {
     const repositoryRoot = await mkdtemp(path.join(os.tmpdir(), 'spirit-exporter-github-symlink-'));
 
     try {
@@ -68,7 +68,7 @@ describe('assertNoSymlinkComponents', () => {
     }
   });
 
-  it('rethrows unexpected file system errors', async () => {
+  it('should rethrow unexpected file system errors', async () => {
     const repositoryRoot = await mkdtemp(path.join(os.tmpdir(), 'spirit-exporter-github-error-'));
 
     try {
@@ -82,7 +82,7 @@ describe('assertNoSymlinkComponents', () => {
 });
 
 describe('expectedRepositoryConfigPath', () => {
-  it('is re-exported from the shared config package', () => {
+  it('should be re-exported from the shared config package', () => {
     expect(expectedRepositoryConfigPath('/repo')).toBe('/repo/spirit.config.json');
     expect(expectedRepositoryConfigPaths('/repo')[0]).toBe('/repo/spirit.config.json');
   });

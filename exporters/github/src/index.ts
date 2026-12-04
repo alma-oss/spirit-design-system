@@ -23,6 +23,7 @@ export {
   type ReadConfigFile,
   type RepositoryConfigFile,
 } from './contents';
+export { DEFAULT_ASSETS_GIT_TEMPLATES, DEFAULT_TOKENS_GIT_TEMPLATES } from './defaults';
 export { deliverPullRequest, type PullRequestDeliveryOptions, type PullRequestDeliveryResult } from './deliver';
 export { inspectRepositories, type DiscoverRepositoriesOptions, type RepositoryInspection } from './discover';
 export { ConfigError } from './errors';

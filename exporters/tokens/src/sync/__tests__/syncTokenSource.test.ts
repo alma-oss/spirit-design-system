@@ -77,11 +77,10 @@ describe('syncTokenSource', () => {
     await expect(readFile(path.join(root, 'tokens/out/stale-directory'), 'utf8')).rejects.toThrow();
   });
 
-  it('should prefer the font replacements of the source', async () => {
+  it('should apply the font replacements of the source', async () => {
     await syncTokenSource({
       source: { ...source, fontReplacements: [{ search: 'a', replace: 'b' }] },
       repositoryRoot: root,
-      fontReplacements: [{ search: 'c', replace: 'd' }],
       fetchTokens,
     });
 

@@ -287,7 +287,7 @@ describe('runCli', () => {
                 ref: 'a'.repeat(40),
                 repo: 'spirit-design-system',
                 slug: 'spirit-design-system-packages-icons-src-svg',
-                title: 'Chore(icons): Sync Spirit icons from Figma',
+                title: 'chore(icons): sync Spirit icons from Figma',
               },
             ],
           };
@@ -440,7 +440,7 @@ describe('runCli webhooks', () => {
     });
   });
 
-  it('ensures a webhook for every discovered file key', async () => {
+  it('should ensure a webhook for every discovered file key', async () => {
     const ensureWebhooks = jest.fn().mockResolvedValue({ created: 1, existing: 0 });
     const discoverKeys = jest.fn().mockResolvedValue(['file-a']);
 
@@ -458,7 +458,7 @@ describe('runCli webhooks', () => {
     );
   });
 
-  it('creates webhooks unless it is a dry run and reads the Figma token from the environment', async () => {
+  it('should create webhooks unless it is a dry run and read the Figma token from the environment', async () => {
     const ensureWebhooks = jest.fn().mockResolvedValue({ created: 0, existing: 1 });
     const originalToken = process.env.FIGMA_ACCESS_TOKEN;
 
@@ -477,7 +477,7 @@ describe('runCli webhooks', () => {
     expect(ensureWebhooks).toHaveBeenCalledWith(expect.objectContaining({ dryRun: false, token: 'env-token' }));
   });
 
-  it('passes an empty Figma token when none is configured', async () => {
+  it('should pass an empty Figma token when none is configured', async () => {
     const ensureWebhooks = jest.fn().mockResolvedValue({ created: 0, existing: 0 });
     const originalToken = process.env.FIGMA_ACCESS_TOKEN;
 
@@ -494,7 +494,7 @@ describe('runCli webhooks', () => {
     expect(ensureWebhooks).toHaveBeenCalledWith(expect.objectContaining({ token: '' }));
   });
 
-  it('requires the webhook credentials', async () => {
+  it('should require the webhook credentials', async () => {
     delete process.env.FIGMA_WEBHOOK_ENDPOINT;
     delete process.env.FIGMA_WEBHOOK_PASSCODE;
 
@@ -503,7 +503,7 @@ describe('runCli webhooks', () => {
     ).rejects.toThrow(/FIGMA_WEBHOOK_ENDPOINT/);
   });
 
-  it('discovers file keys with the default discoverer', async () => {
+  it('should discover file keys with the default discoverer', async () => {
     delete process.env.GH_APP_CLIENT_ID;
     delete process.env.GH_APP_PRIVATE_KEY;
 

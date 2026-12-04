@@ -111,7 +111,6 @@ const runSync = async (opts: SyncCliOptions, options: TokensCliDependencies, log
     const { changes, generated } = await syncTokenSource({
       source,
       repositoryRoot: path.resolve(repositoryRoot),
-      fontReplacements: config.fontReplacements,
       fetchTokens,
     });
 

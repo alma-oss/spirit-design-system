@@ -1,4 +1,4 @@
-import { parseFontReplacements, parseTokenSources } from '../tokens';
+import { parseTokenSources } from '../tokens';
 
 const CONFIG_PATH = 'spirit.config.json';
 
@@ -19,10 +19,9 @@ describe('parseTokenSources', () => {
       fileKey: 'abc_123-X',
       brand: 'Product',
       out: 'src/tokens',
-      fontReplacements: [{ search: 'Inter', replace: 'General Sans' }],
       branch: 'chore/tokens-{slug}',
       commitMessage: 'chore(tokens): sync {brand} tokens',
-      pullRequestTitle: 'Chore(tokens): Sync {brand} tokens',
+      pullRequestTitle: 'chore(tokens): sync {brand} tokens',
     };
 
     await expect(load({ targets: [source] })).resolves.toEqual([source]);
@@ -64,11 +63,6 @@ describe('parseTokenSources', () => {
       'unknown placeholder {nope}',
     ],
     [
-      'fontReplacements is invalid',
-      { targets: [{ fileKey: 'k', brand: 'B', out: 'o', fontReplacements: [{ search: '(', replace: 'x' }] }] },
-      'tokens.targets[0].fontReplacements[0].search" is not a valid regular expression',
-    ],
-    [
       'a target is duplicated',
       {
         targets: [
@@ -91,13 +85,5 @@ describe('parseTokenSources', () => {
         ],
       }),
     ).resolves.toHaveLength(2);
-  });
-});
-
-describe('parseFontReplacements', () => {
-  it('should skip the expression check for an empty search or replace', () => {
-    const replacements = [{ search: '', replace: 'x' }];
-
-    expect(parseFontReplacements(replacements, CONFIG_PATH, 'tokens.fontReplacements')).toEqual(replacements);
   });
 });

@@ -14,17 +14,17 @@ const deliverOptions = {
 };
 
 describe('assertFlagsHaveValues', () => {
-  it('accepts flags with values', () => {
+  it('should accept flags with values', () => {
     expect(() => assertFlagsHaveValues(['--out', 'x', '--brand=y'], ['--out', '--brand'])).not.toThrow();
   });
 
-  it.each([[['--out']], [['--out', '--brand', 'x']], [['--out=']]])('rejects %j', (argv) => {
+  it.each([[['--out']], [['--out', '--brand', 'x']], [['--out=']]])('should reject %j', (argv) => {
     expect(() => assertFlagsHaveValues(argv, ['--out'])).toThrow('--out requires a value.');
   });
 });
 
 describe('readOption', () => {
-  it('prefers the camelCase key and ignores non-string values', () => {
+  it('should prefer the camelCase key and ignore non-string values', () => {
     expect(readOption({ outPath: 'a', 'out-path': 'b' }, 'outPath', 'out-path')).toBe('a');
     expect(readOption({ 'out-path': 'b' }, 'outPath', 'out-path')).toBe('b');
     expect(readOption({ outPath: true }, 'outPath', 'out-path')).toBeUndefined();
@@ -32,7 +32,7 @@ describe('readOption', () => {
 });
 
 describe('addDeliverOptions', () => {
-  it('registers every deliver option', () => {
+  it('should register every deliver option', () => {
     const flags: string[] = [];
     const command = {
       option: (flag: string) => {
@@ -50,7 +50,7 @@ describe('addDeliverOptions', () => {
 });
 
 describe('runDeliver', () => {
-  it('passes the options to the delivery and reports the result', async () => {
+  it('should pass the options to the delivery and report the result', async () => {
     const deliver = jest.fn().mockResolvedValue({ changed: true });
     const log = jest.fn();
 
@@ -60,7 +60,7 @@ describe('runDeliver', () => {
     expect(log).toHaveBeenCalledWith('Token changes delivered.');
   });
 
-  it('reports an unchanged result and reads GH_TOKEN by default', async () => {
+  it('should report an unchanged result and read GH_TOKEN by default', async () => {
     const original = process.env.GH_TOKEN;
     const deliver = jest.fn().mockResolvedValue({ changed: false });
     const log = jest.fn();
@@ -77,13 +77,13 @@ describe('runDeliver', () => {
     expect(log).toHaveBeenCalledWith('No token changes to deliver.');
   });
 
-  it('requires every option', async () => {
+  it('should require every option', async () => {
     await expect(
       runDeliver({ ...deliverOptions, branch: undefined }, { githubToken: 't' }, 'Token', jest.fn()),
     ).rejects.toThrow('--branch is required.');
   });
 
-  it('falls back to an empty token', async () => {
+  it('should fall back to an empty token', async () => {
     const original = process.env.GH_TOKEN;
     const deliver = jest.fn().mockResolvedValue({ changed: false });
 
@@ -100,7 +100,7 @@ describe('runDeliver', () => {
     expect(deliver).toHaveBeenCalledWith(expect.objectContaining({ token: '' }));
   });
 
-  it('uses the real delivery by default and fails without a token', async () => {
+  it('should use the real delivery by default and fail without a token', async () => {
     await expect(runDeliver(deliverOptions, { githubToken: '' }, 'Token', jest.fn())).rejects.toThrow(
       'GH_TOKEN is required',
     );

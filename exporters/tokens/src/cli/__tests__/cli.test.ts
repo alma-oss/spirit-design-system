@@ -5,6 +5,12 @@ import path from 'node:path';
 import type { TokenCollection } from '../../core/types';
 import { runTokensCli } from '..';
 
+jest.mock('../../generators/fileGenerator', () => {
+  const actual = jest.requireActual('../../generators/fileGenerator');
+
+  return { ...actual, generateOutputFilesByThemes: jest.fn(actual.generateOutputFilesByThemes) };
+});
+
 const collection = {
   tokens: [],
   themedTokens: [],
@@ -17,9 +23,13 @@ const collection = {
 
 const config = {
   tokens: {
-    fontReplacements: [{ search: 'Inter', replace: 'General Sans' }],
-    sources: [
-      { fileKey: 'file-a', brand: 'Spirit', out: 'tokens/spirit' },
+    targets: [
+      {
+        fileKey: 'file-a',
+        brand: 'Spirit',
+        out: 'tokens/spirit',
+        fontReplacements: [{ search: 'Inter', replace: 'General Sans' }],
+      },
       { fileKey: 'file-b', brand: 'Other', out: 'tokens/other' },
     ],
   },
@@ -45,6 +55,7 @@ describe('runTokensCli', () => {
     messages = [];
     fetchTokens.mockClear();
     createFetchTokens.mockClear();
+    jest.requireMock('../../generators/fileGenerator').generateOutputFilesByThemes.mockClear();
     await writeFile(path.join(root, 'spirit.config.json'), JSON.stringify(config));
   });
 
@@ -59,6 +70,17 @@ describe('runTokensCli', () => {
     expect(createFetchTokens).toHaveBeenCalledWith('figma-token', expect.any(Function));
     expect(messages[0]).toMatch(/^Spirit: generated \d+ token files in tokens\/spirit \(\d+ changed\)$/);
     await expect(readFile(path.join(root, 'tokens/other/scss/@tokens.scss'), 'utf8')).resolves.toBeDefined();
+  });
+
+  it('should apply font replacements only to the target that defines them', async () => {
+    const { generateOutputFilesByThemes } = jest.requireMock('../../generators/fileGenerator');
+
+    await run(['sync', '--repository-root', root]);
+
+    expect(generateOutputFilesByThemes.mock.calls.map(([, options]: [unknown, unknown]) => options)).toEqual([
+      { fontReplacements: [{ search: 'Inter', replace: 'General Sans' }] },
+      { fontReplacements: undefined },
+    ]);
   });
 
   it('should sync only the selected source and write the publish notes and the pull request body', async () => {

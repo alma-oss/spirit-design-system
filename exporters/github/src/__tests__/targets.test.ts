@@ -17,7 +17,7 @@ const createInspection = (log: (message: string) => void = jest.fn(), redact = f
 });
 
 describe('resolveDiscoverTargets', () => {
-  it('resolves a matrix entry for each target', () => {
+  it('should resolve a matrix entry for each target', () => {
     expect(resolveDiscoverTargets(createInspection(), {}, [{ brand: 'Spirit', out: 'a/b' }], defaults)).toEqual([
       {
         base: 'main',
@@ -35,7 +35,7 @@ describe('resolveDiscoverTargets', () => {
     ]);
   });
 
-  it('skips the repository for an invalid template', () => {
+  it('should skip the repository for an invalid template', () => {
     const log = jest.fn();
 
     expect(
@@ -44,7 +44,7 @@ describe('resolveDiscoverTargets', () => {
     expect(log).toHaveBeenCalledWith(expect.stringContaining('Skipping org/repo: Resolved git branch'));
   });
 
-  it('redacts the reason for an invalid template', () => {
+  it('should redact the reason for an invalid template', () => {
     const log = jest.fn();
 
     resolveDiscoverTargets(createInspection(log, true), {}, [{ brand: 'B', out: 'o', branch: '../x' }], defaults);
@@ -52,7 +52,7 @@ describe('resolveDiscoverTargets', () => {
     expect(log).toHaveBeenCalledWith('Skipping org/repo: invalid Git template configuration.');
   });
 
-  it('skips the repository when branches collide', () => {
+  it('should skip the repository when branches collide', () => {
     const log = jest.fn();
     const targets = [
       { brand: 'A', out: 'o' },
@@ -65,7 +65,7 @@ describe('resolveDiscoverTargets', () => {
 });
 
 describe('assertTargetLimit', () => {
-  it('allows up to the limit and rejects more', () => {
+  it('should allow up to the limit and reject more', () => {
     expect(() => assertTargetLimit('token', new Array(128))).not.toThrow();
     expect(() => assertTargetLimit('token', new Array(129))).toThrow(
       'Discovered 129 token sync targets, exceeding the limit of 128 per run.',

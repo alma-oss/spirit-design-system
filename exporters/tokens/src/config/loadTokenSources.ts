@@ -1,29 +1,27 @@
-import {
-  loadSpiritConfig,
-  parseTokenSources,
-  type LoadSpiritConfigOptions,
-  type TokenSource,
-} from '@alma-oss/spirit-exporter-config';
+import { parseTokenSources, type TokenSource as SharedTokenSource } from '@alma-oss/spirit-exporter-config';
 
-export type { TokenSource };
-export type LoadTokenSourcesOptions = LoadSpiritConfigOptions;
+import type { FontReplacement } from '../core/types';
+import { readTargetFontReplacements, readTokenTargets } from './loadFontReplacements';
+
+/** A `tokens.targets` entry with the font replacements only this exporter applies. */
+export type TokenSource = SharedTokenSource & {
+  /** Ordered font family replacements of this target. */
+  fontReplacements?: FontReplacement[];
+};
 
 /**
- * Reads `tokens.targets` from the root Spirit config via the shared exporter config loader.
- * Missing config or missing key yields an empty list, so a repository without token targets syncs nothing.
+ * Validates `tokens.targets` of a parsed Spirit config and adds the font replacements of each target.
  *
- * @param configPath - Optional path to a Spirit config file.
- * @param options - Optional `repositoryRoot`, matching the assets exporter loader.
+ * @param config - Parsed Spirit config.
+ * @param configPath - Path of the config file, used in error messages.
  */
-export const loadTokenSources = async (
-  configPath?: string,
-  options: LoadTokenSourcesOptions = {},
-): Promise<TokenSource[]> => {
-  const loaded = await loadSpiritConfig(configPath, options);
+export const parseTokenTargets = (config: unknown, configPath: string): TokenSource[] => {
+  const sources = parseTokenSources(config, configPath);
+  const targets = readTokenTargets(config, configPath);
 
-  if (!loaded) {
-    return [];
-  }
+  return sources.map((source, index) => {
+    const fontReplacements = readTargetFontReplacements(targets[index], index, configPath);
 
-  return parseTokenSources(loaded.config, loaded.filepath);
+    return fontReplacements ? { ...source, fontReplacements } : source;
+  });
 };

@@ -3,7 +3,7 @@ import { assertSafeGitBranch, hasUniqueGitBranches, resolveGitTemplates, type Gi
 const DEFAULT_GIT_TEMPLATES = {
   branch: 'chore/figma-icons-sync-{slug}',
   commitMessage: 'chore(icons): sync {brand} icons from Figma',
-  pullRequestTitle: 'Chore(icons): Sync {brand} icons from Figma',
+  pullRequestTitle: 'chore(icons): sync {brand} icons from Figma',
 } as const;
 
 const context: GitTemplateContext = {
@@ -19,11 +19,11 @@ describe('resolveGitTemplates', () => {
     expect(resolveGitTemplates({}, {}, context, DEFAULT_GIT_TEMPLATES)).toEqual({
       branch: `chore/figma-icons-sync-${context.slug}`,
       commitMessage: 'chore(icons): sync Práce icons from Figma',
-      title: 'Chore(icons): Sync Práce icons from Figma',
+      title: 'chore(icons): sync Práce icons from Figma',
     });
   });
 
-  it('applies section-level templates before target overrides', () => {
+  it('should apply section-level templates before target overrides', () => {
     expect(
       resolveGitTemplates(
         {
