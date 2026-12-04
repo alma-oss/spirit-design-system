@@ -50,19 +50,19 @@ jobs:
       examples: ${{ steps.calc.outputs.examples }}
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@v7.0.1
         with:
           # `nx affected` and the path-override diff need full history to resolve the base
           fetch-depth: 0
 
       - name: Setup Node and Install Dependencies
-        uses: ./.github/actions/setup-install
+        uses: $/.github/actions/setup-install
         with:
           # Nx builds the project graph from the workspaces' package.json files, so only the root (`nx`) is needed
           focus: spirit
 
       - name: Resolve affected projects
-        uses: ./.github/actions/nx-affected
+        uses: $/.github/actions/nx-affected
 
       - name: Compute affected projects
         id: calc

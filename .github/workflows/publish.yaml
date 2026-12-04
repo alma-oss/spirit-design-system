@@ -22,7 +22,7 @@ jobs:
 
     steps:
       - name: Clone repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.ref }}
           # Even though this is set, shallow clones do not always retrieve all tags correctly
@@ -32,7 +32,7 @@ jobs:
 
       - name: Check Tag On Commit
         id: check-tag-exists
-        uses: ./.github/actions/has-tags
+        uses: $/.github/actions/has-tags
 
   publish:
     name: 📦 Publish Packages
@@ -50,7 +50,7 @@ jobs:
 
     steps:
       - name: Clone repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.ref }}
           # Even though this is set, shallow clones do not always retrieve all tags correctly
@@ -59,7 +59,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Node and Install Dependencies
-        uses: ./.github/actions/setup-install
+        uses: $/.github/actions/setup-install
 
       - name: Build
         run: yarn build
