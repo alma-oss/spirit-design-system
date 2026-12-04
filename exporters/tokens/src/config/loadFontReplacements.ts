@@ -1,4 +1,9 @@
-import { ConfigError, loadSpiritConfig, type LoadSpiritConfigOptions } from '@alma-oss/spirit-exporter-config';
+import {
+  ConfigError,
+  loadSpiritConfig,
+  parseFontReplacements,
+  type LoadSpiritConfigOptions,
+} from '@alma-oss/spirit-exporter-config';
 
 import type { FontReplacement } from '../core/types';
 
@@ -9,42 +14,6 @@ export type LoadFontReplacementsOptions = LoadSpiritConfigOptions & {
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
-
-const isFontReplacement = (value: unknown): value is FontReplacement =>
-  isRecord(value) && typeof value.search === 'string' && typeof value.replace === 'string';
-
-/**
- * Validates a list of font replacements.
- *
- * @param value - The raw value from the config.
- * @param configPath - Path of the config file, used in error messages.
- * @param label - Config key of the value, used in error messages.
- */
-export const parseFontReplacements = (value: unknown, configPath: string, label: string): FontReplacement[] => {
-  if (!Array.isArray(value) || !value.every(isFontReplacement)) {
-    throw new ConfigError(
-      `Spirit config at ${configPath}: "${label}" must be an array of { search: string, replace: string }.`,
-    );
-  }
-
-  value.forEach(({ search, replace }, index) => {
-    if (!search || !replace) {
-      return;
-    }
-
-    try {
-      // `search` is applied as a regular expression, so a typo should fail here with the config path and index
-      RegExp(search.trim(), 'g');
-    } catch (error) {
-      throw new ConfigError(
-        `Spirit config at ${configPath}: "${label}[${index}].search" is not a valid regular expression: ${String(error)}`,
-        { cause: error },
-      );
-    }
-  });
-
-  return value;
-};
 
 const readTargetFontReplacements = (
   target: unknown,

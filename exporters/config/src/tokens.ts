@@ -60,7 +60,7 @@ export type TokenSource = {
   brand: string;
   /** Output directory relative to the repository root. */
   out: string;
-  /** Replaces the root `tokens.fontReplacements` for this source when present. */
+  /** Ordered font family replacements for this target. */
   fontReplacements?: FontReplacement[];
   branch?: string;
   commitMessage?: string;
@@ -119,7 +119,7 @@ const readTemplate = (source: Record<string, unknown>, field: string, label: str
 };
 
 const parseTokenSource = (value: unknown, index: number, configPath: string): TokenSource => {
-  const label = `tokens.sources[${index}]`;
+  const label = `tokens.targets[${index}]`;
 
   if (!isRecord(value)) {
     throw new ConfigError(`Spirit config at ${configPath}: "${label}" must be an object.`);
@@ -161,7 +161,7 @@ const parseTokenSource = (value: unknown, index: number, configPath: string): To
 };
 
 /**
- * Reads and validates `tokens.sources` of a parsed root Spirit config. A missing `tokens` or `sources` key yields an
+ * Reads and validates `tokens.targets` of a parsed root Spirit config. A missing `tokens` or `targets` key yields an
  * empty list.
  *
  * @param config - Parsed Spirit config.
@@ -182,17 +182,17 @@ export const parseTokenSources = (config: unknown, configPath: string): TokenSou
     throw new ConfigError(`Spirit config at ${configPath}: "tokens" must be an object.`);
   }
 
-  const { sources } = tokens;
+  const { targets } = tokens;
 
-  if (sources === undefined) {
+  if (targets === undefined) {
     return [];
   }
 
-  if (!Array.isArray(sources)) {
-    throw new ConfigError(`Spirit config at ${configPath}: "tokens.sources" must be an array.`);
+  if (!Array.isArray(targets)) {
+    throw new ConfigError(`Spirit config at ${configPath}: "tokens.targets" must be an array.`);
   }
 
-  const parsed = sources.map((source, index) => parseTokenSource(source, index, configPath));
+  const parsed = targets.map((target, index) => parseTokenSource(target, index, configPath));
   const seen = new Set<string>();
 
   parsed.forEach(({ fileKey, brand, out }, index) => {
@@ -200,7 +200,7 @@ export const parseTokenSources = (config: unknown, configPath: string): TokenSou
 
     if (seen.has(identity)) {
       throw new ConfigError(
-        `Spirit config at ${configPath}: "tokens.sources[${index}]" duplicates an earlier source with the same fileKey, brand and out.`,
+        `Spirit config at ${configPath}: "tokens.targets[${index}]" duplicates an earlier target with the same fileKey, brand and out.`,
       );
     }
 

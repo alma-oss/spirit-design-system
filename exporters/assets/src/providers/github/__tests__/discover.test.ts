@@ -620,7 +620,7 @@ describe('discoverPublishTargets', () => {
       targets: [{ brand: 'Spirit', out: 'packages/icons/src/svg', assets: ['icons'] }],
     },
     tokens: {
-      sources: [
+      targets: [
         { fileKey: 'tokens-file', brand: 'Spirit', out: 'packages/design-tokens/src' },
         { fileKey: 'other-file', brand: 'Other', out: 'other/tokens', branch: 'tokens/{slug}' },
       ],
@@ -691,7 +691,7 @@ describe('discoverPublishTargets', () => {
     expect(messages).toEqual(['Skipping alma-oss/spirit-design-system: no assets or tokens configuration.']);
   });
 
-  it('ignores an unrelated tokens section without sources', async () => {
+  it('ignores an unrelated tokens section without targets', async () => {
     const messages: string[] = [];
     const config = JSON.stringify({ tokens: { fontReplacements: [] } });
 
@@ -703,13 +703,13 @@ describe('discoverPublishTargets', () => {
     const messages: string[] = [];
     const config = JSON.stringify({
       assets: { fileKey: 'assets-file', targets: [{ brand: 'Spirit', out: 'svg', assets: ['icons'] }] },
-      tokens: { sources: [{ fileKey: 'x' }] },
+      tokens: { targets: [{ fileKey: 'x' }] },
     });
     const result = await discover(config, undefined, messages);
 
     expect(result.assets).toHaveLength(1);
     expect(result.tokens).toEqual([]);
-    expect(messages.join('\n')).toContain('tokens.sources[0].brand');
+    expect(messages.join('\n')).toContain('tokens.targets[0].brand');
   });
 
   it('redacts an invalid tokens section', async () => {
@@ -720,7 +720,7 @@ describe('discoverPublishTargets', () => {
         yield createRepository();
       },
       log: (message) => messages.push(message),
-      readConfigFile: async () => configFile(JSON.stringify({ tokens: { sources: 'x' } })),
+      readConfigFile: async () => configFile(JSON.stringify({ tokens: { targets: 'x' } })),
       redact: true,
     });
 
@@ -734,7 +734,7 @@ describe('discoverPublishTargets', () => {
       out: `tokens/${index}`,
     }));
 
-    await expect(discover(JSON.stringify({ tokens: { sources } }))).rejects.toThrow(
+    await expect(discover(JSON.stringify({ tokens: { targets: sources } }))).rejects.toThrow(
       'Discovered 129 token sync targets, exceeding the limit of 128 per run.',
     );
   });
@@ -763,19 +763,19 @@ describe('discoverFileKeys', () => {
     const combined = JSON.stringify({
       assets: { fileKey: 'assets-file', targets: [{ brand: 'Spirit', out: 'svg', assets: ['icons'] }] },
       tokens: {
-        sources: [
+        targets: [
           { fileKey: 'tokens-file', brand: 'A', out: 'a' },
           { fileKey: 'tokens-file', brand: 'B', out: 'b' },
         ],
       },
     });
-    const tokensOnly = JSON.stringify({ tokens: { sources: [{ fileKey: 'other-file', brand: 'A', out: 'a' }] } });
+    const tokensOnly = JSON.stringify({ tokens: { targets: [{ fileKey: 'other-file', brand: 'A', out: 'a' }] } });
 
     await expect(keys(combined, tokensOnly)).resolves.toEqual(['assets-file', 'other-file', 'tokens-file']);
   });
 
   it('ignores invalid sections', async () => {
-    const invalid = JSON.stringify({ assets: { fileKey: '' }, tokens: { sources: 'x' } });
+    const invalid = JSON.stringify({ assets: { fileKey: '' }, tokens: { targets: 'x' } });
 
     await expect(keys(invalid, JSON.stringify({}))).resolves.toEqual([]);
   });

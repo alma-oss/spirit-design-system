@@ -1,0 +1,172 @@
+import { mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+
+import { ConfigError } from '@alma-oss/spirit-exporter-config';
+import {
+  addDeliverOptions,
+  assertFlagsHaveValues,
+  DELIVER_FLAGS_REQUIRING_VALUE,
+  readOption,
+  resolvePublishNotes,
+  runDeliver,
+  type DeliverCliDependencies,
+} from '@alma-oss/spirit-exporter-github';
+import sade from 'sade';
+
+import packageJson from '../../package.json';
+import { FigmaAdapter } from '../adapters/figma';
+import type { TokenSource } from '../config/loadTokenSources';
+import type { TokenCollection } from '../core/types';
+import { syncTokenSource } from '../sync/syncTokenSource';
+import { buildPullRequestBody } from './body';
+import { loadRepositoryTokensConfig } from './loadRepositoryTokensConfig';
+
+export type FetchTokens = (source: { fileKey: string }) => Promise<TokenCollection>;
+
+export interface TokensCliDependencies extends DeliverCliDependencies {
+  /** Creates the function that reads a Figma file; replaced in tests. */
+  createFetchTokens?: (token: string, onWarning: (message: string) => void) => FetchTokens;
+  fetch?: typeof fetch;
+  log?: (message: string) => void;
+  token?: string;
+  writeFile?: (path: string, contents: string) => Promise<void>;
+}
+
+interface SyncCliOptions {
+  [option: string]: string | boolean | undefined;
+}
+
+const SYNC_FLAGS_REQUIRING_VALUE = [
+  '-c',
+  '--config',
+  '--repository-root',
+  '--brand',
+  '--out',
+  '--publish-notes-path',
+  '--body-path',
+] as const;
+
+const defaultCreateFetchTokens =
+  (token: string, onWarning: (message: string) => void): FetchTokens =>
+  (source) =>
+    new FigmaAdapter({ token, onWarning }).fetchTokens({ source });
+
+const writeOutputFile = async (filePath: string, contents: string): Promise<void> => {
+  await mkdir(path.dirname(filePath), { recursive: true });
+  await writeFile(filePath, contents);
+};
+
+const selectSources = (sources: TokenSource[], brand?: string, out?: string): TokenSource[] => {
+  if (brand === undefined && out === undefined) {
+    return sources;
+  }
+
+  if (!brand || !out) {
+    throw new ConfigError('--brand and --out must be used together.');
+  }
+
+  const matched = sources.filter((source) => source.brand === brand && source.out === out);
+
+  if (matched.length !== 1) {
+    throw new ConfigError(`Unable to find a token source for brand=${brand} out=${out}.`);
+  }
+
+  return matched;
+};
+
+const runSync = async (opts: SyncCliOptions, options: TokensCliDependencies, log: (message: string) => void) => {
+  const repositoryRoot = readOption(opts, 'repositoryRoot', 'repository-root');
+
+  if (!repositoryRoot) {
+    throw new ConfigError('--repository-root is required.');
+  }
+
+  const config = await loadRepositoryTokensConfig(readOption(opts, 'config', 'c'), path.resolve(repositoryRoot));
+  const sources = selectSources(config.sources, readOption(opts, 'brand', 'brand'), readOption(opts, 'out', 'out'));
+  const publishNotesPath = readOption(opts, 'publishNotesPath', 'publish-notes-path');
+  const bodyPath = readOption(opts, 'bodyPath', 'body-path');
+  const figmaToken = options.token ?? process.env.FIGMA_ACCESS_TOKEN ?? '';
+  const warnings: string[] = [];
+  const fetchTokens = (options.createFetchTokens ?? defaultCreateFetchTokens)(figmaToken, (message) =>
+    warnings.push(message),
+  );
+  const write = options.writeFile ?? writeOutputFile;
+
+  if (sources.length === 0) {
+    log('No token sources to sync.');
+  }
+
+  for (const source of sources) {
+    // Publish notes are per Figma file, so they are resolved for each source
+    const notes =
+      publishNotesPath || bodyPath
+        ? await resolvePublishNotes({
+            description: process.env.DISPATCH_DESCRIPTION,
+            fetch: options.fetch,
+            fileKey: source.fileKey,
+            logError: log,
+            token: figmaToken,
+          })
+        : '';
+    const { changes, generated } = await syncTokenSource({
+      source,
+      repositoryRoot: path.resolve(repositoryRoot),
+      fontReplacements: config.fontReplacements,
+      fetchTokens,
+    });
+
+    if (publishNotesPath) {
+      await write(publishNotesPath, notes);
+    }
+
+    if (bodyPath) {
+      await write(bodyPath, buildPullRequestBody(source.brand, changes, notes));
+    }
+
+    log(`${source.brand}: generated ${generated} token files in ${source.out} (${changes.length} changed)`);
+  }
+
+  warnings.forEach((warning) => log(`warning: ${warning}`));
+};
+
+const createProgram = (options: TokensCliDependencies, log: (message: string) => void) =>
+  addDeliverOptions(
+    sade('spirit-tokens')
+      .version(packageJson.version)
+      .describe('Synchronize design tokens from Figma into source repositories')
+      .command('sync')
+      .describe('Synchronize design tokens from Figma into the configured directories')
+      .option('-c, --config', 'Path to the configuration file')
+      .option('--repository-root', 'Confine outputs to this repository checkout')
+      .option('--brand', 'Synchronize only the source with this brand')
+      .option('--out', 'Synchronize only the source with this output path')
+      .option('--publish-notes-path', 'Write Figma publish notes to this file')
+      .option('--body-path', 'Write the pull request body to this file')
+      .action((opts: SyncCliOptions) => runSync(opts, options, log))
+      .command('deliver')
+      .describe('Deliver synchronized tokens through an owned pull request'),
+  ).action((opts: SyncCliOptions) => runDeliver(opts, options, 'Token', log));
+
+export const runTokensCli = async (argv: string[], options: TokensCliDependencies = {}): Promise<void> => {
+  const log = options.log ?? console.log;
+  const originalLog = console.log;
+  const flags = [...SYNC_FLAGS_REQUIRING_VALUE, ...DELIVER_FLAGS_REQUIRING_VALUE];
+
+  console.log = log;
+
+  try {
+    assertFlagsHaveValues(argv, flags);
+    const parsed = createProgram(options, log).parse(['node', 'spirit-tokens', ...argv], {
+      lazy: true,
+      string: [...new Set(flags.map((flag) => flag.replace(/^-+/, '')))],
+    });
+
+    if (!parsed) {
+      return;
+    }
+
+    await parsed.handler.apply(null, parsed.args);
+  } finally {
+    console.log = originalLog;
+  }
+};
