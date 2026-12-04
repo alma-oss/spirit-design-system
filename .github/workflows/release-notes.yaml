@@ -20,7 +20,7 @@ jobs:
     steps:
       - name: Generate token
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@v3.3.0
         with:
           client-id: ${{ secrets.GH_APP_CLIENT_ID }}
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
@@ -30,14 +30,14 @@ jobs:
       # The model reads untrusted commit messages and changelogs, so it only gets a read-only token
       - name: Generate read-only token
         id: read-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@v3.3.0
         with:
           client-id: ${{ secrets.GH_APP_CLIENT_ID }}
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
           permission-contents: read
 
       - name: Clone repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.ref }}
           fetch-tags: true
@@ -47,7 +47,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node and Install Dependencies
-        uses: ./.github/actions/setup-install
+        uses: $/.github/actions/setup-install
 
       - name: Get GitHub App User ID
         id: get-user-id
@@ -64,7 +64,7 @@ jobs:
         run: echo "RELEASE_DATE=$(git log -1 --format=%as HEAD)" >> "$GITHUB_ENV"
 
       - name: Generate Release Notes
-        uses: anthropics/claude-code-action@f3b070c88125d33dbae5653df5f143101d4ea9dc # v1.0.276
+        uses: anthropics/claude-code-action@v1.0.276
         with:
           anthropic_api_key: ${{ secrets.RELEASE_NOTES_ANTHROPIC_API_KEY }}
           # The read-only Spirit GitHub App token, so the action does not need an OIDC token for the Claude GitHub App

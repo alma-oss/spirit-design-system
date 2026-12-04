@@ -21,18 +21,18 @@ jobs:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@v7.0.1
 
       - name: Generate GitHub App token
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@v3.3.0
         with:
           client-id: ${{ secrets.GH_APP_CLIENT_ID }}
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
           permission-pull-requests: write
 
       - name: Comment deploy state
-        uses: ./.github/actions/deploy-comment
+        uses: $/.github/actions/deploy-comment
         with:
           state: ${{ inputs.state }}
           token: ${{ steps.app-token.outputs.token }}
