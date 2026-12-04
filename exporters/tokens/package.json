@@ -10,13 +10,14 @@
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build",
+    "export:figma": "tsx --env-file-if-exists=.env ./src/bin/figma.ts",
     "lint": "eslint ./",
     "lint:fix": "yarn lint --fix",
     "test": "npm-run-all lint test:unit:coverage types",
     "test:unit": "jest",
     "test:unit:watch": "yarn test:unit --watchAll",
     "test:unit:coverage": "yarn test:unit --coverage",
-    "types": "true"
+    "types": "tsc --noEmit"
   },
   "dependencies": {
     "@supernovaio/export-helpers": "catalog:design-tools",
@@ -36,6 +37,7 @@
     "jest-config-spirit": "workspace:^",
     "npm-run-all2": "catalog:script",
     "prettier-config-spirit": "workspace:^",
+    "tsx": "catalog:script",
     "typescript": "catalog:types"
   }
 }
