@@ -655,9 +655,9 @@ describe('loadConfig', () => {
       expect(config.targets[0].brand).toBe('Spirit');
       expect(config.targets[0].out).toBe(path.join(temporaryDirectory, 'svg'));
       expect(config.targets[0].assets).toEqual(['icons']);
-      await expect(loadConfig(invalidJsonPath)).rejects.toThrow(/Unable to read assets config/);
+      await expect(loadConfig(invalidJsonPath)).rejects.toThrow(/Unable to read (assets|Spirit) config/);
       await expect(loadConfig(path.join(temporaryDirectory, 'missing.json'))).rejects.toThrow(
-        /Unable to read assets config/,
+        /Unable to read (assets|Spirit) config/,
       );
       await expect(loadConfig(invalidValuePath)).rejects.toThrow(/must contain a JSON object/);
     } finally {
@@ -693,7 +693,7 @@ describe('loadConfig', () => {
       await writeFile(path.join(temporaryDirectory, 'spirit.config.json'), '{');
       process.chdir(temporaryDirectory);
 
-      await expect(loadConfig()).rejects.toThrow(/Unable to read assets config/);
+      await expect(loadConfig()).rejects.toThrow(/Unable to read (assets|Spirit) config/);
     } finally {
       process.chdir(originalCwd);
       await rm(temporaryDirectory, { recursive: true, force: true });

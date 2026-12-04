@@ -1,4 +1,4 @@
-import { ROOT_CONFIG_FILE, ROOT_CONFIG_FILES } from '../../../constants';
+import { ROOT_CONFIG_FILE, ROOT_CONFIG_FILES } from '@alma-oss/spirit-exporter-shared/config';
 import type { ListedRepository } from '../app';
 import { GITHUB_API_URL, GITHUB_API_VERSION, readRepositoryConfigFile } from '../contents';
 
