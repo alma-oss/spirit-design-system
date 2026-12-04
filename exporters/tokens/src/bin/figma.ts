@@ -1,6 +1,7 @@
 /**
- * Reads a Figma Config file with the Figma adapter and writes the generated files to `.build-figma/`. Not a part of the
- * exporter bundle.
+ * Default library entry loaded by `src/index.ts` (and therefore `generated/exporter.cjs`): reads a Figma Config file
+ * with the Figma adapter and writes the generated files to `.build-figma/`. The automation workflows use
+ * `src/bin/standalone.ts` instead.
  *
  * Font family replacements come from the matching `tokens.targets` entry in the root Spirit config
  * (`spirit.config.ts` and siblings).

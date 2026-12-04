@@ -1,7 +1,7 @@
 {
   "name": "@alma-oss/spirit-tokens-exporter",
   "version": "4.5.0",
-  "description": "Spirit Tokens Exporter for Supernova",
+  "description": "Spirit Tokens Exporter (Figma default, Supernova available for rollback)",
   "author": "Spirit Design System Team <team_design_system@almacareer.com>",
   "license": "MIT",
   "main": "generated/exporter.cjs",

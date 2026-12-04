@@ -2,8 +2,8 @@
 
 The Spirit Tokens Exporter is a custom exporter for the Spirit Design System, developed by [Alma Career (formerly LMC)][alma-career],
 to generate SCSS and JavaScript variables and maps for use in your projects.
-Built for seamless integration with [Supernova][supernova-studio], the exporter processes design tokens extracted from Figma through Supernova,
-transforming them into a structured set of reusable styles.
+The default source is Figma (library publish automation and the local `export:figma` / `sync:figma` flows). The
+[Supernova][supernova-studio] adapter remains in the package for rollback until it is removed in a later release.
 
 The exporter performs the following operations to ensure an efficient and organized token structure:
 
@@ -68,12 +68,14 @@ The exporter processes these tokens to ensure they are updated with the device t
 
 The exporter pipeline is split into a source adapter and a source-agnostic core:
 
-1. The entry (`src/index.ts`, which loads `src/bin/supernova.ts`) calls a source adapter, currently `SupernovaAdapter` (`src/adapters/supernova`).
-   The adapter is the only place that uses the Supernova SDK types: it fetches tokens, groups and themes,
-   resolves the themes and devices, and maps everything to the internal model (`src/core/types`).
+1. The library entry (`src/index.ts`) loads `src/bin/figma.ts`, which uses `FigmaAdapter` (`src/adapters/figma`) to
+   fetch tokens from a Figma Config file and write them under `.build-figma/`. That entry also builds
+   `generated/exporter.cjs`. The automation workflows use a separate standalone CLI (`src/bin/standalone.ts` →
+   `dist/standalone.mjs`) that runs `sync` and `deliver` without Pulsar.
 2. Everything after the adapter (token processors, object processors, generators, filters and helpers)
-   works only with the internal model (`TokenCollection`, `DesignToken`) and never imports the SDK types.
-3. The adapter also turns the generated files into the files of its tool (`src/adapters/supernova/fileWriter.ts`).
+   works only with the internal model (`TokenCollection`, `DesignToken`) and never imports the source SDK types.
+3. The Supernova adapter (`src/adapters/supernova`) and `src/bin/supernova.ts` stay in the package for rollback:
+   point `src/index.ts` at `./bin/supernova` and rebuild to restore the Pulsar export until that path is removed.
 
 To support another source, implement the `SourceAdapter` interface (`src/adapters/SourceAdapter.ts`).
 
@@ -101,13 +103,14 @@ Once activated, the original data will be generated alongside other outputs and 
 ## Source Adapters
 
 The exporter reads tokens through a source adapter (`src/adapters`) that maps the source's own format to the internal
-token model (`src/core/types`). The Supernova adapter is the one the pipeline runs on today.
+token model (`src/core/types`). Figma is the default source: the library entry and the automated sync both use
+`FigmaAdapter`. The Supernova adapter remains available for rollback (see [Architecture](#architecture)).
 
 ### Figma Adapter
 
 `FigmaAdapter` (`src/adapters/figma`) reads a Figma Config file through the Figma REST API: local variables, style
-metadata, and the style nodes (properties and variable bindings). One file is one brand. It is not wired into the
-pipeline yet.
+metadata, and the style nodes (properties and variable bindings). One file is one brand. It is the default adapter
+wired into `src/index.ts` and into the `sync` / `export:figma` flows.
 
 ```ts
 const adapter = new FigmaAdapter({ token: process.env.FIGMA_ACCESS_TOKEN, onWarning: console.warn });
