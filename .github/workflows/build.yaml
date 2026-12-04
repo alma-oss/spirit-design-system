@@ -24,14 +24,14 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@v7.0.1
 
       - name: Setup and Install
-        uses: ./.github/actions/setup-install
+        uses: $/.github/actions/setup-install
 
       - name: Restore Nx cache
         id: nx_cache
-        uses: ./.github/actions/nx-cache
+        uses: $/.github/actions/nx-cache
         with:
           scope: build
 
@@ -42,11 +42,11 @@ jobs:
         run: yarn build:apps
 
       - name: Check for clean working directory
-        uses: ./.github/actions/check-clean-tree
+        uses: $/.github/actions/check-clean-tree
 
       # The demo build is shared with the Deploy workflow, so it is not built again
       - name: Cache App Build (demo)
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: demo-build
           path: apps/demo/build/
@@ -55,7 +55,7 @@ jobs:
           if-no-files-found: error
 
       - name: Save Nx cache
-        uses: ./.github/actions/nx-cache-save
+        uses: $/.github/actions/nx-cache-save
         with:
           cache-key: ${{ steps.nx_cache.outputs.cache-key }}
           key-prefix: nx-${{ runner.os }}-node22-build-
@@ -71,10 +71,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@v7.0.1
 
       - name: Setup and Install
-        uses: ./.github/actions/setup-install
+        uses: $/.github/actions/setup-install
         with:
           node-version: ${{ matrix.node-version }}
 
@@ -84,4 +84,4 @@ jobs:
         run: yarn build
 
       - name: Check for clean working directory
-        uses: ./.github/actions/check-clean-tree
+        uses: $/.github/actions/check-clean-tree
