@@ -99,4 +99,38 @@ describe('mapPool', () => {
       ),
     ).rejects.toThrow('mapper');
   });
+
+  it('stops listing after a mapper failure when the pool is full', async () => {
+    const seen: string[] = [];
+
+    await expect(
+      mapPool(
+        (async function* repositories() {
+          yield 'first';
+          yield 'second';
+          yield 'third';
+        })(),
+        1,
+        async (item) => {
+          seen.push(item);
+          throw new Error(item);
+        },
+      ),
+    ).rejects.toThrow('first');
+    expect(seen).toEqual(['first']);
+  });
+
+  it('keeps listing order when the pool is full and nothing fails', async () => {
+    const results = await mapPool(
+      (async function* numbers() {
+        yield 1;
+        yield 2;
+        yield 3;
+      })(),
+      1,
+      async (item) => item * 2,
+    );
+
+    expect(results).toEqual([2, 4, 6]);
+  });
 });

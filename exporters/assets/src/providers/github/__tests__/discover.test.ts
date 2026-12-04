@@ -1,6 +1,12 @@
+import {
+  createGitHubApp,
+  listAppRepositories,
+  type GitHubAppLike,
+  type ListedRepository,
+} from '@alma-oss/spirit-exporter-github';
+
 import { ROOT_CONFIG_FILE } from '../../../constants';
-import { createGitHubApp, listAppRepositories, type GitHubAppLike, type ListedRepository } from '../app';
-import { discoverSyncTargets } from '../discover';
+import { discoverFileKeys, discoverPublishTargets, discoverSyncTargets } from '../discover';
 
 const createRepository = (overrides: Partial<ListedRepository> = {}): ListedRepository => ({
   archived: false,
@@ -548,7 +554,7 @@ describe('discoverSyncTargets', () => {
             }),
           ),
       }),
-    ).rejects.toThrow('Discovered 129 sync targets, exceeding the limit of 128 per run.');
+    ).rejects.toThrow('Discovered 129 asset sync targets, exceeding the limit of 128 per run.');
   });
 
   it('reads multiple repositories concurrently and keeps listing order', async () => {
@@ -604,5 +610,173 @@ describe('discoverSyncTargets', () => {
     } catch {
       // Invalid keys are still enough to cover the default App constructor.
     }
+  });
+});
+
+describe('discoverPublishTargets', () => {
+  const combinedConfig = JSON.stringify({
+    assets: {
+      fileKey: 'assets-file',
+      targets: [{ brand: 'Spirit', out: 'packages/icons/src/svg', assets: ['icons'] }],
+    },
+    tokens: {
+      sources: [
+        { fileKey: 'tokens-file', brand: 'Spirit', out: 'packages/design-tokens/src' },
+        { fileKey: 'other-file', brand: 'Other', out: 'other/tokens', branch: 'tokens/{slug}' },
+      ],
+    },
+  });
+
+  const discover = (contents: string, fileKey?: string, messages: string[] = []) =>
+    discoverPublishTargets({
+      fileKey,
+      listRepositories: async function* listRepositories() {
+        yield createRepository();
+      },
+      log: (message) => messages.push(message),
+      readConfigFile: async () => configFile(contents),
+    });
+
+  it('reads the config once and returns assets and tokens targets', async () => {
+    const readConfigFile = jest.fn(async () => configFile(combinedConfig));
+    const result = await discoverPublishTargets({
+      listRepositories: async function* listRepositories() {
+        yield createRepository();
+      },
+      readConfigFile,
+    });
+
+    expect(readConfigFile).toHaveBeenCalledTimes(1);
+    expect(result.assets).toHaveLength(1);
+    expect(result.tokens.map(({ brand, branch, commitMessage }) => ({ brand, branch, commitMessage }))).toEqual([
+      {
+        brand: 'Spirit',
+        branch: 'chore/figma-tokens-sync-spirit-design-system-packages-design-tokens-src',
+        commitMessage: 'chore(tokens): sync Spirit tokens from Figma',
+      },
+      {
+        brand: 'Other',
+        branch: 'tokens/spirit-design-system-other-tokens',
+        commitMessage: 'chore(tokens): sync Other tokens from Figma',
+      },
+    ]);
+  });
+
+  it('keeps only the targets of the published file', async () => {
+    const tokensOnly = await discover(combinedConfig, 'tokens-file');
+    const assetsOnly = await discover(combinedConfig, 'assets-file');
+
+    expect(tokensOnly.assets).toEqual([]);
+    expect(tokensOnly.tokens.map(({ brand }) => brand)).toEqual(['Spirit']);
+    expect(assetsOnly.assets).toHaveLength(1);
+    expect(assetsOnly.tokens).toEqual([]);
+  });
+
+  it('syncs nothing for a file key no repository configures', async () => {
+    const messages: string[] = [];
+
+    await expect(discover(combinedConfig, 'unknown-file', messages)).resolves.toEqual({ assets: [], tokens: [] });
+    expect(messages).toContain(
+      'Skipping alma-oss/spirit-design-system: fileKey does not match the published Figma file.',
+    );
+    expect(messages).toContain(
+      'Skipping alma-oss/spirit-design-system: no token source matches the published Figma file.',
+    );
+  });
+
+  it('skips a config without assets or tokens', async () => {
+    const messages: string[] = [];
+
+    await expect(discover(JSON.stringify({}), undefined, messages)).resolves.toEqual({ assets: [], tokens: [] });
+    expect(messages).toEqual(['Skipping alma-oss/spirit-design-system: no assets or tokens configuration.']);
+  });
+
+  it('ignores an unrelated tokens section without sources', async () => {
+    const messages: string[] = [];
+    const config = JSON.stringify({ tokens: { fontReplacements: [] } });
+
+    await expect(discover(config, 'file', messages)).resolves.toEqual({ assets: [], tokens: [] });
+    expect(messages).toEqual([]);
+  });
+
+  it('keeps assets targets when the tokens section is invalid', async () => {
+    const messages: string[] = [];
+    const config = JSON.stringify({
+      assets: { fileKey: 'assets-file', targets: [{ brand: 'Spirit', out: 'svg', assets: ['icons'] }] },
+      tokens: { sources: [{ fileKey: 'x' }] },
+    });
+    const result = await discover(config, undefined, messages);
+
+    expect(result.assets).toHaveLength(1);
+    expect(result.tokens).toEqual([]);
+    expect(messages.join('\n')).toContain('tokens.sources[0].brand');
+  });
+
+  it('redacts an invalid tokens section', async () => {
+    const messages: string[] = [];
+
+    await discoverPublishTargets({
+      listRepositories: async function* listRepositories() {
+        yield createRepository();
+      },
+      log: (message) => messages.push(message),
+      readConfigFile: async () => configFile(JSON.stringify({ tokens: { sources: 'x' } })),
+      redact: true,
+    });
+
+    expect(messages).toEqual(['Skipping repository: invalid tokens configuration.']);
+  });
+
+  it('rejects a fleet larger than the target limit', async () => {
+    const sources = Array.from({ length: 129 }, (_value, index) => ({
+      fileKey: 'file',
+      brand: `Brand ${index}`,
+      out: `tokens/${index}`,
+    }));
+
+    await expect(discover(JSON.stringify({ tokens: { sources } }))).rejects.toThrow(
+      'Discovered 129 token sync targets, exceeding the limit of 128 per run.',
+    );
+  });
+});
+
+describe('discoverFileKeys', () => {
+  const keys = (...contents: string[]) =>
+    discoverFileKeys({
+      listRepositories: async function* listRepositories() {
+        for (const [index] of contents.entries()) {
+          yield createRepository({ name: `repo-${index}` });
+        }
+      },
+      readConfigFile: (() => {
+        let call = 0;
+
+        return async () => {
+          call += 1;
+
+          return configFile(contents[call - 1]);
+        };
+      })(),
+    });
+
+  it('collects the unique file keys of assets and tokens sections', async () => {
+    const combined = JSON.stringify({
+      assets: { fileKey: 'assets-file', targets: [{ brand: 'Spirit', out: 'svg', assets: ['icons'] }] },
+      tokens: {
+        sources: [
+          { fileKey: 'tokens-file', brand: 'A', out: 'a' },
+          { fileKey: 'tokens-file', brand: 'B', out: 'b' },
+        ],
+      },
+    });
+    const tokensOnly = JSON.stringify({ tokens: { sources: [{ fileKey: 'other-file', brand: 'A', out: 'a' }] } });
+
+    await expect(keys(combined, tokensOnly)).resolves.toEqual(['assets-file', 'other-file', 'tokens-file']);
+  });
+
+  it('ignores invalid sections', async () => {
+    const invalid = JSON.stringify({ assets: { fileKey: '' }, tokens: { sources: 'x' } });
+
+    await expect(keys(invalid, JSON.stringify({}))).resolves.toEqual([]);
   });
 });

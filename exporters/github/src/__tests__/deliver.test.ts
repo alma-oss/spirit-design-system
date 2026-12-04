@@ -871,7 +871,7 @@ describe('deliverPullRequest', () => {
         ],
         total_commits: 2,
       }),
-      'Unable to find the original asset sync commit.',
+      'Unable to find the original sync commit.',
     ],
     [
       'invalid JSON',
@@ -1072,7 +1072,7 @@ describe('deliverPullRequest', () => {
 
   it('rejects missing credentials and unsafe output paths before contacting GitHub', async () => {
     await expect(deliverPullRequest({ ...createOptions(), token: ' ' })).rejects.toThrow(
-      'GH_TOKEN is required to deliver asset changes.',
+      'GH_TOKEN is required to deliver changes.',
     );
     await expect(deliverPullRequest({ ...createOptions(), out: '../private' })).rejects.toThrow(
       'Config target "out" must not contain "..".',

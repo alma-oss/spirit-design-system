@@ -1,0 +1,74 @@
+import type { RepositoryInspection } from '../discover';
+import { assertTargetLimit, resolveDiscoverTargets } from '../targets';
+
+const defaults = {
+  branch: 'chore/sync-{slug}',
+  commitMessage: 'chore: sync {brand}',
+  pullRequestTitle: 'Sync {brand}',
+};
+
+const createInspection = (log: (message: string) => void = jest.fn(), redact = false): RepositoryInspection => ({
+  config: {},
+  configFile: { path: 'spirit.config.json', ref: 'a'.repeat(40) },
+  label: 'org/repo',
+  log,
+  redact,
+  repository: { archived: false, defaultBranch: 'main', disabled: false, name: 'repo', owner: 'org', token: 't' },
+});
+
+describe('resolveDiscoverTargets', () => {
+  it('resolves a matrix entry for each target', () => {
+    expect(resolveDiscoverTargets(createInspection(), {}, [{ brand: 'Spirit', out: 'a/b' }], defaults)).toEqual([
+      {
+        base: 'main',
+        branch: 'chore/sync-repo-a-b',
+        brand: 'Spirit',
+        commitMessage: 'chore: sync Spirit',
+        configFile: 'spirit.config.json',
+        out: 'a/b',
+        owner: 'org',
+        ref: 'a'.repeat(40),
+        repo: 'repo',
+        slug: 'repo-a-b',
+        title: 'Sync Spirit',
+      },
+    ]);
+  });
+
+  it('skips the repository for an invalid template', () => {
+    const log = jest.fn();
+
+    expect(
+      resolveDiscoverTargets(createInspection(log), {}, [{ brand: 'B', out: 'o', branch: '../x' }], defaults),
+    ).toEqual([]);
+    expect(log).toHaveBeenCalledWith(expect.stringContaining('Skipping org/repo: Resolved git branch'));
+  });
+
+  it('redacts the reason for an invalid template', () => {
+    const log = jest.fn();
+
+    resolveDiscoverTargets(createInspection(log, true), {}, [{ brand: 'B', out: 'o', branch: '../x' }], defaults);
+
+    expect(log).toHaveBeenCalledWith('Skipping org/repo: invalid Git template configuration.');
+  });
+
+  it('skips the repository when branches collide', () => {
+    const log = jest.fn();
+    const targets = [
+      { brand: 'A', out: 'o' },
+      { brand: 'B', out: 'o' },
+    ];
+
+    expect(resolveDiscoverTargets(createInspection(log), {}, targets, defaults)).toEqual([]);
+    expect(log).toHaveBeenCalledWith('Skipping org/repo: resolved git branches are not unique.');
+  });
+});
+
+describe('assertTargetLimit', () => {
+  it('allows up to the limit and rejects more', () => {
+    expect(() => assertTargetLimit('token', new Array(128))).not.toThrow();
+    expect(() => assertTargetLimit('token', new Array(129))).toThrow(
+      'Discovered 129 token sync targets, exceeding the limit of 128 per run.',
+    );
+  });
+});

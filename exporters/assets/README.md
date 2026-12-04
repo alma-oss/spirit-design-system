@@ -104,21 +104,34 @@ The sync aborts before changing a target when it cannot discover or download the
 
 ## Automated Delivery
 
-This repository runs a GitHub Actions workflow that synchronizes icons from Figma. It can be started manually or by a
-Figma library publish via external automation. Credentials live in the `figma` GitHub Actions environment.
+A Figma library publish starts the router workflow `figma-library-publish.yaml`, which discovers the opted-in
+repositories once and calls this exporter's reusable workflow `figma-assets-sync.yaml` for the assets and the tokens
+exporter's `figma-tokens-sync.yaml` for product tokens. See [ADR 019][adr-019] for the connections and the step-by-step
+workflow. The router can also be started manually, optionally with a Figma file key. Credentials live in the `figma`
+GitHub Actions environment.
 
-The workflow authenticates as the GitHub App and probes the supported root config filenames in each repository the App
+The router authenticates as the GitHub App and probes the supported root config filenames in each repository the App
 can access via the GitHub Contents API. Discovery resolves the repository default branch to an exact commit and reads
 the first matching config at that revision. Repositories without a supported config, or without an `assets` object, are
-skipped. Config files are parsed as data and never executed. A run is rejected if discovery produces more than 128
-targets. Repository dispatch events must provide `client_payload.file_key`; manual runs can synchronize every opted-in
-file.
+skipped for assets. Config files are parsed as data and never executed. A run is rejected if discovery produces more
+than 128 targets per section. Repository dispatch events must provide `client_payload.file_key`; manual runs can
+synchronize every opted-in file.
 
-Each configured target gets its own updating pull request. Sync jobs download a prebuilt CLI from the discover job and
-do not install this monorepo. They check out the exact revision inspected by discovery with `blob:none` and non-cone
-sparse checkout limited to the discovered root config and the validated output directory. Figma publish notes are
-resolved inside each target job and written directly to a temporary pull-request body file; private checkout data and
-publish notes are never uploaded as workflow artifacts.
+Each configured target gets its own updating pull request. The reusable workflow builds this CLI and the sync jobs
+download it; they do not install this monorepo. They check out the exact revision inspected by discovery with
+non-cone sparse checkout limited to the discovered root config and the validated output directory. Figma publish notes
+are resolved inside each target job and written directly to a temporary pull-request body file; private checkout data
+and publish notes are never uploaded as workflow artifacts.
+
+Webhooks for every configured file are created by the manually triggered `figma-webhooks.yaml` workflow, which defaults
+to a dry run:
+
+```shell
+yarn workspace @alma-oss/spirit-assets-exporter webhooks --dry-run
+```
+
+It reads `FIGMA_ACCESS_TOKEN` (with webhook write access), `FIGMA_WEBHOOK_ENDPOINT`, and `FIGMA_WEBHOOK_PASSCODE`, and
+creates only the missing library publish webhooks.
 
 The orchestrator repository and its Actions run are public. Job names and logs are redacted, and repository-specific
 values are masked before checkout, but sparse checkout is a risk reduction rather than a strict confidentiality
@@ -190,3 +203,4 @@ yarn workspace @alma-oss/spirit-assets-exporter test
 ```
 
 [web-react-figma-config]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/figma.config.json
+[adr-019]: ../../docs/decisions/019-figma-library-publish-router.md

@@ -34,6 +34,7 @@ export default [
       'examples/*',
       'exporters/assets',
       'exporters/config',
+      'exporters/github',
       'exporters/js',
       'exporters/scss',
       'exporters/tokens',

@@ -1,0 +1,19 @@
+/** @jest-config-loader ts-node */
+
+const config = {
+  preset: 'jest-config-spirit/node',
+  coveragePathIgnorePatterns: ['<rootDir>/node_modules/', '__fixtures__', 'constants.ts', '__tests__', '\\.test\\.ts$'],
+  moduleNameMapper: {
+    '^@alma-oss/spirit-exporter-config$': '<rootDir>/../config/src/index.ts',
+    '^octokit$': '<rootDir>/src/__fixtures__/octokit.ts',
+  },
+  coverageThreshold: {
+    global: {
+      branches: 100,
+      functions: 100,
+      lines: 100,
+    },
+  },
+};
+
+export default config;

@@ -1,4 +1,18 @@
-import { FIGMA_API_URL, requestJson } from './client';
+const FIGMA_API_URL = 'https://api.figma.com/v1';
+const REQUEST_TIMEOUT_MS = 30_000;
+
+const requestJson = async (fetchImplementation: typeof fetch, url: string, token: string): Promise<unknown> => {
+  const response = await fetchImplementation(url, {
+    headers: { 'X-Figma-Token': token },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Figma API request failed (${response.status} ${response.statusText}): ${url}`);
+  }
+
+  return response.json();
+};
 
 const firstNonEmptyNote = (...values: unknown[]): string => {
   for (const value of values) {
@@ -81,7 +95,7 @@ export const resolvePublishNotes = async ({
   }
 
   try {
-    const versions = await requestJson<unknown>(
+    const versions = await requestJson(
       fetchImplementation,
       `${FIGMA_API_URL}/files/${encodeURIComponent(fileKey)}/versions`,
       token,

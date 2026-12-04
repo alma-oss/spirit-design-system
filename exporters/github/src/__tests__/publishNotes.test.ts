@@ -1,5 +1,6 @@
-import { FIGMA_API_URL } from '../client';
 import { extractPublishNotesFromDispatch, extractPublishNotesFromVersions, resolvePublishNotes } from '../publishNotes';
+
+const FIGMA_API_URL = 'https://api.figma.com/v1';
 
 describe('extractPublishNotesFromDispatch', () => {
   it('reads the library publish description from the repository_dispatch payload', () => {

@@ -1,5 +1,10 @@
-import { DEFAULT_GIT_TEMPLATES } from '../../../constants';
 import { assertSafeGitBranch, hasUniqueGitBranches, resolveGitTemplates, type GitTemplateContext } from '../templates';
+
+const DEFAULT_GIT_TEMPLATES = {
+  branch: 'chore/figma-icons-sync-{slug}',
+  commitMessage: 'chore(icons): sync {brand} icons from Figma',
+  pullRequestTitle: 'Chore(icons): Sync {brand} icons from Figma',
+} as const;
 
 const context: GitTemplateContext = {
   brand: 'Práce',
@@ -11,14 +16,14 @@ const context: GitTemplateContext = {
 
 describe('resolveGitTemplates', () => {
   it('uses built-in defaults when no templates are configured', () => {
-    expect(resolveGitTemplates({}, {}, context)).toEqual({
+    expect(resolveGitTemplates({}, {}, context, DEFAULT_GIT_TEMPLATES)).toEqual({
       branch: `chore/figma-icons-sync-${context.slug}`,
       commitMessage: 'chore(icons): sync Práce icons from Figma',
       title: 'Chore(icons): Sync Práce icons from Figma',
     });
   });
 
-  it('applies assets-level templates before target overrides', () => {
+  it('applies section-level templates before target overrides', () => {
     expect(
       resolveGitTemplates(
         {
@@ -30,6 +35,7 @@ describe('resolveGitTemplates', () => {
           commitMessage: 'chore(jobs-icons): sync icons from Figma',
         },
         context,
+        DEFAULT_GIT_TEMPLATES,
       ),
     ).toEqual({
       branch: 'chore/platform-frontends-platform-frontends-libs-design-icons-prace-cz-svg',
@@ -48,6 +54,7 @@ describe('resolveGitTemplates', () => {
         },
         {},
         context,
+        DEFAULT_GIT_TEMPLATES,
       ),
     ).toEqual({
       branch:
@@ -61,17 +68,21 @@ describe('resolveGitTemplates', () => {
   it('rejects empty interpolated commit messages and titles', () => {
     const emptyContext = { ...context, brand: '   ' };
 
-    expect(() => resolveGitTemplates({ commitMessage: '{brand}' }, {}, emptyContext)).toThrow(
+    expect(() => resolveGitTemplates({ commitMessage: '{brand}' }, {}, emptyContext, DEFAULT_GIT_TEMPLATES)).toThrow(
       /commit message is empty/,
     );
-    expect(() => resolveGitTemplates({ pullRequestTitle: '{brand}' }, {}, emptyContext)).toThrow(
+    expect(() => resolveGitTemplates({ pullRequestTitle: '{brand}' }, {}, emptyContext, DEFAULT_GIT_TEMPLATES)).toThrow(
       /pull request title is empty/,
     );
   });
 
   it('rejects interpolated branches that are not safe git refs', () => {
-    expect(() => resolveGitTemplates({ branch: '../{slug}' }, {}, context)).toThrow(/not a safe git ref/);
-    expect(() => resolveGitTemplates({ branch: ' ' }, {}, context)).toThrow(/git branch is empty/);
+    expect(() => resolveGitTemplates({ branch: '../{slug}' }, {}, context, DEFAULT_GIT_TEMPLATES)).toThrow(
+      /not a safe git ref/,
+    );
+    expect(() => resolveGitTemplates({ branch: ' ' }, {}, context, DEFAULT_GIT_TEMPLATES)).toThrow(
+      /git branch is empty/,
+    );
   });
 });
 

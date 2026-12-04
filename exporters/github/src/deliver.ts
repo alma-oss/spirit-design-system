@@ -1,9 +1,9 @@
 import { readFile } from 'node:fs/promises';
 
-import { assertRelativeOutputPath } from '../../config/paths';
-import { ConfigError } from '../../errors';
 import { GITHUB_API_URL } from './contents';
+import { ConfigError } from './errors';
 import { createGitClient, runGitCommand, type GitCommand } from './git';
+import { assertRelativeOutputPath } from './paths';
 import { assertSafeGitBranch } from './templates';
 
 const GITHUB_API_VERSION = '2022-11-28';
@@ -66,7 +66,7 @@ const createHeaders = (token: string): Record<string, string> => ({
   Accept: 'application/vnd.github+json',
   Authorization: `Bearer ${token}`,
   'Content-Type': 'application/json',
-  'User-Agent': 'spirit-assets-exporter',
+  'User-Agent': 'spirit-exporter-github',
   'X-GitHub-Api-Version': GITHUB_API_VERSION,
 });
 
@@ -242,7 +242,7 @@ const resolveOriginalSyncCommit = async (
   const syncCommit = originalSyncCommit(comparePayload.commits as CompareCommit[], appSlug);
 
   if (!syncCommit) {
-    throw new ConfigError('Unable to find the original asset sync commit.');
+    throw new ConfigError('Unable to find the original sync commit.');
   }
 
   return syncCommit;
@@ -289,7 +289,7 @@ export const deliverPullRequest = async (
   assertRelativeOutputPath(out);
 
   if (!token.trim()) {
-    throw new ConfigError('GH_TOKEN is required to deliver asset changes.');
+    throw new ConfigError('GH_TOKEN is required to deliver changes.');
   }
 
   const fetchImplementation = dependencies.fetch ?? fetch;

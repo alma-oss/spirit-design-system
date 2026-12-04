@@ -1,185 +1,143 @@
-import { parseSpiritConfigSource } from '../../config';
-import { DISCOVERY_CONCURRENCY, DISCOVERY_TARGET_LIMIT } from '../../constants';
+import {
+  assertTargetLimit,
+  inspectRepositories,
+  resolveDiscoverTargets,
+  type DiscoverRepositoriesOptions,
+  type DiscoverTarget,
+  type RepositoryInspection,
+} from '@alma-oss/spirit-exporter-github';
+import { DEFAULT_TOKEN_GIT_TEMPLATES, parseTokenSources } from '@alma-oss/spirit-exporter-config';
+
+import { DEFAULT_GIT_TEMPLATES } from '../../constants';
 import { ConfigError } from '../../errors';
 import { tryParseOptInConfig } from '../../repository/optIn';
-import { toTargetSlug } from '../../repository/paths';
-import { createGitHubApp, listAppRepositories, type GitHubAppLike, type ListedRepository } from './app';
-import { readRepositoryConfigFile, type ReadConfigFile } from './contents';
-import type { DiscoverMatrix, DiscoverTarget } from './output';
-import { mapPool } from './pool';
-import { hasUniqueGitBranches, resolveGitTemplates } from './templates';
 
-export interface DiscoverSyncTargetsOptions {
-  appId?: string;
-  concurrency?: number;
-  createApp?: (appId: string, privateKey: string) => GitHubAppLike;
+export interface DiscoverSyncTargetsOptions extends DiscoverRepositoriesOptions {
   fileKey?: string;
-  listRepositories?: () => AsyncIterable<ListedRepository>;
-  log?: (message: string) => void;
-  privateKey?: string;
-  readConfigFile?: ReadConfigFile;
-  redact?: boolean;
 }
 
-const inspectRepository = async (
-  repository: ListedRepository,
-  {
-    fileKey,
-    log,
-    readConfigFile,
-    redact,
-  }: {
-    fileKey?: string;
-    log: (message: string) => void;
-    readConfigFile: ReadConfigFile;
-    redact: boolean;
-  },
-): Promise<DiscoverTarget[]> => {
-  const repositoryLabel = redact ? 'repository' : `${repository.owner}/${repository.name}`;
+export interface DiscoverPublishTargets {
+  assets: DiscoverTarget[];
+  tokens: DiscoverTarget[];
+}
 
-  if (repository.archived || repository.disabled) {
-    log(`Skipping ${repositoryLabel}: repository is archived or disabled.`);
-
-    return [];
-  }
-
-  if (!repository.token) {
-    log(`Skipping ${repositoryLabel}: installation token was not available.`);
-
-    return [];
-  }
-
-  let configFile;
-
-  try {
-    configFile = await readConfigFile(repository);
-  } catch (error) {
-    /* istanbul ignore if -- Config file reads reject with Error instances. */
-    if (!(error instanceof Error)) {
-      log(`Skipping ${repositoryLabel}: unable to read Spirit configuration.`);
-
-      return [];
-    }
-
-    log(
-      redact
-        ? `Skipping ${repositoryLabel}: unable to read Spirit configuration.`
-        : `Skipping ${repositoryLabel}: ${error.message}`,
-    );
-
-    return [];
-  }
-
-  if (configFile === null) {
-    log(`Skipping ${repositoryLabel}: no supported Spirit configuration.`);
-
-    return [];
-  }
-
-  let parsedConfig: unknown;
-
-  try {
-    parsedConfig = parseSpiritConfigSource(configFile.path, configFile.contents);
-  } catch {
-    log(`Skipping ${repositoryLabel}: ${configFile.path} contains invalid static configuration.`);
-
-    return [];
-  }
-
-  const optIn = tryParseOptInConfig(parsedConfig, configFile.path);
+const discoverAssetsSection = (inspection: RepositoryInspection, fileKey?: string): DiscoverTarget[] => {
+  const { config, configFile, label, log } = inspection;
+  const optIn = tryParseOptInConfig(config, configFile.path);
 
   if ('error' in optIn) {
-    log(`Skipping ${repositoryLabel}: ${optIn.error}`);
+    log(`Skipping ${label}: ${optIn.error}`);
 
     return [];
   }
 
   if (fileKey && optIn.config.fileKey !== fileKey) {
-    log(`Skipping ${repositoryLabel}: fileKey does not match the published Figma file.`);
+    log(`Skipping ${label}: fileKey does not match the published Figma file.`);
 
     return [];
   }
 
-  let resolvedTargets: DiscoverTarget[];
+  return resolveDiscoverTargets(inspection, optIn.config, optIn.config.targets, DEFAULT_GIT_TEMPLATES);
+};
+
+const discoverTokensSection = (inspection: RepositoryInspection, fileKey?: string): DiscoverTarget[] => {
+  const { config, configFile, label, log, redact } = inspection;
+  let sources;
 
   try {
-    resolvedTargets = optIn.config.targets.map((target) => {
-      const slug = toTargetSlug(`${repository.name}-${target.out}`);
-      const templates = resolveGitTemplates(optIn.config, target, {
-        brand: target.brand,
-        out: target.out,
-        owner: repository.owner,
-        repo: repository.name,
-        slug,
-      });
-
-      return {
-        base: repository.defaultBranch,
-        brand: target.brand,
-        configFile: configFile.path,
-        ref: configFile.ref,
-        out: target.out,
-        owner: repository.owner,
-        repo: repository.name,
-        slug,
-        ...templates,
-      };
-    });
+    sources = parseTokenSources(config, configFile.path);
   } catch (error) {
-    /* istanbul ignore if -- Resolved schema values can only produce ConfigError here. */
+    /* istanbul ignore if -- Parsing converts all validation failures to ConfigError. */
     if (!(error instanceof ConfigError)) {
       throw error;
     }
 
-    log(
-      redact
-        ? `Skipping ${repositoryLabel}: invalid Git template configuration.`
-        : `Skipping ${repositoryLabel}: ${error.message}`,
-    );
+    log(redact ? `Skipping ${label}: invalid tokens configuration.` : `Skipping ${label}: ${error.message}`);
 
     return [];
   }
 
-  if (!hasUniqueGitBranches(resolvedTargets)) {
-    log(`Skipping ${repositoryLabel}: resolved git branches are not unique.`);
+  const matching = sources.filter((source) => !fileKey || source.fileKey === fileKey);
 
-    return [];
+  if (sources.length > 0 && matching.length === 0) {
+    log(`Skipping ${label}: no token source matches the published Figma file.`);
   }
 
-  return resolvedTargets;
+  return resolveDiscoverTargets(inspection, {}, matching, DEFAULT_TOKEN_GIT_TEMPLATES);
 };
 
-export const discoverSyncTargets = async ({
-  appId,
-  concurrency = DISCOVERY_CONCURRENCY,
-  createApp = createGitHubApp,
-  fileKey,
-  listRepositories,
-  log = () => undefined,
-  privateKey,
-  readConfigFile = readRepositoryConfigFile,
-  redact = false,
-}: DiscoverSyncTargetsOptions = {}): Promise<DiscoverMatrix> => {
-  const repositories =
-    listRepositories ??
-    (() => {
-      if (!appId?.trim() || !privateKey?.trim()) {
-        throw new ConfigError('GH_APP_CLIENT_ID and GH_APP_PRIVATE_KEY are required.');
-      }
+/**
+ * Discovers the assets targets of the repositories the GitHub App can see. Kept for the assets-only flow; the router
+ * uses {@link discoverPublishTargets}.
+ *
+ * @param options.fileKey
+ * @param options - GitHub App credentials or an injected repository list, and an optional Figma file key.
+ */
+export const discoverSyncTargets = async ({ fileKey, ...options }: DiscoverSyncTargetsOptions = {}): Promise<{
+  include: DiscoverTarget[];
+}> => {
+  const include = (
+    await inspectRepositories(options, (inspection) => discoverAssetsSection(inspection, fileKey))
+  ).flat();
 
-      return listAppRepositories(createApp(appId, privateKey));
-    });
-
-  const inspected = await mapPool(repositories(), concurrency, (repository) =>
-    inspectRepository(repository, { fileKey, log, readConfigFile, redact }),
-  );
-  const include = inspected.flat();
-
-  if (include.length > DISCOVERY_TARGET_LIMIT) {
-    throw new ConfigError(
-      `Discovered ${include.length} sync targets, exceeding the limit of ${DISCOVERY_TARGET_LIMIT} per run.`,
-    );
-  }
+  assertTargetLimit('asset', include);
 
   return { include };
+};
+
+/**
+ * Reads each repository config once and returns the assets and tokens targets whose Figma file key matches.
+ *
+ * @param options.fileKey
+ * @param options - GitHub App credentials or an injected repository list, and the published Figma file key.
+ */
+export const discoverPublishTargets = async ({
+  fileKey,
+  ...options
+}: DiscoverSyncTargetsOptions): Promise<DiscoverPublishTargets> => {
+  const results = await inspectRepositories(options, (inspection) => {
+    const hasAssets =
+      typeof inspection.config === 'object' && inspection.config !== null && 'assets' in inspection.config;
+    const hasTokens =
+      typeof inspection.config === 'object' && inspection.config !== null && 'tokens' in inspection.config;
+
+    if (!hasAssets && !hasTokens) {
+      inspection.log(`Skipping ${inspection.label}: no assets or tokens configuration.`);
+    }
+
+    return {
+      assets: hasAssets ? discoverAssetsSection(inspection, fileKey) : [],
+      tokens: hasTokens ? discoverTokensSection(inspection, fileKey) : [],
+    };
+  });
+  const assets = results.flatMap((result) => result.assets);
+  const tokens = results.flatMap((result) => result.tokens);
+
+  assertTargetLimit('asset', assets);
+  assertTargetLimit('token', tokens);
+
+  return { assets, tokens };
+};
+
+/**
+ * Collects the Figma file keys that any repository configures for assets or tokens, so a webhook can be created for
+ * each. Invalid sections are ignored here; discovery reports them.
+ *
+ * @param options - GitHub App credentials or an injected repository list.
+ */
+export const discoverFileKeys = async (options: DiscoverRepositoriesOptions): Promise<string[]> => {
+  const keys = await inspectRepositories(options, ({ config, configFile }) => {
+    const assets = tryParseOptInConfig(config, configFile.path);
+    let sources: Array<{ fileKey: string }> = [];
+
+    try {
+      sources = parseTokenSources(config, configFile.path);
+    } catch {
+      // An invalid tokens section configures no usable file key.
+    }
+
+    return [...('config' in assets ? [assets.config.fileKey] : []), ...sources.map(({ fileKey }) => fileKey)];
+  });
+
+  return [...new Set(keys.flat())].sort();
 };

@@ -1,0 +1,45 @@
+{
+  "name": "@alma-oss/spirit-exporter-github",
+  "version": "0.0.0",
+  "description": "Shared GitHub App discovery, templates, and pull request delivery for the assets and tokens exporters",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint ./",
+    "lint:fix": "yarn lint --fix",
+    "test": "npm-run-all --serial lint types test:unit:coverage",
+    "test:unit": "jest",
+    "test:unit:coverage": "yarn test:unit --coverage",
+    "types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@alma-oss/spirit-exporter-config": "workspace:^",
+    "octokit": "catalog:script"
+  },
+  "devDependencies": {
+    "@eslint/compat": "catalog:lint",
+    "@eslint/eslintrc": "catalog:lint",
+    "@lmc-eu/eslint-config-jest": "catalog:lint",
+    "@lmc-eu/eslint-config-typescript": "catalog:lint",
+    "@swc/core": "catalog:build",
+    "@swc/jest": "catalog:test",
+    "@types/jest": "catalog:types",
+    "@types/node": "catalog:types",
+    "eslint": "catalog:lint",
+    "eslint-config-spirit": "workspace:^",
+    "jest": "catalog:test",
+    "jest-config-spirit": "workspace:^",
+    "npm-run-all2": "catalog:script",
+    "prettier-config-spirit": "workspace:^",
+    "typescript": "catalog:types"
+  }
+}
