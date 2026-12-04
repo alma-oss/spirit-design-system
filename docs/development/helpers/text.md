@@ -11,6 +11,8 @@ title: Text
 | text-truncate           | Trim single-line text from the right and append an ellipsis (…)                                                                                                                    |
 | text-truncate-multiline | Trim multi-line text from right and append an ellipsis (…). The desired number of lines can be set via the \`--text-truncate-lines\` custom property on the element (default is 3) |
 
+In print media, both truncate helpers expand so the full text is printed.
+
 Example:
 
 ```html

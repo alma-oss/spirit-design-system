@@ -34,6 +34,11 @@
     }
 }
 
+// Print display utilities (e.g. d-print-none, d-print-block).
+@include breakpoint.print() {
+    @include utilities.generate(map.get(utilities-settings.$utilities, 'display'), '-print');
+}
+
 // stylelint-disable declaration-no-important -- Utilities are always !important.
 // @deprecated We are introducing this fallback until Firefox implements the `text-wrap: pretty` property.
 // Migration: Once fixed in Firefox, remove this fallback.
