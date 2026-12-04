@@ -440,6 +440,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@alma-oss/spirit-tokens-exporter@workspace:exporters/tokens"
   dependencies:
+    "@alma-oss/spirit-exporter-config": "workspace:^"
     "@eslint/compat": "catalog:lint"
     "@eslint/eslintrc": "catalog:lint"
     "@lmc-eu/eslint-config-typescript": "catalog:lint"

@@ -1,6 +1,16 @@
+type ConfigErrorOptions = {
+  cause?: unknown;
+};
+
 export class ConfigError extends Error {
-  constructor(message: string, options?: ErrorOptions) {
-    super(message, options);
+  declare cause?: unknown;
+
+  constructor(message: string, options?: ConfigErrorOptions) {
+    super(message);
     this.name = 'ConfigError';
+
+    if (options?.cause !== undefined) {
+      this.cause = options.cause;
+    }
   }
 }

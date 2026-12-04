@@ -11,9 +11,7 @@ import { textFileWriter } from '../adapters/supernova/fileWriter';
 Pulsar.export(async (sdk: Supernova, context: PulsarContext): Promise<Array<AnyOutputFile>> => {
   const { dsId, versionId, brandId } = context;
 
-  // The settings of the Supernova pipeline (see `config.json`), read here only: the pipeline gets what it needs.
-  // Font replacements (`searchFont1..5`, `replaceFont1..5`) are only supplied by Pulsar today. A Figma entry without
-  // Pulsar will need another source for them when Pulsar is removed.
+  // Supernova reads its font replacement pairs from the pipeline fields defined in `config.json`.
   const configuration = Pulsar.exportConfig<ExporterConfiguration>();
 
   // Fetch the tokens in the internal model, filtered by brand if specified by the VSCode extension or pipeline

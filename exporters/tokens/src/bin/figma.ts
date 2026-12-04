@@ -1,9 +1,9 @@
 /**
- * Reads a Figma Config file with the Figma adapter and writes the generated files to `.build-figma/`, the way the
- * Supernova run fills `.build/`. Not a part of the exporter bundle.
+ * Reads a Figma Config file with the Figma adapter and writes the generated files to `.build-figma/`. Not a part of the
+ * exporter bundle.
  *
- * Font family replacement is not applied: it still comes from the Supernova pipeline fields
- * (`searchFont1..5` / `replaceFont1..5`), see DS-2877.
+ * Font family replacements come from the matching `tokens.targets` entry in the root Spirit config
+ * (`spirit.config.ts` and siblings).
  *
  * Usage (the token needs `file_content:read`, `file_variables:read` and `library_content:read`, and is read from the
  * shell or from `exporters/tokens/.env`):
@@ -14,12 +14,15 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FigmaAdapter } from '../adapters/figma';
+import { loadFontReplacements } from '../config/loadFontReplacements';
 import { generateOutputFilesByThemes } from '../generators/fileGenerator';
 
 const { log: logInfo, warn: logWarning, error: logError } = console;
 
 // Next to the exporter's `.build/`, whatever directory the script is run from
 const OUTPUT_DIRECTORY = fileURLToPath(new URL('../../.build-figma', import.meta.url));
+// Monorepo root (`exporters/tokens/src/bin` → four levels up), same role as assets `--repository-root`
+const REPOSITORY_ROOT = fileURLToPath(new URL('../../../..', import.meta.url));
 
 const main = async (): Promise<void> => {
   const [fileKey, brandId] = process.argv.slice(2);
@@ -33,7 +36,8 @@ const main = async (): Promise<void> => {
   const collection = await new FigmaAdapter({ token, onWarning: (message) => warnings.push(message) }).fetchTokens({
     source: { fileKey, brandId },
   });
-  const files = generateOutputFilesByThemes(collection);
+  const fontReplacements = await loadFontReplacements(undefined, { repositoryRoot: REPOSITORY_ROOT, fileKey });
+  const files = generateOutputFilesByThemes(collection, { fontReplacements });
 
   rmSync(OUTPUT_DIRECTORY, { recursive: true, force: true });
   files.forEach(({ path, fileName, content }) => {
