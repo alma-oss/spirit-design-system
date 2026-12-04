@@ -62,6 +62,7 @@ jobs:
           BRANCH: ${{ matrix.branch }}
           BRAND: ${{ matrix.brand }}
           COMMIT_MESSAGE: ${{ matrix.commitMessage }}
+          FILE_KEY: ${{ matrix.fileKey }}
           OUT: ${{ matrix.out }}
           OWNER: ${{ matrix.owner }}
           REF: ${{ matrix.ref }}
@@ -78,7 +79,7 @@ jobs:
             printf '::add-mask::%s\n' "$value"
           }
 
-          for value in "$BASE" "$BRANCH" "$BRAND" "$COMMIT_MESSAGE" "$OUT" "$OWNER" "$REF" "$REPO" "$SLUG" "$TITLE" "$OWNER/$REPO"; do
+          for value in "$BASE" "$BRANCH" "$BRAND" "$COMMIT_MESSAGE" "$FILE_KEY" "$OUT" "$OWNER" "$REF" "$REPO" "$SLUG" "$TITLE" "$OWNER/$REPO"; do
             if [ -n "$value" ]; then
               escape_and_mask "$value"
             fi
@@ -125,6 +126,7 @@ jobs:
           node standalone.mjs sync \
             --config="target/$CONFIG_FILE" \
             --repository-root=target \
+            --file-key="$FILE_KEY" \
             --brand="$BRAND" \
             --out="$OUT" \
             --publish-notes-path="$NOTES_PATH" \
@@ -133,6 +135,7 @@ jobs:
           BRAND: ${{ matrix.brand }}
           CONFIG_FILE: ${{ matrix.configFile }}
           DISPATCH_DESCRIPTION: ${{ github.event.client_payload.description }}
+          FILE_KEY: ${{ matrix.fileKey }}
           FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
           NOTES_PATH: ${{ runner.temp }}/figma-publish-notes.txt
           OUT: ${{ matrix.out }}

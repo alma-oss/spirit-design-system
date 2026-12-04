@@ -117,6 +117,15 @@ describe('Figma sync workflows security policy', () => {
     });
   });
 
+  describe('figma-tokens-sync.yaml', () => {
+    it('should select a token target by its complete identity', async () => {
+      const workflow = await readWorkflow('figma-tokens-sync.yaml');
+
+      expect(workflow).toContain(`FILE_KEY: ${expression('matrix.fileKey')}`);
+      expect(workflow).toContain('--file-key="$FILE_KEY"');
+    });
+  });
+
   describe('figma-library-publish.yaml', () => {
     it('should be started only by a library publish dispatch or by hand', async () => {
       const workflow = await readWorkflow('figma-library-publish.yaml');
