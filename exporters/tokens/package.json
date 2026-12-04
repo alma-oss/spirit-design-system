@@ -20,6 +20,7 @@
     "types": "tsc --noEmit"
   },
   "dependencies": {
+    "@alma-oss/spirit-exporter-config": "workspace:^",
     "@supernovaio/export-helpers": "catalog:design-tools",
     "@supernovaio/sdk-exporters": "catalog:design-tools",
     "change-case": "catalog:design-tools",

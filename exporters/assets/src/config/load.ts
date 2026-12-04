@@ -1,13 +1,17 @@
 import path from 'node:path';
 
+import {
+  CONFIG_MODULE_NAME,
+  parseSpiritConfigSource,
+  ROOT_CONFIG_FILE,
+  ROOT_CONFIG_FILES,
+} from '@alma-oss/spirit-exporter-config';
 import { cosmiconfig } from 'cosmiconfig';
 
-import { CONFIG_MODULE_NAME, ROOT_CONFIG_FILE, ROOT_CONFIG_FILES } from '../constants';
 import { ConfigError } from '../errors';
 import { loadRepositoryConfig } from '../repository/load';
 import type { ResolvedAssetsConfig } from '../types';
 import { resolveConfig } from './resolve';
-import { parseSpiritConfigSource } from './source';
 
 export interface LoadConfigOptions {
   repositoryRoot?: string;
