@@ -20,7 +20,7 @@ const ComponentCard = ({ entry }: ComponentCardProps) => {
 
   return (
     <li className="ComponentCard">
-      <PreviewFrame>{illustration && <Image src={illustration} width={156} height={125} alt="" />}</PreviewFrame>
+      <PreviewFrame>{illustration && <Image src={illustration} width={216} height={173} alt="" />}</PreviewFrame>
       <span className="ComponentCard__badge">
         <Tag size="xsmall" color={isUnstable ? EmotionColors.WARNING : EmotionColors.SUCCESS} isSubtle>
           {isUnstable ? 'Unstable' : 'Stable'}
@@ -33,7 +33,7 @@ const ComponentCard = ({ entry }: ComponentCardProps) => {
           color="primary"
           underlined="never"
           isStretched
-          UNSAFE_className="typography-body-medium-semibold ComponentCard__name"
+          UNSAFE_className="typography-body-large-semibold ComponentCard__name"
         >
           {component}
         </Link>

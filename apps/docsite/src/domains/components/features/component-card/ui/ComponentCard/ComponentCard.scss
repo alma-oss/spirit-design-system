@@ -1,28 +1,50 @@
-@use '@alma-oss/spirit-web/src/scss/tools/units';
+@use '@tokens' as tokens;
 
+// A tile with the illustration on top, the name and the description below it.
+// The card takes three rows of `ComponentGrid` (tile, name, description) and passes them to its content, so
+// the names and the descriptions of a row of cards start on the same line whatever their lengths.
+.ComponentCard {
+    position: relative;
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 0; // the card sets its own distances, not the gap between the cards
+}
+
+.ComponentCard .PreviewFrame {
+    aspect-ratio: 4 / 3;
+    border-radius: tokens.$radius-500;
+    background-color: tokens.$background-secondary;
+}
+
+.ComponentCard .PreviewFrame > img {
+    @media (prefers-reduced-motion: no-preference) {
+        transition: transform 0.3s ease-out;
+    }
+}
+
+// The wrapper is kept for the markup only, the name and the description are laid out by the rows of the card.
 .ComponentCard__text {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spirit-space-500);
-    min-height: units.px-to-rem(72); // keeps the cards of a row aligned for one- and two-line descriptions
-    overflow-wrap: anywhere; // long names (e.g. UNSTABLE_DisplayHeading) must not overflow narrow cards
+    display: contents;
 }
 
 .ComponentCard__name {
-    // The whole card is the link.
-    font-weight: 600;
+    align-self: start;
+    margin-top: tokens.$space-700;
+    overflow-wrap: anywhere; // long names (e.g. UNSTABLE_DisplayHeading) must not overflow narrow cards
 }
 
 .ComponentCard__description {
-    margin: 0;
+    align-self: start;
+    min-height: 2lh; // room for two lines, so most rows of cards are the same height
+    margin: tokens.$space-400 0 0;
+    overflow-wrap: anywhere;
 }
 
-// Status badge sits in the corner of the cell, over the corner of the preview. It is revealed only when the card is
-// hovered or focused.
+// Status badge sits in the corner of the tile. It is revealed only when the card is hovered or focused.
 .ComponentCard__badge {
     position: absolute;
-    top: var(--spirit-space-800);
-    right: var(--spirit-space-800);
+    top: tokens.$space-600;
+    right: tokens.$space-600;
     z-index: 2;
     display: block;
     opacity: 0;
@@ -40,6 +62,11 @@
 @media (hover: hover) {
     .ComponentCard:hover .ComponentCard__badge {
         opacity: 1;
+    }
+
+    // The illustration grows a little when the card is hovered.
+    .ComponentCard:hover .PreviewFrame > img {
+        transform: scale(1.06);
     }
 }
 
