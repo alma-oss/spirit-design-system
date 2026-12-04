@@ -8,7 +8,7 @@ import {
   type DiscoverTarget,
   type RepositoryInspection,
 } from '@alma-oss/spirit-exporter-github';
-import { parseTokenSources } from '@alma-oss/spirit-exporter-config';
+import { parseTokenTargets } from '@alma-oss/spirit-exporter-config';
 
 import { ConfigError } from '../../errors';
 import { tryParseOptInConfig } from '../../repository/optIn';
@@ -46,7 +46,7 @@ const discoverTokensSection = (inspection: RepositoryInspection, fileKey?: strin
   let sources;
 
   try {
-    sources = parseTokenSources(config, configFile.path);
+    sources = parseTokenTargets(config, configFile.path);
   } catch (error) {
     /* istanbul ignore if -- Parsing converts all validation failures to ConfigError. */
     if (!(error instanceof ConfigError)) {
@@ -132,7 +132,7 @@ export const discoverFileKeys = async (options: DiscoverRepositoriesOptions): Pr
     let sources: Array<{ fileKey: string }> = [];
 
     try {
-      sources = parseTokenSources(config, configFile.path);
+      sources = parseTokenTargets(config, configFile.path);
     } catch {
       // An invalid tokens section configures no usable file key.
     }

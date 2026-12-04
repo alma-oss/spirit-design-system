@@ -2,13 +2,13 @@ import path from 'node:path';
 
 import { assertContainedInRoot, assertNoSymlinkComponents } from '@alma-oss/spirit-exporter-github';
 
-import type { TokenSource } from '../config/loadTokenSources';
+import type { TokenTarget } from '../config/loadTokenTargets';
 import type { TokenCollection } from '../core/types';
 import { generateOutputFilesByThemes } from '../generators/fileGenerator';
 import { mirrorFiles, type MirrorChange } from './mirror';
 
 export type SyncTokenSourceOptions = {
-  source: TokenSource;
+  source: TokenTarget;
   /** Root of the repository the files are written into. */
   repositoryRoot: string;
   /** Reads the tokens of the source, usually `FigmaAdapter#fetchTokens`. */

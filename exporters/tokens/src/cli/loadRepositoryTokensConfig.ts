@@ -1,10 +1,10 @@
 import { loadSpiritConfig } from '@alma-oss/spirit-exporter-config';
 
-import { parseTokenTargets, type TokenSource } from '../config/loadTokenSources';
+import { parseTokenTargets, type TokenTarget } from '../config/loadTokenTargets';
 
 export type RepositoryTokensConfig = {
   configPath: string;
-  sources: TokenSource[];
+  targets: TokenTarget[];
 };
 
 /**
@@ -21,6 +21,6 @@ export const loadRepositoryTokensConfig = async (
 
   return {
     configPath: loaded.filepath,
-    sources: parseTokenTargets(loaded.config, loaded.filepath),
+    targets: parseTokenTargets(loaded.config, loaded.filepath),
   };
 };

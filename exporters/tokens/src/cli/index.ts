@@ -15,7 +15,7 @@ import sade from 'sade';
 
 import packageJson from '../../package.json';
 import { FigmaAdapter } from '../adapters/figma';
-import type { TokenSource } from '../config/loadTokenSources';
+import type { TokenTarget } from '../config/loadTokenTargets';
 import type { TokenCollection } from '../core/types';
 import { syncTokenSource } from '../sync/syncTokenSource';
 import { buildPullRequestBody } from './body';
@@ -56,19 +56,19 @@ const writeOutputFile = async (filePath: string, contents: string): Promise<void
   await writeFile(filePath, contents);
 };
 
-const selectSources = (sources: TokenSource[], brand?: string, out?: string): TokenSource[] => {
+const selectTargets = (targets: TokenTarget[], brand?: string, out?: string): TokenTarget[] => {
   if (brand === undefined && out === undefined) {
-    return sources;
+    return targets;
   }
 
   if (!brand || !out) {
     throw new ConfigError('--brand and --out must be used together.');
   }
 
-  const matched = sources.filter((source) => source.brand === brand && source.out === out);
+  const matched = targets.filter((target) => target.brand === brand && target.out === out);
 
   if (matched.length !== 1) {
-    throw new ConfigError(`Unable to find a token source for brand=${brand} out=${out}.`);
+    throw new ConfigError(`Unable to find a token target for brand=${brand} out=${out}.`);
   }
 
   return matched;
@@ -82,7 +82,7 @@ const runSync = async (opts: SyncCliOptions, options: TokensCliDependencies, log
   }
 
   const config = await loadRepositoryTokensConfig(readOption(opts, 'config', 'c'), path.resolve(repositoryRoot));
-  const sources = selectSources(config.sources, readOption(opts, 'brand', 'brand'), readOption(opts, 'out', 'out'));
+  const targets = selectTargets(config.targets, readOption(opts, 'brand', 'brand'), readOption(opts, 'out', 'out'));
   const publishNotesPath = readOption(opts, 'publishNotesPath', 'publish-notes-path');
   const bodyPath = readOption(opts, 'bodyPath', 'body-path');
   const figmaToken = options.token ?? process.env.FIGMA_ACCESS_TOKEN ?? '';
@@ -92,24 +92,24 @@ const runSync = async (opts: SyncCliOptions, options: TokensCliDependencies, log
   );
   const write = options.writeFile ?? writeOutputFile;
 
-  if (sources.length === 0) {
-    log('No token sources to sync.');
+  if (targets.length === 0) {
+    log('No token targets to sync.');
   }
 
-  for (const source of sources) {
-    // Publish notes are per Figma file, so they are resolved for each source
+  for (const target of targets) {
+    // Publish notes are per Figma file, so they are resolved for each target
     const notes =
       publishNotesPath || bodyPath
         ? await resolvePublishNotes({
             description: process.env.DISPATCH_DESCRIPTION,
             fetch: options.fetch,
-            fileKey: source.fileKey,
+            fileKey: target.fileKey,
             logError: log,
             token: figmaToken,
           })
         : '';
     const { changes, generated } = await syncTokenSource({
-      source,
+      source: target,
       repositoryRoot: path.resolve(repositoryRoot),
       fetchTokens,
     });
@@ -119,10 +119,10 @@ const runSync = async (opts: SyncCliOptions, options: TokensCliDependencies, log
     }
 
     if (bodyPath) {
-      await write(bodyPath, buildPullRequestBody(source.brand, changes, notes));
+      await write(bodyPath, buildPullRequestBody(target.brand, changes, notes));
     }
 
-    log(`${source.brand}: generated ${generated} token files in ${source.out} (${changes.length} changed)`);
+    log(`${target.brand}: generated ${generated} token files in ${target.out} (${changes.length} changed)`);
   }
 
   warnings.forEach((warning) => log(`warning: ${warning}`));

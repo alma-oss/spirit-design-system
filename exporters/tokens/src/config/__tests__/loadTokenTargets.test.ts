@@ -1,4 +1,4 @@
-import { parseTokenTargets } from '../loadTokenSources';
+import { parseTokenTargets } from '../loadTokenTargets';
 
 describe('parseTokenTargets', () => {
   const configPath = '/repo/spirit.config.json';

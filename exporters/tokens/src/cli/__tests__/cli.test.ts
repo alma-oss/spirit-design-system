@@ -145,7 +145,7 @@ describe('runTokensCli', () => {
     await writeFile(path.join(root, 'spirit.config.json'), JSON.stringify({ tokens: {} }));
     await run(['sync', '--repository-root', root]);
 
-    expect(messages).toEqual(['No token sources to sync.']);
+    expect(messages).toEqual(['No token targets to sync.']);
     expect(createFetchTokens).toHaveBeenCalledTimes(1);
   });
 
@@ -173,7 +173,7 @@ describe('runTokensCli', () => {
     [['sync', '--repository-root', '.', '--brand', 'Spirit'], '--brand and --out must be used together.'],
     [
       ['sync', '--repository-root', '.', '--brand', 'Nope', '--out', 'x'],
-      'Unable to find a token source for brand=Nope out=x.',
+      'Unable to find a token target for brand=Nope out=x.',
     ],
   ])('should reject %j', async (argv, message) => {
     const resolved = argv.map((argument) => (argument === '.' ? root : argument));
