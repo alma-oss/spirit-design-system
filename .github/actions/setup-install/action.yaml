@@ -11,7 +11,7 @@ runs:
   using: 'composite'
   steps:
     - name: Setup Node
-      uses: ./.github/actions/setup-node
+      uses: $/.github/actions/setup-node
       with:
         node-version: ${{ inputs.node-version }}
 
@@ -24,6 +24,6 @@ runs:
           ${{ runner.os }}-Yarn-main-
 
     - name: Install dependencies
-      uses: ./.github/actions/deps-install
+      uses: $/.github/actions/deps-install
       with:
         focus: ${{ inputs.focus }}

@@ -53,7 +53,7 @@ runs:
 
     - name: Purge superseded Nx caches
       if: ${{ steps.verify.outputs.saved == 'true' }}
-      uses: ./.github/actions/purge-cache
+      uses: $/.github/actions/purge-cache
       with:
         runner_os: ${{ runner.os }}
         key_prefix: ${{ inputs.key-prefix }}
