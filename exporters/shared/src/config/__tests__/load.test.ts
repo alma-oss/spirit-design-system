@@ -35,10 +35,10 @@ describe('loadSpiritConfig', () => {
   it('should load an explicit Spirit config path', async () => {
     const configPath = path.join(temporaryDirectory, 'spirit.config.json');
 
-    await writeFile(configPath, JSON.stringify({ tokens: { fontReplacements: [] } }));
+    await writeFile(configPath, JSON.stringify({ tokens: { targets: [] } }));
 
     await expect(loadSpiritConfig(configPath)).resolves.toEqual({
-      config: { tokens: { fontReplacements: [] } },
+      config: { tokens: { targets: [] } },
       filepath: configPath,
     });
   });
