@@ -182,7 +182,8 @@ and the Figma publish notes. A publish from a file that no repository configures
 
 To add a product:
 
-1. Give the Spirit `FIGMA_ACCESS_TOKEN` access to the product tokens file.
+1. Give the Spirit `FIGMA_ACCESS_TOKEN` access to the product tokens file and the `webhooks:read` and
+   `webhooks:write` scopes.
 2. Install the Spirit GitHub App in the product repository.
 3. Add a `tokens.targets` entry to the `spirit.config.json` of the product repository.
 4. Run the `Figma Webhooks` workflow once to create the library publish webhook of the new file. It defaults to a dry
@@ -193,12 +194,13 @@ The workflows run a standalone CLI that is built from this package without insta
 
 ```shell
 yarn workspace @alma-oss/spirit-tokens-exporter build:standalone
-node exporters/tokens/dist/standalone.mjs sync --repository-root <dir> [--brand <brand> --out <out>]
+node exporters/tokens/dist/standalone.mjs sync --repository-root <dir> [--file-key <key> --brand <brand> --out <out>]
 node exporters/tokens/dist/standalone.mjs deliver --help
 ```
 
-`sync` also takes `--config`, `--publish-notes-path`, and `--body-path` for the pull request body. `deliver` commits the
-`out` directory to the automation branch, and opens or updates the pull request as the GitHub App.
+`--file-key`, `--brand`, and `--out` are used together to select one target. `sync` also takes `--config`,
+`--publish-notes-path`, and `--body-path` for the pull request body. `deliver` commits the `out` directory to the
+automation branch, and opens or updates the pull request as the GitHub App.
 
 #### Connections and Workflow
 
