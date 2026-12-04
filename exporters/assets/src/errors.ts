@@ -1,9 +1,4 @@
-export class ConfigError extends Error {
-  constructor(message: string, options?: ErrorOptions) {
-    super(message, options);
-    this.name = 'ConfigError';
-  }
-}
+export { ConfigError } from '@alma-oss/spirit-exporter-config';
 
 export class FigmaApiError extends Error {
   constructor(message: string, options?: ErrorOptions) {

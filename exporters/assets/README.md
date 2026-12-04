@@ -8,8 +8,8 @@ GitHub Actions. A repository opts in by installing the GitHub App and merging a 
 
 ## Configuration
 
-Create `spirit.config.json` at the repository root. Asset export is one tool on that shared file; other tools can add
-sibling keys later without changing this shape:
+Create `spirit.config.json` at the repository root. Asset export is one tool on that shared file; sibling keys such as
+`tokens` can sit next to `assets` without changing this shape:
 
 ```json
 {

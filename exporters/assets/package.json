@@ -31,8 +31,8 @@
     "types": "tsc --noEmit"
   },
   "dependencies": {
+    "@alma-oss/spirit-exporter-config": "workspace:^",
     "cosmiconfig": "catalog:script",
-    "json5": "catalog:script",
     "octokit": "catalog:script",
     "sade": "catalog:script",
     "zod": "catalog:script"

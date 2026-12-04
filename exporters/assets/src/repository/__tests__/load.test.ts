@@ -76,7 +76,7 @@ describe('repository-owned assets config', () => {
     try {
       await expect(loadConfig(path.join(repositoryRoot, 'nested.json'), { repositoryRoot })).rejects.toThrow(/must be/);
       await expect(loadConfig(path.join(repositoryRoot, 'spirit.config.ts'), { repositoryRoot })).rejects.toThrow(
-        /Unable to read assets config/,
+        /Unable to read Spirit config/,
       );
     } finally {
       await rm(repositoryRoot, { recursive: true, force: true });
@@ -87,12 +87,12 @@ describe('repository-owned assets config', () => {
     const repositoryRoot = await mkdtemp(path.join(os.tmpdir(), 'spirit-assets-invalid-root-'));
 
     try {
-      await expect(loadConfig(undefined, { repositoryRoot })).rejects.toThrow(/Unable to read assets config/);
+      await expect(loadConfig(undefined, { repositoryRoot })).rejects.toThrow(/Unable to read Spirit config/);
 
       const configPath = path.join(repositoryRoot, 'spirit.config.json');
       await writeFile(configPath, '{');
 
-      await expect(loadConfig(configPath, { repositoryRoot })).rejects.toThrow(/Unable to read assets config/);
+      await expect(loadConfig(configPath, { repositoryRoot })).rejects.toThrow(/Unable to read Spirit config/);
 
       await rm(configPath);
       await writeFile(path.join(repositoryRoot, 'real-config.json'), '{}');
