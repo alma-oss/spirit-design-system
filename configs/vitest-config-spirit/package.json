@@ -1,0 +1,29 @@
+{
+  "name": "vitest-config-spirit",
+  "private": true,
+  "description": "Vitest configuration for Spirit Design System",
+  "version": "0.0.0",
+  "license": "MIT",
+  "keywords": [
+    "alma-oss",
+    "spirit",
+    "spirit-design-system",
+    "config",
+    "vitest"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alma-oss/spirit-design-system.git",
+    "directory": "configs/vitest-config-spirit"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./node/index.js",
+    "./node": "./node/index.js",
+    "./jsdom": "./jsdom/index.js"
+  },
+  "dependencies": {
+    "@vitest/coverage-v8": "catalog:test",
+    "vitest": "catalog:test"
+  }
+}
