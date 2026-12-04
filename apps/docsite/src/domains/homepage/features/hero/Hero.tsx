@@ -24,7 +24,7 @@ import './Hero.scss';
 const popularLinks = [
   { label: 'Button', href: routes.component('Button') },
   { label: 'Modal', href: routes.component('Modal') },
-  { label: 'Theme tokens', href: `${routes.design}/theme-tokens` },
+  { label: 'Theme tokens', href: `${routes.design}/colors/theme-tokens` },
   { label: 'Migrations', href: routes.migrations },
   { label: 'Icons', href: routes.icons },
 ];
