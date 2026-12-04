@@ -56,6 +56,9 @@ End-to-end testing details are in the [E2E Testing guide][e2e-testing].
 ## Code Conventions
 
 - Write TypeScript only. Formatting and naming come from the config files listed in [Code Style][agents-code-style].
+- Start new or updated unit test titles with `should` and describe the expected behavior, for example
+  `it('should return an empty list when no config exists', …)`. This includes `test()` and parameterized cases
+  such as `it.each()`. Leave unrelated test titles unchanged.
 - A component change lands in both `web` and `web-react`, with identical demos, previews, and README examples.
 - A new or changed prop also needs a Storybook story, unit tests, and a demo.
 - Experimental API uses the `UNSTABLE_` prefix or a feature flag.
