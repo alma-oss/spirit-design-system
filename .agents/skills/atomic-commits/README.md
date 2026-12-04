@@ -19,12 +19,14 @@ don't need to type the slash command.
 3. Groups hunks into logical, self-contained units — feature vs. tests vs. docs vs. unrelated fixes
 4. Confirms the Jira issue ID if none was already given
 5. Drafts one Conventional Commit message per group, following the repo's
-   `type(scope): description #DS-XXXX` format
+   `type(scope): description #DS-XXXX` format, and validates each message against the project's
+   commitlint configuration (when it has one) until it passes
 6. Shows the full grouping and messages for review as an interactive confirmation (the agent's
    native tool for asking questions). If the branch already has commits that are not on the base
    branch, it also asks per group whether to make a new commit or a `--fixup` of one of them; on
    a branch without commits it skips that question and creates new commits
-7. Stages each group at hunk granularity and commits it through `git` (never `--no-verify`)
+7. Stages each group at hunk granularity and commits it through `git` (never `--no-verify`), then
+   lints the whole branch with the project's commitlint
 
 ## Setup
 
@@ -48,6 +50,8 @@ changes across multiple commits.
 - **One commit = one logical change.** A reviewer should be able to understand and revert a
   single commit in isolation.
 - **Body explains why, not what.** The diff already shows what changed.
+- **Messages pass commitlint before they are committed.** The project's configuration is the
+  source of truth for limits, scopes, and types; the skill never hard-codes them.
 - **No AI attribution.** Do not add "Generated with Claude Code" or `Co-authored-by` trailers.
 - **Pushing is out of scope.** Stops after committing unless explicitly asked to push.
 

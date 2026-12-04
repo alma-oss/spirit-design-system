@@ -23,6 +23,9 @@ granularity, then commit through the normal `git` path so hooks (commitlint, etc
   `type(scope): description #DS-XXXX`, component names in backticks, imperative mood, no period.
 - **Body explains _why_, not _what_.** The diff already shows what changed. Use a `  -` dashed
   list (two-space indent, lowercase text) when the reasoning isn't obvious from the subject alone.
+- **Validate messages against the project's commit rules before committing.** If the project has a
+  commitlint configuration, every drafted message must pass it — see "Validate Each Message" in
+  Step 4. Never copy its limits into the draft from memory; the configuration is the source of truth.
 - **Commit with `git`, never bypass hooks.** Do not use `--no-verify` or similar.
 - **No AI attribution.** Do not add "Generated with Claude Code", `Co-authored-by`, or similar
   trailers.
@@ -105,6 +108,29 @@ type(scope): description #DS-XXXX
 
 Omit the body for trivial commits (e.g. `chore(deps): bump lerna to 8.1.0`).
 
+#### Validate Each Message
+
+A commit-msg hook only reports a problem when the commit is created, and CI reports it after the
+push. Check every drafted message first, so the user only ever sees messages that will pass.
+
+1. Look for a commitlint configuration: `commitlint.config.*`, `.commitlintrc*`, or a `commitlint`
+   key in `package.json`. If there is none, skip this section.
+2. Run the project's own commitlint on each message through the package runner the project
+   uses — the one its lockfile and instructions call for (`yarn commitlint` in this repository;
+   never switch to `npx` or `pnpm` where the project forbids them). Pass the message through a
+   quoted heredoc so the shell does not expand backticks or `$` in it, and read it from stdin:
+
+   ```bash
+   <runner> commitlint <<'COMMIT_MESSAGE'
+   <commit message>
+   COMMIT_MESSAGE
+   ```
+
+3. On a failure, fix the message and run it again until it is clean. Typical causes are a header or
+   body line over the length limit, an unknown scope or type, or a malformed issue reference.
+   Never loosen the configuration or skip the check to make a message pass.
+4. Validate again every message the user changes in Step 5 ("Edit first"), before committing it.
+
 ### Step 5: Confirm the Plan
 
 First find the commits a fixup could target — only those on the current branch that are not yet
@@ -130,7 +156,8 @@ question text itself:
 
 - **Apply it** (preview: the full grouping + messages, plus mode/hash per group when fixups were
   possible) — create the commits as proposed.
-- **Edit first** — user adjusts grouping, wording, or (when applicable) mode/hash, then re-confirm.
+- **Edit first** — user adjusts grouping, wording, or (when applicable) mode/hash. Validate every
+  changed message again ("Validate Each Message"), then re-confirm.
 - **Discard** — make no commits.
 
 ### Step 6: Commit Each Group
@@ -141,7 +168,9 @@ Commit in dependency order (e.g. the change before the test that exercises it). 
 git-surgeon stage <id1> <id2> ...        # or <id>:5-30 to stage only part of a hunk
 # without git-surgeon: git add <path> ... (whole files only, per Step 1)
 TMPFILE=$(mktemp /tmp/commit-msg.XXXXXX)
-printf '%s\n' "<commit message>" > "$TMPFILE"
+cat > "$TMPFILE" <<'COMMIT_MESSAGE'
+<commit message>
+COMMIT_MESSAGE
 git commit -F "$TMPFILE"                 # or: git commit --fixup <hash> for a fixup
 rm -f "$TMPFILE"
 ```
@@ -159,6 +188,10 @@ After all groups are committed, verify:
 git log --oneline -n <count>
 git status               # should be clean, or hold only intentionally-deferred hunks
 ```
+
+If the project has a commitlint configuration, also lint the whole branch, using the script the
+project provides for it (look for one in `package.json`, e.g. `lint:commit`) or
+`<runner> commitlint --from <base>`. This catches earlier commits on the branch as well.
 
 [fixup-commits]: ../../instructions/git-workflow.md#fixup-commits
 [git-workflow]: ../../instructions/git-workflow.md
