@@ -223,6 +223,20 @@ export default [
     },
   },
   {
+    // In demo files we want to build UI from Spirit components and design tokens only (see AGENTS.md)
+    // Warn only, existing demos with inline styles are not cleaned up yet
+    files: ['src/components/**/demo/**'],
+    rules: {
+      // disallow inline `style` on DOM elements
+      // @see: { @link https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/forbid-dom-props.md }
+      'react/forbid-dom-props': ['warn', { forbid: ['style'] }],
+
+      // disallow inline `style` and `UNSAFE_*` props on components
+      // @see: { @link https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/forbid-component-props.md }
+      'react/forbid-component-props': ['warn', { forbid: ['style', 'UNSAFE_className', 'UNSAFE_style'] }],
+    },
+  },
+  {
     files: ['scripts/**', 'config/**'],
     rules: {
       '@typescript-eslint/no-var-requires': 'off',
