@@ -379,8 +379,10 @@ describe('FigmaAdapter', () => {
       );
 
       const { tokens } = await fetchTokens(createFigmaFetch({ collections, variables }), onWarning);
+      const tokenIds = tokens.map((token) => token.id);
 
-      expect(tokens.map((token) => token.id)).not.toEqual(expect.arrayContaining(['v-brand', 'v-brand-2']));
+      expect(tokenIds).not.toContain('v-brand');
+      expect(tokenIds).not.toContain('v-brand-2');
       expect(onWarning).toHaveBeenCalledWith(
         'Skipping collection "Brand" (not in the Global/Theme/Device export contract).',
       );
