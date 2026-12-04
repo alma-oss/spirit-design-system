@@ -11,6 +11,7 @@ export interface DiscoverTarget {
   brand: string;
   commitMessage: string;
   configFile: string;
+  fileKey?: string;
   out: string;
   owner: string;
   ref: string;
@@ -21,6 +22,7 @@ export interface DiscoverTarget {
 
 export interface ConfiguredTarget extends GitTemplates {
   brand: string;
+  fileKey?: string;
   out: string;
 }
 
@@ -60,6 +62,7 @@ export const resolveDiscoverTargets = (
         base: repository.defaultBranch,
         brand: target.brand,
         configFile: configFile.path,
+        ...(target.fileKey ? { fileKey: target.fileKey } : {}),
         ref: configFile.ref,
         out: target.out,
         owner: repository.owner,

@@ -14,18 +14,21 @@ export interface EnsureWebhooksOptions {
   log?: (message: string) => void;
   /** Sent with every event so the receiver can verify it. */
   passcode: string;
-  /** Figma token with the `webhooks:write` scope and access to every file. */
+  /** Figma token with the `webhooks:read` and `webhooks:write` scopes and access to every file. */
   token: string;
 }
 
 export interface EnsureWebhooksResult {
   created: number;
   existing: number;
+  reactivated: number;
 }
 
 interface FigmaWebhook {
   endpoint?: unknown;
   event_type?: unknown;
+  id?: unknown;
+  status?: unknown;
 }
 
 const request = async (
@@ -75,7 +78,7 @@ export const ensureLibraryPublishWebhooks = async ({
   }
 
   const uniqueKeys = [...new Set(fileKeys)].sort();
-  const result: EnsureWebhooksResult = { created: 0, existing: 0 };
+  const result: EnsureWebhooksResult = { created: 0, existing: 0, reactivated: 0 };
 
   for (const [index, fileKey] of uniqueKeys.entries()) {
     const label = `file ${index + 1} of ${uniqueKeys.length}`;
@@ -93,13 +96,37 @@ export const ensureLibraryPublishWebhooks = async ({
     )) as {
       webhooks?: FigmaWebhook[];
     };
-    const hasWebhook = (payload.webhooks ?? []).some(
+    const matchingWebhook = (payload.webhooks ?? []).find(
       (webhook) => webhook.event_type === LIBRARY_PUBLISH_EVENT && webhook.endpoint === endpoint,
     );
 
-    if (hasWebhook) {
+    if (matchingWebhook?.status === 'ACTIVE') {
       result.existing += 1;
       log(`Webhook of ${label} already exists.`);
+    } else if (matchingWebhook?.status === 'PAUSED') {
+      if (typeof matchingWebhook.id !== 'string' || !matchingWebhook.id.trim()) {
+        throw new ConfigError(`Figma returned an invalid paused webhook for ${label}.`);
+      }
+
+      result.reactivated += 1;
+
+      if (dryRun) {
+        log(`Dry run: would reactivate the webhook of ${label}.`);
+      } else {
+        await request(
+          fetchImplementation,
+          `${FIGMA_WEBHOOKS_URL}/${encodeURIComponent(matchingWebhook.id)}`,
+          token,
+          {
+            body: JSON.stringify({ status: 'ACTIVE' }),
+            method: 'PUT',
+          },
+          `reactivate the webhook of ${label}`,
+        );
+        log(`Reactivated the webhook of ${label}.`);
+      }
+    } else if (matchingWebhook) {
+      throw new ConfigError(`Figma returned an invalid webhook status for ${label}.`);
     } else if (dryRun) {
       result.created += 1;
       log(`Dry run: would create the webhook of ${label}.`);
@@ -127,7 +154,11 @@ export const ensureLibraryPublishWebhooks = async ({
     }
   }
 
-  log(`${dryRun ? 'Would create' : 'Created'} ${result.created}, kept ${result.existing} webhook(s).`);
+  log(
+    `${dryRun ? 'Would create' : 'Created'} ${result.created}, ${
+      dryRun ? 'would reactivate' : 'reactivated'
+    } ${result.reactivated}, kept ${result.existing} webhook(s).`,
+  );
 
   return result;
 };

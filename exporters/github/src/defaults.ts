@@ -4,7 +4,7 @@ import type { DefaultGitTemplates } from './templates';
 export const DEFAULT_ASSETS_GIT_TEMPLATES = {
   branch: 'chore/figma-icons-sync-{slug}',
   commitMessage: 'chore(icons): sync {brand} icons from Figma',
-  pullRequestTitle: 'chore(icons): sync {brand} icons from Figma',
+  pullRequestTitle: 'Chore(icons): Sync {brand} icons from Figma',
 } as const satisfies DefaultGitTemplates;
 
 /** Branch, commit and pull request templates used when a repository sets none under `tokens`. */

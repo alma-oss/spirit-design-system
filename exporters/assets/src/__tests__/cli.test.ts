@@ -441,7 +441,7 @@ describe('runCli webhooks', () => {
   });
 
   it('should ensure a webhook for every discovered file key', async () => {
-    const ensureWebhooks = jest.fn().mockResolvedValue({ created: 1, existing: 0 });
+    const ensureWebhooks = jest.fn().mockResolvedValue({ created: 1, existing: 0, reactivated: 0 });
     const discoverKeys = jest.fn().mockResolvedValue(['file-a']);
 
     await runCli(['webhooks', '--dry-run'], { discoverKeys, ensureWebhooks, log: jest.fn(), token: 'figma-token' });
@@ -459,7 +459,7 @@ describe('runCli webhooks', () => {
   });
 
   it('should create webhooks unless it is a dry run and read the Figma token from the environment', async () => {
-    const ensureWebhooks = jest.fn().mockResolvedValue({ created: 0, existing: 1 });
+    const ensureWebhooks = jest.fn().mockResolvedValue({ created: 0, existing: 1, reactivated: 0 });
     const originalToken = process.env.FIGMA_ACCESS_TOKEN;
 
     process.env.FIGMA_ACCESS_TOKEN = 'env-token';
@@ -478,7 +478,7 @@ describe('runCli webhooks', () => {
   });
 
   it('should pass an empty Figma token when none is configured', async () => {
-    const ensureWebhooks = jest.fn().mockResolvedValue({ created: 0, existing: 0 });
+    const ensureWebhooks = jest.fn().mockResolvedValue({ created: 0, existing: 0, reactivated: 0 });
     const originalToken = process.env.FIGMA_ACCESS_TOKEN;
 
     delete process.env.FIGMA_ACCESS_TOKEN;

@@ -59,7 +59,7 @@ describe('discoverSyncTargets', () => {
         ref: TEST_REF,
         repo: 'spirit-design-system',
         slug: 'spirit-design-system-packages-icons-src-svg',
-        title: 'chore(icons): sync Spirit icons from Figma',
+        title: 'Chore(icons): Sync Spirit icons from Figma',
       },
       {
         base: 'main',
@@ -72,7 +72,7 @@ describe('discoverSyncTargets', () => {
         ref: TEST_REF,
         repo: 'spirit-design-system',
         slug: 'spirit-design-system-libs-design-icons-jobs-cz-svg',
-        title: 'chore(icons): sync Jobs icons from Figma',
+        title: 'Chore(icons): Sync Jobs icons from Figma',
       },
     ]);
     expect(messages).toEqual([]);
@@ -668,6 +668,7 @@ describe('discoverPublishTargets', () => {
 
     expect(tokensOnly.assets).toEqual([]);
     expect(tokensOnly.tokens.map(({ brand }) => brand)).toEqual(['Spirit']);
+    expect(tokensOnly.tokens.map(({ fileKey }) => fileKey)).toEqual(['tokens-file']);
     expect(assetsOnly.assets).toHaveLength(1);
     expect(assetsOnly.tokens).toEqual([]);
   });

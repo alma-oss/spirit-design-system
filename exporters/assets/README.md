@@ -130,8 +130,8 @@ to a dry run:
 yarn workspace @alma-oss/spirit-assets-exporter webhooks --dry-run
 ```
 
-It reads `FIGMA_ACCESS_TOKEN` (with webhook write access), `FIGMA_WEBHOOK_ENDPOINT`, and `FIGMA_WEBHOOK_PASSCODE`, and
-creates only the missing library publish webhooks.
+It reads `FIGMA_ACCESS_TOKEN` (with `webhooks:read` and `webhooks:write` access), `FIGMA_WEBHOOK_ENDPOINT`, and
+`FIGMA_WEBHOOK_PASSCODE`. It creates missing library publish webhooks and reactivates matching paused webhooks.
 
 The orchestrator repository and its Actions run are public. Job names and logs are redacted, and repository-specific
 values are masked before checkout, but sparse checkout is a risk reduction rather than a strict confidentiality
@@ -143,7 +143,7 @@ keep these defaults:
 
 - `branch`: `chore/figma-icons-sync-{slug}`
 - `commitMessage`: `chore(icons): sync {brand} icons from Figma`
-- `pullRequestTitle`: `chore(icons): sync {brand} icons from Figma`
+- `pullRequestTitle`: `Chore(icons): Sync {brand} icons from Figma`
 
 Repo-wide defaults live next to `fileKey`. A target may override any of them. `pullRequestTitle` is not copied from
 `commitMessage`.

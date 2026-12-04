@@ -18,13 +18,21 @@ const createInspection = (log: (message: string) => void = jest.fn(), redact = f
 
 describe('resolveDiscoverTargets', () => {
   it('should resolve a matrix entry for each target', () => {
-    expect(resolveDiscoverTargets(createInspection(), {}, [{ brand: 'Spirit', out: 'a/b' }], defaults)).toEqual([
+    expect(
+      resolveDiscoverTargets(
+        createInspection(),
+        {},
+        [{ fileKey: 'figma-file', brand: 'Spirit', out: 'a/b' }],
+        defaults,
+      ),
+    ).toEqual([
       {
         base: 'main',
         branch: 'chore/sync-repo-a-b',
         brand: 'Spirit',
         commitMessage: 'chore: sync Spirit',
         configFile: 'spirit.config.json',
+        fileKey: 'figma-file',
         out: 'a/b',
         owner: 'org',
         ref: 'a'.repeat(40),

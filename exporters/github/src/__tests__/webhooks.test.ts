@@ -23,7 +23,7 @@ describe('ensureLibraryPublishWebhooks', () => {
       }
 
       return url.includes('context_id=a-file')
-        ? json({ webhooks: [{ event_type: 'LIBRARY_PUBLISH', endpoint: ENDPOINT }] })
+        ? json({ webhooks: [{ event_type: 'LIBRARY_PUBLISH', endpoint: ENDPOINT, status: 'ACTIVE' }] })
         : json({ webhooks: [{ event_type: 'FILE_UPDATE', endpoint: ENDPOINT }] });
     });
 
@@ -31,7 +31,7 @@ describe('ensureLibraryPublishWebhooks', () => {
       options(fetchMock, { log: (message: string) => messages.push(message) }),
     );
 
-    expect(result).toEqual({ created: 1, existing: 1 });
+    expect(result).toEqual({ created: 1, existing: 1, reactivated: 0 });
     expect(fetchMock).toHaveBeenCalledTimes(3);
 
     const [, postInit] = fetchMock.mock.calls[2];
@@ -49,7 +49,7 @@ describe('ensureLibraryPublishWebhooks', () => {
     expect(messages).toEqual([
       'Webhook of file 1 of 2 already exists.',
       'Created the webhook of file 2 of 2.',
-      'Created 1, kept 1 webhook(s).',
+      'Created 1, reactivated 0, kept 1 webhook(s).',
     ]);
     expect(messages.join('\n')).not.toMatch(/a-file|b-file|hook\.example|secret/);
   });
@@ -62,11 +62,11 @@ describe('ensureLibraryPublishWebhooks', () => {
       options(fetchMock, { dryRun: true, fileKeys: ['a-file'], log: (message: string) => messages.push(message) }),
     );
 
-    expect(result).toEqual({ created: 1, existing: 0 });
+    expect(result).toEqual({ created: 1, existing: 0, reactivated: 0 });
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(messages).toEqual([
       'Dry run: would create the webhook of file 1 of 1.',
-      'Would create 1, kept 0 webhook(s).',
+      'Would create 1, would reactivate 0, kept 0 webhook(s).',
     ]);
   });
 
@@ -78,7 +78,85 @@ describe('ensureLibraryPublishWebhooks', () => {
     ).resolves.toEqual({
       created: 1,
       existing: 0,
+      reactivated: 0,
     });
+  });
+
+  it('should reactivate a paused matching webhook', async () => {
+    const messages: string[] = [];
+    const fetchMock = jest
+      .fn()
+      .mockResolvedValueOnce(
+        json({
+          webhooks: [{ id: 'webhook/1', event_type: 'LIBRARY_PUBLISH', endpoint: ENDPOINT, status: 'PAUSED' }],
+        }),
+      )
+      .mockResolvedValueOnce(json({}));
+
+    await expect(
+      ensureLibraryPublishWebhooks(
+        options(fetchMock, {
+          fileKeys: ['a-file'],
+          log: (message: string) => messages.push(message),
+        }),
+      ),
+    ).resolves.toEqual({ created: 0, existing: 0, reactivated: 1 });
+
+    expect(fetchMock).toHaveBeenLastCalledWith(
+      'https://api.figma.com/v2/webhooks/webhook%2F1',
+      expect.objectContaining({
+        body: JSON.stringify({ status: 'ACTIVE' }),
+        method: 'PUT',
+      }),
+    );
+    expect(messages).toEqual([
+      'Reactivated the webhook of file 1 of 1.',
+      'Created 0, reactivated 1, kept 0 webhook(s).',
+    ]);
+  });
+
+  it('should report a paused matching webhook in a dry run', async () => {
+    const messages: string[] = [];
+    const fetchMock = jest.fn(async () =>
+      json({
+        webhooks: [{ id: 'webhook-1', event_type: 'LIBRARY_PUBLISH', endpoint: ENDPOINT, status: 'PAUSED' }],
+      }),
+    );
+
+    await expect(
+      ensureLibraryPublishWebhooks(
+        options(fetchMock, {
+          dryRun: true,
+          fileKeys: ['a-file'],
+          log: (message: string) => messages.push(message),
+        }),
+      ),
+    ).resolves.toEqual({ created: 0, existing: 0, reactivated: 1 });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(messages).toEqual([
+      'Dry run: would reactivate the webhook of file 1 of 1.',
+      'Would create 0, would reactivate 1, kept 0 webhook(s).',
+    ]);
+  });
+
+  it.each([[undefined], [' ']])('should reject a paused webhook with an invalid id %#', async (id) => {
+    const fetchMock = jest.fn(async () =>
+      json({ webhooks: [{ id, event_type: 'LIBRARY_PUBLISH', endpoint: ENDPOINT, status: 'PAUSED' }] }),
+    );
+
+    await expect(ensureLibraryPublishWebhooks(options(fetchMock, { fileKeys: ['a-file'] }))).rejects.toThrow(
+      'Figma returned an invalid paused webhook for file 1 of 1.',
+    );
+  });
+
+  it('should reject an unknown webhook status', async () => {
+    const fetchMock = jest.fn(async () =>
+      json({ webhooks: [{ id: 'webhook-1', event_type: 'LIBRARY_PUBLISH', endpoint: ENDPOINT, status: 'UNKNOWN' }] }),
+    );
+
+    await expect(ensureLibraryPublishWebhooks(options(fetchMock, { fileKeys: ['a-file'] }))).rejects.toThrow(
+      'Figma returned an invalid webhook status for file 1 of 1.',
+    );
   });
 
   it('should require the credentials', async () => {
@@ -104,13 +182,13 @@ describe('ensureLibraryPublishWebhooks', () => {
     const original = global.fetch;
 
     global.fetch = jest.fn(async () =>
-      json({ webhooks: [{ event_type: 'LIBRARY_PUBLISH', endpoint: ENDPOINT }] }),
+      json({ webhooks: [{ event_type: 'LIBRARY_PUBLISH', endpoint: ENDPOINT, status: 'ACTIVE' }] }),
     ) as never;
 
     try {
       await expect(
         ensureLibraryPublishWebhooks({ endpoint: ENDPOINT, fileKeys: ['a-file'], passcode: 'p', token: 't' }),
-      ).resolves.toEqual({ created: 0, existing: 1 });
+      ).resolves.toEqual({ created: 0, existing: 1, reactivated: 0 });
     } finally {
       global.fetch = original;
     }
