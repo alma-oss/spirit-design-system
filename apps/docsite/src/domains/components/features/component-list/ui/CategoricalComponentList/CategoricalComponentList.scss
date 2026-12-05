@@ -1,0 +1,29 @@
+@use '@alma-oss/spirit-web/src/scss/tools/units';
+@use '@tokens' as tokens;
+
+// The same distances as between the sections of the Design landing page.
+$_category-gap: tokens.$space-1400; // the space on both sides of the line between categories
+$_header-width: units.px-to-rem(592);
+
+.CategoricalComponentList {
+    display: flex;
+    flex-direction: column;
+    gap: $_category-gap;
+    padding-top: $_category-gap;
+}
+
+.CategoricalComponentList__category {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-1200;
+}
+
+// A line divides each category from the cards of the category above it.
+.CategoricalComponentList__category + .CategoricalComponentList__category {
+    padding-top: $_category-gap;
+    border-top: tokens.$border-width-100 solid tokens.$border-basic;
+}
+
+.CategoricalComponentList__header {
+    max-width: $_header-width;
+}
