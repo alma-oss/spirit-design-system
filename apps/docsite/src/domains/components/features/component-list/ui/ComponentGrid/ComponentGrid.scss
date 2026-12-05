@@ -6,7 +6,7 @@
 .ComponentGrid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: tokens.$space-800;
+    gap: tokens.$space-900 tokens.$space-800; // more room between the rows, so the text of a card stays with its own picture
     padding: 0;
     margin: 0;
     list-style: none;
