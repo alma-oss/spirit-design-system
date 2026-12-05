@@ -6,7 +6,7 @@ import useIsComponentUnstable from '@local/hooks/useIsComponentUnstable';
 import Image from 'next/image';
 import NextLink from 'next/link';
 import React from 'react';
-import type { ComponentCatalogEntry } from '../../../component-catalog';
+import { type ComponentCatalogEntry, isUtilityComponent } from '../../../component-catalog';
 import { PreviewFrame } from '../PreviewFrame';
 import './ComponentCard.scss';
 
@@ -19,10 +19,10 @@ const ComponentCard = ({ entry }: ComponentCardProps) => {
   const isUnstable = useIsComponentUnstable(component.toLowerCase());
 
   return (
-    <li className="ComponentCard">
+    <li className={isUtilityComponent(component) ? 'ComponentCard ComponentCard--utility' : 'ComponentCard'}>
       <PreviewFrame>{illustration && <Image src={illustration} width={216} height={173} alt="" />}</PreviewFrame>
       <span className="ComponentCard__badge">
-        <Tag size="xsmall" color={isUnstable ? EmotionColors.WARNING : EmotionColors.SUCCESS} isSubtle>
+        <Tag size="small" color={isUnstable ? EmotionColors.WARNING : EmotionColors.SUCCESS} isSubtle>
           {isUnstable ? 'Unstable' : 'Stable'}
         </Tag>
       </span>
