@@ -39,7 +39,7 @@ The `theme` partial is relative to the file. Only a `_theme.scss` imports `src/u
   Examples: `features/components-overview/_theme.scss`, `ui/_theme.scss` (shared homepage components).
   Never import the `_theme.scss` of another feature. A value used by several features goes in `domains/homepage/ui/_theme.scss`.
 - Lengths use `units.px-to-rem()`, not hardcoded rem. See the [Units guide][units].
-- Styles that follow the container edges (rails, bands) use `theme.$container-max-width`, which the `_theme.scss` takes from `layout.$container-max-width` in `src/ui/_layout.scss`.
+- Styles that follow the container edges (rails, bands) use `theme.$container-max-width`, which the `_theme.scss` takes from `layout.$container-xlarge-max-width` in `src/ui/_layout.scss`.
   Never use `tokens.$container-xlarge-max-width` for it.
   Every stylesheet loads its own copy of the Spirit tokens with the 80rem default, so the token would silently give the Spirit width.
 
