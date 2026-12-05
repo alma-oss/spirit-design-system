@@ -1,6 +1,7 @@
 @use '@tokens' as tokens;
 
 // A tile with the illustration on top, the name and the description below it.
+// Utility components (layout and behaviour helpers) have a tile on the page background with a thin border.
 // The card takes three rows of `ComponentGrid` (tile, name, description) and passes them to its content, so
 // the names and the descriptions of a row of cards start on the same line whatever their lengths.
 .ComponentCard {
@@ -14,6 +15,11 @@
     aspect-ratio: 4 / 3;
     border-radius: tokens.$radius-500;
     background-color: tokens.$background-secondary;
+}
+
+.ComponentCard--utility .PreviewFrame {
+    border: tokens.$border-width-100 solid tokens.$border-basic;
+    background-color: tokens.$background-primary;
 }
 
 .ComponentCard .PreviewFrame > img {
@@ -40,39 +46,19 @@
     overflow-wrap: anywhere;
 }
 
-// Status badge sits in the corner of the tile. It is revealed only when the card is hovered or focused.
+// Status badge sits in the corner of the tile and is always visible.
 .ComponentCard__badge {
     position: absolute;
     top: tokens.$space-600;
     right: tokens.$space-600;
     z-index: 2;
     display: block;
-    opacity: 0;
     pointer-events: none;
-
-    @media (prefers-reduced-motion: no-preference) {
-        transition: opacity 0.15s ease-in-out;
-    }
 }
 
-.ComponentCard:focus-within .ComponentCard__badge {
-    opacity: 1;
-}
-
+// The illustration grows a little when the card is hovered.
 @media (hover: hover) {
-    .ComponentCard:hover .ComponentCard__badge {
-        opacity: 1;
-    }
-
-    // The illustration grows a little when the card is hovered.
     .ComponentCard:hover .PreviewFrame > img {
         transform: scale(1.06);
-    }
-}
-
-// Touch devices can't hover, so show the status badge all the time.
-@media (hover: none) {
-    .ComponentCard__badge {
-        opacity: 1;
     }
 }
