@@ -6,7 +6,7 @@ title: Intro
 
 Take a look at the basic settings of the design system.
 
-[Theme Tokens](/design/theme-tokens/themes) — Themes and tokens for our components
+[Theme Tokens](/design/colors/themes) — Themes and tokens for our components
 
 [Typography](/design/global-tokens/typography) — Typography rules and options in our system
 
