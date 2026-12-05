@@ -1,0 +1,49 @@
+// Only what the Spirit props cannot express: Box has no height, max-width, or position.
+
+@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@alma-oss/spirit-web/src/scss/tools/units';
+@use '@tokens' as tokens;
+@use './theme';
+
+$_hero-height: units.px-to-rem(400);
+$_card-picture-size: units.px-to-rem(200);
+$_card-picture-size-mobile: units.px-to-rem(112);
+$_card-text-width: units.px-to-rem(360);
+
+.DesignOverview__hero {
+    min-height: $_hero-height;
+    background-image: linear-gradient(to bottom, theme.$hero-gradient-start, theme.$hero-gradient-end);
+}
+
+// The stretched link of the title covers the whole item.
+.DesignOverview__item {
+    position: relative;
+}
+
+.DesignOverview__picture--tile {
+    aspect-ratio: 598 / 356;
+}
+
+.DesignOverview__picture--card {
+    flex: none;
+    width: $_card-picture-size-mobile;
+    height: $_card-picture-size-mobile;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        width: $_card-picture-size;
+        height: $_card-picture-size;
+    }
+}
+
+.DesignOverview__cardText {
+    max-width: $_card-text-width;
+}
+
+.DesignOverview__image {
+    width: 50%;
+    height: auto;
+}
+
+.DesignOverview__picture--card > .DesignOverview__image {
+    width: 75%;
+}
