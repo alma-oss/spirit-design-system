@@ -1,0 +1,44 @@
+@use '@alma-oss/spirit-web/src/scss/tools/units';
+@use '@tokens' as tokens;
+
+$_bar-height: units.px-to-rem(64);
+
+// The width of the switch with a gap, which a long heading on a narrow screen must leave free.
+$_switch-room: units.px-to-rem(224);
+
+// The switch stays at the top of the window, over the rows that scroll under it.
+// As a flex item it is as wide as its labels instead of the whole column.
+.ThemeTokenGroupList__switch {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: $_bar-height;
+    background-color: tokens.$background-primary;
+}
+
+// The heading of a group sticks in the bar, left of the switch, for as long as its group is in view.
+// The next group pushes it away. It is as wide as its text and is cut short before the switch, so it never covers it.
+.ThemeTokenGroupList .ColorCard__heading {
+    position: sticky;
+    top: calc((#{$_bar-height} - 1lh) / 2);
+    z-index: 2;
+    width: fit-content;
+    max-width: calc(100% - #{$_switch-room});
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// The first heading starts in the bar too, on one line with the switch, instead of under an empty bar.
+.ThemeTokenGroupList .ColorCard:first-child {
+    padding-top: 0;
+}
+
+.ThemeTokenGroupList .ColorCard:first-child > :first-child {
+    // The bottom padding keeps the text under the heading below the bar, not behind it.
+    padding-bottom: calc((#{$_bar-height} - 1lh) / 2);
+    margin-top: calc((#{$_bar-height} + 1lh) / -2);
+}
