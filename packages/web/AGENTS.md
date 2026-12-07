@@ -17,8 +17,24 @@ Example of the component folder:
 └── index.html          # layout shell that includes the preview through a Handlebars partial
 ```
 
-Do not add new JS plugins. Interactivity for live examples goes into a demo script next to the component,
-for example `UNSTABLE_Combobox/combobox-demo.mjs`.
+## JS Plugins
+
+Adding a JS plugin to `src/js/` is fine. Plugins follow the Bootstrap style: a class extending `BaseComponent`,
+data attributes and ARIA for configuration, and `registerAutoload` for instantiation.
+
+Before adding a plugin:
+
+1. Look up how Bootstrap solves the same problem (its plugin source and docs).
+2. Suggest the approach to the user: a new plugin, an extension of an existing one, or none, and why.
+3. Build it only after the user agrees.
+
+Rules for a plugin:
+
+- Keep it generic and cover it with unit tests in `src/js/__tests__/`.
+- Register it in `index.esm.ts` and `index.umd.ts`.
+
+Demo scripts next to a component, for example `UNSTABLE_Combobox/combobox-demo.mjs`, only use these plugins or
+extend them when necessary. They do not hold behavior of their own that belongs in a plugin.
 
 ## Rules
 
