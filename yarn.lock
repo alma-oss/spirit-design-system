@@ -10233,13 +10233,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@supernova-studio/client@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@supernova-studio/client@npm:1.98.0"
+"@supernova-studio/client@npm:1.98.1":
+  version: 1.98.1
+  resolution: "@supernova-studio/client@npm:1.98.1"
   dependencies:
     "@sindresorhus/slugify": "npm:1.1.2"
-    "@supernova-studio/model": "npm:1.98.0"
-    ip-cidr: "npm:3.1.0"
+    "@supernova-studio/model": "npm:1.98.1"
+    ip-address: "npm:10.7.4"
     p-queue: "npm:8.1.1"
     prosemirror-model: "npm:1.25.12"
     queue-promise: "npm:2.2.1"
@@ -10250,19 +10250,19 @@ __metadata:
     y-utility: "npm:0.1.4"
     yjs: "npm:13.6.29"
     zod: "npm:4.6.6"
-  checksum: 10/c7f86e0d19690a76d551ee15c7009641dd101c258b45cb0e7c2db115206129a3f1ce3cfd36a0f3130f21a24c6c5833c2fc9ef31b0f2584ef163e7ae22bb9ab7b
+  checksum: 10/3b1d562517ea449e38c54db18062aa7a0679a3c3ab3661c6efe77da3ed2c7f2468c65c790204b87a76b75ac49646329e30c6cfb3d738e647c1261ca6c5b50824
   languageName: node
   linkType: hard
 
-"@supernova-studio/model@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@supernova-studio/model@npm:1.98.0"
+"@supernova-studio/model@npm:1.98.1":
+  version: 1.98.1
+  resolution: "@supernova-studio/model@npm:1.98.1"
   dependencies:
     "@sindresorhus/slugify": "npm:1.1.2"
-    ip-cidr: "npm:3.1.0"
+    ip-address: "npm:10.7.4"
     safe-regex: "npm:2.1.1"
     zod: "npm:4.6.6"
-  checksum: 10/81a0bea0f54a298e253c52f3d66db04a4ebac3bcb0832e74c6b85b4fa00081bdde9c9ad281c6b096c2e96f0e164a883aba2396cc4d00bdcb9551f6ab028958cf
+  checksum: 10/f4497c07e8260cacd66bf5592139fc829b0186be5d73aa5d0ca27af6d19ad597eea1a07a108be365aa2156018d8f522f0e55c84991dad7db2525f9c459b87aca
   languageName: node
   linkType: hard
 
@@ -13803,7 +13803,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"brace-expansion@npm:^5.0.12, brace-expansion@npm:^5.0.2, brace-expansion@npm:^5.0.5, brace-expansion@npm:^5.0.8":
+"brace-expansion@npm:^5.0.12":
   version: 5.0.13
   resolution: "brace-expansion@npm:5.0.13"
   dependencies:
@@ -15315,14 +15315,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cross-spawn@npm:7.1.1":
-  version: 7.1.1
-  resolution: "cross-spawn@npm:7.1.1"
+"cross-spawn@npm:7.1.2":
+  version: 7.1.2
+  resolution: "cross-spawn@npm:7.1.2"
   dependencies:
     path-key: "npm:^3.1.0"
     shebang-command: "npm:^2.0.0"
     which: "npm:^2.0.1"
-  checksum: 10/99b45856209acd701278123356c748f42ff3e3d1ba6a55b1333a46b99a4d328c1658d8570e7de4c5d5e50e350ee42bd248da478645b1d1d020092d63ee53da96
+  checksum: 10/04a29c96a6d2323485bc227bce1449be989bc574d53574f6edf49996b06d701c89aee8ddff58190aea30c127368e70cad11a0f1ee24f71a9debe243a354c0341
   languageName: node
   linkType: hard
 
@@ -20703,30 +20703,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"ip-address@npm:10.7.4":
+  version: 10.7.4
+  resolution: "ip-address@npm:10.7.4"
+  checksum: 10/89375f1fa00e5bb4e724498886e06d870c1cc0abbfa9df8cb5ce80f3f179ee49feb0ca96ec54a1512c2303302719975a2ad96e3a8fcc13b4fd836d7f461d3d95
+  languageName: node
+  linkType: hard
+
 "ip-address@npm:^10.1.1":
   version: 10.7.6
   resolution: "ip-address@npm:10.7.6"
   checksum: 10/16b2604753400f8eedb17d482f9cdbb6e8ca6dac31bcb6fa6984e6098091ac58acd92990cc4d09a9ee96936b6ab19fd60e5622f4add52bd7d2465969a04e2ca9
-  languageName: node
-  linkType: hard
-
-"ip-address@npm:^7.1.0":
-  version: 7.1.0
-  resolution: "ip-address@npm:7.1.0"
-  dependencies:
-    jsbn: "npm:1.1.0"
-    sprintf-js: "npm:1.1.2"
-  checksum: 10/66818473852eff7933a33e9fb6ab3d55d8e7652444e10d764b9a92926f8a3c8f8c2fcd836b584c5b3258b09e84d9ff1dff2862656ba223a4091672cd3b041574
-  languageName: node
-  linkType: hard
-
-"ip-cidr@npm:3.1.0":
-  version: 3.1.0
-  resolution: "ip-cidr@npm:3.1.0"
-  dependencies:
-    ip-address: "npm:^7.1.0"
-    jsbn: "npm:^1.1.0"
-  checksum: 10/c1f4e8f6d781ea8e6fae9858a11a6ccce598d325783c6acf67f0f9350f215c5452a8cc79e678e164663b8ce30558300f58dbcc9c09ac5e9ce6e5d1f40dcc393a
   languageName: node
   linkType: hard
 
@@ -22303,13 +22290,6 @@ __metadata:
   bin:
     js-yaml: bin/js-yaml.js
   checksum: 10/320b5471c1b7309a15d9c0068ba273e2da7382a369038a9746c92ef649087c3d6d2a5c676810154efb4eb2ca9584179c8ae14e2fc2e4bd558d964e6bf4fafd3d
-  languageName: node
-  linkType: hard
-
-"jsbn@npm:1.1.0, jsbn@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "jsbn@npm:1.1.0"
-  checksum: 10/bebe7ae829bbd586ce8cbe83501dd8cb8c282c8902a8aeeed0a073a89dc37e8103b1244f3c6acd60278bcbfe12d93a3f83c9ac396868a3b3bbc3c5e5e3b648ef
   languageName: node
   linkType: hard
 
@@ -24959,40 +24939,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:10.2.3":
-  version: 10.2.3
-  resolution: "minimatch@npm:10.2.3"
-  dependencies:
-    brace-expansion: "npm:^5.0.2"
-  checksum: 10/186c6a6ce9f7a79ae7776efc799c32d1a6670ebbcc2a8756e6cb6ec4aab7439a6ca6e592e1a6aac5f21674eefae5b19821b8fa95072a4f4567da1ae40eb6075d
-  languageName: node
-  linkType: hard
-
-"minimatch@npm:10.2.5":
-  version: 10.2.5
-  resolution: "minimatch@npm:10.2.5"
-  dependencies:
-    brace-expansion: "npm:^5.0.5"
-  checksum: 10/19e87a931aff60ee7b9d80f39f817b8bfc54f61f8356ee3549fbf636dbccacacfec8d803eac73293955c4527cd085247dfc064bce4a5e349f8f3b85e2bf5da0f
-  languageName: node
-  linkType: hard
-
-"minimatch@npm:10.2.6, minimatch@npm:^10.2.4":
-  version: 10.2.6
-  resolution: "minimatch@npm:10.2.6"
-  dependencies:
-    brace-expansion: "npm:^5.0.8"
-  checksum: 10/a5e43f7c57d6061a77da320b42aa35ffff826030cf67c83c0eee47a26ede4d66486935881492b968c609bf27a7d48cc4b9f54b2806643cd8fb792fcf9240cc1b
-  languageName: node
-  linkType: hard
-
-"minimatch@npm:11.0.8, minimatch@npm:^11.0.5":
-  version: 11.0.8
-  resolution: "minimatch@npm:11.0.8"
+"minimatch@npm:11.0.10":
+  version: 11.0.10
+  resolution: "minimatch@npm:11.0.10"
   dependencies:
     "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
     brace-expansion: "npm:^5.0.12"
-  checksum: 10/c72623c8c38bf28a8c01634fbceab5bb3be1b68af5bc21cd32bc41968cd356bed570a88feb4c7da3a70322604d5d9afc9d8a96a799aeecafb7d2784ee3d7f2d4
+  checksum: 10/1729832b0d6d1b0b66949f994d69d129d12c90f695bab5470a6cd9127f9ee5bd88ed85b7dc00774c66c5926491eeaa4000f11b28ecf754ecffbb24cab0c0c81b
   languageName: node
   linkType: hard
 
@@ -28675,7 +28628,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"qs@npm:^6.15.2, qs@npm:^6.16.0, qs@npm:^6.16.1":
+"qs@npm:6.17.1, qs@npm:^6.15.2, qs@npm:^6.16.0, qs@npm:^6.16.1":
   version: 6.17.1
   resolution: "qs@npm:6.17.1"
   dependencies:
@@ -28692,13 +28645,6 @@ __metadata:
     es-define-property: "npm:^1.0.1"
     side-channel: "npm:^1.1.1"
   checksum: 10/8ff10fd394a0a0f7b2c98d17b44da6982ded922d5a4ccda0c227a591090e360bf2ae3a1cd236b63797075ee7d37b2035b44e1b12979605741462c6dded265023
-  languageName: node
-  linkType: hard
-
-"qs@npm:~6.5.2":
-  version: 6.5.5
-  resolution: "qs@npm:6.5.5"
-  checksum: 10/c9de23cf77edcf8fc1a1b9a997c8bb3c31a1c3657d2a11c994d39691ccfb5c48fa0b50ac01865c8a862801bdf38d05fd990f62c03141e2087dba8165ef5fbf7d
   languageName: node
   linkType: hard
 
@@ -32049,13 +31995,6 @@ __metadata:
   version: 4.2.0
   resolution: "split2@npm:4.2.0"
   checksum: 10/09bbefc11bcf03f044584c9764cd31a252d8e52cea29130950b26161287c11f519807c5e54bd9e5804c713b79c02cefe6a98f4688630993386be353e03f534ab
-  languageName: node
-  linkType: hard
-
-"sprintf-js@npm:1.1.2":
-  version: 1.1.2
-  resolution: "sprintf-js@npm:1.1.2"
-  checksum: 10/0044322a252b36bffc3d8a462a4882de57830e18d37d1cc000104ff4744b512d6a9b1ca6240e7ad141a987a1eaad071668fe12d11c496c11d3641c4797a6cf3f
   languageName: node
   linkType: hard
 
