@@ -28,6 +28,13 @@ describe('useDropdownAriaProps', () => {
     expect(result.current.contentProps).toEqual(defaultContentPropsResult);
   });
 
+  it('should let the trigger control another element', () => {
+    const { result } = renderHook(() => useDropdownAriaProps({ ...defaultProps, controls: 'nested-list-id' }));
+
+    expect(result.current.triggerProps['aria-controls']).toBe('nested-list-id');
+    expect(result.current.contentProps.id).toBe('test-dropdown-id');
+  });
+
   it('should return with full width mode prop', () => {
     const props = {
       ...defaultProps,

@@ -23,11 +23,13 @@ const DropdownTrigger = <E extends ElementType = 'button'>(props: DropdownTrigge
   const { onKeyDown: onUserKeyDown, ...otherProps } = transferProps;
   const mergedStyleProps = mergeStyleProps(Component, { classProps: classProps.trigger, triggerStyleProps });
   const hasPopup = otherProps['aria-haspopup'];
+  const controls = otherProps['aria-controls'];
   const { triggerProps } = useDropdownAriaProps({
     id,
     isOpen,
     toggleHandler: onToggle,
     fullWidthMode,
+    controls: typeof controls === 'string' ? controls : undefined,
     hasPopup: typeof hasPopup === 'string' || typeof hasPopup === 'boolean' ? hasPopup : undefined,
   });
 
