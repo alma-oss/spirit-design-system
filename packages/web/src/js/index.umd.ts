@@ -4,6 +4,7 @@ import Collapse from './Collapse';
 import * as constants from './constants';
 import * as dom from './dom';
 import Dropdown from './Dropdown';
+import Menu from './Menu';
 import Modal from './Modal';
 import Offcanvas from './Offcanvas';
 import Password from './Password';
@@ -19,6 +20,7 @@ export default {
   BaseComponent,
   Collapse,
   Dropdown,
+  Menu,
   Modal,
   Offcanvas,
   Password,
