@@ -22,6 +22,8 @@ export interface UseDropdownAriaPropsProps {
   toggleHandler: (event?: ClickEvent) => void;
   /** trigger's aria-haspopup override */
   hasPopup?: Booleanish | string;
+  /** trigger's aria-controls override, for a popup nested inside the popover (e.g. a `role="menu"` list) */
+  controls?: string;
 }
 
 export interface UseDropdownAriaPropsReturn {
@@ -41,11 +43,11 @@ export interface UseDropdownAriaPropsReturn {
 }
 
 export const useDropdownAriaProps = (props: UseDropdownAriaPropsProps): UseDropdownAriaPropsReturn => {
-  const { fullWidthMode, hasPopup = DIALOG_ROLE, id, isOpen, toggleHandler } = props;
+  const { id, controls = id, fullWidthMode, hasPopup = DIALOG_ROLE, isOpen, toggleHandler } = props;
 
   const triggerProps = {
     [NAME_ARIA_EXPANDED]: isOpen,
-    [NAME_ARIA_CONTROLS]: String(id),
+    [NAME_ARIA_CONTROLS]: String(controls),
     [NAME_ARIA_HASPOPUP]: hasPopup,
     onClick: toggleHandler,
   };
