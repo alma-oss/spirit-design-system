@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
-import React from 'react';
+import React, { createRef } from 'react';
 import {
   ariaAttributesTest,
   classNamePrefixProviderTest,
@@ -265,5 +265,16 @@ describe('Item', () => {
     const element = screen.getByRole('button', { name: 'Item label' });
 
     expect(element).toBeDisabled();
+  });
+
+  it('should forward the ref', () => {
+    const ref = createRef<HTMLButtonElement>();
+    render(
+      <Item elementType="button" ref={ref}>
+        {renderItemContent()}
+      </Item>,
+    );
+
+    expect(ref.current).toBe(screen.getByRole('button', { name: 'Item label' }));
   });
 });
