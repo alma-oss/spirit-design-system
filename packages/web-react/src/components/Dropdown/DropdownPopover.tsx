@@ -23,7 +23,13 @@ const DropdownPopover = (props: DropdownPopoverProps) => {
   const { classProps, props: modifiedProps } = useDropdownStyleProps({ isOpen, placement, ...rest });
   const { styleProps, props: otherProps } = useStyleProps(modifiedProps);
   const { contentProps } = useDropdownAriaProps({ id, isOpen, toggleHandler: onToggle, fullWidthMode });
-  const { onPopoverKeyDownCapture } = useDropdownPopoverDialogKeyboard({ isOpen, onToggle, triggerRef });
+  // Tab-out handling is the dialog pattern; a popover with another role (e.g. a menu inside) owns its keyboard.
+  const isDialog = (rest.role ?? 'dialog') === 'dialog';
+  const { onPopoverKeyDownCapture } = useDropdownPopoverDialogKeyboard({
+    isOpen: isOpen && isDialog,
+    onToggle,
+    triggerRef,
+  });
   const popoverRef = useRef<HTMLDivElement>(null);
 
   useAutoFocus({ isActive: isOpen && enableAutoFocus, containerRef: popoverRef });
