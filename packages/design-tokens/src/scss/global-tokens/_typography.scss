@@ -689,16 +689,6 @@ $label-large: (
     ),
 ) !default;
 
-$regular: (
-    mobile: (
-        font-family: "'Inter', sans-serif",
-        font-size: 0.75rem,
-        font-style: normal,
-        font-weight: 400,
-        line-height: 1.3333,
-    ),
-) !default;
-
 $label-medium: (
     mobile: (
         font-family: "'Inter', sans-serif",
@@ -788,7 +778,6 @@ $styles: (
     input-medium: $input-medium,
     input-small: $input-small,
     label-large: $label-large,
-    regular: $regular,
     label-medium: $label-medium,
     label-small: $label-small,
     label-xlarge: $label-xlarge,
