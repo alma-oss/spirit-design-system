@@ -279,6 +279,43 @@ See the [Item][item] component for more information.
 </div>
 ```
 
+## Compact
+
+Add the `DropdownPopover--compact` modifier to reduce the padding of the popover. It is useful for a short list of
+contextual actions. The padding of the [Item][item] components inside is not affected.
+
+```html
+<div class="Dropdown">
+  <button
+    data-spirit-toggle="dropdown"
+    data-spirit-target="#dropdown-compact"
+    class="Button Button--primary Button--medium"
+    aria-expanded="false"
+    aria-controls="dropdown-compact"
+  >
+    Button as anchor
+  </button>
+  <div
+    class="DropdownPopover DropdownPopover--compact placement-bottom-start"
+    role="dialog"
+    aria-label="Options"
+    data-spirit-placement="bottom-start"
+    id="dropdown-compact"
+  >
+    <a href="#" class="Item Item--medium">
+      <span class="Item__content" role="presentation">
+        <span class="Label Label--medium element-stretched cursor-pointer">Action</span>
+      </span>
+    </a>
+    <a href="#" class="Item Item--medium">
+      <span class="Item__content" role="presentation">
+        <span class="Label Label--medium element-stretched cursor-pointer">Another action</span>
+      </span>
+    </a>
+  </div>
+</div>
+```
+
 ## Placement
 
 `DropdownPopover` follows the non-modal anchored dialog pattern (`role="dialog"`). Provide an accessible name via
