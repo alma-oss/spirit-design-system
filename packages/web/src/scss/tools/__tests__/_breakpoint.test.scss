@@ -209,25 +209,3 @@
         @include test.assert-equal(breakpoint.get-modifier('raw', 'tablet', 768px), 'tablet');
     }
 }
-
-@include test.describe('print mixin from breakpoint') {
-    @include test.it('should wrap content in a print media query') {
-        @include test.assert() {
-            @include test.output() {
-                @include breakpoint.print() {
-                    .selector {
-                        color: #bada55;
-                    }
-                }
-            }
-
-            @include test.expect() {
-                @media print {
-                    .selector {
-                        color: #bada55;
-                    }
-                }
-            }
-        }
-    }
-}

@@ -8,6 +8,7 @@
 @use '../settings/utilities' as utilities-settings;
 @use '../tools/breakpoint';
 @use '../tools/local';
+@use '../tools/print';
 @use '../tools/utilities';
 
 @each $breakpoint-name, $breakpoint-value in tokens.$breakpoints {
@@ -35,7 +36,7 @@
 }
 
 // Print display utilities (e.g. d-print-none, d-print-block).
-@include breakpoint.print() {
+@include print.print() {
     @include utilities.generate(map.get(utilities-settings.$utilities, 'display'), '-print');
 }
 

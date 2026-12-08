@@ -1,5 +1,5 @@
 @use 'true' as test;
-@use '../breakpoint';
+@use '../print';
 @use '../utilities';
 
 @include test.describe('generate-token-map function') {
@@ -191,7 +191,7 @@
 
         @include test.assert() {
             @include test.output() {
-                @include breakpoint.print() {
+                @include print.print() {
                     @include utilities.generate($sample-utility, '-print');
                 }
             }

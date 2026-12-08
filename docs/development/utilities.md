@@ -18,9 +18,11 @@ Controls the display mode of an element with the [display](https://developer.moz
 | none         | d-none          | d-tablet-none         | d-desktop-none         | d-print-none         |
 
 Use print utilities to reveal content that is collapsed or hidden on screen (for example list items behind “show more”),
-or to hide interactive chrome such as show-more toggles when printing. Pair `d-none d-print-block` (or
-`d-print-inline-block`) on the hidden content with `d-print-none` on the toggle. Collapse panels also open
-automatically in print; hide their triggers with `d-print-none`.
+or to hide interactive chrome such as show-more toggles when printing. Pair `d-none` with a matching
+`d-print-*` class whose display value matches the component’s own display (for example `d-print-block` or
+`d-print-inline-block`) on the hidden content, and `d-print-none` on the toggle. To open closed Collapse
+panels in print, add the `is-open-on-print` class (or the React `isOpenOnPrint` prop) and hide their
+triggers with `d-print-none`.
 
 ## Margin
 
