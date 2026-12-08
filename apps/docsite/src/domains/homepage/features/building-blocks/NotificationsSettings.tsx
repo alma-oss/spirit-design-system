@@ -32,7 +32,7 @@ const NotificationsSettings = () => {
   return (
     <Stack spacing="space-1100">
       <Stack spacing="space-500">
-        <Heading elementType="h3" size="small" marginBottom="space-0">
+        <Heading elementType="h3" fontWeight="semibold" size="small" marginBottom="space-0">
           Notifications
         </Heading>
         <Text textColor="secondary" marginBottom="space-0">

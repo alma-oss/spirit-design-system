@@ -1,0 +1,692 @@
+// stylelint-disable selector-class-pattern, selector-nested-pattern, no-descending-specificity -- a draft of the page, not production code
+@use 'sass:math';
+@use '@tokens' as tokens;
+@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@alma-oss/spirit-web/src/scss/tools/units';
+
+// The homepage from Figma. The sizes below come from the design.
+$_content-width: units.px-to-rem(1280px);
+$_gutter: units.px-to-rem(32px);
+$_radius: units.px-to-rem(16px);
+$_square-size: units.px-to-rem(24px);
+
+// Every section has the same space above and below its content.
+$_section-space: units.px-to-rem(72px);
+$_section-space-mobile: units.px-to-rem(48px);
+
+$_sticky-top: units.px-to-rem(32px);
+$_transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+$_cta-background: #3c2480;
+$_default-square: #2e8172;
+$_blog-overlay: rgb(32 32 32 / 24%);
+
+// The line between sections, the same gray as on the current homepage.
+$_section-line: #e9e9e9;
+$_reveal-duration: 0.7s;
+
+// A preview is seven columns wide. At the back it is fully visible for four of them and gone after the fifth.
+$_frame-fade-start: math.percentage(math.div(3, 7));
+$_frame-fade-end: 50% + math.percentage(math.div(1, 14));
+$_reveal-easing: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+// The page brings its own footer, so the shared one is hidden on the homepage only.
+// stylelint-disable-next-line selector-max-type -- the shared footer has no class
+body:has(.Homepage) footer:not(.HomepageFooter) {
+    display: none;
+}
+
+// The anchors scroll to their groups smoothly.
+// stylelint-disable-next-line selector-max-type -- the scrolling is set on the page root
+html:has(.Homepage) {
+    @media (prefers-reduced-motion: no-preference) {
+        scroll-behavior: smooth;
+    }
+}
+
+.Homepage {
+    min-width: 0;
+    background-color: tokens.$background-primary;
+}
+
+.Homepage__wrap {
+    width: 100%;
+    max-width: $_content-width;
+    padding-inline: tokens.$space-700;
+    margin-inline: auto;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        padding-inline: $_gutter;
+    }
+}
+
+.Homepage__section {
+    padding-block: $_section-space-mobile;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        padding-block: $_section-space;
+    }
+}
+
+// Every section is divided from the one above it by a line as wide as the content.
+.Homepage__section + .Homepage__section {
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: calc(100% - #{2 * tokens.$space-700});
+        max-width: $_content-width - 2 * $_gutter;
+        border-top: tokens.$border-width-100 solid $_section-line;
+        transform: translateX(-50%);
+
+        @include breakpoint.up(tokens.$breakpoint-tablet) {
+            width: calc(100% - #{2 * $_gutter});
+        }
+    }
+}
+
+// Twelve columns with a 32px gap, the same grid the design uses.
+.Homepage__grid {
+    display: grid;
+    gap: $_gutter;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+}
+
+// A gray area that stands for a future image.
+.Homepage__placeholder {
+    border-radius: $_radius;
+    background-color: tokens.$background-secondary;
+}
+
+// A colored square that stands for a future icon.
+.Homepage__square {
+    flex: none;
+    width: $_square-size;
+    height: $_square-size;
+    background-color: var(--homepage-square, #{$_default-square});
+}
+
+// A title with its description.
+.Homepage__text {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-500;
+}
+
+// Hero
+.HomepageHero__label {
+    display: flex;
+    gap: tokens.$space-700;
+    align-items: center;
+    margin-bottom: units.px-to-rem(48px);
+}
+
+.HomepageHero__main {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-column: 1 / 8;
+    }
+}
+
+.HomepageHero__line {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        display: block;
+    }
+}
+
+// Invisible copies of all the words lie under the typed one, so the line keeps the width of the longest word
+// and the title never changes its height while the word is retyped.
+.HomepageHero__slot {
+    display: inline-grid;
+}
+
+.HomepageHero__sizer {
+    grid-area: 1 / 1;
+    visibility: hidden;
+}
+
+.HomepageHero__typed {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+}
+
+// The cursor shows only when the word is typed, so it is hidden for people who turned the motion off.
+.HomepageHero__cursor {
+    display: none;
+    margin-left: units.px-to-rem(4px);
+
+    @media (prefers-reduced-motion: no-preference) {
+        display: inline-block;
+
+        &.is-blinking {
+            animation: homepage-cursor-blink 1s steps(1) infinite;
+        }
+    }
+}
+
+@keyframes homepage-cursor-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.HomepageHero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: tokens.$space-700;
+    margin-top: $_gutter;
+}
+
+.HomepageHero__description {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-column: 9 / 13;
+    }
+}
+
+.HomepageHero__image {
+    height: units.px-to-rem(280px);
+    margin-top: units.px-to-rem(56px);
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        height: units.px-to-rem(506px);
+    }
+}
+
+// Products: two previews that switch
+.HomepageProducts__title {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-column: 1 / 9;
+    }
+}
+
+.HomepageProducts__views {
+    display: grid;
+    gap: $_gutter;
+    margin-top: units.px-to-rem(56px);
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+}
+
+.HomepageProducts__view {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-500;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-column: span 5;
+    }
+}
+
+.HomepageProducts__stage {
+    display: grid;
+    gap: tokens.$space-700;
+    padding: tokens.$space-700 tokens.$space-700 0;
+    margin-top: units.px-to-rem(48px);
+    overflow: hidden;
+    border-radius: $_radius;
+    background-color: tokens.$background-secondary;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 0;
+        height: units.px-to-rem(440px);
+        padding: $_gutter $_gutter 0;
+    }
+}
+
+.HomepageProducts__frame {
+    display: flex;
+    flex-direction: column;
+    height: units.px-to-rem(220px);
+    padding: 0;
+    overflow: hidden;
+    font: inherit;
+    color: inherit;
+    border: tokens.$border-width-100 solid tokens.$border-basic;
+    border-bottom: 0;
+    border-radius: units.px-to-rem(12px) units.px-to-rem(12px) 0 0;
+    background-color: tokens.$background-primary;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: units.px-to-rem(2px) solid tokens.$component-navigation-item-state-selected;
+        outline-offset: units.px-to-rem(-2px);
+    }
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        z-index: 0;
+        grid-row: 1;
+        height: auto;
+        mask-repeat: no-repeat;
+        mask-size: 200% 100%;
+        transform: translateY(#{units.px-to-rem(12px)});
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition:
+            transform $_transition,
+            mask-position $_transition;
+    }
+}
+
+// The two previews overlap by two columns. The preview at the back fades out towards the one in front:
+// a mask twice as wide as the preview slides over it, so the fade moves from one preview to the other.
+.HomepageProducts__frame--start {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-column: 1 / 8;
+        mask-image: linear-gradient(to right, #000 50%, transparent $_frame-fade-end);
+        mask-position: $_frame-fade-start 0;
+    }
+}
+
+.HomepageProducts__frame--end {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-column: 6 / 13;
+        mask-image: linear-gradient(to left, #000 50%, transparent $_frame-fade-end);
+        mask-position: (100% - $_frame-fade-start) 0;
+    }
+}
+
+.HomepageProducts__frame.is-active {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        z-index: 1;
+        transform: none;
+    }
+}
+
+.HomepageProducts__frame--start.is-active {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        mask-position: 0 0;
+    }
+}
+
+.HomepageProducts__frame--end.is-active {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        mask-position: 100% 0;
+    }
+}
+
+.HomepageProducts__bar {
+    display: flex;
+    flex: none;
+    gap: units.px-to-rem(6px);
+    align-items: center;
+    height: units.px-to-rem(28px);
+    padding-inline: tokens.$space-500;
+    border-bottom: tokens.$border-width-100 solid tokens.$border-basic;
+}
+
+.HomepageProducts__dot {
+    width: units.px-to-rem(8px);
+    height: units.px-to-rem(8px);
+    border-radius: 50%;
+    background-color: tokens.$border-basic;
+}
+
+// A screenshot of the product. It fills the preview and is cut from the top.
+.HomepageProducts__screen {
+    display: block;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.HomepageProducts__logos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $_gutter;
+    padding: 0;
+    margin: units.px-to-rem(48px) 0 0;
+    list-style: none;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+.HomepageProducts__logo {
+    display: grid;
+    place-items: center;
+    height: units.px-to-rem(50px);
+
+    > img {
+        max-width: 100%;
+        max-height: 100%;
+    }
+}
+
+// A placeholder logo has square corners in the design.
+.HomepageProducts__logo.Homepage__placeholder {
+    border-radius: 0;
+}
+
+// Sections with a bento grid: a heading with a button on top, the tiles below it
+.HomepageTiles__header {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-700;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-column: 1 / 9;
+    }
+}
+
+.HomepageTiles__action {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-column: 9 / 13;
+        justify-self: end;
+        white-space: nowrap;
+    }
+}
+
+// One column on mobile, two on tablet, three on desktop. The first tile is as tall as two rows.
+.HomepageTiles__list {
+    display: grid;
+    gap: $_gutter;
+    padding: 0;
+    margin: units.px-to-rem(48px) 0 0;
+    list-style: none;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: units.px-to-rem(56px);
+    }
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.HomepageTiles__tile {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: $_radius;
+    background-color: tokens.$background-secondary;
+}
+
+.HomepageTiles__tile--tall {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-row: span 2;
+    }
+}
+
+// The place for a future picture inside a tile. In the tall tile it takes all the space above the text.
+.HomepageTiles__slot {
+    flex: 1 0 auto;
+    min-height: units.px-to-rem(146px);
+}
+
+.HomepageTiles__text {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-500;
+    padding: units.px-to-rem(24px);
+}
+
+// A heading on the left that stays in place while the content on the right scrolls by
+.HomepageSplit__aside {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-column: 1 / 6;
+    }
+}
+
+.HomepageSplit__sticky {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        position: sticky;
+        top: $_sticky-top;
+    }
+}
+
+.HomepageSplit__content {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-column: 7 / 13;
+    }
+}
+
+// Details: the heading stays on the left, the cards scroll by under each other on the right
+.HomepageDetails__header {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-700;
+}
+
+.HomepageDetails__list {
+    display: flex;
+    flex-direction: column;
+    gap: units.px-to-rem(48px);
+}
+
+.HomepageDetails__item {
+    display: flex;
+    flex-direction: column;
+    gap: $_gutter;
+}
+
+.HomepageDetails__image {
+    height: units.px-to-rem(200px);
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        height: units.px-to-rem(320px);
+    }
+}
+
+// Blog
+.HomepageBlog__posts {
+    display: grid;
+    gap: $_gutter;
+    padding: 0;
+    margin: units.px-to-rem(48px) 0 0;
+    list-style: none;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.HomepageBlog__post {
+    display: flex;
+    flex-direction: column;
+    gap: $_gutter;
+    text-decoration: none;
+    color: inherit;
+    border-radius: $_radius;
+
+    // The overlay shows the hover, so the texts keep their look.
+    &:hover {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    &:focus-visible {
+        outline: units.px-to-rem(2px) solid tokens.$component-navigation-item-state-selected;
+        outline-offset: units.px-to-rem(4px);
+    }
+}
+
+.HomepageBlog__image {
+    position: relative;
+    height: units.px-to-rem(238px);
+    overflow: hidden;
+}
+
+// A dark layer with an arrow in a white circle. It shows that the whole post can be opened.
+.HomepageBlog__overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-color: $_blog-overlay;
+    opacity: 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: opacity 0.25s ease-out;
+    }
+}
+
+.HomepageBlog__arrow {
+    display: grid;
+    place-items: center;
+    width: units.px-to-rem(48px);
+    height: units.px-to-rem(48px);
+    color: tokens.$text-primary;
+    border-radius: 50%;
+    background-color: tokens.$background-primary;
+    transform: scale(0.85);
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: transform 0.25s ease-out;
+    }
+}
+
+.HomepageBlog__post:hover .HomepageBlog__overlay,
+.HomepageBlog__post:focus-visible .HomepageBlog__overlay {
+    opacity: 1;
+}
+
+.HomepageBlog__post:hover .HomepageBlog__arrow,
+.HomepageBlog__post:focus-visible .HomepageBlog__arrow {
+    transform: none;
+}
+
+// The name of the category above the title, written as an eyebrow in capitals.
+.HomepageBlog__category {
+    font-weight: 600;
+    font-size: units.px-to-rem(12px);
+    line-height: units.px-to-rem(16px);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--homepage-category, #{tokens.$text-secondary});
+}
+
+.HomepageBlog__body {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-700;
+}
+
+// FAQ
+.HomepageFaq__item {
+    padding-block: units.px-to-rem(40px);
+    border-top: tokens.$border-width-100 solid tokens.$border-basic;
+
+    // The first question starts level with the heading, with no line above it.
+    &:first-child {
+        padding-top: 0;
+        border-top: 0;
+    }
+}
+
+// The box with the call to action
+// A line across the whole page divides the box from the sections above it.
+.HomepageCta {
+    padding: $_section-space-mobile tokens.$space-700 0;
+    border-top: tokens.$border-width-100 solid $_section-line;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        padding-top: $_section-space;
+    }
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        padding-inline: 0;
+    }
+}
+
+.HomepageCta__box {
+    position: relative;
+    max-width: $_content-width;
+    padding: units.px-to-rem(72px) $_gutter;
+    margin-inline: auto;
+    overflow: hidden;
+    text-align: center;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        padding-block: units.px-to-rem(96px);
+    }
+
+    border-radius: units.px-to-rem(32px);
+    background-color: $_cta-background;
+}
+
+.HomepageCta__gradient {
+    position: absolute;
+    inset: 0;
+}
+
+// The title and the description belong together, the button stands further below them.
+.HomepageCta__content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: units.px-to-rem(40px);
+    align-items: center;
+}
+
+.HomepageCta__text {
+    display: flex;
+    flex-direction: column;
+    gap: units.px-to-rem(20px);
+    align-items: center;
+}
+
+.HomepageCta__description {
+    max-width: units.px-to-rem(590px);
+}
+
+// Footer
+.HomepageFooter__columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $_gutter;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+.HomepageFooter__column {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-800;
+}
+
+.HomepageFooter__links {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-500;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+// Section headings fade in softly the first time they scroll into view.
+.HomepageReveal {
+    @media (prefers-reduced-motion: no-preference) {
+        opacity: 0;
+        filter: blur(6px);
+        translate: 0 12px;
+        transition:
+            opacity $_reveal-duration $_reveal-easing,
+            translate $_reveal-duration $_reveal-easing,
+            filter $_reveal-duration $_reveal-easing;
+        transition-delay: calc(var(--homepage-reveal-order, 0) * 90ms);
+
+        &.is-visible {
+            opacity: 1;
+            filter: none;
+            translate: none;
+        }
+    }
+}
