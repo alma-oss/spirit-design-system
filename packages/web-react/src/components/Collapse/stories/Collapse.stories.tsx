@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
 import { type SpiritCollapseProps } from '../../../types';
 import { Button } from '../../Button';
+import { Link } from '../../Link';
 import ReadMe from '../README.md?raw';
 import { Collapse, useCollapse } from '..';
 import content from './content';
@@ -31,6 +32,12 @@ const meta: Meta<typeof Collapse> = {
     },
     id: {
       control: 'text',
+    },
+    isOpenOnPrint: {
+      control: 'boolean',
+      table: {
+        defaultValue: { summary: 'false' },
+      },
     },
     isOpen: {
       control: 'boolean',
@@ -69,4 +76,32 @@ const CollapseWithHooks = ({ id, ...args }: SpiritCollapseProps) => {
 export const Playground: Story = {
   name: 'Collapse',
   render: (args) => <CollapseWithHooks {...args} />,
+};
+
+const OpenOnPrintDemo = () => {
+  const { isOpen, ariaProps } = useCollapse(false, { id: 'collapse-open-on-print-story' });
+
+  return (
+    <p>
+      Quis orci molestie, condimentum metus a lorem lorem fringilla sem lobortis libero rhoncus nullam, purus sapien
+      aenean sed id tortor. Molestie quam, lectus quis ac nec suspendisse consectetur finibus a accumsan, bibendum dolor
+      sit amet congue rhoncus erat.{' '}
+      {!isOpen ? (
+        <Link elementType="button" type="button" UNSAFE_className="d-print-none" {...ariaProps.trigger}>
+          … more
+        </Link>
+      ) : (
+        ' '
+      )}
+      <Collapse {...ariaProps.panel} elementType="span" isOpen={isOpen} isOpenOnPrint>
+        Commodo metus a lorem, a aliquet vestibulum rutrum pharetra sapien sed, ullamcorper quis odio dolor ut aliquam.
+        Rutrum suspendisse, fermentum tellus metus a lorem cursus volutpat proin bibendum.
+      </Collapse>
+    </p>
+  );
+};
+
+export const OpenOnPrint: Story = {
+  name: 'Open on Print',
+  render: () => <OpenOnPrintDemo />,
 };

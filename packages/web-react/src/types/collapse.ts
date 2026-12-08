@@ -32,6 +32,8 @@ export interface CollapseAria {
 export interface CollapseProps extends BaseCollapseProps {
   collapsibleToBreakpoint?: CollapseResponsiveType;
   elementType?: CollapseElementType;
+  /** Open closed panel content when printing. Default: `false`. */
+  isOpenOnPrint?: boolean;
   isOpen: boolean;
 }
 export interface TransitionCollapseProps {

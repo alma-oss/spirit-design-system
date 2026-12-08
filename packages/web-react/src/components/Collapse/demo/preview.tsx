@@ -5,6 +5,7 @@ import React, { StrictMode } from 'react';
 import DocsSection from '../../../../docs/DocsSection';
 import { IconsProvider } from '../../../context';
 import CollapseDefault from './CollapseDefault';
+import CollapseOpenOnPrint from './CollapseOpenOnPrint';
 import CollapseHelperClass from './CollapseHelperClass';
 import CollapseHideTrigger from './CollapseHideTrigger';
 import CollapseMultipleTriggers from './CollapseMultipleTriggers';
@@ -35,6 +36,9 @@ export const Preview = () => (
       </DocsSection>
       <DocsSection title="Multiple Triggers">
         <CollapseMultipleTriggers />
+      </DocsSection>
+      <DocsSection title="Open on Print" tag="Print preview to test">
+        <CollapseOpenOnPrint />
       </DocsSection>
     </IconsProvider>
   </StrictMode>

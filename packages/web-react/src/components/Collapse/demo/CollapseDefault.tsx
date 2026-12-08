@@ -8,9 +8,7 @@ const CollapseDefault = () => {
 
   return (
     <>
-      <Button {...ariaProps.trigger} UNSAFE_className="d-print-none">
-        Collapse trigger
-      </Button>
+      <Button {...ariaProps.trigger}>Collapse trigger</Button>
       <Collapse {...ariaProps.panel} isOpen={isOpen}>
         Aliquam varius, consequat posuere a lacinia mauris eu tellus condimentum ut id ante, accumsan vehicula nulla
         neque. Mauris mi orci, in donec nullam odio leo sapien et vehicula nunc a lacinia, fermentum arcu ullamcorper

@@ -8,7 +8,7 @@ const CollapseVisibilityBreakpointTablet = () => {
 
   return (
     <>
-      <ButtonLink {...ariaProps.trigger} size="medium" UNSAFE_className="d-print-none" hideFrom="tablet">
+      <ButtonLink {...ariaProps.trigger} size="medium" hideFrom="tablet">
         Collapse trigger
       </ButtonLink>
       <Collapse {...ariaProps.panel} isOpen={isOpen} collapsibleToBreakpoint="tablet">

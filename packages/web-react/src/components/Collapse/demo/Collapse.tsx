@@ -29,11 +29,8 @@ export const content = (
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const CollapseTrigger = ({ isOpen, ...rest }: any) => (
-  <Button {...rest} UNSAFE_className="d-print-none">
-    Collapse Trigger ({isOpen ? 'Open' : 'Closed'})
-  </Button>
+  <Button {...rest}>Collapse Trigger ({isOpen ? 'Open' : 'Closed'})</Button>
 );
-
 const Story: StoryFn<typeof Collapse> = () => {
   const { isOpen, ariaProps } = useCollapse(false, { id: 'collapse-id' });
 

@@ -29,12 +29,12 @@ const CollapseHelperClass = () => {
         bibendum nunc aenean facilisis. Phasellus euismod, donec sem odio ligula praesent finibus nibh convallis,
         tristique aliquam sed id tortor sem lobortis.
       </Collapse>
-      <Button onClick={toggle} aria-expanded={isOpen} UNSAFE_className="d-print-none">
+      <Button onClick={toggle} aria-expanded={isOpen}>
         <span className="accessibility-open">Show less</span>
         <span className="accessibility-closed">Show more</span>
       </Button>
       {/* Real anchor: needs preventDefault (via toggle) so href="#" doesn't navigate/scroll. */}
-      <a href="#" role="button" className="d-print-none" {...sharedTriggerAriaProps} onClick={toggle}>
+      <a href="#" role="button" {...sharedTriggerAriaProps} onClick={toggle}>
         <span className="accessibility-open">Show less</span>
         <span className="accessibility-closed">Show more</span>
       </a>

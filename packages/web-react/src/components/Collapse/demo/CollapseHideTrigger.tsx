@@ -16,7 +16,7 @@ const CollapseHideTrigger = () => {
       Scelerisque fringilla, viverra nisl vel purus sed porttitor porttitor et iaculis commodo, vehicula urna purus
       ultrices.{' '}
       {!isOpen ? (
-        <Link elementType="button" type="button" UNSAFE_className="d-print-none" {...ariaProps.trigger}>
+        <Link elementType="button" type="button" {...ariaProps.trigger}>
           … more
         </Link>
       ) : (

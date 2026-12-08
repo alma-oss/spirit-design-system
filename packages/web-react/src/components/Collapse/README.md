@@ -113,10 +113,21 @@ Important Notes:
 - Use `elementType="span"` for inline behavior (currently the only supported inline element)
 - The collapse element is removed from the DOM when open to prevent content duplication
 
-## Printing
+## Open on Print
 
-Closed Collapse panels open automatically when printing so show-more content is included.
-Hide disposable show-more triggers with the [`d-print-none`][utilities-display] utility.
+By default, closed Collapse panels stay closed when printing. Pass `isOpenOnPrint` to opt in (adds the
+`is-open-on-print` class). When set, that panel reveals its content in print — including `span` show-more
+tails and SSR panels that use the native `hidden` attribute. Hide disposable show-more triggers with the
+[`d-print-none`][utilities-display] utility.
+
+```tsx
+<Button {...ariaProps.trigger} UNSAFE_className="d-print-none">
+  … more
+</Button>
+<Collapse {...ariaProps.panel} isOpen={isOpen} isOpenOnPrint>
+  …
+</Collapse>
+```
 
 ## API
 
@@ -125,6 +136,7 @@ Hide disposable show-more triggers with the [`d-print-none`][utilities-display] 
 | `collapsibleToBreakpoint` | \[`mobile` \| `tablet` \| `desktop`] | —       | ✕        | Handle for responsive breakpoint            |
 | `elementType`             | \[`span` \| `div`]                   | `div`   | ✕        | Type of element used as wrapper and content |
 | `id`                      | `string`                             | —       | ✓        | Component id                                |
+| `isOpenOnPrint`         | `bool`                               | `false` | ✕        | Open closed panel content when printing   |
 | `isOpen`                  | `bool`                               | —       | ✕        | Is open on initialization                   |
 | `transitionDuration`      | `number`                             | `250`   | ✕        | Transition duration in miliseconds          |
 
