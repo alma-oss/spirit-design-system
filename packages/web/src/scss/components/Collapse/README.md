@@ -72,10 +72,19 @@ The component provides auto toggle attributes and classes, like `.is-open` when 
 It also provides `.is-transitioning` class switching during animation. This means that `.Collapse.is-transitioning` during
 opening and `.Collapse.is-open.is-transitioning` during closing.
 
-## Printing
+## Open on Print
 
-Closed Collapse panels open automatically when printing so show-more content is included.
-Hide disposable show-more triggers with the [`d-print-none`][utilities-display] utility.
+By default, closed Collapse panels stay closed when printing. Add the `is-open-on-print` class to opt in.
+When set, that panel reveals its content in print — including `span` show-more tails and SSR panels that use
+the native `hidden` attribute. Hide disposable show-more triggers with the
+[`d-print-none`][utilities-display] utility.
+
+```html
+<button type="button" data-spirit-toggle="collapse" data-spirit-target="collapse-print" class="d-print-none">
+  … more
+</button>
+<div id="collapse-print" class="Collapse is-open-on-print">…</div>
+```
 
 ## JavaScript Plugin
 

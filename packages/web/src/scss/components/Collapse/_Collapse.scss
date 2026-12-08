@@ -1,5 +1,6 @@
 @use 'sass:map';
 @use '../../tools/breakpoint';
+@use '../../tools/print';
 @use 'theme';
 
 .Collapse {
@@ -48,18 +49,15 @@
 // 1. Print must override closed state and JS inline height.
 // 2. Reveal closed SSR panels that use the native `hidden` attribute (`useDisclosureAria`).
 // 3. Reveal inline show-more tails that use `elementType="span"`.
-@include breakpoint.print() {
-    .Collapse {
+// 4. Print has no animation; the nested rule beats the reduced-motion transition on `.Collapse.is-transitioning`.
+@include print.print() {
+    .Collapse.is-open-on-print {
         /* stylelint-disable declaration-no-important -- 1. */
         height: auto !important; // 1.
         /* stylelint-enable declaration-no-important */
         overflow: visible;
         visibility: visible;
-        transition: none;
-
-        &.is-transitioning {
-            transition: none;
-        }
+        transition: none; // 4.
 
         // 2.
         &:where([hidden]) {
@@ -70,5 +68,10 @@
         &:is(span) {
             display: inline;
         }
+    }
+
+    // 4. Separate selector keeps class count within Stylelint limits.
+    .is-open-on-print.is-transitioning {
+        transition: none;
     }
 }
