@@ -29,6 +29,7 @@
     "@almacareer/cookie-consent-manager": "catalog:docsite",
     "@next/mdx": "catalog:content",
     "@next/third-parties": "catalog:docsite",
+    "@paper-design/shaders-react": "catalog:docsite",
     "classnames": "catalog:frontend",
     "handlebars": "catalog:build",
     "lottie-react": "catalog:frontend",
