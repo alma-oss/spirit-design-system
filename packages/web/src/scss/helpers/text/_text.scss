@@ -1,4 +1,4 @@
-@use '../../tools/breakpoint';
+@use '../../tools/print';
 
 // 1. We need the old flexbox syntax to make the trick work.
 // 2. Repeat the selector to override typography tokens that set `font-style: normal`.
@@ -32,7 +32,7 @@
     font-style: italic;
 }
 
-@include breakpoint.print() {
+@include print.print() {
     .text-truncate,
     .text-truncate-multiline {
         display: block;
