@@ -58,8 +58,11 @@ useSelectionAria(props: UseSelectionAriaProps): {
   getKeyboardGridRowProps: (index: number) => SelectionGridRowProps
   removeTagAtIndex: (index: number) => void
   focusTagAtIndex: (index: number) => void
+  isFocusWithin: boolean
 }
 ```
+
+`isFocusWithin` is `true` while focus is inside a tag row. Use it to arm the selection live region: `aria-live={isFocusWithin ? 'polite' : 'off'}`. With the default `focusAfterRemove="adjacent"`, removing the last tag focuses `selectionRef`, so give that element `tabIndex={-1}`.
 
 ## Deferred (needs Collection Wiring)
 

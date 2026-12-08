@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import React from 'react';
 import { accessibilityAriaDescribedByTest } from '@local/tests';
 import { Label } from '../..';
@@ -75,5 +75,53 @@ describe('UNSTABLE_Combobox accessibility', () => {
     );
 
     expect(screen.getByRole('listbox', { name: 'Languages' })).toHaveAttribute('aria-multiselectable', 'true');
+  });
+
+  describe('selection live region', () => {
+    const renderCombobox = () =>
+      render(
+        <>
+          <UNSTABLE_Combobox
+            id="a11y-live"
+            label="Languages"
+            isOpen={false}
+            onToggle={jest.fn()}
+            selectedKeys={['cs']}
+            onSelectionChange={jest.fn()}
+            inputValue=""
+            onInputChange={jest.fn()}
+            optionKeys={['cs']}
+          >
+            <UNSTABLE_ComboboxOption value="cs">
+              <Label>Czech</Label>
+            </UNSTABLE_ComboboxOption>
+          </UNSTABLE_Combobox>
+          <button type="button">Outside</button>
+        </>,
+      );
+
+    it('should arm the selection live region only while focus is inside the tag area', () => {
+      renderCombobox();
+      const selection = screen.getByRole('grid');
+      const row = within(selection).getAllByRole('row')[0]!;
+
+      expect(selection).toHaveAttribute('aria-live', 'off');
+
+      act(() => row.focus());
+
+      expect(selection).toHaveAttribute('aria-live', 'polite');
+
+      act(() => screen.getByRole('button', { name: 'Outside' }).focus());
+
+      expect(selection).toHaveAttribute('aria-live', 'off');
+    });
+
+    it('should keep the selection live region off while the input has focus', () => {
+      renderCombobox();
+
+      act(() => screen.getByRole('combobox').focus());
+
+      expect(screen.getByRole('grid')).toHaveAttribute('aria-live', 'off');
+    });
   });
 });

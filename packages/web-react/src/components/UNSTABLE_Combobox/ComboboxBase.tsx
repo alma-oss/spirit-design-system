@@ -219,7 +219,7 @@ const ComboboxBase = (props: ComboboxBaseProps) => {
     selectedKeys,
   });
 
-  const { getKeyboardGridRowProps, removeTagAtIndex, focusTagAtIndex } = useSelectionAria({
+  const { getKeyboardGridRowProps, removeTagAtIndex, focusTagAtIndex, isFocusWithin } = useSelectionAria({
     isDisabled,
     isPopoverOpen: isOpen,
     focusAfterRemove: 'input',
@@ -413,6 +413,7 @@ const ComboboxBase = (props: ComboboxBaseProps) => {
                 describedByIds={describedByIds}
                 endSlot={endSlot}
                 getKeyboardGridRowProps={getKeyboardGridRowProps}
+                isFocusWithin={isFocusWithin}
                 handleGroupClick={handleGroupClick}
                 handleInputChange={handleInputChange}
                 inputAriaLabel={inputAriaLabel}
