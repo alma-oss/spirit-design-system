@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import React from 'react';
 import {
   ariaAttributesTest,
@@ -8,6 +9,7 @@ import {
   stylePropsTest,
   validHtmlAttributesTest,
 } from '@local/tests';
+import Dropdown from '../Dropdown';
 import DropdownPopover from '../DropdownPopover';
 
 describe('DropdownPopover', () => {
@@ -52,5 +54,25 @@ describe('DropdownPopover', () => {
 
     expect(popover).toHaveAttribute('role', 'listbox');
     expect(popover).not.toHaveAttribute('aria-modal');
+  });
+
+  it.each([
+    ['dialog', 1],
+    ['presentation', 0],
+  ])('should close on Tab from the last element of a popover with role="%s" %d times', async (role, calls) => {
+    const user = userEvent.setup();
+    const onToggle = jest.fn();
+    render(
+      <Dropdown id="dropdown" isOpen onToggle={onToggle}>
+        <DropdownPopover role={role} enableAutoFocus={false}>
+          <button type="button">Only</button>
+        </DropdownPopover>
+      </Dropdown>,
+    );
+
+    screen.getByRole('button', { name: 'Only' }).focus();
+    await user.tab();
+
+    expect(onToggle).toHaveBeenCalledTimes(calls);
   });
 });

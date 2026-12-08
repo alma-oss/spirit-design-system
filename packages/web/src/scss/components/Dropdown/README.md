@@ -281,7 +281,7 @@ See the [Item][item] component for more information.
 
 ## Placement
 
-`DropdownPopover` follows the non-modal anchored dialog pattern (`role="dialog"`). Provide an accessible name via
+`DropdownPopover` follows the non-modal anchored dialog pattern (`role="dialog"`). Do not set `role="menu"` on it: the Dropdown does not implement the menu keyboard contract. For a list of actions, use the [Menu][menu], which builds on the Dropdown. Provide an accessible name via
 `aria-label` or `aria-labelledby` (same as the React Dropdown).
 
 DropdownPopover uses the shared [placement helpers][placement-helpers] for positioning. Add the matching placement class to the popover (e.g. `placement-bottom-start`, `placement-top-end`) so the helper applies transform-origin and offset. The component sets `--spirit-placement-offset` for the gap; placement values follow the [Placement Dictionary][dictionary-placement]. You can keep `data-spirit-placement` on the element for scripting or accessibility if needed.
@@ -384,4 +384,5 @@ dropdown.hide();
 [dictionary-alignment]: https://github.com/alma-oss/spirit-design-system/tree/main/docs/DICTIONARIES.md#alignment
 [dictionary-placement]: https://github.com/alma-oss/spirit-design-system/tree/main/docs/DICTIONARIES.md#placement
 [item]: https://github.com/alma-oss/spirit-design-system/tree/main/packages/web/src/scss/components/Item/README.md
+[menu]: https://github.com/alma-oss/spirit-design-system/tree/main/packages/web/src/scss/components/Menu/README.md
 [placement-helpers]: https://github.com/alma-oss/spirit-design-system/tree/main/packages/web/src/scss/helpers/placement/
