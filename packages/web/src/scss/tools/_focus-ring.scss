@@ -1,0 +1,54 @@
+// PoC (DS-2995): a native `outline` focus ring whose single color adapts to the background it sits on.
+//
+// The ring is painted on the PARENT's background, so the parent computes the color and the focused element only
+// inherits it (see `parent-color` and `ring`).
+//
+// 1. A focused surface (e.g. an interactive `Tag`) rewrites `--…local-background-color` on itself. Reading it there
+//    would return its own fill, not the one under the ring. The parent resolves the variable instead.
+// 2. Demo-local values (design tokens are generated and not extended by hand). Override the custom properties to try
+//    other values.
+// 3. Without relative color syntax the ring falls back to the dark ring, which is barely visible on dark surfaces.
+// 4. The dark ring is black at 80% opacity. The light ring is derived from it: the same color with inverted lightness
+//    (white) and the same opacity. A hard step on the background lightness picks one: black on a light background,
+//    white on a dark one. Both reach about 3.7:1 even where they tie (OKLCH lightness ≈ 0.55).
+//
+// @see https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_colors/Relative_colors
+
+@use '@tokens' as tokens;
+@use 'color-scheme';
+@use 'local';
+
+$_prefix: tokens.$css-variable-prefix;
+
+// 1.
+$_background-color: local.get-background-color(color-scheme.get-background-color(tokens.$background-primary));
+
+// 2.
+$_threshold: var(--#{$_prefix}focus-ring-lightness-threshold, 0.6);
+$_alpha: var(--#{$_prefix}focus-ring-alpha, 0.8);
+
+// 3.
+$_fallback-color: rgb(0 0 0 / 80%);
+
+$_local-color-name: '#{$_prefix}local-focus-ring-color';
+
+// 4. 1 for a light background, 0 for a dark one.
+$_step: clamp(0, calc((l - #{$_threshold}) * 1000), 1);
+
+@function pick-color($base-color: $_background-color) {
+    @return oklch(from #{$base-color} calc(1 - #{$_step}) 0 0 / #{$_alpha});
+}
+
+// Applied on the parent of the focused element: stores the ring color computed from the parent's background.
+@mixin parent-color($base-color: $_background-color) {
+    // 3.
+    @supports (color: oklch(from red l c h)) {
+        --#{$_local-color-name}: #{pick-color($base-color)};
+    }
+}
+
+// Applied on the focused element: paints the ring with the color inherited from the parent.
+@mixin ring($width: tokens.$border-width-200, $offset: tokens.$border-width-200) {
+    outline: $width solid var(--#{$_local-color-name}, #{$_fallback-color});
+    outline-offset: $offset;
+}

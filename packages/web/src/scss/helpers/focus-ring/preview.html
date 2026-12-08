@@ -1,0 +1,168 @@
+{{setVar "schemes" "neutral-basic" "neutral-subtle" "selected-basic" "emotion-informative-basic" "emotion-informative-subtle" "emotion-danger-basic" "emotion-success-subtle" "primary-basic" "tertiary-basic" }}
+
+<section class="py-900 py-tablet-1000">
+  <div class="Container">
+    <h2 class="docs-Heading">Close button in a Tag</h2>
+    <p class="mb-600">Tab to a button to see its focus ring. The parent picks the ring color from its own background.</p>
+    <div class="Flex Flex--horizontal Flex--wrap">
+      {{#each @root.schemes as |scheme|}}
+      <div class="Tag Tag--medium color-scheme-on-{{scheme}}">
+        <span>{{scheme}}</span>
+        <button type="button" class="ControlButton ControlButton--xsmall ControlButton--symmetrical focus-ring-poc">
+          <svg
+            class="Icon"
+            width="16"
+            height="16"
+            aria-hidden="true"
+          >
+            <use href="/assets/icons/svg/sprite.svg#close" />
+          </svg>
+          <span class="accessibility-hidden">Remove {{scheme}}</span>
+        </button>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<section class="py-900 py-tablet-1000">
+  <div class="Container">
+    <h2 class="docs-Heading">Interactive Tag</h2>
+    <p class="mb-600">The ring sits on the Tag's parent, not on the Tag's own fill. So hovering or pressing the Tag does not change its ring.</p>
+    <div class="Flex Flex--horizontal Flex--wrap">
+      {{#each @root.schemes as |scheme|}}
+      <button type="button" class="Tag Tag--medium color-scheme-on-{{scheme}} focus-ring-poc">{{scheme}}</button>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<section class="py-900 py-tablet-1000">
+  <div class="Container">
+    <h2 class="docs-Heading">Surfaces</h2>
+    <div class="Flex Flex--horizontal Flex--wrap">
+      <div class="p-800 color-scheme-on-emotion-informative-basic bg-color-scheme text-color-scheme">
+        <a href="#" class="focus-ring-poc text-color-scheme">Link on a color scheme</a>
+      </div>
+      <div class="p-800 bg-emotion-danger-basic text-emotion-danger-subtle">
+        <button type="button" class="Button Button--tertiary Button--medium focus-ring-poc">On a bg utility</button>
+      </div>
+      <div class="p-800">
+        <a href="#" class="focus-ring-poc">Link on the plain page</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-900 py-tablet-1000">
+  <div class="Container">
+    <h2 class="docs-Heading">Nested Surfaces</h2>
+    <p class="mb-600">Each case nests surfaces of opposite lightness. The ring must follow the surface right under it, not
+      an outer one and not the focused element's own fill.</p>
+    <div class="Flex Flex--horizontal Flex--wrap">
+      <div class="p-800 color-scheme-on-neutral-basic bg-color-scheme text-color-scheme">
+        <p class="mb-600">Dark box, light Tag: ring follows the Tag</p>
+        <div class="Tag Tag--medium color-scheme-on-neutral-subtle">
+          <span>Light Tag</span>
+          <button type="button" class="ControlButton ControlButton--xsmall ControlButton--symmetrical focus-ring-poc">
+            <svg
+              class="Icon"
+              width="16"
+              height="16"
+              aria-hidden="true"
+            >
+              <use href="/assets/icons/svg/sprite.svg#close" />
+            </svg>
+            <span class="accessibility-hidden">Remove Light Tag</span>
+          </button>
+        </div>
+      </div>
+      <div class="p-800 color-scheme-on-emotion-informative-subtle bg-color-scheme text-color-scheme">
+        <p class="mb-600">Light box, dark Tag: ring follows the Tag</p>
+        <div class="Tag Tag--medium color-scheme-on-selected-basic">
+          <span>Dark Tag</span>
+          <button type="button" class="ControlButton ControlButton--xsmall ControlButton--symmetrical focus-ring-poc">
+            <svg
+              class="Icon"
+              width="16"
+              height="16"
+              aria-hidden="true"
+            >
+              <use href="/assets/icons/svg/sprite.svg#close" />
+            </svg>
+            <span class="accessibility-hidden">Remove Dark Tag</span>
+          </button>
+        </div>
+      </div>
+      <div class="p-800 color-scheme-on-neutral-basic bg-color-scheme text-color-scheme">
+        <p class="mb-600">Dark box, focused light Tag: ring from the box</p>
+        <button type="button" class="Tag Tag--medium color-scheme-on-neutral-subtle focus-ring-poc">Light interactive Tag</button>
+      </div>
+      <div class="p-800 color-scheme-on-neutral-subtle bg-color-scheme text-color-scheme">
+        <p class="mb-600">Light box, focused dark Tag: ring from the box</p>
+        <button type="button" class="Tag Tag--medium color-scheme-on-neutral-basic focus-ring-poc">Dark interactive Tag</button>
+      </div>
+      <div class="p-800 bg-emotion-danger-basic text-emotion-danger-subtle">
+        <p class="mb-600">Dark utility, light box, dark Tag</p>
+        <div class="p-800 color-scheme-on-neutral-subtle bg-color-scheme text-color-scheme">
+          <a href="#" class="focus-ring-poc text-color-scheme">Link in the light box</a>
+          <div class="Tag Tag--medium color-scheme-on-selected-basic">
+            <span>Nested dark Tag</span>
+            <button type="button" class="ControlButton ControlButton--xsmall ControlButton--symmetrical focus-ring-poc">
+              <svg
+                class="Icon"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              >
+                <use href="/assets/icons/svg/sprite.svg#close" />
+              </svg>
+              <span class="accessibility-hidden">Remove Nested dark Tag</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="p-800 color-scheme-on-neutral-subtle bg-color-scheme text-color-scheme">
+        <p class="mb-600">Neutral light box, focused Success Button: ring from the box</p>
+        <button type="button" class="Button Button--success Button--medium color-scheme-on-emotion-success-basic focus-ring-poc">Success Button</button>
+      </div>
+      <div class="p-800 color-scheme-on-emotion-informative-subtle bg-color-scheme text-color-scheme">
+        <p class="mb-600">Informative light box, focused Informative Button: ring from the box</p>
+        <button type="button" class="Button Button--informative Button--medium color-scheme-on-emotion-informative-basic focus-ring-poc">Informative Button</button>
+      </div>
+      <div class="p-800 color-scheme-on-neutral-basic bg-color-scheme text-color-scheme">
+        <p class="mb-600">Dark box, focused light Button: ring from the box</p>
+        <button type="button" class="Button Button--secondary Button--medium focus-ring-poc">Secondary Button</button>
+      </div>
+      <div class="p-800 color-scheme-on-neutral-basic bg-color-scheme text-color-scheme">
+        <p class="mb-600">Dark box, Card with CardLink: ring on the title</p>
+        <article class="Card Card--vertical Card--boxed">
+          <div class="CardBody">
+            <h4 class="CardTitle">
+              <a href="#" class="CardLink focus-ring-poc">Card title</a>
+            </h4>
+            <p>The whole Card is clickable.</p>
+          </div>
+        </article>
+      </div>
+      <div class="p-800 color-scheme-on-neutral-basic bg-color-scheme text-color-scheme">
+        <p class="mb-600">Dark box, Card with CardLink: ring on the Card, from the box; Save keeps its own ring</p>
+        <article class="Card Card--vertical Card--boxed focus-ring-poc-within">
+          <div class="CardBody">
+            <h4 class="CardTitle">
+              <a href="#" class="CardLink focus-ring-poc-stretched">Clickable card title</a>
+            </h4>
+            <p>The whole Card is clickable.</p>
+            <button type="button" class="Button Button--secondary Button--medium focus-ring-poc">Save</button>
+          </div>
+        </article>
+      </div>
+      <div class="p-800 color-scheme-on-emotion-informative-basic bg-color-scheme text-color-scheme">
+        <p class="mb-600">Dark box, transparent wrapper</p>
+        <div class="Flex Flex--horizontal Flex--wrap">
+          <a href="#" class="focus-ring-poc text-color-scheme">Link in a wrapper</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
