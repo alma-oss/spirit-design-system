@@ -1,11 +1,13 @@
 # Component Selection
 
-Do not memorize full APIs here. Confirm exports, props, and defaults from current source:
+Do not memorize full APIs here. Confirm exports and props from the installed types, and defaults from the implementation in the installed package
+(see “Locating Spirit Sources” in the skill), relative to `node_modules/@alma-oss/spirit-web-react/`:
 
-- Barrel: `packages/web-react/src/components/index.ts`
-- Component folder: `packages/web-react/src/components/<Name>/` (implementation, types, README, `figma/`)
-- Categories (docsite, not an export list): `docs/component-categories.yaml`
-- Deprecations: `packages/web-react/DEPRECATIONS.md`
+- Exports: `dist/components/index.d.ts`
+- Component signatures: `dist/components/<Name>/*.d.ts`
+- Prop types: `dist/types/<name>.d.ts`
+- Deprecations: `DEPRECATIONS.md`
+- Usage docs: the component README on GitHub `main` (not published to npm)
 
 Prefer a Spirit component when it owns the needed semantics, behavior, or styling. Decide in this
 order:
@@ -15,7 +17,7 @@ order:
    selects `Section` or `Container`. The element still comes from the band's content. See
    [Layout](layout.md).
 2. **Layout pattern** — how items repeat, align, overflow, or compare; use the table below.
-3. **Source search** — `packages/web-react/src/components` for a composite that already covers it.
+3. **Export search** — `dist/components/index.d.ts` for a composite that already covers it.
 
 A composite keeps both the look and the behaviour (overflow controls, feature tooltips, dividers).
 
@@ -70,8 +72,7 @@ Dropdown instance. In code it is `DropdownTrigger` with `elementType` set to tha
 - Default `DropdownTrigger` `elementType` is native `button`. Pass `elementType={Button}`,
   `elementType={ControlButton}`, or another button-like host (`Tag`, `NavigationAvatar`) to match
   the design.
-- Confirm against `packages/web-react/src/components/Dropdown/figma/Dropdown.figma.tsx` and the
-  Dropdown README.
+- Confirm against the Dropdown Code Connect mapping (when present) and the Dropdown README.
 
 ## Icons
 
