@@ -65,7 +65,7 @@ trigger points to via `data-spirit-target` and `aria-controls`:
   <span class="Label Label--medium">Languages</span>
   <div class="Dropdown">
     <div role="group" aria-label="Languages" class="InputContainer InputContainer--fill InputContainer--medium">
-      <!-- aria-live rests at "off"; JS sets it to "polite" while focus is inside the selection area. -->
+      <!-- aria-live rests at "off"; your JS should set it to "polite" while focus is inside a tag row (the demo scripts do not). -->
       <div
         role="group"
         tabindex="-1"
@@ -746,27 +746,27 @@ Popover API is strongly recommended.
 
 ### ARIA Attributes
 
-| Attribute                   | Element           | Purpose                                                                              |
-| --------------------------- | ----------------- | ------------------------------------------------------------------------------------ |
-| `role="group"`              | Input container   | Groups the selection area and trigger together                                       |
-| `role="group"`              | Selection area    | Initial role when no options are selected                                            |
-| `role="grid"`               | Selection area    | Active role when options are selected; enables keyboard navigation with roving focus |
-| `role="row"`                | Tag               | Represents a single selected option                                                  |
-| `role="gridcell"`           | Tag inner wrapper | Contains the tag label and remove button                                             |
-| `aria-live="off"`           | Selection area    | Resting value; no change is announced while focus is outside the tag area            |
-| `aria-live="polite"`        | Selection area    | Set by JS while focus is inside the tag area, so a tag appearing there is announced  |
-| `aria-atomic="false"`       | Selection area    | Announces only the changed node, not the whole region                                |
-| `aria-relevant="additions"` | Selection area    | Announces added tags only; removals are conveyed by focus management                 |
-| `role="dialog"`             | Dropdown popover  | Marks the popover as a dialog                                                        |
-| `role="listbox"`            | Option list       | Listbox presentation of the popover options                                          |
-| `aria-multiselectable`      | Option list       | Indicates more than one option can be selected                                       |
-| `role="option"`             | Option            | Represents a single selectable option                                                |
-| `aria-selected`             | Option            | Indicates whether the option is selected                                             |
-| `aria-modal`                | Dropdown popover  | Tells screen readers background content is inert while the popover is open           |
-| `aria-haspopup`             | Trigger button    | Indicates the button opens a popup                                                   |
-| `aria-expanded`             | Trigger button    | Indicates whether the popup is open                                                  |
-| `aria-controls`             | Trigger button    | Points to the popup element                                                          |
-| `aria-describedby`          | Tag               | Links to the hidden removal instruction                                              |
+| Attribute                   | Element           | Purpose                                                                                   |
+| --------------------------- | ----------------- | ----------------------------------------------------------------------------------------- |
+| `role="group"`              | Input container   | Groups the selection area and trigger together                                            |
+| `role="group"`              | Selection area    | Initial role when no options are selected                                                 |
+| `role="grid"`               | Selection area    | Active role when options are selected; enables keyboard navigation with roving focus      |
+| `role="row"`                | Tag               | Represents a single selected option                                                       |
+| `role="gridcell"`           | Tag inner wrapper | Contains the tag label and remove button                                                  |
+| `aria-live="off"`           | Selection area    | Resting value; no change is announced while focus is outside the tag area                 |
+| `aria-live="polite"`        | Selection area    | Set by consumer JS while focus is inside a tag row, so a tag appearing there is announced |
+| `aria-atomic="false"`       | Selection area    | Announces only the changed node, not the whole region                                     |
+| `aria-relevant="additions"` | Selection area    | Announces added tags only; removals are conveyed by focus management                      |
+| `role="dialog"`             | Dropdown popover  | Marks the popover as a dialog                                                             |
+| `role="listbox"`            | Option list       | Listbox presentation of the popover options                                               |
+| `aria-multiselectable`      | Option list       | Indicates more than one option can be selected                                            |
+| `role="option"`             | Option            | Represents a single selectable option                                                     |
+| `aria-selected`             | Option            | Indicates whether the option is selected                                                  |
+| `aria-modal`                | Dropdown popover  | Tells screen readers background content is inert while the popover is open                |
+| `aria-haspopup`             | Trigger button    | Indicates the button opens a popup                                                        |
+| `aria-expanded`             | Trigger button    | Indicates whether the popup is open                                                       |
+| `aria-controls`             | Trigger button    | Points to the popup element                                                               |
+| `aria-describedby`          | Tag               | Links to the hidden removal instruction                                                   |
 
 [contextual-help]: https://github.com/alma-oss/spirit-design-system/tree/main/packages/web/src/scss/components/ContextualHelp/README.md
 [decision-listbox-grid]: https://github.com/alma-oss/spirit-design-system/blob/main/docs/decisions/014-listbox-vs-grid-for-selectable-options.md
