@@ -16,6 +16,19 @@ describe('useDropdownStyleProps', () => {
     expect(result.current.classProps.popover).toContain('placement-bottom-start');
   });
 
+  it('should return compact class when isCompact is set', () => {
+    const { result } = renderHook(() => useDropdownStyleProps({ isCompact: true }));
+
+    expect(result.current.classProps.popover).toBe('DropdownPopover DropdownPopover--compact');
+    expect(result.current.props).toEqual({});
+  });
+
+  it('should not return compact class by default', () => {
+    const { result } = renderHook(() => useDropdownStyleProps());
+
+    expect(result.current.classProps.popover).not.toContain('DropdownPopover--compact');
+  });
+
   it('should render as open', () => {
     const props = {
       isOpen: true,

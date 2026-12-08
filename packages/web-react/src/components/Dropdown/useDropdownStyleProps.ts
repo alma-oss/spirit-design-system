@@ -14,7 +14,7 @@ export interface UseDropdownStylePropsReturn {
 }
 
 export const useDropdownStyleProps = (props: DropdownStyleProps = { isOpen: false }): UseDropdownStylePropsReturn => {
-  const { alignmentX, alignmentY, isOpen, placement, ...modifiedProps } = props;
+  const { alignmentX, alignmentY, isCompact, isOpen, placement, ...modifiedProps } = props;
 
   const dropdownClass = useClassNamePrefix('Dropdown');
   const dropdownPopoverClass = `${dropdownClass}Popover`;
@@ -29,7 +29,9 @@ export const useDropdownStyleProps = (props: DropdownStyleProps = { isOpen: fals
         [useAlignmentClass(dropdownClass, alignmentY as AlignmentPropertyType, 'alignmentY')]: alignmentY,
       }),
       trigger: expandedClass,
-      popover: classNames(dropdownPopoverClass, placementClassName, openClass),
+      popover: classNames(dropdownPopoverClass, placementClassName, openClass, {
+        [`${dropdownPopoverClass}--compact`]: isCompact,
+      }),
     },
     props: modifiedProps,
   };

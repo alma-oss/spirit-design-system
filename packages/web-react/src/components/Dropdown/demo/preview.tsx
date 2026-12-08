@@ -5,6 +5,7 @@ import React, { StrictMode } from 'react';
 import DocsSection from '../../../../docs/DocsSection';
 import { IconsProvider } from '../../../context';
 import DropdownAlignment from './DropdownAlignment';
+import DropdownCompact from './DropdownCompact';
 import DropdownDisabledAutoclose from './DropdownDisabledAutoclose';
 import DropdownFullwidthAll from './DropdownFullwidthAll';
 import DropdownFullwidthMobileOnly from './DropdownFullwidthMobileOnly';
@@ -23,6 +24,9 @@ export const Preview = () => (
       </DocsSection>
       <DocsSection title="Various items">
         <DropdownVariousItems />
+      </DocsSection>
+      <DocsSection title="Compact">
+        <DropdownCompact />
       </DocsSection>
       <DocsSection title="Usage with disabled auto close">
         <DropdownDisabledAutoclose />
