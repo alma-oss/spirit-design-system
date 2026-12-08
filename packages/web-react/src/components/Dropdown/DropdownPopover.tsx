@@ -15,6 +15,8 @@ interface DropdownPopoverProps extends SpiritDivElementProps {
    * Turn off for widgets that own their focus management, e.g. a combobox keeping focus in its input.
    */
   enableAutoFocus?: boolean;
+  /** Reduces the padding of the popover. Padding of the items inside is not affected. */
+  isCompact?: boolean;
 }
 
 const DropdownPopover = (props: DropdownPopoverProps) => {

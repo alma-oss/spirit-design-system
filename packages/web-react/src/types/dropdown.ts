@@ -57,6 +57,7 @@ export interface DropdownProps extends DropdownBaseProps, ChildrenProps {
 }
 
 export interface DropdownStyleProps extends DropdownAlignmentProps, StyleProps {
+  isCompact?: boolean;
   isOpen?: boolean;
   placement?: PlacementDictionaryType;
 }
