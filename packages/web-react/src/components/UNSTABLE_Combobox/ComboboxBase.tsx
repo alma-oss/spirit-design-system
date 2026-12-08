@@ -413,7 +413,6 @@ const ComboboxBase = (props: ComboboxBaseProps) => {
                 describedByIds={describedByIds}
                 endSlot={endSlot}
                 getKeyboardGridRowProps={getKeyboardGridRowProps}
-                isFocusWithin={isFocusWithin}
                 handleGroupClick={handleGroupClick}
                 handleInputChange={handleInputChange}
                 inputAriaLabel={inputAriaLabel}
@@ -423,6 +422,7 @@ const ComboboxBase = (props: ComboboxBaseProps) => {
                 inputRef={inputRef}
                 inputValue={inputValue}
                 isDisabled={isDisabled}
+                isFocusWithin={isFocusWithin}
                 isOpen={isOpen}
                 isRequired={isRequired}
                 label={label}
