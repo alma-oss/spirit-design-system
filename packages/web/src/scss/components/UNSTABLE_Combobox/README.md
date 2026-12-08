@@ -24,7 +24,7 @@ UNSTABLE_Combobox
     ├── Dropdown
     │   ├── InputContainer                            role="group"
     │   │   └── UNSTABLE_ComboboxSelection            (wrapper)
-    │   │       ├── role="group" / role="grid"        empty / with tags; aria-live="off"
+    │   │       ├── role="group" / role="grid"        empty / with tags; aria-live off / polite
     │   │       │   └── Tag                           role="row" (× N selected)
     │   │       │       └── role="gridcell"
     │   │       │           ├── tag label
@@ -59,6 +59,7 @@ The selection wrapper (`.UNSTABLE_ComboboxSelection`) is a container holding two
     <div class="Dropdown">
       <div class="InputContainer InputContainer--fill InputContainer--medium" role="group" aria-label="Languages">
         <div class="UNSTABLE_ComboboxSelection">
+          <!-- aria-live rests at "off"; JS sets it to "polite" while focus is inside the selection area. -->
           <div
             role="grid"
             id="combobox-selection"
@@ -707,30 +708,30 @@ input for option navigation; Space and printable characters type into the filter
 
 ### ARIA Attributes
 
-| Attribute                        | Element                | Purpose                                                                                               |
-| -------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------- |
-| `role="group"`                   | InputContainer         | Groups the selection area and input together                                                          |
-| `role="group"`                   | Selection inner div    | Initial role when no options are selected                                                             |
-| `role="grid"`                    | Selection inner div    | Active role when tags are present; enables roving focus across tags                                   |
-| `role="listbox"` / `role="grid"` | Options Stack          | Options widget (`listbox` default; `grid` for multi-action rows)                                      |
-| `role="option"` / `role="row"`   | Option item            | One selectable option (listbox or grid)                                                               |
-| `role="gridcell"`                | Tag / grid option cell | Contains the label and interactive controls (tags; grid options)                                      |
-| `aria-live="off"`                | Selection inner area   | Live region is currently disabled; no change is announced (see [DS-2759][jira-selection-live-region]) |
-| `aria-atomic="false"`            | Selection inner area   | Would announce only the changed node, not the whole region                                            |
-| `aria-relevant="additions"`      | Selection inner area   | Would announce added tags only; removals are left to focus management                                 |
-| `role="combobox"`                | Text input             | Identifies the text input as a combobox                                                               |
-| `aria-haspopup`                  | Text input             | `"listbox"` or `"grid"` matching the options widget; omit for tip-only                                |
-| `aria-expanded`                  | Text input             | Indicates whether the popover is open                                                                 |
-| `aria-controls`                  | Text input             | Points to the options widget (omit when there is none)                                                |
-| `aria-autocomplete`              | Text input             | Set to `"list"` to indicate filtered suggestions                                                      |
-| `aria-activedescendant`          | Text input             | Points to the currently active option                                                                 |
-| `aria-multiselectable`           | Options Stack          | Indicates multiple options can be selected simultaneously                                             |
-| `aria-selected`                  | Option item            | Marks whether the option is currently selected                                                        |
-| `aria-describedby`               | Tag / text input       | Links to the removal instruction / helper text / validation message                                   |
+| Attribute                        | Element                | Purpose                                                                             |
+| -------------------------------- | ---------------------- | ----------------------------------------------------------------------------------- |
+| `role="group"`                   | InputContainer         | Groups the selection area and input together                                        |
+| `role="group"`                   | Selection inner div    | Initial role when no options are selected                                           |
+| `role="grid"`                    | Selection inner div    | Active role when tags are present; enables roving focus across tags                 |
+| `role="listbox"` / `role="grid"` | Options Stack          | Options widget (`listbox` default; `grid` for multi-action rows)                    |
+| `role="option"` / `role="row"`   | Option item            | One selectable option (listbox or grid)                                             |
+| `role="gridcell"`                | Tag / grid option cell | Contains the label and interactive controls (tags; grid options)                    |
+| `aria-live="off"`                | Selection inner area   | Resting value; no change is announced while focus is outside the tag area           |
+| `aria-live="polite"`             | Selection inner area   | Set by JS while focus is inside the tag area, so a tag appearing there is announced |
+| `aria-atomic="false"`            | Selection inner area   | Announces only the changed node, not the whole region                               |
+| `aria-relevant="additions"`      | Selection inner area   | Announces added tags only; removals are conveyed by focus management                |
+| `role="combobox"`                | Text input             | Identifies the text input as a combobox                                             |
+| `aria-haspopup`                  | Text input             | `"listbox"` or `"grid"` matching the options widget; omit for tip-only              |
+| `aria-expanded`                  | Text input             | Indicates whether the popover is open                                               |
+| `aria-controls`                  | Text input             | Points to the options widget (omit when there is none)                              |
+| `aria-autocomplete`              | Text input             | Set to `"list"` to indicate filtered suggestions                                    |
+| `aria-activedescendant`          | Text input             | Points to the currently active option                                               |
+| `aria-multiselectable`           | Options Stack          | Indicates multiple options can be selected simultaneously                           |
+| `aria-selected`                  | Option item            | Marks whether the option is currently selected                                      |
+| `aria-describedby`               | Tag / text input       | Links to the removal instruction / helper text / validation message                 |
 
 [contextual-help]: https://github.com/alma-oss/spirit-design-system/tree/main/packages/web/src/scss/components/ContextualHelp/README.md
 [dropdown]: https://github.com/alma-oss/spirit-design-system/tree/main/packages/web/src/scss/components/Dropdown/README.md
-[jira-selection-live-region]: https://almacareer.atlassian.net/browse/DS-2759
 [picker-selection-role]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web/src/scss/components/UNSTABLE_Picker/README.md#selection-area-dynamic-role
 [smashing-magazine-placeholder]: https://www.smashingmagazine.com/2018/06/placeholder-attribute/
 [splittag]: https://github.com/alma-oss/spirit-design-system/tree/main/packages/web/src/scss/components/UNSTABLE_SplitTag/README.md
