@@ -18,8 +18,15 @@ const meta: Meta<typeof DropdownPopover> = {
     children: {
       control: 'object',
     },
+    isCompact: {
+      control: 'boolean',
+      table: {
+        defaultValue: { summary: 'false' },
+      },
+    },
   },
   args: {
+    isCompact: false,
     children: (
       <>
         <a href="#info" className="d-flex mb-400">
@@ -51,7 +58,9 @@ export const DropdownPopoverPlayground: Story = {
   render: (args) => (
     <Dropdown id="dropdown-example" isOpen onToggle={() => {}}>
       <DropdownTrigger elementType={Button}>Button as anchor</DropdownTrigger>
-      <DropdownPopover aria-label="Dropdown">{args.children}</DropdownPopover>
+      <DropdownPopover aria-label="Dropdown" {...args}>
+        {args.children}
+      </DropdownPopover>
     </Dropdown>
   ),
 };

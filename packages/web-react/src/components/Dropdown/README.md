@@ -65,6 +65,32 @@ export const Example = () => {
 };
 ```
 
+### Compact Dropdown Popover
+
+Use the `isCompact` prop to reduce the padding of the popover. It is useful for a short list of contextual actions.
+The padding of the [Item][item] components inside is not affected.
+
+```tsx
+export const Example = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const onToggle = () => setIsOpen(!isOpen);
+
+  return (
+    <Dropdown id="dropdown-compact" isOpen={isOpen} onToggle={onToggle}>
+      <DropdownTrigger elementType={Button}>Button as anchor</DropdownTrigger>
+      <DropdownPopover aria-label="Options" isCompact>
+        <Item elementType="a" href="#">
+          <Label>Action</Label>
+        </Item>
+        <Item elementType="a" href="#">
+          <Label>Another action</Label>
+        </Item>
+      </DropdownPopover>
+    </Dropdown>
+  );
+};
+```
+
 ### Uncontrolled Dropdown
 
 ```tsx
@@ -163,6 +189,7 @@ focus move on open with `enableAutoFocus={false}`.
 | ----------------- | -------------------------- | ---------- | -------- | ------------------------------------------------------------------- |
 | `children`        | \[`string` \| `ReactNode`] | —          | ✓        | Content of the popover                                              |
 | `enableAutoFocus` | `bool`                     | `true`     | ✕        | Moves focus to the first interactive element inside it when opening |
+| `isCompact`       | `bool`                     | `false`    | ✕        | Reduces the padding of the popover                                  |
 | `role`            | `string`                   | `"dialog"` | ✕        | Override the ARIA role                                              |
 
 On top of the API options, the components accept [additional attributes][readme-additional-attributes].
