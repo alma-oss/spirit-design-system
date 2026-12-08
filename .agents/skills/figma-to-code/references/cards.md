@@ -1,7 +1,8 @@
 # Cards
 
-Canonical docs: `packages/web-react/src/components/Card/README.md`, types in
-`packages/web-react/src/types/card.ts`, exports in `packages/web-react/src/components/Card/index.ts`.
+Canonical docs: the [Card README][card-readme] on GitHub `main`. In
+`node_modules/@alma-oss/spirit-web-react/`, types are in `dist/types/card.d.ts` and exports in
+`dist/components/Card/index.d.ts`.
 
 There is **no** `CardDescription`. Put supporting copy in `CardBody` as `Text`, `<p>`, or `Truncate`.
 
@@ -98,3 +99,5 @@ ambiguity instead of leaving a static title.
 
 Card grids that are lists should use Grid/Flex `elementType="ul"` with each Card in an `li`, as in
 the Card README list example.
+
+[card-readme]: https://github.com/alma-oss/spirit-design-system/tree/main/packages/web-react/src/components/Card/README.md

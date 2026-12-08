@@ -1,12 +1,12 @@
 # Layout
 
-Canonical docs: Flex, Grid, Stack, Box, Section, and Container READMEs under
-`packages/web-react/src/components/`. Confirm defaults from the component implementation, not from
-copied tables.
+Canonical docs: Flex, Grid, Stack, Box, Section, and Container READMEs (GitHub `main`). Confirm
+defaults from the installed types, not from copied tables. Paths below are relative to
+`node_modules/@alma-oss/spirit-web-react/`.
 
 Breakpoints: `mobile` from `0`, `tablet` from `48rem`, `desktop` from `80rem`. Responsive props are
 `T | Partial<Record<BreakpointToken, T>>` and cascade forward. See
-`packages/web-react/src/types/shared/responsive.ts` and `docs/DICTIONARIES.md`.
+`dist/types/shared/responsive.d.ts` and `dist/types/shared/dictionaries.d.ts`.
 
 ## Choose a Layout Component
 
@@ -30,7 +30,7 @@ background, or semantic region.
 
 ## Flex
 
-Implementation defaults (`Flex.tsx`): `direction="horizontal"`, `alignmentX="stretch"`,
+Defaults: `direction="horizontal"`, `alignmentX="stretch"`,
 `alignmentY="stretch"`, `elementType="div"`, `isInline={false}`, `isWrapping={false}`. Omit them
 unless Figma differs.
 
@@ -52,7 +52,7 @@ unless Figma differs.
 
 ## Grid
 
-Defaults (`Grid.tsx`): `alignmentX="stretch"`, `alignmentY="stretch"`. The CSS grid is 12 columns
+Defaults: `alignmentX="stretch"`, `alignmentY="stretch"`. The CSS grid is 12 columns
 when `cols` is omitted. Do not add explicit default alignment “to be safe.”
 
 `space-between` / `baseline` are not Grid CSS modifiers even if types currently allow them. Use
@@ -134,7 +134,7 @@ Box does not lay out children. Combine with Flex or Grid:
 - Border color/radius/style apply only when `borderWidth` is greater than `0`. `0` is valid for
   width and radius.
 - `focus` is not a Box border color. Allowed borders come from the border dictionaries plus accent
-  and emotion border tokens — check `packages/web-react/src/types/box.ts`.
+  and emotion border tokens — check `dist/types/box.d.ts`.
 
 ## Section and Container
 
@@ -160,7 +160,7 @@ jumping to. Set `elementType="div"` for any other band, including the one that h
 ## Spacing
 
 Map Figma spacing variables to `space-*` tokens (`space-0` through `space-1700` in
-`packages/design-tokens/src/js/global-tokens/spacing.ts`).
+`node_modules/@alma-oss/spirit-design-tokens/types/global-tokens/spacing.d.ts`).
 
 ## Max-Width
 

@@ -9,15 +9,16 @@ description: >-
 
 # Figma to Code
 
-Convert a Figma design into React with `@alma-oss/spirit-web-react`. Target this repository’s
-current main / latest APIs. Do not invent APIs, tokens, breakpoints, routes, data, or assets.
+Convert a Figma design into React with `@alma-oss/spirit-web-react`. Works in any repository that
+uses Spirit. Target the Spirit version installed in that repository. Do not invent APIs, tokens,
+breakpoints, routes, data, or assets.
 
 Do **not** use this skill for:
 
-- Design-system review or handoff reports — use `/spirit:review-figma-design`
+- Design-system review or handoff reports (use `/spirit:review-figma-design` if installed)
 - Writing or updating Figma Code Connect mappings
 - Building or syncing designs **in** Figma from code
-- Vanilla `packages/web` markup or other non-React packages
+- Vanilla HTML/SCSS with `@alma-oss/spirit-web` or other non-React packages
 
 ## References
 
@@ -26,20 +27,56 @@ Do **not** use this skill for:
 - [Typography](references/typography.md)
 - [Cards](references/cards.md)
 - [Forms](references/forms.md)
-- Accessibility: `/spirit:accessibility`
+- Accessibility: use `/spirit:accessibility` when installed; otherwise read its
+  [accessibility patterns][a11y-patterns] and [accessibility checklist][a11y-checklist] on GitHub
+  `main`. That skill is the single source of truth for accessibility rules.
+
+## Locating Spirit Sources
+
+Every “check the types / README / deprecations” instruction in this skill resolves in this order:
+
+1. **Installed package** in `node_modules/@alma-oss/spirit-web-react/`:
+   - `package.json` — the installed `version`
+   - `dist/components/index.d.ts` — public component exports
+   - `dist/components/<Name>/*.d.ts` — component signatures and default exports
+   - `dist/types/*.d.ts` and `dist/types/shared/*.d.ts` — prop types, dictionaries, responsive types
+   - `DEPRECATIONS.md` and `MIGRATIONS.md` — deprecated and removed APIs
+2. **Component README on GitHub `main`** — `https://github.com/alma-oss/spirit-design-system/tree/main/packages/web-react/src/components/<Name>/README.md`.
+   READMEs are not published to npm and describe `main`, which may be newer than the installed
+   version. Installed types win when they disagree.
+
+Design tokens resolve from `node_modules/@alma-oss/spirit-design-tokens/types/` (for example
+`types/global-tokens/spacing.d.ts`).
+
+When working inside the Spirit monorepo itself, read the same files from `packages/web-react/` and
+`packages/design-tokens/`.
+
+### Version Check
+
+Read `version` from the installed `package.json` before generating code.
+
+- **v5 or newer** — follow this skill as written.
+- **Older than v5** — tell the user the installed version is older than this skill’s guidance,
+  emit the API that the installed types support, and link the [v5 migration guide][migration-v5]
+  for the upgrade path. Older packages ship a `MIGRATIONS.md` that predates v5, so do not rely on
+  it. Do not emit props the installed types reject. If a component this skill recommends is not
+  exported (for example `UNSTABLE_DisplayHeading` in v4), say so and use the closest exported
+  component. The references describe v5, so confirm each recommended prop (for example
+  `colorScheme`, `fontWeight`) exists in the installed type definitions before using it.
+- **Not installed** — target the latest published version and say so in the handoff.
 
 ## Source Authority
 
 Resolve conflicts in this order. A later source does not override an earlier one.
 
-1. **Valid APIs, defaults, deprecations, composition** — current Spirit source in this order:
-   implementation, public types, `packages/web-react/DEPRECATIONS.md`, then the component README.
-   If those disagree, implementation and types win. Do not copy stale README examples.
+1. **Valid APIs, defaults, deprecations, composition** — the installed package: types, then
+   `DEPRECATIONS.md`, then the component README. If they disagree, types win. Do not copy stale
+   README examples.
 2. **Component identity and variants** — Figma Code Connect mappings (when present).
 3. **Visual measurements, tokens, assets** — Figma design context, variables, and exported assets.
 4. **Behavior, copy, routing, and accessibility** — product requirements and the surrounding app.
 
-Normalize Code Connect and generated snippets to the current API: replace removed or deprecated
+Normalize Code Connect and generated snippets to the installed API: replace removed or deprecated
 props, omit values equal to current defaults, and keep design intent. Code Connect is not always
 complete or up to date. Nested `CardLink` is a common omission: a “Card Basic” snippet with a bare
 `CardTitle` is not proof the card is static if the title node uses a `themed/link/…` token. See
@@ -83,7 +120,7 @@ Figma frames often exist for editing, clipping, or naming — they are not 1:1 D
 
 1. Route from Figma component names, text styles, and Code Connect to Spirit components using
    [Component selection](references/component-selection.md).
-2. Confirm props against current types and defaults. Omit props that match defaults.
+2. Confirm props against the installed types and defaults. Omit props that match defaults.
 3. Heading and `UNSTABLE_DisplayHeading` `elementType` is always required. CardTitle already
    defaults to `h4`. Map Figma **Display/\*** styles to `UNSTABLE_DisplayHeading`, not `Heading`.
 4. Keep exact icon identifiers from Figma: `Icon` uses `name`, `IconBox` uses `iconName`. Do not
@@ -95,7 +132,8 @@ Figma frames often exist for editing, clipping, or naming — they are not 1:1 D
 7. Prefer `Box colorScheme` for semantic surfaces. Use component-specific color dictionaries; do
    not reuse Heading/Text colors on Box, Section, Link, or Button.
 
-Deprecated or removed APIs must not appear in new code. Current traps:
+Deprecated or removed APIs must not appear in new code. Current traps (v5; on older versions the
+installed types decide, see [Version Check](#version-check)):
 
 - `emphasis` → `fontWeight` and `isItalic`
 - Flex `row` / `column` → `horizontal` / `vertical` (plus `horizontal-reversed` when needed)
@@ -120,9 +158,9 @@ Spirit breakpoints are `mobile` from `0`, `tablet` from `48rem`, `desktop` from 
 
 ### 5. Accessibility
 
-Apply `/spirit:accessibility`. This step is a **semantics pass**, not a prop re-check. Cover
-landmarks, heading outline, list markup, and role/`elementType` from meaning — not from the Figma
-component name.
+Apply `/spirit:accessibility` when installed; otherwise follow the canonical
+[accessibility patterns][a11y-patterns] and [accessibility checklist][a11y-checklist]. This step is a **semantics pass**, not a prop re-check. Cover landmarks, heading outline, list markup,
+and role/`elementType` from meaning — not from the Figma component name.
 
 - Choose `elementType` from meaning, not from visual size or a Figma layer name. For `Section`,
   follow [Layout](references/layout.md).
@@ -137,7 +175,10 @@ component name.
 - Do not nest interactive elements. A stretched CardLink may coexist with footer buttons because
   Card raises those controls; do not add extra wrapping links.
 - Honor reduced-motion and focus management for Dialog, Drawer, Dropdown, and similar overlays.
-- Personal-data autocomplete and checkbox-revealed field ARIA live in `/spirit:accessibility`.
+- For form fields, look up these topics in the accessibility skill instead of improvising:
+  [Form Labels][a11y-patterns-form-labels] (including personal-data `autoComplete`),
+  [Conditional `aria-controls`][a11y-patterns-aria-controls] for checkbox-revealed fields, and
+  [Forms][a11y-checklist-forms] (including password `autocomplete`).
 
 ### 6. Assets
 
@@ -148,23 +189,29 @@ component name.
 
 ## Validation
 
-Validation is required, not optional. After implementation:
+Validation is required, not optional. Use the target repository’s own tooling. After
+implementation:
 
-1. Confirm every Spirit prop against current types. Fix invalid token names and removed APIs.
-2. Run linters on edited files (`ReadLints` in this repository) and fix new issues.
-3. Run relevant unit tests when the change lives in this repository.
-4. Render and compare. In this repository: start Vite with `make start` or `yarn start`
-   (`http://localhost:3456/packages/web-react/`), inspect with Playwright MCP, then use Docker
-   Make targets (`make test-e2e`, `make test-e2e-a11y`) for suite runs. Do not skip visual
-   comparison silently.
+1. Confirm every Spirit prop against the installed type definitions. A passing type check is not
+   proof: polymorphic props can accept unknown keys (notably in v4). Fix invalid token names and
+   removed APIs.
+2. Run the repository’s type check and linters on edited files and fix new issues.
+3. Run relevant unit tests.
+4. Render and compare. Start the app’s dev server, open the page in a browser (browser automation
+   if available), and compare against the Figma screenshot. Run the repository’s accessibility or
+   end-to-end checks when it has them. Do not skip visual comparison silently.
 5. Re-fetch Figma context if the implementation drifted from tokens, icons, or composition.
 
 If a gate cannot run, say so in the handoff (`verified` vs `unverified`) and list what was skipped.
 
+> **In the Spirit monorepo:** start Vite with `make start` (`http://localhost:3456/packages/web-react/`),
+> inspect with Playwright MCP, and use `make test-e2e` and `make test-e2e-a11y` for suite runs.
+
 ## Implementation Checklist
 
+- \[ \] Installed Spirit version checked; older-than-v5 mismatch reported to the user
 - \[ \] Design acquired with `get_design_context`; missing data flagged, not guessed
-- \[ \] Code Connect intent kept; snippets normalized to current APIs and defaults
+- \[ \] Code Connect intent kept; snippets normalized to installed APIs and defaults
 - \[ \] Icon identifiers unchanged (`Icon name`, `IconBox iconName`)
 - \[ \] No deprecated or removed APIs (`emphasis`, `row`/`column`, `hideOnCollapse`, `CardDescription`)
 - \[ \] Semantic structure preserved; Figma-only wrapper frames not copied 1:1
@@ -174,8 +221,15 @@ If a gate cannot run, say so in the handoff (`verified` vs `unverified`) and lis
 - \[ \] Card titles with `themed/link/…` tokens use `CardLink` even if Code Connect omitted it
 - \[ \] `Section` `elementType` follows band content; repeating cards use list markup
 - \[ \] Heading `elementType` set; Display/\* → `UNSTABLE_DisplayHeading`; typography mapped by text style, not by size alone
-- \[ \] Form wraps fields and actions; submit first in DOM; personal-data autocomplete per `/spirit:accessibility`
+- \[ \] Form wraps fields and actions; submit first in DOM; personal-data `autoComplete` per [Form Labels][a11y-patterns-form-labels]
 - \[ \] Responsive values exist only where Figma supports them; breakpoints are Spirit tokens
 - \[ \] Assets are stable; alt/decorative decisions are explicit
-- \[ \] Accessibility, TypeScript, lint, render, and (when in this repository) tests/a11y checks ran — or the handoff is marked unverified
+- \[ \] Accessibility, TypeScript, lint, tests, and render checks ran — or the handoff is marked unverified
 - \[ \] Unclear patterns were asked about instead of improvised
+
+[a11y-checklist]: https://github.com/alma-oss/spirit-design-system/blob/main/.agents/skills/accessibility/references/accessibility-checklist.md
+[a11y-checklist-forms]: https://github.com/alma-oss/spirit-design-system/blob/main/.agents/skills/accessibility/references/accessibility-checklist.md#forms
+[a11y-patterns]: https://github.com/alma-oss/spirit-design-system/blob/main/.agents/skills/accessibility/references/accessibility-patterns.md
+[a11y-patterns-aria-controls]: https://github.com/alma-oss/spirit-design-system/blob/main/.agents/skills/accessibility/references/accessibility-patterns.md#conditional-aria-controls--disclosure-pattern-412
+[a11y-patterns-form-labels]: https://github.com/alma-oss/spirit-design-system/blob/main/.agents/skills/accessibility/references/accessibility-patterns.md#form-labels-332
+[migration-v5]: https://github.com/alma-oss/spirit-design-system/blob/main/docs/migrations/web-react/migration-v5.md
