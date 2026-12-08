@@ -1,16 +1,18 @@
-// PoC (DS-2995): a native `outline` focus ring whose single color adapts to the background it sits on.
+// Adaptive focus ring: a native `outline` whose single color adapts to the background it sits on.
 //
 // The ring is painted on the PARENT's background, so the parent computes the color and the focused element only
 // inherits it (see `parent-color` and `ring`).
 //
-// 1. A focused surface (e.g. an interactive `Tag`) rewrites `--…local-background-color` on itself. Reading it there
-//    would return its own fill, not the one under the ring. The parent resolves the variable instead.
-// 2. Demo-local values (design tokens are generated and not extended by hand). Override the custom properties to try
-//    other values.
+// 1. A focused surface (e.g. an interactive `Tag` or a `Button`) rewrites `--…local-background-color` on itself.
+//    Reading it there would return its own fill, not the one under the ring. The parent resolves the variable instead.
+// 2. Values are local for now (design tokens are generated and not extended by hand). Override the custom properties
+//    to try other values.
 // 3. Without relative color syntax the ring falls back to the dark ring, which is barely visible on dark surfaces.
 // 4. The dark ring is black at 80% opacity. The light ring is derived from it: the same color with inverted lightness
 //    (white) and the same opacity. A hard step on the background lightness picks one: black on a light background,
 //    white on a dark one. Both reach about 3.7:1 even where they tie (OKLCH lightness ≈ 0.55).
+// 5. `:where()` keeps the feature flag class out of the specificity, so components that style their own focus state
+//    still override the global rules, with or without the class.
 //
 // @see https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_colors/Relative_colors
 
@@ -51,4 +53,24 @@ $_step: clamp(0, calc((l - #{$_threshold}) * 1000), 1);
 @mixin ring($width: tokens.$border-width-200, $offset: tokens.$border-width-200) {
     outline: $width solid var(--#{$_local-color-name}, #{$_fallback-color});
     outline-offset: $offset;
+}
+
+// Prefixes a selector with the optional feature flag scope (see 5.).
+@function scope-selector($selector, $scope: null) {
+    @if not $scope {
+        @return $selector;
+    }
+
+    @return ':where(#{$scope}) #{$selector}, :where(#{$scope})#{$selector}';
+}
+
+// Global rules: every focused element gets the ring, and its parent picks the color.
+@mixin global-rules($scope: null) {
+    #{scope-selector(':has(> :focus-visible)', $scope)} {
+        @include parent-color();
+    }
+
+    #{scope-selector(':focus-visible', $scope)} {
+        @include ring();
+    }
 }
