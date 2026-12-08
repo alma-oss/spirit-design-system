@@ -48,7 +48,7 @@ Keep this order. Extra wrappers and reordering break Card grid areas, spacing, a
 </Card>
 ```
 
-Card defaults (`Card.tsx`): `direction="vertical"`, `elementType="article"`, `isBoxed={false}`.
+Card defaults (`dist/components/Card/Card.js`): `direction="vertical"`, `elementType="article"`, `isBoxed={false}`.
 `direction` may be `horizontal` or `horizontal-reversed`, including responsive objects.
 `alignmentY` aligns artwork/media and body together.
 

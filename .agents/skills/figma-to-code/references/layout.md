@@ -1,7 +1,8 @@
 # Layout
 
-Canonical docs: Flex, Grid, Stack, Box, Section, and Container READMEs (GitHub `main`). Confirm
-defaults from the installed types, not from copied tables. Paths below are relative to
+Canonical docs: Flex, Grid, Stack, Box, Section, and Container READMEs (GitHub `main`). Types rarely
+carry default values; confirm defaults in the installed implementation
+(`dist/components/<Name>/<Name>.js`), not from copied tables. Paths below are relative to
 `node_modules/@alma-oss/spirit-web-react/`.
 
 Breakpoints: `mobile` from `0`, `tablet` from `48rem`, `desktop` from `80rem`. Responsive props are

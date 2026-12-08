@@ -1,6 +1,6 @@
 # Component Selection
 
-Do not memorize full APIs here. Confirm exports, props, and defaults from the installed package
+Do not memorize full APIs here. Confirm exports and props from the installed types, and defaults from the implementation in the installed package
 (see “Locating Spirit Sources” in the skill), relative to `node_modules/@alma-oss/spirit-web-react/`:
 
 - Exports: `dist/components/index.d.ts`

@@ -45,7 +45,7 @@ The directory name stays `figma-to-code`; the slash command is `/spirit:figma-to
   the MCP can read. Load the Figma design-to-code skill before `get_design_context` when that skill
   is available.
 - **`@alma-oss/spirit-web-react`** installed in the target repository. The skill reads its types,
-  `DEPRECATIONS.md`, and `MIGRATIONS.md` from `node_modules`. Versions older than v5 are supported
+  implementation, and `DEPRECATIONS.md` from `node_modules`. Versions older than v5 are supported
   with a warning and a link to the v5 migration guide.
 - A way to run and view the app (dev server, browser or browser automation) for the rendered check.
 - Optional: `/spirit:accessibility`. It is the single source of truth for accessibility rules; this
@@ -61,8 +61,8 @@ gates were skipped).
 
 ## Source of Truth
 
-1. Installed package in `node_modules/@alma-oss/spirit-web-react/`: types in `dist/`, then
-   `DEPRECATIONS.md` and `MIGRATIONS.md`
+1. Installed package in `node_modules/@alma-oss/spirit-web-react/`: types in `dist/`, default values
+   in each component's `dist/components/<Name>/<Name>.js`, then `DEPRECATIONS.md`
 2. Component READMEs on GitHub `main` (consumer semantics; installed types win if they disagree)
 3. Figma Code Connect (component identity and variants, then normalized to the installed API)
 4. Figma design context, variables, and assets (visuals)

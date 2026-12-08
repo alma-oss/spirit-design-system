@@ -38,9 +38,11 @@ Every “check the types / README / deprecations” instruction in this skill re
 1. **Installed package** in `node_modules/@alma-oss/spirit-web-react/`:
    - `package.json` — the installed `version`
    - `dist/components/index.d.ts` — public component exports
-   - `dist/components/<Name>/*.d.ts` — component signatures and default exports
+   - `dist/components/<Name>/*.d.ts` — component signatures and exports
+   - `dist/components/<Name>/<Name>.js` — default prop values (type declarations usually omit them)
    - `dist/types/*.d.ts` and `dist/types/shared/*.d.ts` — prop types, dictionaries, responsive types
-   - `DEPRECATIONS.md` and `MIGRATIONS.md` — deprecated and removed APIs
+   - `DEPRECATIONS.md` — deprecated and removed APIs
+   - `MIGRATIONS.md` — links to the migration guides on GitHub
 2. **Component README on GitHub `main`** — `https://github.com/alma-oss/spirit-design-system/tree/main/packages/web-react/src/components/<Name>/README.md`.
    READMEs are not published to npm and describe `main`, which may be newer than the installed
    version. Installed types win when they disagree.
@@ -69,8 +71,8 @@ Read `version` from the installed `package.json` before generating code.
 
 Resolve conflicts in this order. A later source does not override an earlier one.
 
-1. **Valid APIs, defaults, deprecations, composition** — the installed package: types, then
-   `DEPRECATIONS.md`, then the component README. If they disagree, types win. Do not copy stale
+1. **Valid APIs, defaults, deprecations, composition** — the installed package: types for props
+   and values, the implementation for defaults, `DEPRECATIONS.md`, then the component README. If they disagree, types win. Do not copy stale
    README examples.
 2. **Component identity and variants** — Figma Code Connect mappings (when present).
 3. **Visual measurements, tokens, assets** — Figma design context, variables, and exported assets.
@@ -120,7 +122,8 @@ Figma frames often exist for editing, clipping, or naming — they are not 1:1 D
 
 1. Route from Figma component names, text styles, and Code Connect to Spirit components using
    [Component selection](references/component-selection.md).
-2. Confirm props against the installed types and defaults. Omit props that match defaults.
+2. Confirm props and values against the installed types, and defaults in the installed
+   implementation. Omit props that match defaults.
 3. Heading and `UNSTABLE_DisplayHeading` `elementType` is always required. CardTitle already
    defaults to `h4`. Map Figma **Display/\*** styles to `UNSTABLE_DisplayHeading`, not `Heading`.
 4. Keep exact icon identifiers from Figma: `Icon` uses `name`, `IconBox` uses `iconName`. Do not
