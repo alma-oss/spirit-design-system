@@ -1,11 +1,14 @@
 @use '@tokens' as tokens;
+@use '@alma-oss/spirit-web/src/scss/tools/units';
 
 // The card stretches to the tile grid, which keeps the designed height.
 // Toast itself cannot sit in that tile: it is fixed to the viewport and has no placement prop.
+// It has no border and the same round corners as the other tiles of the section. Box has no prop for this radius.
 .NotificationsCard {
     display: grid;
     min-width: 0;
     overflow: hidden;
+    border-radius: units.px-to-rem(16px);
 }
 
 // The panel fills the tile and its bottom corners are cut off by the edge of the tile.
