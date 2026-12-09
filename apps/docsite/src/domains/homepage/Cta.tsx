@@ -4,7 +4,6 @@ import { ButtonLink, Heading, Text } from '@alma-oss/spirit-web-react';
 import { MeshGradient } from '@paper-design/shaders-react';
 import NextLink from 'next/link';
 import { cta } from './content';
-import Reveal from './Reveal';
 
 // A temporary background. The final gradient will be chosen later.
 const GRADIENT_COLORS = ['#3c2480', '#2a1763', '#6a42d9', '#8f66ff'];
@@ -23,16 +22,12 @@ const Cta = () => (
       />
       <div className="HomepageCta__content theme-light-on-brand">
         <div className="HomepageCta__text">
-          <Reveal>
-            <Heading elementType="h2" size="xlarge" fontWeight="semibold" marginBottom="space-0" textColor="primary">
-              {cta.title}
-            </Heading>
-          </Reveal>
-          <Reveal order={1}>
-            <Text size="large" textColor="secondary" marginBottom="space-0" UNSAFE_className="HomepageCta__description">
-              {cta.description}
-            </Text>
-          </Reveal>
+          <Heading elementType="h2" size="xlarge" fontWeight="semibold" marginBottom="space-0" textColor="primary">
+            {cta.title}
+          </Heading>
+          <Text size="large" textColor="secondary" marginBottom="space-0" UNSAFE_className="HomepageCta__description">
+            {cta.description}
+          </Text>
         </div>
         <ButtonLink elementType={NextLink} href={cta.action.href} color="primary" size="medium">
           {cta.action.label}
