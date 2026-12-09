@@ -22,12 +22,10 @@ $_blog-overlay: rgb(32 32 32 / 24%);
 
 // The line between sections, the same gray as on the current homepage.
 $_section-line: #e9e9e9;
-$_reveal-duration: 0.7s;
 
 // A preview is seven columns wide. At the back it is fully visible for four of them and gone after the fifth.
 $_frame-fade-start: math.percentage(math.div(3, 7));
 $_frame-fade-end: 50% + math.percentage(math.div(1, 14));
-$_reveal-easing: cubic-bezier(0.25, 0.1, 0.25, 1);
 
 // The page brings its own footer, so the shared one is hidden on the homepage only.
 // stylelint-disable-next-line selector-max-type -- the shared footer has no class
@@ -669,24 +667,4 @@ html:has(.Homepage) {
     padding: 0;
     margin: 0;
     list-style: none;
-}
-
-// Section headings fade in softly the first time they scroll into view.
-.HomepageReveal {
-    @media (prefers-reduced-motion: no-preference) {
-        opacity: 0;
-        filter: blur(6px);
-        translate: 0 12px;
-        transition:
-            opacity $_reveal-duration $_reveal-easing,
-            translate $_reveal-duration $_reveal-easing,
-            filter $_reveal-duration $_reveal-easing;
-        transition-delay: calc(var(--homepage-reveal-order, 0) * 90ms);
-
-        &.is-visible {
-            opacity: 1;
-            filter: none;
-            translate: none;
-        }
-    }
 }

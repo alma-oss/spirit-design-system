@@ -15,7 +15,6 @@ import {
 } from '@alma-oss/spirit-web-react';
 import NextLink from 'next/link';
 import { routes } from '../../../routing/routes';
-import Reveal from '../../Reveal';
 import Stats from '../../ui/Stats';
 import './BuildingBlocks.scss';
 import EducationForm from './EducationForm';
@@ -100,16 +99,12 @@ const BuildingBlocks = () => (
       <Stack spacing="space-1300">
         <div className="Homepage__grid">
           <div className="HomepageTiles__header">
-            <Reveal>
-              <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-                Turn components into experiences.
-              </Heading>
-            </Reveal>
-            <Reveal order={1}>
-              <Text size="large" textColor="secondary" marginBottom="space-0">
-                Open, adjust, select, and interact. Every example works like the real thing.
-              </Text>
-            </Reveal>
+            <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
+              Turn components into experiences.
+            </Heading>
+            <Text size="large" textColor="secondary" marginBottom="space-0">
+              Open, adjust, select, and interact. Every example works like the real thing.
+            </Text>
           </div>
           <div className="HomepageTiles__action">
             <ButtonLink elementType={NextLink} href={routes.components} color="secondary" size="medium">

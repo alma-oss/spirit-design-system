@@ -3,7 +3,6 @@
 import { Heading, Text } from '@alma-oss/spirit-web-react';
 import { useState } from 'react';
 import { products } from './content';
-import Reveal from './Reveal';
 
 const LOGOS_PATH = '/logos/grey';
 const PREVIEWS_PATH = '/homepage-products';
@@ -18,11 +17,9 @@ const Products = () => {
       <div className="Homepage__wrap">
         <div className="Homepage__grid">
           <div className="HomepageProducts__title">
-            <Reveal>
-              <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-                {products.title}
-              </Heading>
-            </Reveal>
+            <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
+              {products.title}
+            </Heading>
           </div>
         </div>
 

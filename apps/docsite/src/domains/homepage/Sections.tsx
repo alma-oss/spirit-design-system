@@ -1,7 +1,6 @@
 import { Heading, Link, Text } from '@alma-oss/spirit-web-react';
 import { type CSSProperties } from 'react';
 import { blog, details, faq, footer } from './content';
-import Reveal from './Reveal';
 
 // The heading stays in place while the cards on the right scroll by under each other.
 export const Details = () => (
@@ -10,16 +9,12 @@ export const Details = () => (
       <div className="Homepage__grid">
         <div className="HomepageSplit__aside">
           <div className="HomepageSplit__sticky HomepageDetails__header">
-            <Reveal>
-              <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-                {details.title}
-              </Heading>
-            </Reveal>
-            <Reveal order={1}>
-              <Text size="large" textColor="secondary" marginBottom="space-0">
-                {details.description}
-              </Text>
-            </Reveal>
+            <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
+              {details.title}
+            </Heading>
+            <Text size="large" textColor="secondary" marginBottom="space-0">
+              {details.description}
+            </Text>
           </div>
         </div>
 
@@ -48,11 +43,9 @@ export const Details = () => (
 export const Blog = () => (
   <section className="Homepage__section">
     <div className="Homepage__wrap">
-      <Reveal>
-        <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-          {blog.title}
-        </Heading>
-      </Reveal>
+      <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
+        {blog.title}
+      </Heading>
 
       <ul className="HomepageBlog__posts">
         {blog.posts.map(({ category, color, href, title, description }) => (
@@ -101,11 +94,9 @@ export const Faq = () => (
       <div className="Homepage__grid">
         <div className="HomepageSplit__aside">
           <div className="HomepageSplit__sticky">
-            <Reveal>
-              <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-                {faq.title}
-              </Heading>
-            </Reveal>
+            <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
+              {faq.title}
+            </Heading>
           </div>
         </div>
 

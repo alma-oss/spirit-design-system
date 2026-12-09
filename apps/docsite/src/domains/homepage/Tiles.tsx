@@ -2,7 +2,6 @@
 
 import { ButtonLink, Heading, Text } from '@alma-oss/spirit-web-react';
 import NextLink from 'next/link';
-import Reveal from './Reveal';
 
 interface Tile {
   title: string;
@@ -22,16 +21,12 @@ const Tiles = ({ title, description, action, tiles }: TilesProps) => (
     <div className="Homepage__wrap">
       <div className="Homepage__grid">
         <div className="HomepageTiles__header">
-          <Reveal>
-            <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-              {title}
-            </Heading>
-          </Reveal>
-          <Reveal order={1}>
-            <Text size="large" textColor="secondary" marginBottom="space-0">
-              {description}
-            </Text>
-          </Reveal>
+          <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
+            {title}
+          </Heading>
+          <Text size="large" textColor="secondary" marginBottom="space-0">
+            {description}
+          </Text>
         </div>
         <div className="HomepageTiles__action">
           <ButtonLink elementType={NextLink} href={action.href} color="secondary" size="medium">
