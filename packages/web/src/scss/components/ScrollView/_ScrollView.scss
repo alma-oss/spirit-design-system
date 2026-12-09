@@ -31,6 +31,9 @@
 //    - require `display: flex` on the ScrollView's parent,
 //    - wrap the ScrollView inside ModalDialog with another element (see https://react-ui.io/components/modal),
 //    - rewrite ModalDialog to use `display: grid` instead of `display: flex` 🎉.
+//
+// 8. Keep the internal z-indexes from note 2 inside the ScrollView. Without its own stacking context, the viewport
+//    would paint over popovers (e.g. an open Dropdown) of elements placed before the ScrollView.
 
 @use '../../settings/transitions';
 @use '@tokens' as tokens;
@@ -38,6 +41,7 @@
 
 .ScrollView {
     position: relative; // 2.
+    isolation: isolate; // 8.
     display: flex;
     flex-direction: column;
     width: 100%;
