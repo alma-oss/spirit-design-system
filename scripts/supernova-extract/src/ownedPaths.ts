@@ -8,7 +8,7 @@ export interface OwnedPathsFile {
 }
 
 const COMPONENT_DOC_PATTERN =
-  /^packages\/web-react\/src\/components\/(?:[A-Z][A-Za-z0-9]*|UNSTABLE_[A-Z][A-Za-z0-9]*)\/docs\/(?:overview|design|accessibility|figma)\.md$/u;
+  /^packages\/web-react\/src\/components\/(?:[A-Z][A-Za-z0-9]*|UNSTABLE_[A-Z][A-Za-z0-9]*)\/docs\/(?:overview|design|accessibility)\.md$/u;
 const GENERAL_DOC_PATTERN = /^docs\/(?:introduction|design|development)\/.+\.md$/u;
 
 export const isAllowedOwnedPath = (relativePath: string): boolean => {

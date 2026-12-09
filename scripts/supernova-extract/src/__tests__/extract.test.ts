@@ -75,6 +75,11 @@ describe('isSkippedExtractUrl', () => {
     );
   });
 
+  it('should skip the component Figma tab', () => {
+    expect(isSkippedExtractUrl(new URL('https://spirit.supernova-docs.io/latest/components/button/figma-AbCdEf12'))).toBe(true);
+    expect(isSkippedExtractUrl(new URL('https://spirit.supernova-docs.io/latest/components/button/figma'))).toBe(true);
+  });
+
   it('skips the all-components catalog', () => {
     expect(isExcludedCatalogPage(new URL('https://spirit.supernova-docs.io/latest/components/all-components-AbCdEf12'))).toBe(
       true,
