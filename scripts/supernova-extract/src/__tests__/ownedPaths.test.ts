@@ -5,6 +5,7 @@ import path from 'node:path';
 import {
   deleteStaleOwnedPaths,
   removeStagingDump,
+  isAllowedOwnedPath,
   resolveOwnedPath,
   selectNextOwnedPaths,
   writeOwnedPaths,
@@ -79,5 +80,15 @@ describe('removeStagingDump', () => {
     await removeStagingDump(root);
 
     await expect(fs.access(stagingRoot)).rejects.toThrow();
+  });
+});
+
+describe('isAllowedOwnedPath', () => {
+  it('should allow component tab pages except figma.md', () => {
+    const dir = 'packages/web-react/src/components/Button/docs';
+
+    expect(isAllowedOwnedPath(`${dir}/overview.md`)).toBe(true);
+    expect(isAllowedOwnedPath(`${dir}/accessibility.md`)).toBe(true);
+    expect(isAllowedOwnedPath(`${dir}/figma.md`)).toBe(false);
   });
 });
