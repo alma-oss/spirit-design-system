@@ -21,7 +21,6 @@ const fetchNodes = async (
   // One request after another, so a large file does not hit the API's rate limit in one burst
   for (const batch of chunk(ids, NODE_BATCH_SIZE)) {
     const searchParams = new URLSearchParams({ ids: batch.join(',') });
-    // eslint-disable-next-line no-await-in-loop -- the batches are requested one after another on purpose
     const response = await requestJson<NodesResponse>(
       fetchImplementation,
       `${figmaFileUrl(fileKey, '/nodes')}?${searchParams}`,

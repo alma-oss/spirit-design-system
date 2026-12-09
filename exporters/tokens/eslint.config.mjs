@@ -64,6 +64,10 @@ export default [
       // @see { @link https://eslint.org/docs/latest/rules/arrow-body-style }
       'arrow-body-style': 'off',
 
+      // The sync and mirror code runs file system and network steps one after another on purpose
+      // @see { @link https://eslint.org/docs/latest/rules/no-await-in-loop }
+      'no-await-in-loop': 'off',
+
       // Better handling quotes with escaped strings inside
       // Double and backticks quotes are allowed when needed
       // @see { @link https://eslint.org/docs/latest/rules/quotes }
