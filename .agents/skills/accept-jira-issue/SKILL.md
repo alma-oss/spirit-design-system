@@ -34,6 +34,7 @@ Process issues one at a time. With several keys (`DS-2831 DS-2774`), finish Step
 - Check Jira access by getting the first issue with the Atlassian MCP (`getJiraIssue`).
   - If the call fails with an authentication error, tell the user to sign in to the Atlassian MCP again.
 - Check GitHub access. Prefer `gh` (`gh auth status`); a GitHub MCP is the fallback. If one of them fails (401, 404), switch to the other — see recipes.
+- For infrastructure tickets, check the AWS CLI (`aws --version`). A missing `aws` binary or an unreachable account makes the infrastructure criteria Not verifiable.
 
 ### Step 1: Read the Ticket and Set Expectations
 
@@ -45,12 +46,16 @@ Get the issue with all fields (`getJiraIssue`, `view: "evidence"`) and its comme
 2. Number them `AC1`, `AC2`, … Split compound criteria into sub-criteria (`AC2a`, `AC2b`). Split `X OR Y` criteria into branches.
 3. For each (sub-)criterion write the **expected observation** — what you will see on the deployment if it is met. Example: "AC2 — a Box with `topStart: '0'` renders `border-start-start-radius: 0px` while other corners keep the uniform radius."
 4. Note status, labels, and components. Labels `spirit-web` / `spirit-web-react` mean both packages must be checked.
-5. Collect any deployment URLs already in the description or comments (e.g. "released on beta.jobs.cz").
+5. Gather the context the ticket already holds, before searching anywhere else or asking the user. Follow
+   [Gathering context from the ticket](references/verification-recipes.md#gathering-context-from-the-ticket): the
+   Development field, web links, linked issues and the URLs in the description and comments give the PR, its repository,
+   and often the environment. Keep a short list of what you found and where it came from.
 6. Check comments for blockers ("waiting on PR #<number>") and look up their current state. Report a blocker that has since merged as resolved, not as open. A status of Done before acceptance is normal here — the `Accept` transition can still be available; list the transitions instead of assuming it will be rejected.
 
 ### Step 2: Find the Implementation
 
-For `alma-oss/spirit-design-system`, try in order and stop at the first hit:
+Start from the PR link gathered in Step 1. Open it directly: repository, state, head SHA, changed files, checks. Search
+only if the ticket gave no link. For `alma-oss/spirit-design-system`, try in order and stop at the first hit:
 
 1. GitHub PR search: `<KEY> repo:alma-oss/spirit-design-system`
 2. `gh pr list --repo alma-oss/spirit-design-system --state all --search "<KEY>"`
@@ -61,9 +66,14 @@ For repositories other than this one, use `gh` first — the GitHub MCP may retu
 
 For tickets that install or copy something into another repository (e.g. a skill into a consumer project) there is no deployment. Verify by fetching the files at the PR head SHA and comparing them against the upstream source (normalise whitespace before diffing, since formatters change tabs and wrapping), and say in Flags that no preview exists.
 
+Nothing in the Spirit repository does not mean there is no PR: infrastructure and application tickets can live in other
+repositories. Search the owner first (`gh search prs "<KEY>" --owner <owner>`). Only when that finds nothing, search all
+of GitHub with `gh search prs "<KEY>"` (no `--repo`) and a keyword from the ticket title. A match is a candidate until
+the ticket key or URL in the PR title, description, branch name, or commits confirms it.
+
 Then:
 
-- Several matches → pick the PR whose body has `Issue reference` pointing to this ticket and whose base is the branch the work lands on (a PR based on a feature branch is a related PR, not the implementation); say which one you picked, which you discarded, and why.
+- Several matches → pick the PR that links this ticket (key or URL in its title, description, branch name, or commits) and whose base is the branch the work lands on (a PR based on a feature branch is a related PR, not the implementation); say which one you picked, which you discarded, and why.
 - Record PR number, state (open / merged / closed), head commit SHA, and changed files.
 - Read the review threads, resolved ones included, and the review bodies (see recipes). For each criterion, note any thread where the reviewer and the author agreed on a different outcome than it states, with its link. If the issue already states the agreed outcome, it is an ordinary criterion.
 - **Closed and unmerged** → red flag. The work may have landed elsewhere; search commits for `#<KEY>` and report what you find.
@@ -88,6 +98,10 @@ Then:
   - Storybook: look up story IDs in `<storybook>/index.json`, then link `<storybook>/?path=/docs/<id>` or `?path=/story/<id>`.
 
 **Product tickets** — use the deployment URL from Step 1 (staging such as `https://beta.jobs.cz`). If none is mentioned, ask the user for it. Never guess a production URL.
+
+**Infrastructure tickets** (AWS, health checks, load balancers, backend endpoints) — there is no preview, so do not
+stop at CLARIFY after reading the diff. Verify with the AWS CLI by default: follow
+[Infrastructure tickets](references/verification-recipes.md#infrastructure-tickets) for the setup and read-only calls.
 
 ### Step 4: Verify Each Criterion
 
