@@ -1,4 +1,5 @@
 import { ROOT_CONFIG_FILE } from '@alma-oss/spirit-exporter-shared/config';
+
 import { parseAssetsConfig } from '../config/schema';
 import { ConfigError } from '../errors';
 import type { AssetsConfig } from '../types';

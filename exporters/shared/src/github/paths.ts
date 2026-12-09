@@ -1,9 +1,9 @@
 import { lstat } from 'node:fs/promises';
 import path from 'node:path';
 
-import { expectedRepositoryConfigPath, expectedRepositoryConfigPaths } from '@alma-oss/spirit-exporter-shared/config';
+import { expectedRepositoryConfigPath, expectedRepositoryConfigPaths } from '../config';
 
-import { ConfigError } from '../errors';
+import { ConfigError } from './errors';
 
 export { expectedRepositoryConfigPath, expectedRepositoryConfigPaths };
 
@@ -58,5 +58,31 @@ export const assertNoSymlinkComponents = async (repositoryRoot: string, targetPa
 
       throw error;
     }
+  }
+};
+
+export const assertRelativeOutputPath = (out: string): void => {
+  const posixPath = out.replaceAll('\\', '/');
+
+  if (path.isAbsolute(out) || path.win32.isAbsolute(out)) {
+    throw new ConfigError('Config target "out" must be a relative path.');
+  }
+
+  const segments = posixPath.split('/');
+
+  if (segments.includes('..')) {
+    throw new ConfigError('Config target "out" must not contain "..".');
+  }
+
+  if (segments.includes('.')) {
+    throw new ConfigError('Config target "out" must not contain "." path segments.');
+  }
+
+  if (segments.includes('')) {
+    throw new ConfigError('Config target "out" must not contain empty path segments.');
+  }
+
+  if (segments.some((segment) => segment.toLowerCase() === '.git')) {
+    throw new ConfigError('Config target "out" must not contain Git metadata directories.');
   }
 };

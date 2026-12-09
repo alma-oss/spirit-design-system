@@ -1,13 +1,19 @@
 import { writeFile } from 'node:fs/promises';
 
+import {
+  appendGitHubStepSummary,
+  assertFlagsHaveValues,
+  formatSyncStepSummary,
+  readOption,
+  resolvePublishNotes,
+} from '@alma-oss/spirit-exporter-shared/github';
 import sade from 'sade';
 
 import packageJson from '../../package.json';
 import { filterTargets } from '../config/resolve';
 import { ConfigError } from '../errors';
 import { syncAssets } from '../sync';
-import { resolvePublishNotes } from '../sync/adapters/figma/publishNotes';
-import type { ResolvedAssetsConfig, SyncResult } from '../types';
+import type { ChangeType, ResolvedAssetsConfig, SyncResult } from '../types';
 
 interface SyncCliOptions {
   brand?: string | boolean;
@@ -24,6 +30,7 @@ export interface SyncCliDependencies {
   sync?: typeof syncAssets;
   token?: string;
   writeFile?: (path: string, contents: string) => Promise<void>;
+  writeSummary?: (path: string, contents: string) => Promise<void>;
 }
 
 export type LoadSyncConfig = (
@@ -40,44 +47,34 @@ export const SYNC_FLAGS_REQUIRING_VALUE = [
   '--publish-notes-path',
 ] as const;
 
-const assertFlagsHaveValues = (argv: string[], flags: readonly string[]): void => {
-  flags.forEach((flag) => {
-    const index = argv.indexOf(flag);
-    const inlineValue = argv.find((argument) => argument.startsWith(`${flag}=`));
+const countChangesByType = (target: SyncResult['targets'][number], type: ChangeType): number =>
+  target.changes.filter((change) => change.type === type).length;
 
-    if (inlineValue === `${flag}=`) {
-      throw new ConfigError(`${flag} requires a value.`);
-    }
+const summarizeTarget = (target: SyncResult['targets'][number]): { log: string; summary: string } => {
+  const added = countChangesByType(target, 'added');
+  const updated = countChangesByType(target, 'updated');
+  const deleted = countChangesByType(target, 'deleted');
+  const counts = `${added} added, ${updated} updated, ${deleted} deleted`;
 
-    if (index !== -1) {
-      const next = argv[index + 1];
-
-      if (next === undefined || next.startsWith('-')) {
-        throw new ConfigError(`${flag} requires a value.`);
-      }
-    }
-  });
+  return {
+    log: `${target.brand}: exported ${target.exported} assets to ${target.out} (${counts})`,
+    // Counts only: brand and out are masked on the public orchestrator.
+    summary: `Exported ${target.exported} assets (${counts})`,
+  };
 };
 
-const requireStringOption = (value: string | boolean | undefined): string | undefined =>
-  typeof value === 'string' ? value : undefined;
+const printResult = async (
+  result: SyncResult,
+  log: (message: string) => void,
+  writeSummary?: (path: string, contents: string) => Promise<void>,
+): Promise<void> => {
+  const summaries = result.targets.map(summarizeTarget);
 
-export const readOption = (
-  opts: Record<string, string | boolean | undefined>,
-  camelCaseKey: string,
-  kebabCaseKey: string,
-): string | undefined => requireStringOption(opts[camelCaseKey] ?? opts[kebabCaseKey]);
-
-const printResult = (result: SyncResult, log: (message: string) => void): void => {
-  result.targets.forEach((target) => {
-    const added = target.changes.filter(({ type }) => type === 'added').length;
-    const updated = target.changes.filter(({ type }) => type === 'updated').length;
-    const deleted = target.changes.filter(({ type }) => type === 'deleted').length;
-
-    log(
-      `${target.brand}: exported ${target.exported} assets to ${target.out} (${added} added, ${updated} updated, ${deleted} deleted)`,
-    );
-  });
+  summaries.forEach(({ log: message }) => log(message));
+  await appendGitHubStepSummary(
+    formatSyncStepSummary({ kind: 'assets', lines: summaries.map(({ summary }) => summary) }),
+    writeSummary,
+  );
 };
 
 export const createBaseProgram = () =>
@@ -132,7 +129,7 @@ export const registerSyncCommand = (
         token: options.token ?? process.env.FIGMA_ACCESS_TOKEN ?? '',
       });
 
-      printResult(result, options.log);
+      await printResult(result, options.log, options.writeSummary);
     });
 
 export const runCliProgram = async (

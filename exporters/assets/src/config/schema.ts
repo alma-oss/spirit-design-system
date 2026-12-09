@@ -1,9 +1,10 @@
 import { z } from 'zod';
 
-import { ASSET_TYPES, GIT_TEMPLATE_PLACEHOLDERS } from '../constants';
+import { assertRelativeOutputPath, GIT_TEMPLATE_PLACEHOLDERS } from '@alma-oss/spirit-exporter-shared/github';
+
+import { ASSET_TYPES } from '../constants';
 import { ConfigError } from '../errors';
 import type { AssetsConfig } from '../types';
-import { assertRelativeOutputPath } from './paths';
 
 const assetTypeSchema = z.enum(ASSET_TYPES);
 

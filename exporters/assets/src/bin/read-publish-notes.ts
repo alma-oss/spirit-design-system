@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 
-import { extractPublishNotesFromDispatch, extractPublishNotesFromVersions } from '../sync/adapters/figma/publishNotes';
+import {
+  extractPublishNotesFromDispatch,
+  extractPublishNotesFromVersions,
+} from '@alma-oss/spirit-exporter-shared/github';
 
 const dispatchNotes = extractPublishNotesFromDispatch({
   description: process.env.DISPATCH_DESCRIPTION,

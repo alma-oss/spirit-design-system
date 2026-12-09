@@ -6,13 +6,15 @@ const config = {
     '<rootDir>/dist/',
     '<rootDir>/node_modules/',
     'bin',
+    'constants.ts',
     '__fixtures__',
     '__tests__',
     '\\.test\\.ts$',
   ],
   moduleNameMapper: {
     '^@alma-oss/spirit-exporter-shared/config$': '<rootDir>/../shared/src/config/index.ts',
-    '^octokit$': '<rootDir>/src/__fixtures__/octokit.ts',
+    '^@alma-oss/spirit-exporter-shared/github$': '<rootDir>/../shared/src/github/index.ts',
+    '^octokit$': '<rootDir>/../shared/src/github/__fixtures__/octokit.ts',
   },
   coverageThreshold: {
     global: {

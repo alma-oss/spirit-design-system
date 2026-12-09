@@ -1,6 +1,12 @@
 import { ROOT_CONFIG_FILE } from '@alma-oss/spirit-exporter-shared/config';
-import { createGitHubApp, listAppRepositories, type GitHubAppLike, type ListedRepository } from '../app';
-import { discoverSyncTargets } from '../discover';
+import {
+  createGitHubApp,
+  listAppRepositories,
+  type GitHubAppLike,
+  type ListedRepository,
+} from '@alma-oss/spirit-exporter-shared/github';
+
+import { discoverFileKeys, discoverPublishTargets, discoverSyncTargets } from '../discover';
 
 const createRepository = (overrides: Partial<ListedRepository> = {}): ListedRepository => ({
   archived: false,
@@ -372,7 +378,7 @@ describe('discoverSyncTargets', () => {
               fileKey: 'figma-file',
               branch: 'chore/figma-icons-sync-{slug}',
               commitMessage: 'chore(icons): sync {brand} icons from Figma',
-              pullRequestTitle: 'Chore(icons): Sync {brand} icons from Figma',
+              pullRequestTitle: 'chore(icons): sync {brand} icons from Figma',
               targets: [
                 {
                   brand: 'Práce',
@@ -403,7 +409,7 @@ describe('discoverSyncTargets', () => {
         ref: TEST_REF,
         repo: 'platform-frontends',
         slug: 'platform-frontends-libs-design-icons-prace-cz-svg',
-        title: 'Chore(icons): Sync Práce icons from Figma',
+        title: 'chore(icons): sync Práce icons from Figma',
       },
       {
         base: 'main',
@@ -416,7 +422,7 @@ describe('discoverSyncTargets', () => {
         ref: TEST_REF,
         repo: 'platform-frontends',
         slug: 'platform-frontends-libs-design-icons-jobs-cz-svg',
-        title: 'Chore(icons): Sync Jobs icons from Figma',
+        title: 'chore(icons): sync Jobs icons from Figma',
       },
     ]);
   });
@@ -548,7 +554,7 @@ describe('discoverSyncTargets', () => {
             }),
           ),
       }),
-    ).rejects.toThrow('Discovered 129 sync targets, exceeding the limit of 128 per run.');
+    ).rejects.toThrow('Discovered 129 asset sync targets, exceeding the limit of 128 per run.');
   });
 
   it('reads multiple repositories concurrently and keeps listing order', async () => {
@@ -604,5 +610,316 @@ describe('discoverSyncTargets', () => {
     } catch {
       // Invalid keys are still enough to cover the default App constructor.
     }
+  });
+});
+
+describe('discoverPublishTargets', () => {
+  const combinedConfig = JSON.stringify({
+    assets: {
+      fileKey: 'assets-file',
+      targets: [{ brand: 'Spirit', out: 'packages/icons/src/svg', assets: ['icons'] }],
+    },
+    tokens: {
+      targets: [
+        { fileKey: 'tokens-file', brand: 'Spirit', out: 'packages/design-tokens/src' },
+        { fileKey: 'other-file', brand: 'Other', out: 'other/tokens', branch: 'tokens/{slug}' },
+      ],
+    },
+  });
+
+  const discover = (contents: string, fileKey?: string, messages: string[] = []) =>
+    discoverPublishTargets({
+      fileKey,
+      listRepositories: async function* listRepositories() {
+        yield createRepository();
+      },
+      log: (message) => messages.push(message),
+      readConfigFile: async () => configFile(contents),
+    });
+
+  it('should read the config once and return assets and tokens targets', async () => {
+    const readConfigFile = jest.fn(async () => configFile(combinedConfig));
+    const result = await discoverPublishTargets({
+      listRepositories: async function* listRepositories() {
+        yield createRepository();
+      },
+      readConfigFile,
+    });
+
+    expect(readConfigFile).toHaveBeenCalledTimes(1);
+    expect(result.assets).toHaveLength(1);
+    expect(result.tokens.map(({ brand, branch, commitMessage }) => ({ brand, branch, commitMessage }))).toEqual([
+      {
+        brand: 'Spirit',
+        branch: 'chore/figma-tokens-sync-spirit-design-system-packages-design-tokens-src',
+        commitMessage: 'chore(tokens): sync Spirit tokens from Figma',
+      },
+      {
+        brand: 'Other',
+        branch: 'tokens/spirit-design-system-other-tokens',
+        commitMessage: 'chore(tokens): sync Other tokens from Figma',
+      },
+    ]);
+  });
+
+  it('should keep only the targets of the published file', async () => {
+    const tokensOnly = await discover(combinedConfig, 'tokens-file');
+    const assetsOnly = await discover(combinedConfig, 'assets-file');
+
+    expect(tokensOnly.assets).toEqual([]);
+    expect(tokensOnly.tokens.map(({ brand }) => brand)).toEqual(['Spirit']);
+    expect(tokensOnly.tokens.map(({ fileKey }) => fileKey)).toEqual(['tokens-file']);
+    expect(assetsOnly.assets).toHaveLength(1);
+    expect(assetsOnly.tokens).toEqual([]);
+  });
+
+  it('should apply section-level tokens git templates before target overrides', async () => {
+    const config = JSON.stringify({
+      tokens: {
+        branch: 'feature/figma-tokens-sync-{brand}',
+        commitMessage: 'chore(tokens): sync {brand} tokens from Figma #UPDATE',
+        pullRequestTitle: 'Chore(tokens): Sync {brand} tokens from Figma',
+        targets: [
+          { fileKey: 'tokens-file', brand: 'Prace', out: 'packages/design-tokens/prace.cz' },
+          {
+            fileKey: 'tokens-file',
+            brand: 'Jobs',
+            out: 'packages/design-tokens/jobs.cz',
+            branch: 'override/{slug}',
+          },
+        ],
+      },
+    });
+    const result = await discover(config, 'tokens-file');
+
+    expect(
+      result.tokens.map(({ brand, branch, commitMessage, title }) => ({ brand, branch, commitMessage, title })),
+    ).toEqual([
+      {
+        brand: 'Prace',
+        branch: 'feature/figma-tokens-sync-Prace',
+        commitMessage: 'chore(tokens): sync Prace tokens from Figma #UPDATE',
+        title: 'Chore(tokens): Sync Prace tokens from Figma',
+      },
+      {
+        brand: 'Jobs',
+        branch: 'override/spirit-design-system-packages-design-tokens-jobs-cz',
+        commitMessage: 'chore(tokens): sync Jobs tokens from Figma #UPDATE',
+        title: 'Chore(tokens): Sync Jobs tokens from Figma',
+      },
+    ]);
+  });
+
+  it('should skip a repository when a section-level tokens template is invalid', async () => {
+    const messages: string[] = [];
+    const config = JSON.stringify({
+      tokens: {
+        branch: 'feature/{nope}',
+        targets: [{ fileKey: 'tokens-file', brand: 'Spirit', out: 'tokens' }],
+      },
+    });
+
+    await expect(discover(config, 'tokens-file', messages)).resolves.toEqual({ assets: [], tokens: [] });
+    expect(messages.join('\n')).toContain('unknown placeholder {nope}');
+  });
+
+  it('should sync nothing for a file key no repository configures', async () => {
+    const messages: string[] = [];
+
+    await expect(discover(combinedConfig, 'unknown-file', messages)).resolves.toEqual({ assets: [], tokens: [] });
+    expect(messages).toContain(
+      'Skipping alma-oss/spirit-design-system: fileKey does not match the published Figma file.',
+    );
+    expect(messages).toContain(
+      'Skipping alma-oss/spirit-design-system: no token target matches the published Figma file.',
+    );
+  });
+
+  it('should skip a config without assets or tokens', async () => {
+    const messages: string[] = [];
+
+    await expect(discover(JSON.stringify({}), undefined, messages)).resolves.toEqual({ assets: [], tokens: [] });
+    expect(messages).toEqual(['Skipping alma-oss/spirit-design-system: no assets or tokens configuration.']);
+  });
+
+  it('should ignore an unrelated tokens section without targets', async () => {
+    const messages: string[] = [];
+    const config = JSON.stringify({ tokens: { fontReplacements: [] } });
+
+    await expect(discover(config, 'file', messages)).resolves.toEqual({ assets: [], tokens: [] });
+    expect(messages).toEqual([]);
+  });
+
+  it('should keep assets targets when the tokens section is invalid', async () => {
+    const messages: string[] = [];
+    const config = JSON.stringify({
+      assets: { fileKey: 'assets-file', targets: [{ brand: 'Spirit', out: 'svg', assets: ['icons'] }] },
+      tokens: { targets: [{ fileKey: 'x' }] },
+    });
+    const result = await discover(config, undefined, messages);
+
+    expect(result.assets).toHaveLength(1);
+    expect(result.tokens).toEqual([]);
+    expect(messages.join('\n')).toContain('tokens.targets[0].brand');
+  });
+
+  it('should skip a repository when assets and tokens resolve to the same branch', async () => {
+    const messages: string[] = [];
+    const config = JSON.stringify({
+      assets: {
+        fileKey: 'shared-file',
+        targets: [{ brand: 'Spirit', out: 'svg', assets: ['icons'], branch: 'chore/figma-sync' }],
+      },
+      tokens: {
+        targets: [{ fileKey: 'shared-file', brand: 'Spirit', out: 'tokens', branch: 'chore/figma-sync' }],
+      },
+    });
+
+    await expect(discover(config, 'shared-file', messages)).resolves.toEqual({ assets: [], tokens: [] });
+    expect(messages).toContain(
+      'Skipping alma-oss/spirit-design-system: resolved git branches are not unique across assets and tokens.',
+    );
+  });
+
+  it('should skip a repository when assets and tokens have overlapping output directories', async () => {
+    const messages: string[] = [];
+    const config = JSON.stringify({
+      assets: {
+        fileKey: 'shared-file',
+        targets: [{ brand: 'Spirit', out: 'generated', assets: ['icons'], branch: 'chore/assets' }],
+      },
+      tokens: {
+        targets: [{ fileKey: 'shared-file', brand: 'Spirit', out: 'generated/tokens', branch: 'chore/tokens' }],
+      },
+    });
+
+    await expect(discover(config, 'shared-file', messages)).resolves.toEqual({ assets: [], tokens: [] });
+    expect(messages).toContain(
+      'Skipping alma-oss/spirit-design-system: resolved output directories overlap across assets and tokens.',
+    );
+  });
+
+  it.each(['assets-file', 'tokens-file'])(
+    'should skip a repository whose other-file outputs overlap when %s is published',
+    async (publishedFile) => {
+      const messages: string[] = [];
+      const config = JSON.stringify({
+        assets: {
+          fileKey: 'assets-file',
+          targets: [{ brand: 'Spirit', out: 'tokens/icons', assets: ['icons'], branch: 'chore/assets' }],
+        },
+        tokens: {
+          targets: [{ fileKey: 'tokens-file', brand: 'Spirit', out: 'tokens', branch: 'chore/tokens' }],
+        },
+      });
+
+      await expect(discover(config, publishedFile, messages)).resolves.toEqual({ assets: [], tokens: [] });
+      expect(messages).toContain(
+        'Skipping alma-oss/spirit-design-system: resolved output directories overlap across assets and tokens.',
+      );
+    },
+  );
+
+  it('should keep targets of different files that share a brand, each on its own branch', async () => {
+    const messages: string[] = [];
+    const config = JSON.stringify({
+      tokens: {
+        targets: [
+          { fileKey: 'file-a', brand: 'Spirit', out: 'a' },
+          { fileKey: 'file-b', brand: 'Spirit', out: 'b' },
+        ],
+      },
+    });
+    const result = await discover(config, 'file-a', messages);
+
+    expect(result.tokens.map(({ fileKey, out }) => ({ fileKey, out }))).toEqual([{ fileKey: 'file-a', out: 'a' }]);
+    expect(messages).toEqual([]);
+
+    const all = await discover(config);
+
+    expect(new Set(all.tokens.map(({ branch }) => branch)).size).toBe(2);
+  });
+
+  it('should skip a repository whose token targets explicitly resolve to the same branch', async () => {
+    const messages: string[] = [];
+    const config = JSON.stringify({
+      tokens: {
+        targets: [
+          { fileKey: 'file-a', brand: 'Spirit', out: 'a', branch: 'chore/tokens' },
+          { fileKey: 'file-b', brand: 'Spirit', out: 'b', branch: 'chore/tokens' },
+        ],
+      },
+    });
+
+    await expect(discover(config, 'file-a', messages)).resolves.toEqual({ assets: [], tokens: [] });
+    expect(messages).toContain('Skipping alma-oss/spirit-design-system: resolved git branches are not unique.');
+  });
+
+  it('should redact an invalid tokens section', async () => {
+    const messages: string[] = [];
+
+    await discoverPublishTargets({
+      listRepositories: async function* listRepositories() {
+        yield createRepository();
+      },
+      log: (message) => messages.push(message),
+      readConfigFile: async () => configFile(JSON.stringify({ tokens: { targets: 'x' } })),
+      redact: true,
+    });
+
+    expect(messages).toEqual(['Skipping repository: invalid tokens configuration.']);
+  });
+
+  it('should reject a fleet larger than the target limit', async () => {
+    const sources = Array.from({ length: 129 }, (_value, index) => ({
+      fileKey: 'file',
+      brand: `Brand ${index}`,
+      out: `tokens/${index}`,
+    }));
+
+    await expect(discover(JSON.stringify({ tokens: { targets: sources } }))).rejects.toThrow(
+      'Discovered 129 token sync targets, exceeding the limit of 128 per run.',
+    );
+  });
+});
+
+describe('discoverFileKeys', () => {
+  const keys = (...contents: string[]) =>
+    discoverFileKeys({
+      listRepositories: async function* listRepositories() {
+        for (const [index] of contents.entries()) {
+          yield createRepository({ name: `repo-${index}` });
+        }
+      },
+      readConfigFile: (() => {
+        let call = 0;
+
+        return async () => {
+          call += 1;
+
+          return configFile(contents[call - 1]);
+        };
+      })(),
+    });
+
+  it('should collect the unique file keys of assets and tokens sections', async () => {
+    const combined = JSON.stringify({
+      assets: { fileKey: 'assets-file', targets: [{ brand: 'Spirit', out: 'svg', assets: ['icons'] }] },
+      tokens: {
+        targets: [
+          { fileKey: 'tokens-file', brand: 'A', out: 'a' },
+          { fileKey: 'tokens-file', brand: 'B', out: 'b' },
+        ],
+      },
+    });
+    const tokensOnly = JSON.stringify({ tokens: { targets: [{ fileKey: 'other-file', brand: 'A', out: 'a' }] } });
+
+    await expect(keys(combined, tokensOnly)).resolves.toEqual(['assets-file', 'other-file', 'tokens-file']);
+  });
+
+  it('should ignore invalid sections', async () => {
+    const invalid = JSON.stringify({ assets: { fileKey: '' }, tokens: { targets: 'x' } });
+
+    await expect(keys(invalid, JSON.stringify({}))).resolves.toEqual([]);
   });
 });

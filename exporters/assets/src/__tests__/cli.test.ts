@@ -258,15 +258,20 @@ describe('runCli', () => {
     const originalPrivateKey = process.env.GH_APP_PRIVATE_KEY;
     const originalDispatch = process.env.DISPATCH_FILE_KEY;
     const originalOutput = process.env.GITHUB_OUTPUT;
+    const originalSummary = process.env.GITHUB_STEP_SUMMARY;
+    const originalEvent = process.env.GITHUB_EVENT_NAME;
     const outputPath = path.join(os.tmpdir(), `spirit-assets-output-${Date.now()}`);
     const messages: string[] = [];
     const errors: string[] = [];
     let written = '';
+    let summary = '';
 
     process.env.GH_APP_CLIENT_ID = 'client';
     process.env.GH_APP_PRIVATE_KEY = 'key';
     process.env.DISPATCH_FILE_KEY = 'dispatch-key';
     process.env.GITHUB_OUTPUT = outputPath;
+    process.env.GITHUB_STEP_SUMMARY = '/tmp/discover-summary.md';
+    process.env.GITHUB_EVENT_NAME = 'workflow_dispatch';
 
     try {
       await runCli(['discover'], {
@@ -274,7 +279,8 @@ describe('runCli', () => {
           options.log?.('skipped');
 
           return {
-            include: [
+            tokens: [],
+            assets: [
               {
                 base: 'main',
                 branch: 'chore/figma-icons-sync-spirit-design-system-packages-icons-src-svg',
@@ -286,7 +292,7 @@ describe('runCli', () => {
                 ref: 'a'.repeat(40),
                 repo: 'spirit-design-system',
                 slug: 'spirit-design-system-packages-icons-src-svg',
-                title: 'Chore(icons): Sync Spirit icons from Figma',
+                title: 'chore(icons): sync Spirit icons from Figma',
               },
             ],
           };
@@ -296,17 +302,28 @@ describe('runCli', () => {
         writeOutput: async (_path, contents) => {
           written = contents;
         },
+        writeSummary: async (_path, contents) => {
+          summary = contents;
+        },
       });
 
-      expect(written).toContain('has-targets=true');
+      expect(written).toContain('has-assets=true');
+      expect(written).toContain('has-tokens=false');
       expect(written).toContain(`"ref":"${'a'.repeat(40)}"`);
       expect(messages).toEqual([]);
-      expect(errors).toEqual(['skipped', 'Discovered 1 asset sync target(s).']);
+      expect(errors).toEqual(['skipped', 'Discovered 1 asset and 0 token sync target(s).']);
+      expect(summary).toContain('| Asset targets | 1 |');
+      expect(summary).toContain('| Token targets | 0 |');
+      expect(summary).toContain('Tokens sync skipped; assets sync will run.');
+      expect(summary).not.toContain('alma-oss');
+      expect(summary).not.toContain('dispatch-key');
     } finally {
       process.env.GH_APP_CLIENT_ID = originalClientId;
       process.env.GH_APP_PRIVATE_KEY = originalPrivateKey;
       process.env.DISPATCH_FILE_KEY = originalDispatch;
       process.env.GITHUB_OUTPUT = originalOutput;
+      process.env.GITHUB_STEP_SUMMARY = originalSummary;
+      process.env.GITHUB_EVENT_NAME = originalEvent;
     }
   });
 
@@ -327,7 +344,7 @@ describe('runCli', () => {
         discover: async (options = {}) => {
           receivedFileKey = options.fileKey;
 
-          return { include: [] };
+          return { assets: [], tokens: [] };
         },
         log: jest.fn(),
         writeOutput: async (_path, contents) => {
@@ -335,7 +352,7 @@ describe('runCli', () => {
         },
       });
 
-      expect(written[0]).toContain('has-targets=false');
+      expect(written[0]).toContain('has-assets=false');
       expect(receivedFileKey).toBe('abc');
     } finally {
       process.env.GITHUB_OUTPUT = originalOutput;
@@ -360,12 +377,12 @@ describe('runCli', () => {
 
     try {
       await runCli(['discover'], {
-        discover: async () => ({ include: [] }),
+        discover: async () => ({ assets: [], tokens: [] }),
         log: jest.fn(),
       });
       const { readFile } = await import('node:fs/promises');
 
-      expect(await readFile(outputPath, 'utf8')).toContain('has-targets=false');
+      expect(await readFile(outputPath, 'utf8')).toContain('has-assets=false');
     } finally {
       process.env.GITHUB_OUTPUT = originalOutput;
       await rm(outputDirectory, { recursive: true, force: true });
@@ -401,17 +418,143 @@ describe('runCli', () => {
         discover: async (options = {}) => {
           receivedFileKey = options.fileKey;
 
-          return { include: [] };
+          return { assets: [], tokens: [] };
         },
         log: (message) => messages.push(message),
       });
 
-      expect(messages[0]).toBe('{"include":[]}');
+      expect(messages[0]).toBe('{"assets":[],"tokens":[]}');
       expect(receivedFileKey).toBeUndefined();
     } finally {
       process.env.GITHUB_OUTPUT = originalOutput;
       process.env.DISPATCH_FILE_KEY = originalDispatch;
     }
+  });
+});
+
+describe('runCli webhooks', () => {
+  const credentials = {
+    FIGMA_WEBHOOK_ENDPOINT: 'https://hook.example.com/abc',
+    FIGMA_WEBHOOK_PASSCODE: 'secret',
+    GH_APP_CLIENT_ID: 'client',
+    GH_APP_PRIVATE_KEY: 'key',
+  };
+  const original = Object.fromEntries(Object.keys(credentials).map((key) => [key, process.env[key]]));
+
+  beforeEach(() => {
+    Object.assign(process.env, credentials);
+  });
+
+  afterEach(() => {
+    Object.entries(original).forEach(([key, value]) => {
+      if (value === undefined) {
+        delete process.env[key];
+      } else {
+        process.env[key] = value;
+      }
+    });
+  });
+
+  it('should ensure a webhook for every discovered file key', async () => {
+    const ensureWebhooks = jest.fn().mockResolvedValue({ created: 1, existing: 0, reactivated: 0 });
+    const discoverKeys = jest.fn().mockResolvedValue(['file-a']);
+
+    await runCli(['webhooks', '--dry-run'], { discoverKeys, ensureWebhooks, log: jest.fn(), token: 'figma-token' });
+
+    expect(discoverKeys).toHaveBeenCalledWith(expect.objectContaining({ appId: 'client', redact: true }));
+    expect(ensureWebhooks).toHaveBeenCalledWith(
+      expect.objectContaining({
+        dryRun: true,
+        endpoint: 'https://hook.example.com/abc',
+        fileKeys: ['file-a'],
+        passcode: 'secret',
+        token: 'figma-token',
+      }),
+    );
+  });
+
+  it.each([
+    ['--dry-run=true', true],
+    ['--dry-run=false', false],
+  ])('should read %s as an explicit boolean', async (flag, expected) => {
+    const ensureWebhooks = jest.fn().mockResolvedValue({ created: 0, existing: 0, reactivated: 0 });
+
+    await runCli(['webhooks', flag], {
+      discoverKeys: jest.fn().mockResolvedValue([]),
+      ensureWebhooks,
+      log: jest.fn(),
+      token: 'figma-token',
+    });
+
+    expect(ensureWebhooks).toHaveBeenCalledWith(expect.objectContaining({ dryRun: expected }));
+  });
+
+  it('should refuse an ambiguous dry run value without issuing webhook writes', async () => {
+    const ensureWebhooks = jest.fn();
+
+    await expect(
+      runCli(['webhooks', '--dry-run=maybe'], {
+        discoverKeys: jest.fn().mockResolvedValue([]),
+        ensureWebhooks,
+        log: jest.fn(),
+        token: 'figma-token',
+      }),
+    ).rejects.toThrow('--dry-run must be true or false.');
+    expect(ensureWebhooks).not.toHaveBeenCalled();
+  });
+
+  it('should create webhooks unless it is a dry run and read the Figma token from the environment', async () => {
+    const ensureWebhooks = jest.fn().mockResolvedValue({ created: 0, existing: 1, reactivated: 0 });
+    const originalToken = process.env.FIGMA_ACCESS_TOKEN;
+
+    process.env.FIGMA_ACCESS_TOKEN = 'env-token';
+
+    try {
+      await runCli(['webhooks'], { discoverKeys: jest.fn().mockResolvedValue([]), ensureWebhooks, log: jest.fn() });
+    } finally {
+      if (originalToken === undefined) {
+        delete process.env.FIGMA_ACCESS_TOKEN;
+      } else {
+        process.env.FIGMA_ACCESS_TOKEN = originalToken;
+      }
+    }
+
+    expect(ensureWebhooks).toHaveBeenCalledWith(expect.objectContaining({ dryRun: false, token: 'env-token' }));
+  });
+
+  it('should pass an empty Figma token when none is configured', async () => {
+    const ensureWebhooks = jest.fn().mockResolvedValue({ created: 0, existing: 0, reactivated: 0 });
+    const originalToken = process.env.FIGMA_ACCESS_TOKEN;
+
+    delete process.env.FIGMA_ACCESS_TOKEN;
+
+    try {
+      await runCli(['webhooks'], { discoverKeys: jest.fn().mockResolvedValue([]), ensureWebhooks, log: jest.fn() });
+    } finally {
+      if (originalToken !== undefined) {
+        process.env.FIGMA_ACCESS_TOKEN = originalToken;
+      }
+    }
+
+    expect(ensureWebhooks).toHaveBeenCalledWith(expect.objectContaining({ token: '' }));
+  });
+
+  it('should require the webhook credentials', async () => {
+    delete process.env.FIGMA_WEBHOOK_ENDPOINT;
+    delete process.env.FIGMA_WEBHOOK_PASSCODE;
+
+    await expect(
+      runCli(['webhooks'], { discoverKeys: jest.fn().mockResolvedValue([]), log: jest.fn(), token: 'figma-token' }),
+    ).rejects.toThrow(/FIGMA_WEBHOOK_ENDPOINT/);
+  });
+
+  it('should discover file keys with the default discoverer', async () => {
+    delete process.env.GH_APP_CLIENT_ID;
+    delete process.env.GH_APP_PRIVATE_KEY;
+
+    await expect(runCli(['webhooks'], { ensureWebhooks: jest.fn(), log: jest.fn() })).rejects.toThrow(
+      /GH_APP_CLIENT_ID and GH_APP_PRIVATE_KEY are required/,
+    );
   });
 });
 

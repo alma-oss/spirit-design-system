@@ -90,7 +90,6 @@ __metadata:
     jest: "catalog:test"
     jest-config-spirit: "workspace:^"
     npm-run-all2: "catalog:script"
-    octokit: "catalog:script"
     prettier-config-spirit: "workspace:^"
     sade: "catalog:script"
     shx: "catalog:script"
@@ -311,6 +310,7 @@ __metadata:
     jest-config-spirit: "workspace:^"
     json5: "catalog:script"
     npm-run-all2: "catalog:script"
+    octokit: "catalog:script"
     prettier-config-spirit: "workspace:^"
     typescript: "catalog:types"
   languageName: unknown
@@ -455,6 +455,7 @@ __metadata:
     jest-config-spirit: "workspace:^"
     npm-run-all2: "catalog:script"
     prettier-config-spirit: "workspace:^"
+    sade: "catalog:script"
     tsx: "catalog:script"
     typescript: "catalog:types"
     vite: "catalog:build"
