@@ -23,9 +23,15 @@ copy those skills here.
 
 The detail layout is `ComponentHeader`, then `ComponentTabNavigation`, then the view.
 
-- Render `ComponentPlayground` inside the header only when `getComponentPlayground` returns a file.
-  `parsePlaygroundFile` returns null for an unknown component or a control that does not match the schema,
-  and that component then has no playground.
+- The layout reads component metadata (links and `hiddenTabs`) with `getComponentMetadata` and the
+  interactive playground with `getComponentPlayground`, separately. A missing or broken playground never drops
+  the metadata.
+- `getComponentMetadata` is the only place that knows where metadata comes from. It reads
+  `docs/playground.json` for now; a future source (for example a design system spec) replaces only this
+  function. Do not read component links from `playground.json` anywhere else.
+- Render `ComponentPlayground` inside the header only when `getComponentPlayground` returns a playground.
+  `parsePlaygroundConfig` produces one only for a name in `PLAYGROUND_COMPONENTS` with valid controls.
+- There is no Figma tab and no Figma embed. Do not add a `figma.md`.
 - Do not put `ComponentCover` back on the detail page.
 - Leave the `/components` listing as the card grid (`ComponentsBand` + `ComponentsPageHeader`). Do not
   restore the text list.
@@ -63,12 +69,17 @@ Listing and detail share `PageActions`. Detail links come from `getComponentPage
   succeeds.
 - Storybook and Figma use the URLs from `playground.json`. When one is missing, use the same fallback as
   the listing.
+- Every component has its own `figmaUrl` in `docs/playground.json`, the Figma page (canvas) link
+  `https://www.figma.com/design/<file>/<name>?node-id=<id>`. A component that is not in
+  `PLAYGROUND_COMPONENTS` gets a minimal file: `{ "component": "Name", "figmaUrl": "..." }`.
+- The header has no separate icon links. Storybook, GitHub, and Figma live only in the `PageActions` dropdown,
+  because Spirit has no icons for them yet.
 - GitHub opens the component folder in `packages/web-react/src/components`.
 
 ## Playground
 
 A playground component is a name in `PLAYGROUND_COMPONENTS` plus a `docs/playground.json` next to the
-component docs. `parsePlaygroundFile` is the gate. Do not render a component that is not in the registry.
+component docs. `parsePlaygroundConfig` is the gate. Do not render a component that is not in the registry.
 
 - One accessible name per control. Use the Spirit label. Do not add a second `<label>` and `isLabelHidden`.
 - "Appearance" is `Text`, not a heading.
