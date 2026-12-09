@@ -88,14 +88,6 @@ const createFixture = async (): Promise<DocumentedPageOptions> => {
     `),
   );
   await writeFile(
-    path.join(buttonDocs, 'docs', 'figma.md'),
-    dedent(`
-      # Figma
-
-      This figma tab should stay hidden.
-    `),
-  );
-  await writeFile(
     path.join(buttonDocs, 'docs', 'playground.json'),
     JSON.stringify({
       component: 'Button',
@@ -141,7 +133,7 @@ describe('fetchDocumentedPage', () => {
     expect(overview).not.toContain('Quiet surface for the design tab.');
   });
 
-  it('returns one tab and nothing for hidden, missing, preview, or helper urls', async () => {
+  it('should return one tab and nothing for hidden, missing, preview, Figma, or helper urls', async () => {
     const options = await createFixture();
 
     await expect(fetchDocumentedPage(['components', 'button', 'design'], options)).resolves.toContain(

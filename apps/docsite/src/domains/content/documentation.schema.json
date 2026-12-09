@@ -29,7 +29,7 @@
   ],
   "componentDocs": {
     "directory": "packages/web-react/src/components",
-    "tabs": ["overview", "design", "accessibility", "figma"]
+    "tabs": ["overview", "design", "accessibility"]
   },
   "migrationPackages": {
     "web": "web",
