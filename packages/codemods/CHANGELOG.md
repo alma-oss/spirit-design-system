@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.2.2](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-codemods%403.2.1...%40alma-oss%2Fspirit-codemods%403.2.2) (2026-12-09)
+
+### Bug Fixes
+
+- **codemods:** resolve import specifier names with new jscodeshift types ([d2a9c5b](https://github.com/alma-oss/spirit-design-system/commit/d2a9c5b05019e79d3eda5c66590e3ba9464df3e3))
+
+### Documentation
+
+- **repo:** rewrite agent instructions and add nested `AGENTS.md` files #DS-2893 ([d06d761](https://github.com/alma-oss/spirit-design-system/commit/d06d761a180a6497c716066804886710fdd4588f)), references [#DS-2893](https://github.com/alma-oss/spirit-design-system/issues/DS-2893)
+
 ## [3.2.1](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-codemods%403.2.0...%40alma-oss%2Fspirit-codemods%403.2.1) (2026-11-13)
 
 ### Styles

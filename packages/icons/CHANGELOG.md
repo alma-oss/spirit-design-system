@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.1.3](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-icons%404.1.2...%40alma-oss%2Fspirit-icons%404.1.3) (2026-12-09)
+
+### Documentation
+
+- **repo:** rewrite agent instructions and add nested `AGENTS.md` files #DS-2893 ([d06d761](https://github.com/alma-oss/spirit-design-system/commit/d06d761a180a6497c716066804886710fdd4588f)), references [#DS-2893](https://github.com/alma-oss/spirit-design-system/issues/DS-2893)
+
+### Chores
+
+- bump React 19.3 and migrate to @types/react 19 #DS-2933 ([dabc16e](https://github.com/alma-oss/spirit-design-system/commit/dabc16ea2ef999f06eb524a96f399040bcc2fee9)), references [#DS-2933](https://github.com/alma-oss/spirit-design-system/issues/DS-2933)
+- **icons:** sync Spirit icons from Figma ([f03261c](https://github.com/alma-oss/spirit-design-system/commit/f03261c76fcc9c16616600f1b72f8cbfb99f8253))
+
 ## [4.1.2](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-icons%404.1.1...%40alma-oss%2Fspirit-icons%404.1.2) (2026-11-13)
 
 ### Styles

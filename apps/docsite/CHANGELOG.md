@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.10.0](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-docsite%400.9.0...%40alma-oss%2Fspirit-docsite%400.10.0) (2026-12-09)
+
+### Features
+
+- **docsite:** point documentation at the live host #DS-2629 ([905eb8a](https://github.com/alma-oss/spirit-design-system/commit/905eb8a7932560466bc277649cc0ddb28c4cd383)), references [#DS-2629](https://github.com/alma-oss/spirit-design-system/issues/DS-2629)
+- **docsite:** publish llms.txt and markdown pages #DS-2629 ([6753d70](https://github.com/alma-oss/spirit-design-system/commit/6753d70c2f1b9156b1295a6c7923181154b2a5a7)), references [#DS-2629](https://github.com/alma-oss/spirit-design-system/issues/DS-2629)
+
+### Chores
+
+- **docsite:** remove the dead fiber sass option ([718bcdd](https://github.com/alma-oss/spirit-design-system/commit/718bcdd10680951f6678344819ae8bf91d5d3123))
+- **repo:** align wcag version to 2.2 AA #DS-2935 ([27826a8](https://github.com/alma-oss/spirit-design-system/commit/27826a88bc06b0b2688bd1ba69b730e090602817)), references [#DS-2935](https://github.com/alma-oss/spirit-design-system/issues/DS-2935)
+
 ## [0.9.0](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-docsite%400.8.0...%40alma-oss%2Fspirit-docsite%400.9.0) (2026-11-13)
 
 ### Features

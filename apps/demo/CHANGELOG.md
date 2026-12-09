@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.2.3](https://github.com/alma-oss/spirit-design-system/compare/%40lmc-eu%2Fspirit-demo-app%403.2.2...%40lmc-eu%2Fspirit-demo-app%403.2.3) (2026-12-09)
+
+**Note:** Version bump only for package @lmc-eu/spirit-demo-app
+
 ## [3.2.2](https://github.com/alma-oss/spirit-design-system/compare/%40lmc-eu%2Fspirit-demo-app%403.2.1...%40lmc-eu%2Fspirit-demo-app%403.2.2) (2026-11-13)
 
 ### Chores

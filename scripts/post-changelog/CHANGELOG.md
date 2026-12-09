@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.5](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-post-changelog%402.0.4...%40alma-oss%2Fspirit-post-changelog%402.0.5) (2026-12-09)
+
+### Chores
+
+- **repo:** point jira links at cloud ([987caa0](https://github.com/alma-oss/spirit-design-system/commit/987caa08c51f3ba555db2d57d61a16cccb392293))
+
 ## [2.0.4](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-post-changelog%402.0.3...%40alma-oss%2Fspirit-post-changelog%402.0.4) (2026-10-02)
 
 ### Code Refactoring

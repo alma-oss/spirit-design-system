@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.4.14](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-example-next-with-pages-router%400.4.13...%40alma-oss%2Fspirit-example-next-with-pages-router%400.4.14) (2026-12-09)
+
+**Note:** Version bump only for package @alma-oss/spirit-example-next-with-pages-router
+
 ## [0.4.13](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-example-next-with-pages-router%400.4.12...%40alma-oss%2Fspirit-example-next-with-pages-router%400.4.13) (2026-11-13)
 
 ### Styles

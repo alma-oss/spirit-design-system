@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.3.1](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-design-tokens%405.3.0...%40alma-oss%2Fspirit-design-tokens%405.3.1) (2026-12-09)
+
+### Documentation
+
+- **repo:** rewrite agent instructions and add nested `AGENTS.md` files #DS-2893 ([d06d761](https://github.com/alma-oss/spirit-design-system/commit/d06d761a180a6497c716066804886710fdd4588f)), references [#DS-2893](https://github.com/alma-oss/spirit-design-system/issues/DS-2893)
+
 ## [5.3.0](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-design-tokens%405.2.1...%40alma-oss%2Fspirit-design-tokens%405.3.0) (2026-11-13)
 
 ### Features

@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.2.1](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-assets-exporter%402.2.0...%40alma-oss%2Fspirit-assets-exporter%402.2.1) (2026-12-09)
+
+**Note:** Version bump only for package @alma-oss/spirit-assets-exporter
+
 ## [2.2.0](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-assets-exporter%402.1.0...%40alma-oss%2Fspirit-assets-exporter%402.2.0) (2026-10-19)
 
 ### Features

@@ -3,6 +3,46 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.6.0](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-tokens-exporter%404.5.0...%40alma-oss%2Fspirit-tokens-exporter%404.6.0) (2026-12-09)
+
+### Features
+
+- **exporter-tokens:** add Figma REST client and file reader #DS-2878 ([b07093e](https://github.com/alma-oss/spirit-design-system/commit/b07093ef897e657bbcdd7ad001a31bd5c54a9a19)), references [#DS-2878](https://github.com/alma-oss/spirit-design-system/issues/DS-2878)
+- **exporter-tokens:** add Figma source adapter #DS-2878 ([6509d44](https://github.com/alma-oss/spirit-design-system/commit/6509d44e144c942439a3d3d483194d0a861eeb04)), references [#DS-2878](https://github.com/alma-oss/spirit-design-system/issues/DS-2878)
+- **exporter-tokens:** add Figma variable conventions and alias resolution #DS-2878 ([2780505](https://github.com/alma-oss/spirit-design-system/commit/2780505b9e2a017142d222534ba7d12503f77d03)), references [#DS-2878](https://github.com/alma-oss/spirit-design-system/issues/DS-2878)
+- **exporter-tokens:** align Figma adapter output with the internal model #DS-2878 ([64a93b8](https://github.com/alma-oss/spirit-design-system/commit/64a93b800096938c554b11888978a9bd50cdcf76)), references [#DS-2878](https://github.com/alma-oss/spirit-design-system/issues/DS-2878)
+- **exporter-tokens:** derive token names from the internal model #DS-2874 ([f61e086](https://github.com/alma-oss/spirit-design-system/commit/f61e0865d190b7f51f85fe1c76c8d724a4bffecd)), references [#DS-2874](https://github.com/alma-oss/spirit-design-system/issues/DS-2874)
+- **exporter-tokens:** read typography tokens through the internal model #DS-2873 ([8845963](https://github.com/alma-oss/spirit-design-system/commit/88459631e790a5be51c5ce89f551d09fa0685085)), references [#DS-2873](https://github.com/alma-oss/spirit-design-system/issues/DS-2873)
+
+### Bug Fixes
+
+- **exporter-tokens:** export space tokens of devices #DS-2952 ([4821e90](https://github.com/alma-oss/spirit-design-system/commit/4821e90df1346921f05f67609db8f70323aa0bee)), references [#DS-2952](https://github.com/alma-oss/spirit-design-system/issues/DS-2952)
+- **exporter-tokens:** sort numbers by value and devices as mobile, tablet, desktop #DS-2878 ([10f1f4c](https://github.com/alma-oss/spirit-design-system/commit/10f1f4c57cd995d4163920913ce29aa3da26f373)), references [#DS-2878](https://github.com/alma-oss/spirit-design-system/issues/DS-2878)
+- **exporter-tokens:** use `kebabCase` from change-case v5 ([3c89206](https://github.com/alma-oss/spirit-design-system/commit/3c8920609ff36345d84f50589b151fd2020aacf0))
+
+### Documentation
+
+- **exporter-tokens:** document the Figma source adapter #DS-2878 ([6e510e2](https://github.com/alma-oss/spirit-design-system/commit/6e510e2e142544b282b41a44ad60bcaa1ea9be13)), references [#DS-2878](https://github.com/alma-oss/spirit-design-system/issues/DS-2878)
+
+### Chores
+
+- **deps:** rebuild tokens exporter for @supernovaio/sdk-exporters v2.6.1 ([0c56713](https://github.com/alma-oss/spirit-design-system/commit/0c567136854b2c7182db20888997025c0e283d45))
+- **deps:** rebuild tokens exporter for change-case v5 ([924f834](https://github.com/alma-oss/spirit-design-system/commit/924f834894f645a60610321c264ae8e8a054a10d))
+- **deps:** resolve Dependabot security alerts ([397b561](https://github.com/alma-oss/spirit-design-system/commit/397b561a7958a9eb00b8b035fb6201ac6a0a9fff))
+- **deps:** resolve Dependabot security alerts ([8f1304f](https://github.com/alma-oss/spirit-design-system/commit/8f1304fefe6f6cbc5390c639c654e65eea77db07))
+- **exporter-tokens:** type check the package #DS-2876 ([47cdbe2](https://github.com/alma-oss/spirit-design-system/commit/47cdbe286883db3a7b72f87e9c72c94eb4b39dc7)), references [#DS-2876](https://github.com/alma-oss/spirit-design-system/issues/DS-2876)
+
+### Code Refactoring
+
+- **exporter-tokens:** move the supernova entry to bin/supernova #DS-2878 ([eb2dff0](https://github.com/alma-oss/spirit-design-system/commit/eb2dff0edb9cf0392fba4026699ed91018a6d85c)), references [#DS-2878](https://github.com/alma-oss/spirit-design-system/issues/DS-2878)
+- **exporter-tokens:** run the whole pipeline on the internal model #DS-2876 ([84e6267](https://github.com/alma-oss/spirit-design-system/commit/84e626752e27ca7765a4a8c36227e20dacd15381)), references [#DS-2876](https://github.com/alma-oss/spirit-design-system/issues/DS-2876)
+- **exporter-tokens:** share output naming, numeric value and origin name helpers #DS-2875 ([35bb590](https://github.com/alma-oss/spirit-design-system/commit/35bb590dc26bbb77e4dafbf8336946aebc963ee6)), references [#DS-2875](https://github.com/alma-oss/spirit-design-system/issues/DS-2875)
+- **exporter-tokens:** split supernova from the source-neutral token model #DS-2875 ([50b504c](https://github.com/alma-oss/spirit-design-system/commit/50b504ca073d7b36559ce72f86685114ccd4de10)), references [#DS-2875](https://github.com/alma-oss/spirit-design-system/issues/DS-2875)
+
+### Tests
+
+- **exporter-tokens:** cover Figma adapter and include it in coverage #DS-2967 ([b12507e](https://github.com/alma-oss/spirit-design-system/commit/b12507ed8233c8cc33b3d8a16d3869efb52467fa)), references [#DS-2967](https://github.com/alma-oss/spirit-design-system/issues/DS-2967)
+
 ## [4.5.0](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-tokens-exporter%404.4.1...%40alma-oss%2Fspirit-tokens-exporter%404.5.0) (2026-11-13)
 
 ### Features

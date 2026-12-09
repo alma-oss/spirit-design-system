@@ -3,6 +3,41 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.5.0](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-web%405.4.0...%40alma-oss%2Fspirit-web%405.5.0) (2026-12-09)
+
+### Features
+
+- **web, web-react:** position `CardLogo` in `CardMedia` corner on mobile behind flag #DS-2954 ([2943310](https://github.com/alma-oss/spirit-design-system/commit/2943310cecbf2f4fd0a03ae041f0d6ab730a2da6)), references [#DS-2954](https://github.com/alma-oss/spirit-design-system/issues/DS-2954)
+
+### Bug Fixes
+
+- **web:** allow scrolling to reach ScrollView in `DrawerPanelBody` #DS-2958 ([8f9cad5](https://github.com/alma-oss/spirit-design-system/commit/8f9cad54f8e5dd973ab52b024396e87b51646c31)), references [#DS-2958](https://github.com/alma-oss/spirit-design-system/issues/DS-2958)
+- **web:** declare background color context in surface components #DS-2749 ([bb4f330](https://github.com/alma-oss/spirit-design-system/commit/bb4f330b33bf960c50fcc90f7db234bb07622314)), references [#DS-2749](https://github.com/alma-oss/spirit-design-system/issues/DS-2749)
+- **web:** derive interactive `Tag` states from its background override #DS-2749 ([f2cced9](https://github.com/alma-oss/spirit-design-system/commit/f2cced971d16dc95977e0029e2d38302af23f098)), references [#DS-2749](https://github.com/alma-oss/spirit-design-system/issues/DS-2749)
+- **web:** keep inherited local background on plain `Button` at rest #DS-2749 ([06e6e9e](https://github.com/alma-oss/spirit-design-system/commit/06e6e9e9b04a785f9587ed46ad7dfbd325100a68)), references [#DS-2749](https://github.com/alma-oss/spirit-design-system/issues/DS-2749)
+- **web:** paint generated color utilities from their local context #DS-2749 ([91a9023](https://github.com/alma-oss/spirit-design-system/commit/91a902352f68b3fa5adfa067e1f1cd6c8fc02711)), references [#DS-2749](https://github.com/alma-oss/spirit-design-system/issues/DS-2749)
+- **web:** update local background context on interactive states #DS-2749 ([d159eef](https://github.com/alma-oss/spirit-design-system/commit/d159eef462bfd07a96b3dfc781bb558c34d8ccd7)), references [#DS-2749](https://github.com/alma-oss/spirit-design-system/issues/DS-2749)
+- **web:** wrap long selected tags in `UNSTABLE_Combobox` and `UNSTABLE_Picker` #DS-2891 ([4cdf05a](https://github.com/alma-oss/spirit-design-system/commit/4cdf05af7d1db104ea35f47b320e2f0e2abab2d4)), references [#DS-2891](https://github.com/alma-oss/spirit-design-system/issues/DS-2891)
+
+### Documentation
+
+- **repo:** rewrite agent instructions and add nested `AGENTS.md` files #DS-2893 ([d06d761](https://github.com/alma-oss/spirit-design-system/commit/d06d761a180a6497c716066804886710fdd4588f)), references [#DS-2893](https://github.com/alma-oss/spirit-design-system/issues/DS-2893)
+- **web,web-react:** add `Drawer` example with `ScrollView` #DS-2958 ([cc22f74](https://github.com/alma-oss/spirit-design-system/commit/cc22f749cf2e20dc19527113b6eae93902c61fa6)), references [#DS-2958](https://github.com/alma-oss/spirit-design-system/issues/DS-2958)
+
+### Chores
+
+- **repo:** align wcag version to 2.2 AA #DS-2935 ([27826a8](https://github.com/alma-oss/spirit-design-system/commit/27826a88bc06b0b2688bd1ba69b730e090602817)), references [#DS-2935](https://github.com/alma-oss/spirit-design-system/issues/DS-2935)
+- **repo:** point jira links at cloud ([987caa0](https://github.com/alma-oss/spirit-design-system/commit/987caa08c51f3ba555db2d57d61a16cccb392293))
+- **web, web-react:** add `feature-flag` agent skill #DS-2959 ([77b451c](https://github.com/alma-oss/spirit-design-system/commit/77b451c040e0d871fddd63697e029ff6ed31994d)), references [#DS-2959](https://github.com/alma-oss/spirit-design-system/issues/DS-2959)
+
+### Styles
+
+- **web:** format scss tools with prettier 3.10 ([5622668](https://github.com/alma-oss/spirit-design-system/commit/5622668d3bcd8f35cea8da6343edaee0164c926f))
+
+### Code Refactoring
+
+- **web:** extract local color getters and setters into tools/local #DS-2749 ([f7c5e02](https://github.com/alma-oss/spirit-design-system/commit/f7c5e028d3601a96bf6bcd534a67ca3229ce796d)), references [#DS-2749](https://github.com/alma-oss/spirit-design-system/issues/DS-2749)
+
 ## [5.4.0](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-web%405.3.0...%40alma-oss%2Fspirit-web%405.4.0) (2026-11-13)
 
 ### Features

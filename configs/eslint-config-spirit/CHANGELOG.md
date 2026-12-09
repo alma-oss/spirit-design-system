@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.5.1](https://github.com/alma-oss/spirit-design-system/compare/eslint-config-spirit%400.5.0...eslint-config-spirit%400.5.1) (2026-12-09)
+
+### Chores
+
+- **eslint-config:** warn on test titles not starting with should ([2e00678](https://github.com/alma-oss/spirit-design-system/commit/2e00678f0e87120e3713817e7fe640933b01f2b9))
+
 ## [0.5.0](https://github.com/alma-oss/spirit-design-system/compare/eslint-config-spirit%400.4.0...eslint-config-spirit%400.5.0) (2026-10-19)
 
 ### ⚠ BREAKING CHANGES

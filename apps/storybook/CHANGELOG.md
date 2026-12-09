@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.6.4](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-storybook%400.6.3...%40alma-oss%2Fspirit-storybook%400.6.4) (2026-12-09)
+
+### Documentation
+
+- **repo:** rewrite agent instructions and add nested `AGENTS.md` files #DS-2893 ([d06d761](https://github.com/alma-oss/spirit-design-system/commit/d06d761a180a6497c716066804886710fdd4588f)), references [#DS-2893](https://github.com/alma-oss/spirit-design-system/issues/DS-2893)
+
 ## [0.6.3](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-storybook%400.6.2...%40alma-oss%2Fspirit-storybook%400.6.3) (2026-11-13)
 
 ### Chores

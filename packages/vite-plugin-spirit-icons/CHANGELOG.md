@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.3](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fvite-plugin-spirit-icons%402.1.2...%40alma-oss%2Fvite-plugin-spirit-icons%402.1.3) (2026-12-09)
+
+**Note:** Version bump only for package @alma-oss/vite-plugin-spirit-icons
+
 ## [2.1.2](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fvite-plugin-spirit-icons%402.1.1...%40alma-oss%2Fvite-plugin-spirit-icons%402.1.2) (2026-11-13)
 
 ### Code Refactoring

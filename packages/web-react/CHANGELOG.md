@@ -3,6 +3,43 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.7.0](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-web-react%405.6.0...%40alma-oss%2Fspirit-web-react%405.7.0) (2026-12-09)
+
+### Features
+
+- **web-react:** add `textWordBreak` prop to `Tag` #DS-2891 ([1b21fe7](https://github.com/alma-oss/spirit-design-system/commit/1b21fe7b0eea2ff99510042d08130433e9cfc135)), references [#DS-2891](https://github.com/alma-oss/spirit-design-system/issues/DS-2891)
+- **web, web-react:** position `CardLogo` in `CardMedia` corner on mobile behind flag #DS-2954 ([2943310](https://github.com/alma-oss/spirit-design-system/commit/2943310cecbf2f4fd0a03ae041f0d6ab730a2da6)), references [#DS-2954](https://github.com/alma-oss/spirit-design-system/issues/DS-2954)
+
+### Bug Fixes
+
+- **web-react:** render type="button" on button `Item` #DS-2961 ([cfe0a2d](https://github.com/alma-oss/spirit-design-system/commit/cfe0a2df256ba6b717ca1749f4add52f45ca6c12)), references [#DS-2961](https://github.com/alma-oss/spirit-design-system/issues/DS-2961)
+- **web-react:** wrap long selected tags in `UNSTABLE_Combobox` and `UNSTABLE_Picker` #DS-2891 ([22a9bfa](https://github.com/alma-oss/spirit-design-system/commit/22a9bfaff12b07155b738b29af9e500beba4f804)), references [#DS-2891](https://github.com/alma-oss/spirit-design-system/issues/DS-2891)
+
+### Documentation
+
+- **docsite:** add missing component pages from supernova #DS-2936 ([03f183e](https://github.com/alma-oss/spirit-design-system/commit/03f183ed8ebc3ccab52d6137968bae340b590a13)), references [#DS-2936](https://github.com/alma-oss/spirit-design-system/issues/DS-2936)
+- **docsite:** address component documentation review #DS-2936 ([e0a5da5](https://github.com/alma-oss/spirit-design-system/commit/e0a5da50303d88f0a081761b35f7f167940e079b)), references [#DS-2936](https://github.com/alma-oss/spirit-design-system/issues/DS-2936)
+- **repo:** rewrite agent instructions and add nested `AGENTS.md` files #DS-2893 ([d06d761](https://github.com/alma-oss/spirit-design-system/commit/d06d761a180a6497c716066804886710fdd4588f)), references [#DS-2893](https://github.com/alma-oss/spirit-design-system/issues/DS-2893)
+- **web-react:** add card employer gallery composition #DS-2910 ([9b596a2](https://github.com/alma-oss/spirit-design-system/commit/9b596a2dbff648780f44ef5e86bcef81feb49073)), references [#DS-2910](https://github.com/alma-oss/spirit-design-system/issues/DS-2910)
+- **web,web-react:** add `Drawer` example with `ScrollView` #DS-2958 ([cc22f74](https://github.com/alma-oss/spirit-design-system/commit/cc22f749cf2e20dc19527113b6eae93902c61fa6)), references [#DS-2958](https://github.com/alma-oss/spirit-design-system/issues/DS-2958)
+
+### Chores
+
+- bump React 19.3 and migrate to @types/react 19 #DS-2933 ([dabc16e](https://github.com/alma-oss/spirit-design-system/commit/dabc16ea2ef999f06eb524a96f399040bcc2fee9)), references [#DS-2933](https://github.com/alma-oss/spirit-design-system/issues/DS-2933)
+- **repo:** align wcag version to 2.2 AA #DS-2935 ([27826a8](https://github.com/alma-oss/spirit-design-system/commit/27826a88bc06b0b2688bd1ba69b730e090602817)), references [#DS-2935](https://github.com/alma-oss/spirit-design-system/issues/DS-2935)
+- **repo:** point jira links at cloud ([987caa0](https://github.com/alma-oss/spirit-design-system/commit/987caa08c51f3ba555db2d57d61a16cccb392293))
+- **web-react:** warn on inline styles and unsafe props in demos ([d33a7a6](https://github.com/alma-oss/spirit-design-system/commit/d33a7a6c8b6804fc76d671c9103828575a8c3ce2))
+
+### Code Refactoring
+
+- **web-react:** drop obsolete ts-ignore for icons import ([015fb20](https://github.com/alma-oss/spirit-design-system/commit/015fb20347366a193879c540293d6b770dfb871b))
+- **web:** extract local color getters and setters into tools/local #DS-2749 ([f7c5e02](https://github.com/alma-oss/spirit-design-system/commit/f7c5e028d3601a96bf6bcd534a67ca3229ce796d)), references [#DS-2749](https://github.com/alma-oss/spirit-design-system/issues/DS-2749)
+
+### Tests
+
+- **repo:** update e2e snapshots for long tag text demos #DS-2891 ([79bf97a](https://github.com/alma-oss/spirit-design-system/commit/79bf97ad404bd576c4bb23786a12e11de2b59068)), references [#DS-2891](https://github.com/alma-oss/spirit-design-system/issues/DS-2891)
+- **web-react:** prefer accessible queries over test ids #DS-2056 ([c6db7cd](https://github.com/alma-oss/spirit-design-system/commit/c6db7cdb7336b9dc85a0e53d9535807b44047786)), references [#DS-2056](https://github.com/alma-oss/spirit-design-system/issues/DS-2056)
+
 ## [5.6.0](https://github.com/alma-oss/spirit-design-system/compare/%40alma-oss%2Fspirit-web-react%405.5.0...%40alma-oss%2Fspirit-web-react%405.6.0) (2026-11-13)
 
 ### Features
