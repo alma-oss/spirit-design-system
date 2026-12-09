@@ -1,4 +1,4 @@
-import { ComponentHeader } from '@local/domains/components/features/component-detail';
+import { ComponentHeader, getComponentHeaderIconLinks } from '@local/domains/components/features/component-detail';
 import { ComponentPlayground, getComponentPlayground } from '@local/domains/components/features/component-playground';
 import { getComponentDescription } from '@local/domains/components/repositories/componentDocsRepository';
 import {
@@ -34,15 +34,12 @@ const ComponentViewsLayout = async ({ views, params }: ComponentViewsLayoutProps
 
   return (
     <>
-      <ComponentHeader description={description} links={getComponentPageLinks(component, playgroundFile)}>
-        {playgroundFile && (
-          <ComponentPlayground
-            component={playgroundFile.component}
-            controls={playgroundFile.controls}
-            storybookUrl={playgroundFile.storybookUrl}
-            figmaUrl={playgroundFile.figmaUrl}
-          />
-        )}
+      <ComponentHeader
+        description={description}
+        links={getComponentPageLinks(component, playgroundFile)}
+        iconLinks={getComponentHeaderIconLinks(playgroundFile)}
+      >
+        {playgroundFile?.playground && <ComponentPlayground {...playgroundFile.playground} />}
       </ComponentHeader>
       <ComponentTabNavigation component={component} hiddenTabs={playgroundFile?.hiddenTabs} />
       {views}

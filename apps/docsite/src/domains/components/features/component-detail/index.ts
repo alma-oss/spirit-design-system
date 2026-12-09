@@ -1,1 +1,1 @@
-export { ComponentHeader } from './ui/ComponentHeader';
+export { ComponentHeader, getComponentHeaderIconLinks, type HeaderIconLink } from './ui/ComponentHeader';

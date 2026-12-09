@@ -168,6 +168,15 @@ describe('getComponentPageLinks', () => {
     ]);
   });
 
+  it('should use the per-component Figma page for a component that has no playground', () => {
+    expect(
+      getComponentPageLinks('tabs', { figmaUrl: 'https://www.figma.com/design/abc/Kit?node-id=1-2' }),
+    ).toContainEqual({
+      label: 'Open in Figma',
+      href: 'https://www.figma.com/design/abc/Kit?node-id=1-2',
+    });
+  });
+
   it('falls back to the listing urls', () => {
     expect(getComponentPageLinks('button')).toEqual([
       { label: 'Open in Storybook', href: STORYBOOK_URL },
