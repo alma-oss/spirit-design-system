@@ -1,119 +1,188 @@
 'use client';
 
-import { Container, Heading, Link, Text } from '@alma-oss/spirit-web-react';
+import { ButtonLink, Heading, Text } from '@alma-oss/spirit-web-react';
+import Cta from '@local/domains/homepage/Cta';
+import { Faq, Footer } from '@local/domains/homepage/Sections';
+import TypedTitle from '@local/domains/homepage/TypedTitle';
 import Image from 'next/image';
 import NextLink from 'next/link';
-import React from 'react';
-import { DESIGN_OVERVIEW_RESOURCES, DESIGN_OVERVIEW_SECTIONS, type DesignOverviewItem } from './designOverviewSections';
+import { type CSSProperties } from 'react';
+import { features, foundations, globalTokens, hero } from './content';
+import '@local/domains/homepage/Homepage.scss';
 import './DesignOverviewPage.scss';
 
-const PAGE_TITLE = 'Design';
-const PAGE_DESCRIPTION = 'Take a look at the basic settings of the design system.';
+const Hero = () => (
+  <section className="Homepage__section">
+    <div className="Homepage__wrap">
+      <div className="HomepageHero__label">
+        <span
+          className="Homepage__square"
+          style={{ '--homepage-square': '#4dd7be' } as CSSProperties}
+          aria-hidden="true"
+        />
+        <Heading elementType="p" size="xsmall" fontWeight="semibold" marginBottom="space-0">
+          {hero.label}
+        </Heading>
+      </div>
 
-// The title of a tile or a card. It links to the page of the item, and the link covers the whole item.
-const ItemTitle = ({ title, href = '' }: Pick<DesignOverviewItem, 'title' | 'href'>) => (
-  <Heading
-    elementType="h3"
-    size="xsmall"
-    fontWeight="semibold"
-    marginBottom="space-0"
-    UNSAFE_className="DesignOverview__title"
-  >
-    {href ? (
-      <Link elementType={NextLink} href={href} color="primary" underlined="never" isStretched>
-        {title}
-      </Link>
-    ) : (
-      title
-    )}
-  </Heading>
-);
-
-// The pictures are drawn like the pictures of the components and sit in the middle of a gray tile.
-const Picture = ({ picture }: Pick<DesignOverviewItem, 'picture'>) => (
-  <Image src={`/design-overview/${picture}.svg`} alt="" width={120} height={96} className="DesignOverview__image" />
-);
-
-const OverviewTile = ({ title, description, href = '', picture }: DesignOverviewItem) => (
-  <li className="DesignOverview__tile">
-    <div className="DesignOverview__picture">
-      <Picture picture={picture} />
-    </div>
-    <div className="DesignOverview__text">
-      <ItemTitle title={title} href={href} />
-      <Text elementType="p" size="small" textColor="secondary" marginBottom="space-0">
-        {description}
-      </Text>
-    </div>
-  </li>
-);
-
-const OverviewCard = ({ title, description, href = '', picture }: DesignOverviewItem) => (
-  <li className="DesignOverview__card">
-    <div className="DesignOverview__picture DesignOverview__picture--card">
-      <Picture picture={picture} />
-    </div>
-    <div className="DesignOverview__text DesignOverview__text--card">
-      <ItemTitle title={title} href={href} />
-      <Text elementType="p" textColor="secondary" marginBottom="space-0">
-        {description}
-      </Text>
-    </div>
-  </li>
-);
-
-// The landing page of the Design section: a header, the design resources, and a section for each group of pages.
-// It has no side columns. The header takes the whole frame of the page, the rest keeps to the width of the widest Spirit
-// container like the components listing.
-const DesignOverviewPage = () => (
-  <div className="DesignOverview">
-    <Container size="xlarge">
-      <header className="DesignOverview__hero">
-        <div className="DesignOverview__heroText">
-          <Heading elementType="h1" size="xlarge" fontWeight="semibold" marginBottom="space-0">
-            {PAGE_TITLE}
-          </Heading>
-          <Text elementType="p" size="large" marginBottom="space-0">
-            {PAGE_DESCRIPTION}
+      <div className="Homepage__grid">
+        <div className="HomepageHero__main">
+          <TypedTitle {...hero.title} />
+          <div className="HomepageHero__actions">
+            <ButtonLink elementType={NextLink} href={hero.primaryAction.href} color="primary" size="medium">
+              {hero.primaryAction.label}
+            </ButtonLink>
+            <ButtonLink elementType={NextLink} href={hero.secondaryAction.href} color="secondary" size="medium">
+              {hero.secondaryAction.label}
+            </ButtonLink>
+          </div>
+        </div>
+        <div className="HomepageHero__description">
+          <Text size="large" textColor="secondary" marginBottom="space-0">
+            {hero.description}
           </Text>
         </div>
-      </header>
-    </Container>
+      </div>
 
-    <Container size="xlarge" UNSAFE_className="DesignOverview__content">
-      <ul className="DesignOverview__tiles" aria-label="Design resources">
-        {DESIGN_OVERVIEW_RESOURCES.map((item) => (
-          <OverviewTile key={item.title} {...item} />
-        ))}
-      </ul>
+      <div className="DesignOverviewHero__images" aria-hidden="true">
+        <div className="Homepage__placeholder DesignOverviewHero__image" />
+        <div className="Homepage__placeholder DesignOverviewHero__image" />
+      </div>
 
-      {DESIGN_OVERVIEW_SECTIONS.map(({ id, title, description, cards, tiles }) => (
-        <section key={id} className="DesignOverview__section" aria-labelledby={`${id}-heading`}>
-          <div className="DesignOverview__sectionHeader">
-            <Heading elementType="h2" size="large" fontWeight="semibold" marginBottom="space-0" id={`${id}-heading`}>
-              {title}
+      <dl className="DesignOverviewHero__stats">
+        {hero.stats.map(({ value, label }) => (
+          <div key={label} className="DesignOverviewHero__stat">
+            <Heading elementType="dt" size="small" fontWeight="semibold" marginBottom="space-0">
+              {value}
             </Heading>
-            <Text elementType="p" size="large" textColor="secondary" marginBottom="space-0">
-              {description}
+            <Text elementType="dd" size="small" textColor="secondary" marginBottom="space-0">
+              {label}
             </Text>
           </div>
-          {cards && (
-            <ul className="DesignOverview__cards">
-              {cards.map((item) => (
-                <OverviewCard key={item.title} {...item} />
+        ))}
+      </dl>
+    </div>
+  </section>
+);
+
+// A heading whose first sentence is lighter, and four links with a picture next to the text, two in a row.
+const Foundations = () => (
+  <section className="Homepage__section">
+    <div className="Homepage__wrap">
+      <Heading
+        elementType="h2"
+        size="medium"
+        fontWeight="semibold"
+        marginBottom="space-0"
+        UNSAFE_className="DesignOverview__title"
+      >
+        <span className="DesignOverviewFoundations__lead">{foundations.title.lead}</span> {foundations.title.rest}
+      </Heading>
+
+      <ul className="DesignOverviewFoundations__list">
+        {foundations.items.map(({ title, href, description }) => (
+          <li key={title}>
+            <NextLink href={href} className="DesignOverview__link DesignOverviewFoundations__item">
+              <span className="Homepage__placeholder DesignOverviewFoundations__image" aria-hidden="true" />
+              <span className="Homepage__text">
+                <Heading elementType="h3" size="xsmall" fontWeight="semibold" marginBottom="space-0">
+                  {title}
+                </Heading>
+                <Text textColor="secondary" marginBottom="space-0">
+                  {description}
+                </Text>
+              </span>
+            </NextLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
+
+// A row of small tiles, each one leads to the page of one group of tokens.
+const GlobalTokens = () => (
+  <section className="Homepage__section">
+    <div className="Homepage__wrap">
+      <div className="DesignOverview__title DesignOverview__header">
+        <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
+          {globalTokens.title}
+        </Heading>
+        <Text size="large" textColor="secondary" marginBottom="space-0">
+          {globalTokens.description}
+        </Text>
+      </div>
+
+      <ul className="DesignOverviewTokens__list">
+        {globalTokens.items.map(({ title, picture, href }) => (
+          <li key={title}>
+            <NextLink href={href} className="DesignOverview__link DesignOverviewTokens__item">
+              <span className="Homepage__placeholder DesignOverviewTokens__image" aria-hidden="true">
+                <Image src={`/design-overview/${picture}.svg`} alt="" width={120} height={96} />
+              </span>
+              <Heading elementType="h3" size="xsmall" fontWeight="semibold" marginBottom="space-0">
+                {title}
+              </Heading>
+            </NextLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
+
+// Rows with a picture on one side and a text on the other, each one a section of its own with a line above it.
+// The sides turn around in every next row.
+const Features = () =>
+  features.map(({ eyebrow, title, description, points, color }, index) => (
+    // eslint-disable-next-line react/no-array-index-key -- the placeholder rows share one text
+    <section key={index} className="Homepage__section">
+      <div className="Homepage__wrap">
+        <div
+          className={`DesignOverviewFeatures__row${index % 2 === 1 ? ' DesignOverviewFeatures__row--reversed' : ''}`}
+          style={{ '--homepage-square': color, '--design-overview-feature': color } as CSSProperties}
+        >
+          <div className="Homepage__placeholder DesignOverviewFeatures__image" aria-hidden="true" />
+          <div className="DesignOverviewFeatures__body">
+            <div className="DesignOverviewFeatures__text">
+              <Text fontWeight="semibold" marginBottom="space-500" UNSAFE_className="DesignOverviewFeatures__eyebrow">
+                {eyebrow}
+              </Text>
+              <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
+                {title}
+              </Heading>
+              <Text size="large" textColor="secondary" marginBottom="space-0">
+                {description}
+              </Text>
+            </div>
+            <ul className="DesignOverviewFeatures__points">
+              {points.map((point, pointIndex) => (
+                // eslint-disable-next-line react/no-array-index-key -- the placeholder points share one text
+                <li key={pointIndex} className="DesignOverviewFeatures__point">
+                  <span className="Homepage__square" aria-hidden="true" />
+                  <Heading elementType="span" size="xsmall" fontWeight="semibold" marginBottom="space-0">
+                    {point}
+                  </Heading>
+                </li>
               ))}
             </ul>
-          )}
-          {tiles && (
-            <ul className="DesignOverview__tiles">
-              {tiles.map((item) => (
-                <OverviewTile key={item.title} {...item} />
-              ))}
-            </ul>
-          )}
-        </section>
-      ))}
-    </Container>
+          </div>
+        </div>
+      </div>
+    </section>
+  ));
+
+// The Design page from Figma. It shares the layout, the lines between sections, the FAQ, the call to action
+// and the footer with the homepage. The gray areas are placeholders for images.
+const DesignOverviewPage = () => (
+  <div className="Homepage DesignOverview" id="top">
+    <Hero />
+    <Foundations />
+    <GlobalTokens />
+    <Features />
+    <Faq />
+    <Cta />
+    <Footer />
   </div>
 );
 
