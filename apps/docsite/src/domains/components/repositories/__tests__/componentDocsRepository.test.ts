@@ -24,41 +24,21 @@ describe('getComponentTabAvailability', () => {
       overview: true,
       design: true,
       accessibility: false,
-      figma: false,
     });
   });
 
-  it('hides the Figma tab when the component playground links to Figma', async () => {
+  it('should not offer a Figma tab even when a figma.md file is on disk', async () => {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), 'component-tabs-'));
     const docsDir = path.join(root, 'packages/web-react/src/components/Button/docs');
 
     await fs.mkdir(docsDir, { recursive: true });
     await fs.writeFile(path.join(docsDir, 'figma.md'), '---\ntitle: Button\n---\n', 'utf8');
 
-    await expect(getComponentTabAvailability('button', root)).resolves.toMatchObject({ figma: true });
-
-    await fs.writeFile(
-      path.join(docsDir, 'playground.json'),
-      JSON.stringify({ component: 'Button', controls: [], figmaUrl: 'https://www.figma.com/design/abc' }),
-      'utf8',
-    );
-
-    await expect(getComponentTabAvailability('button', root)).resolves.toMatchObject({ figma: false });
-  });
-
-  it('keeps the Figma tab when the playground has no Figma link', async () => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'component-tabs-'));
-    const docsDir = path.join(root, 'packages/web-react/src/components/Button/docs');
-
-    await fs.mkdir(docsDir, { recursive: true });
-    await fs.writeFile(path.join(docsDir, 'figma.md'), '---\ntitle: Button\n---\n', 'utf8');
-    await fs.writeFile(
-      path.join(docsDir, 'playground.json'),
-      JSON.stringify({ component: 'Button', controls: [] }),
-      'utf8',
-    );
-
-    await expect(getComponentTabAvailability('button', root)).resolves.toMatchObject({ figma: true });
+    await expect(getComponentTabAvailability('button', root)).resolves.toEqual({
+      overview: false,
+      design: false,
+      accessibility: false,
+    });
   });
 
   it('resolves stable and unstable component tabs from colocated docs', () => {

@@ -15,14 +15,13 @@ import { readAllowedMarkdown } from '@local/domains/content/contentRepository';
 import { componentDocsDirectory } from '@local/domains/routing/routes';
 import { bulletList, pageFromSource, type DocumentedPage, type Roots } from './page';
 
-const COMPONENT_TAB_ORDER = ['design', 'accessibility', 'figma', 'web', 'react'] as const;
+const COMPONENT_TAB_ORDER = ['design', 'accessibility', 'web', 'react'] as const;
 
 type ComponentMarkdownTab = (typeof COMPONENT_TAB_ORDER)[number];
 
 const TAB_LABELS: Record<ComponentMarkdownTab, string> = {
   design: 'Design',
   accessibility: 'Accessibility',
-  figma: 'Figma',
   web: 'Web',
   react: 'React',
 };
