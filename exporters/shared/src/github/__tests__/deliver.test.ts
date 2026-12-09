@@ -126,12 +126,14 @@ describe('deliverPullRequest', () => {
     );
   });
 
-  it('authenticates a lazy promisor fetch triggered by Git add on an existing branch', async () => {
-    const fetchImplementation = jest
+  it('should authenticate a lazy fetch and retry PR creation for an unchanged App branch', async () => {
+    const fetchMock = jest
       .fn()
       .mockResolvedValueOnce(response({ object: { sha: OLD_SHA } }))
       .mockResolvedValueOnce(response([]))
-      .mockResolvedValueOnce(response({ author: { name: 'spirit-assets[bot]' } })) as unknown as typeof fetch;
+      .mockResolvedValueOnce(response({ author: { name: 'spirit-assets[bot]' } }))
+      .mockResolvedValueOnce(response({ number: 42 }));
+    const fetchImplementation = fetchMock as unknown as typeof fetch;
     const git = jest.fn(async (args: string[], environment?: NodeJS.ProcessEnv) => {
       if (args[0] === 'add' && !environment?.GIT_CONFIG_VALUE_0?.startsWith('AUTHORIZATION: basic ')) {
         throw new Error(
@@ -150,15 +152,25 @@ describe('deliverPullRequest', () => {
       return args[0] === 'rev-parse' ? OLD_SHA : '';
     });
 
-    await expect(deliverPullRequest(createOptions(), { fetch: fetchImplementation, git })).resolves.toEqual({
-      changed: false,
-    });
+    await expect(
+      deliverPullRequest(createOptions(), {
+        fetch: fetchImplementation,
+        git,
+        readBody: async () => 'body',
+      }),
+    ).resolves.toEqual({ changed: false, pullRequestNumber: 42 });
     expect(git).toHaveBeenCalledWith(
       ['add', '--all', '--', 'svg'],
       expect.objectContaining({
         GIT_CONFIG_VALUE_0: expect.stringMatching(/^AUTHORIZATION: basic /),
       }),
     );
+    expect(JSON.parse(String((fetchMock.mock.calls[3]?.[1] as RequestInit).body))).toEqual({
+      base: 'main',
+      body: 'body',
+      head: 'chore/figma-icons-sync',
+      title: 'Sync icons',
+    });
   });
 
   it.each([
@@ -770,6 +782,44 @@ describe('deliverPullRequest', () => {
     expect((fetchMock.mock.calls[3]?.[1] as RequestInit).method).toBe('POST');
   });
 
+  it('should start a new sync from the base when a merged pull request left a fully merged branch', async () => {
+    const fetchMock = jest
+      .fn()
+      .mockResolvedValueOnce(response({ object: { sha: OLD_SHA } }))
+      .mockResolvedValueOnce(
+        response([
+          {
+            merged_at: '2026-09-01T00:00:00Z',
+            number: 17,
+            state: 'closed',
+            user: { login: 'spirit-assets[bot]' },
+          },
+        ]),
+      )
+      .mockResolvedValueOnce(compareResponse([]))
+      .mockResolvedValueOnce(response({ number: 32 }));
+    const git = createChangedExistingBranchGit();
+
+    await expect(
+      deliverPullRequest(createOptions(), {
+        fetch: fetchMock as unknown as typeof fetch,
+        git,
+        readBody: async () => 'body',
+      }),
+    ).resolves.toEqual({ changed: true, pullRequestNumber: 32 });
+
+    expect(git).toHaveBeenCalledWith(
+      ['fetch', '--no-tags', '--depth=1', 'origin', 'refs/heads/main'],
+      expect.any(Object),
+    );
+    expect(git).toHaveBeenCalledWith(['commit', '-m', 'chore(icons): sync icons'], expect.any(Object));
+    expect(git).not.toHaveBeenCalledWith(
+      expect.arrayContaining(['commit', expect.stringMatching(/^--fixup/)]),
+      expect.anything(),
+    );
+    expect((fetchMock.mock.calls[3]?.[1] as RequestInit).method).toBe('POST');
+  });
+
   it('rejects a non-fast-forward push without forcing the branch or updating the pull request', async () => {
     const fetchImplementation = jest
       .fn()
@@ -871,7 +921,7 @@ describe('deliverPullRequest', () => {
         ],
         total_commits: 2,
       }),
-      'Unable to find the original asset sync commit.',
+      'Unable to find the original sync commit.',
     ],
     [
       'invalid JSON',
@@ -1072,7 +1122,7 @@ describe('deliverPullRequest', () => {
 
   it('rejects missing credentials and unsafe output paths before contacting GitHub', async () => {
     await expect(deliverPullRequest({ ...createOptions(), token: ' ' })).rejects.toThrow(
-      'GH_TOKEN is required to deliver asset changes.',
+      'GH_TOKEN is required to deliver changes.',
     );
     await expect(deliverPullRequest({ ...createOptions(), out: '../private' })).rejects.toThrow(
       'Config target "out" must not contain "..".',

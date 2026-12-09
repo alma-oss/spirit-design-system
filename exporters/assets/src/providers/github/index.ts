@@ -1,5 +1,7 @@
-export { createGitHubApp, listAppRepositories, type GitHubAppLike, type ListedRepository } from './app';
-export { readRepositoryConfigFile, type ReadConfigFile } from './contents';
-export { discoverSyncTargets, type DiscoverSyncTargetsOptions } from './discover';
-export { formatGitHubActionsOutput, type DiscoverMatrix, type DiscoverTarget } from './output';
-export { mapPool } from './pool';
+export {
+  discoverFileKeys,
+  discoverPublishTargets,
+  discoverSyncTargets,
+  type DiscoverPublishTargets,
+  type DiscoverSyncTargetsOptions,
+} from './discover';

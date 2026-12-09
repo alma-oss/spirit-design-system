@@ -1,11 +1,11 @@
 import path from 'node:path';
 
-import { loadSpiritConfig } from '@alma-oss/spirit-exporter-shared/config';
+import { expectedRepositoryConfigPaths, loadSpiritConfig } from '@alma-oss/spirit-exporter-shared/config';
+import { assertContainedInRoot, assertNoSymlinkComponents } from '@alma-oss/spirit-exporter-shared/github';
 
 import { resolveConfig } from '../config/resolve';
 import { ConfigError } from '../errors';
 import type { ResolvedAssetsConfig } from '../types';
-import { assertContainedInRoot, assertNoSymlinkComponents, expectedRepositoryConfigPaths } from './paths';
 
 export const confineConfig = (config: ResolvedAssetsConfig, repositoryRoot: string): ResolvedAssetsConfig => {
   const resolvedRoot = path.resolve(repositoryRoot);

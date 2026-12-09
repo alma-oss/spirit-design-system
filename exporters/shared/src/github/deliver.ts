@@ -1,9 +1,9 @@
 import { readFile } from 'node:fs/promises';
 
-import { assertRelativeOutputPath } from '../../config/paths';
-import { ConfigError } from '../../errors';
 import { GITHUB_API_URL } from './contents';
+import { ConfigError } from './errors';
 import { createGitClient, runGitCommand, type GitCommand } from './git';
+import { assertRelativeOutputPath } from './paths';
 import { assertSafeGitBranch } from './templates';
 
 const GITHUB_API_VERSION = '2022-11-28';
@@ -66,7 +66,7 @@ const createHeaders = (token: string): Record<string, string> => ({
   Accept: 'application/vnd.github+json',
   Authorization: `Bearer ${token}`,
   'Content-Type': 'application/json',
-  'User-Agent': 'spirit-assets-exporter',
+  'User-Agent': 'spirit-exporter',
   'X-GitHub-Api-Version': GITHUB_API_VERSION,
 });
 
@@ -210,10 +210,17 @@ const originalSyncCommit = (commits: CompareCommit[], appSlug: string): string |
   return (original ?? botCommits[0])?.sha;
 };
 
+/**
+ * Finds the first sync commit of the automation branch. Resolves to `undefined` when the branch has no commits ahead of
+ * the base, for example a retained branch whose pull request was merged.
+ *
+ * @param options - Delivery options.
+ * @param fetchImplementation - Fetch used for GitHub API requests.
+ */
 const resolveOriginalSyncCommit = async (
   options: PullRequestDeliveryOptions,
   fetchImplementation: typeof fetch,
-): Promise<string> => {
+): Promise<string | undefined> => {
   const { appSlug, base, branch, owner, repo, token } = options;
   const repositoryUrl = `${GITHUB_API_URL}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
   const compareUrl = `${repositoryUrl}/compare/${encodeURIComponent(base)}...${encodeURIComponent(branch)}`;
@@ -239,10 +246,14 @@ const resolveOriginalSyncCommit = async (
     throw new ConfigError('Automation branch history is too large to identify the original sync commit.');
   }
 
+  if (comparePayload.commits.length === 0) {
+    return undefined;
+  }
+
   const syncCommit = originalSyncCommit(comparePayload.commits as CompareCommit[], appSlug);
 
   if (!syncCommit) {
-    throw new ConfigError('Unable to find the original asset sync commit.');
+    throw new ConfigError('Unable to find the original sync commit.');
   }
 
   return syncCommit;
@@ -289,7 +300,7 @@ export const deliverPullRequest = async (
   assertRelativeOutputPath(out);
 
   if (!token.trim()) {
-    throw new ConfigError('GH_TOKEN is required to deliver asset changes.');
+    throw new ConfigError('GH_TOKEN is required to deliver changes.');
   }
 
   const fetchImplementation = dependencies.fetch ?? fetch;
@@ -309,9 +320,11 @@ export const deliverPullRequest = async (
   // Keep the ephemeral App credential on every subprocess without persisting it.
   const git = createGitClient((args) => runGit(args, authenticatedEnvironment));
 
+  let desiredTree = '';
+
   if (existingBranch.sha) {
     await git.addAll(out);
-    const desiredTree = await git.writeTree();
+    desiredTree = await git.writeTree();
 
     if (!SHA_PATTERN.test(desiredTree)) {
       throw new ConfigError('Git returned an invalid desired tree revision.');
@@ -378,6 +391,10 @@ export const deliverPullRequest = async (
   };
 
   if (!changed) {
+    if (existingBranch.sha && !existingBranch.pullRequest) {
+      return { changed: false, pullRequestNumber: await publishPullRequest() };
+    }
+
     if (!existingBranch.pullRequest || existingBranch.pullRequest.state === 'merged') {
       return { changed: false };
     }
@@ -390,12 +407,30 @@ export const deliverPullRequest = async (
   if (existingBranch.sha) {
     const syncCommit = await resolveOriginalSyncCommit(options, fetchImplementation);
 
-    if (!(await git.hasCommit(syncCommit))) {
-      await git.fetchCommit(syncCommit);
-    }
+    if (syncCommit === undefined) {
+      // Nothing of the branch is ahead of the base, so there is no sync commit to fix up: start again from the base.
+      await git.fetchRef(`refs/heads/${base}`);
+      await git.switchToFetched(branch);
+      await git.removePath(out);
 
-    await git.addAll(out);
-    await git.commitFixup(syncCommit);
+      if (await git.listTree(desiredTree, out)) {
+        await git.restoreFromTree(desiredTree, out);
+      }
+
+      if (!(await git.status(out))) {
+        return { changed: false };
+      }
+
+      await git.addAll(out);
+      await git.commit(commitMessage);
+    } else {
+      if (!(await git.hasCommit(syncCommit))) {
+        await git.fetchCommit(syncCommit);
+      }
+
+      await git.addAll(out);
+      await git.commitFixup(syncCommit);
+    }
   } else {
     await git.switchCreate(branch);
     await git.addAll(out);

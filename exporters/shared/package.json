@@ -1,7 +1,7 @@
 {
   "name": "@alma-oss/spirit-exporter-shared",
   "version": "0.0.0",
-  "description": "Shared utilities for exporters",
+  "description": "Shared utilities for the assets and tokens exporters (config loading and GitHub delivery)",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -9,7 +9,8 @@
     "node": ">=22"
   },
   "exports": {
-    "./config": "./src/config/index.ts"
+    "./config": "./src/config/index.ts",
+    "./github": "./src/github/index.ts"
   },
   "typesVersions": {
     "*": {
@@ -18,6 +19,12 @@
       ],
       "config/*": [
         "./src/config/*"
+      ],
+      "github": [
+        "./src/github/index.ts"
+      ],
+      "github/*": [
+        "./src/github/*"
       ]
     }
   },
@@ -30,7 +37,8 @@
     "types": "tsc --noEmit"
   },
   "dependencies": {
-    "json5": "catalog:script"
+    "json5": "catalog:script",
+    "octokit": "catalog:script"
   },
   "devDependencies": {
     "@eslint/compat": "catalog:lint",

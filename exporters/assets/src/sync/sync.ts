@@ -1,5 +1,6 @@
+import { assertContainedInRoot, assertNoSymlinkComponents } from '@alma-oss/spirit-exporter-shared/github';
+
 import { FigmaApiError } from '../errors';
-import { assertContainedInRoot, assertNoSymlinkComponents } from '../repository/paths';
 import type { SyncOptions, SyncResult, TargetSyncResult } from '../types';
 import { exportAssets as exportFigmaAssets } from './adapters/figma';
 import { mirrorAssets } from './mirror';

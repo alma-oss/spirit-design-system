@@ -1,4 +1,4 @@
 {
   "extends": "./tsconfig.json",
-  "include": ["./", "./eslint.config.js", "./jest.config.ts"]
+  "include": ["./", "./eslint.config.mjs", "./jest.config.ts"]
 }
