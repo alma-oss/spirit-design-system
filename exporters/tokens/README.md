@@ -439,12 +439,12 @@ assets. A library publish of a file whose key matches a target syncs the generat
 }
 ```
 
-| Field                                         | Required | Description                                                                          |
-| --------------------------------------------- | -------- | ------------------------------------------------------------------------------------ |
-| `fileKey`                                     | yes      | Figma file key of the tokens file                                                    |
-| `brand`                                       | yes      | Brand to export                                                                      |
-| `out`                                         | yes      | Output directory relative to the repository root, without `.` or `..` segments       |
-| `font.replacements`                           | no       | Ordered font family replacements for this target                                     |
+| Field                                         | Required | Description                                                                                                                                             |
+| --------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fileKey`                                     | yes      | Figma file key of the tokens file                                                                                                                       |
+| `brand`                                       | yes      | Brand to export                                                                                                                                         |
+| `out`                                         | yes      | Output directory relative to the repository root, without `.` or `..` segments                                                                          |
+| `font.replacements`                           | no       | Ordered font family replacements for this target                                                                                                        |
 | `branch`, `commitMessage`, `pullRequestTitle` | no       | Templates with the placeholders `{brand}`, `{out}`, `{owner}`, `{repo}` and `{slug}`; set them on `tokens` for every target, or on a target to override |
 
 The same `fileKey` can appear for several brands, but a `fileKey`, `brand` and `out` combination must be unique.
@@ -478,4 +478,4 @@ The same `fileKey` can appear for several brands, but a `fileKey`, `brand` and `
 [alma-career]: https://github.com/lmc-eu
 [make]: https://www.make.com
 [supernova-studio]: https://github.com/Supernova-Studio
-[adr-019]: ../../docs/decisions/019-figma-library-publish-router.md
+[adr-019]: ../../docs/decisions/019-figma-tokens-sync.md

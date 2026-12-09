@@ -23,7 +23,8 @@ Supernova already has the last tagged Pulsar assets exporter, so that plugin can
   store Figma credentials.
 - The Pulsar `exporters/assets` plugin is retired here. SVG color transformations stay in the existing icon build
   pipeline.
-- Supernova remains in place for design-token export and documentation publishing until those workflows are replaced.
+- Product-token delivery on the Figma sync path is superseded by [ADR 019][adr-019]. Documentation publishing remains
+  out of scope here until that workflow is replaced.
 
 ## Consequences
 
@@ -33,3 +34,5 @@ Supernova already has the last tagged Pulsar assets exporter, so that plugin can
 - The first direct synchronization may replace most SVG markup even when rendered icons are unchanged.
 - A public orchestrator can still expose repository or Git metadata. Strictly confidential repositories need a private
   orchestrator.
+
+[adr-019]: 019-figma-tokens-sync.md

@@ -205,6 +205,6 @@ yarn workspace @alma-oss/spirit-assets-exporter test
 ```
 
 [web-react-figma-config]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/figma.config.json
-[adr-019]: ../../docs/decisions/019-figma-library-publish-router.md
+[adr-019]: ../../docs/decisions/019-figma-tokens-sync.md
 [make-bridge]: ../tokens/README.md#make-bridge
 [tokens-readme]: ../tokens/README.md#connections-and-workflow
