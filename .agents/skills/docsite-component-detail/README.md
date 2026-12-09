@@ -23,8 +23,8 @@ Card pictures on `/components` stay in `/spirit:docsite-component-preview`.
 3. Header UI in `features/component-detail/ui/<Name>/`, and the playground in `features/component-playground`,
    with plain SCSS and a barrel.
 4. Shared `PageActions`: copy writes the title, description, and URL; Storybook and Figma fall back to the
-   listing URLs; GitHub opens the component folder.
-5. `PLAYGROUND_COMPONENTS` plus `parsePlaygroundFile`. An unknown or broken playground is not rendered.
+   listing URLs; GitHub opens the component folder. A Figma icon link in the header, and no Figma tab.
+5. `PLAYGROUND_COMPONENTS` plus `parsePlaygroundFile`. A link-only file works for any component. A broken or unregistered playground is not rendered.
 6. The small component heading scale, with the first block heading marked by `rehypeMarkBlockTitle`.
 7. Leaving the Button color images out of `design.md`. `yarn supernova:extract` would put them back.
 

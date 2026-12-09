@@ -23,9 +23,11 @@ copy those skills here.
 
 The detail layout is `ComponentHeader`, then `ComponentTabNavigation`, then the view.
 
-- Render `ComponentPlayground` inside the header only when `getComponentPlayground` returns a file.
-  `parsePlaygroundFile` returns null for an unknown component or a control that does not match the schema,
-  and that component then has no playground.
+- Render `ComponentPlayground` inside the header only when `getComponentPlayground` returns a file with a
+  `playground`. `parsePlaygroundFile` produces `playground` only for a name in `PLAYGROUND_COMPONENTS`. A file
+  of any other component still yields its links and `hiddenTabs`, and it returns null for a control that does
+  not match the schema.
+- There is no Figma tab and no Figma embed. Do not add a `figma.md`.
 - Do not put `ComponentCover` back on the detail page.
 - Leave the `/components` listing as the card grid (`ComponentsBand` + `ComponentsPageHeader`). Do not
   restore the text list.
@@ -63,6 +65,12 @@ Listing and detail share `PageActions`. Detail links come from `getComponentPage
   succeeds.
 - Storybook and Figma use the URLs from `playground.json`. When one is missing, use the same fallback as
   the listing.
+- Every component has its own `figmaUrl` in `docs/playground.json`, the Figma page (canvas) link
+  `https://www.figma.com/design/<file>/<name>?node-id=<id>`. A component that is not in
+  `PLAYGROUND_COMPONENTS` gets a minimal file: `{ "component": "Name", "figmaUrl": "..." }`.
+- Header icon links (`getComponentHeaderIconLinks`, `{ icon, label, href }`) sit next to `PageActions`.
+  Figma shows only for a component with its own `figmaUrl`, not for the generic file fallback. Add GitHub or
+  Storybook as another item in that array. Spirit has no Figma icon, so Figma uses `link`.
 - GitHub opens the component folder in `packages/web-react/src/components`.
 
 ## Playground
