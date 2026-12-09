@@ -1,6 +1,7 @@
 import { ComponentHeader } from '@local/domains/components/features/component-detail';
 import { ComponentPlayground, getComponentPlayground } from '@local/domains/components/features/component-playground';
 import { getComponentDescription } from '@local/domains/components/repositories/componentDocsRepository';
+import { getComponentMetadata } from '@local/domains/components/repositories/componentMetadataRepository';
 import {
   fetchAllComponents,
   getComponentViewsAvailability,
@@ -27,24 +28,18 @@ const ComponentViewsLayout = async ({ views, params }: ComponentViewsLayoutProps
     notFound();
   }
 
-  const [description, playgroundFile] = await Promise.all([
+  const [description, metadata, playground] = await Promise.all([
     getComponentDescription(component),
+    getComponentMetadata(component),
     getComponentPlayground(component),
   ]);
 
   return (
     <>
-      <ComponentHeader description={description} links={getComponentPageLinks(component, playgroundFile)}>
-        {playgroundFile && (
-          <ComponentPlayground
-            component={playgroundFile.component}
-            controls={playgroundFile.controls}
-            storybookUrl={playgroundFile.storybookUrl}
-            figmaUrl={playgroundFile.figmaUrl}
-          />
-        )}
+      <ComponentHeader description={description} links={getComponentPageLinks(component, metadata)}>
+        {playground && <ComponentPlayground {...playground} />}
       </ComponentHeader>
-      <ComponentTabNavigation component={component} hiddenTabs={playgroundFile?.hiddenTabs} />
+      <ComponentTabNavigation component={component} hiddenTabs={metadata?.hiddenTabs} />
       {views}
     </>
   );

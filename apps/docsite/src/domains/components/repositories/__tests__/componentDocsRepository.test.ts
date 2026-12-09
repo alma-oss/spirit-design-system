@@ -90,6 +90,20 @@ describe('isComponentTabHidden', () => {
     await expect(isComponentTabHidden('button', 'react-preview', root)).resolves.toBe(false);
   });
 
+  it('should keep the hidden tabs of a registered component with broken controls', async () => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'component-tabs-'));
+    const docsDir = path.join(root, 'packages/web-react/src/components/Button/docs');
+
+    await fs.mkdir(docsDir, { recursive: true });
+    await fs.writeFile(
+      path.join(docsDir, 'playground.json'),
+      JSON.stringify({ component: 'Button', controls: [{ name: 'color' }], hiddenTabs: ['web-preview'] }),
+      'utf8',
+    );
+
+    await expect(isComponentTabHidden('button', 'web-preview', root)).resolves.toBe(true);
+  });
+
   it('hides nothing for a component without a playground', async () => {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), 'component-tabs-'));
 
@@ -166,6 +180,15 @@ describe('getComponentPageLinks', () => {
       },
       { label: 'Open in Figma', href: 'https://example.com/figma' },
     ]);
+  });
+
+  it('should use the per-component Figma page for a component that has no playground', () => {
+    expect(
+      getComponentPageLinks('tabs', { figmaUrl: 'https://www.figma.com/design/abc/Kit?node-id=1-2' }),
+    ).toContainEqual({
+      label: 'Open in Figma',
+      href: 'https://www.figma.com/design/abc/Kit?node-id=1-2',
+    });
   });
 
   it('falls back to the listing urls', () => {

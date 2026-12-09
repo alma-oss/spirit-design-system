@@ -3,8 +3,8 @@ import path from 'node:path';
 import { getRepoRoot } from '@local/config/paths';
 import { componentDocsDirectory, componentDocTabs, type ComponentDocTab } from '@local/domains/routing/routes';
 import { fileExists } from '@local/utils/fileExists';
-import { getComponentPlayground } from '../features/component-playground/repositories/componentPlaygroundRepository';
 import { isValidComponentSlug, slugToComponentName } from '../utils/componentSlug';
+import { getComponentMetadata } from './componentMetadataRepository';
 
 export interface ComponentTabAvailability {
   overview: boolean;
@@ -175,4 +175,4 @@ export const getComponentDescription = async (slug: string, repoRoot = getRepoRo
 };
 
 export const isComponentTabHidden = async (slug: string, segment: string, repoRoot = getRepoRoot()): Promise<boolean> =>
-  Boolean((await getComponentPlayground(slug, repoRoot))?.hiddenTabs?.includes(segment));
+  Boolean((await getComponentMetadata(slug, repoRoot))?.hiddenTabs?.includes(segment));

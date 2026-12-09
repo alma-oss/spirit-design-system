@@ -86,9 +86,3 @@
         border-left: tokens.$border-width-100 solid tokens.$border-basic;
     }
 }
-
-// Full width is a layout decision, so the button stretches through its grid wrapper.
-.ComponentPlayground__action {
-    display: grid;
-    width: 100%;
-}

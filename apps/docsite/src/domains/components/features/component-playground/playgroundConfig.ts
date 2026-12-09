@@ -1,3 +1,4 @@
+import { pickString } from '../../utils/componentMetadata';
 import { isRecord } from '../../utils/isRecord';
 
 export const PLAYGROUND_COMPONENTS = ['Button'] as const;
@@ -35,13 +36,6 @@ export interface PlaygroundConfig {
   controls: PlaygroundControl[];
   /** Link to the component's Storybook, shown below the controls. */
   storybookUrl?: string;
-  /** Link to the component in Figma, shown below the controls. */
-  figmaUrl?: string;
-}
-
-export interface PlaygroundFile extends PlaygroundConfig {
-  /** Tab route segments (e.g. `web-preview`) that are not offered for this component. */
-  hiddenTabs?: string[];
 }
 
 const isOptionalBoolean = (value: unknown) => value === undefined || typeof value === 'boolean';
@@ -74,17 +68,13 @@ const isBooleanControl = (value: unknown): value is BooleanControl =>
 const isPlaygroundControl = (value: unknown): value is PlaygroundControl =>
   isSelectControl(value) || isTextControl(value) || isBooleanControl(value);
 
-const isOptionalString = (value: unknown) => value === undefined || typeof value === 'string';
-
-const isHiddenTabs = (value: unknown) =>
-  value === undefined || (Array.isArray(value) && value.every((tab) => typeof tab === 'string'));
-
 /**
- * Returns a playground definition, or null when the component is unknown or a control is incomplete.
+ * Returns the interactive playground from `docs/playground.json`, or null when the component is not registered
+ * in `PLAYGROUND_COMPONENTS`, the controls are missing or invalid, or the Storybook link is malformed.
  *
  * @param value
  */
-export const parsePlaygroundFile = (value: unknown): PlaygroundFile | null => {
+export const parsePlaygroundConfig = (value: unknown): PlaygroundConfig | null => {
   if (!isRecord(value) || typeof value.component !== 'string' || !isPlaygroundComponentName(value.component)) {
     return null;
   }
@@ -93,15 +83,9 @@ export const parsePlaygroundFile = (value: unknown): PlaygroundFile | null => {
     return null;
   }
 
-  if (!isOptionalString(value.storybookUrl) || !isOptionalString(value.figmaUrl) || !isHiddenTabs(value.hiddenTabs)) {
+  if (value.storybookUrl !== undefined && typeof value.storybookUrl !== 'string') {
     return null;
   }
 
-  return {
-    component: value.component,
-    controls: value.controls,
-    ...(typeof value.storybookUrl === 'string' ? { storybookUrl: value.storybookUrl } : {}),
-    ...(typeof value.figmaUrl === 'string' ? { figmaUrl: value.figmaUrl } : {}),
-    ...(Array.isArray(value.hiddenTabs) ? { hiddenTabs: value.hiddenTabs } : {}),
-  };
+  return { component: value.component, controls: value.controls, ...pickString(value, 'storybookUrl') };
 };
