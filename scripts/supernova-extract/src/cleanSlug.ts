@@ -5,7 +5,7 @@
  * We only strip a trailing `-*` token if it "looks" like a generated id (avoids
  * eating real words like `spirit` in `what-is-spirit-PDPDSQC7`).
  */
-const KNOWN_TAB_NAMES = new Set(['overview', 'design', 'accessibility', 'figma']);
+const KNOWN_TAB_NAMES = new Set(['overview', 'design', 'accessibility']);
 
 function isSupernovaIdToken(token: string): boolean {
   if (token.length < 6 || token.length > 32) {

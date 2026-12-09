@@ -169,7 +169,7 @@ async function runFromOptions(opts: {
         ? 'Excluded: already in the repository (docs/migrations, CHANGELOGs, release schedule)'
         : isExcludedCatalogPage(pageUrl)
           ? 'Excluded: all-components catalog (docsite /components is generated from packages)'
-          : 'Excluded: component web, html, or react subpage (sourced from package READMEs)';
+          : 'Excluded: component web, html, react, or figma subpage (READMEs and playground.json are the sources)';
 
       pages.push({
         sourceUrl: u,
