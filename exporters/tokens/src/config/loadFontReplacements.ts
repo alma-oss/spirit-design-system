@@ -46,7 +46,50 @@ export const parseFontReplacements = (value: unknown, configPath: string, label:
   return value;
 };
 
-const readTargetFontReplacements = (
+/**
+ * Reads the raw `tokens.targets` entries of a parsed Spirit config. A missing `tokens` or `targets` key yields an empty
+ * list.
+ *
+ * @param config - Parsed Spirit config.
+ * @param configPath - Path of the config file, used in error messages.
+ */
+export const readTokenTargets = (config: unknown, configPath: string): unknown[] => {
+  if (!isRecord(config)) {
+    throw new ConfigError(`Spirit config at ${configPath} must contain a JSON object.`);
+  }
+
+  const { tokens } = config;
+
+  if (tokens === undefined) {
+    return [];
+  }
+
+  if (!isRecord(tokens)) {
+    throw new ConfigError(`Spirit config at ${configPath}: "tokens" must be an object.`);
+  }
+
+  const { targets } = tokens;
+
+  if (targets === undefined) {
+    return [];
+  }
+
+  if (!Array.isArray(targets)) {
+    throw new ConfigError(`Spirit config at ${configPath}: "tokens.targets" must be an array.`);
+  }
+
+  return targets;
+};
+
+/**
+ * Reads and validates the ordered `font.replacements` of one `tokens.targets` entry. Replacements belong to their
+ * target and are never shared between targets.
+ *
+ * @param target - The raw target.
+ * @param index - Index of the target, used in error messages.
+ * @param configPath - Path of the config file, used in error messages.
+ */
+export const readTargetFontReplacements = (
   target: unknown,
   index: number,
   configPath: string,
@@ -73,61 +116,45 @@ const readTargetFontReplacements = (
 };
 
 /**
+ * When selecting by `fileKey`, every target must still be an object with a non-empty `fileKey` so a typo in another
+ * entry cannot silently leave the config half-invalid.
+ *
+ * @param target
+ * @param index
+ * @param configPath
+ */
+const assertTargetFileKey = (target: unknown, index: number, configPath: string): string => {
+  const label = `tokens.targets[${index}]`;
+
+  if (!isRecord(target)) {
+    throw new ConfigError(`Spirit config at ${configPath}: "${label}" must be an object.`);
+  }
+
+  if (typeof target.fileKey !== 'string' || target.fileKey.trim() === '') {
+    throw new ConfigError(`Spirit config at ${configPath}: "${label}.fileKey" must be a non-empty string.`);
+  }
+
+  return target.fileKey;
+};
+
+/**
  * Reads font replacements from `tokens.targets` in a parsed Spirit config. Each target carries its own ordered pairs.
  * Without `fileKey`, pairs from every target that defines them are concatenated in target order. With `fileKey`, only
- * the matching target is used. Missing config or targets yields an empty list so font names stay as they are in the
- * source.
+ * the matching target is used after every target is checked for a non-empty `fileKey`. Missing config or targets yields
+ * an empty list so font names stay as they are in the source.
  *
  * @param config - Parsed Spirit config.
  * @param configPath - Path of the config file, used in error messages.
  * @param fileKey - Optional Figma file key of the target to read.
  */
 export const readFontReplacements = (config: unknown, configPath: string, fileKey?: string): FontReplacement[] => {
-  if (!isRecord(config)) {
-    throw new ConfigError(`Spirit config at ${configPath} must contain a JSON object.`);
-  }
-
-  const { tokens } = config;
-
-  if (tokens === undefined) {
-    return [];
-  }
-
-  if (!isRecord(tokens)) {
-    throw new ConfigError(`Spirit config at ${configPath}: "tokens" must be an object.`);
-  }
-
-  const { targets } = tokens;
-
-  if (targets === undefined) {
-    return [];
-  }
-
-  if (!Array.isArray(targets)) {
-    throw new ConfigError(`Spirit config at ${configPath}: "tokens.targets" must be an array.`);
-  }
-
-  const indexedTargets = targets.map((target, index) => ({ target, index }));
-
-  if (fileKey !== undefined) {
-    // Reject malformed targets up front, so the filter below cannot silently drop a broken entry
-    indexedTargets.forEach(({ target, index }) => {
-      const label = `tokens.targets[${index}]`;
-
-      if (!isRecord(target)) {
-        throw new ConfigError(`Spirit config at ${configPath}: "${label}" must be an object.`);
-      }
-
-      if (typeof target.fileKey !== 'string' || !target.fileKey) {
-        throw new ConfigError(`Spirit config at ${configPath}: "${label}.fileKey" must be a non-empty string.`);
-      }
-    });
-  }
-
+  const targets = readTokenTargets(config, configPath);
   const selectedTargets =
     fileKey === undefined
-      ? indexedTargets
-      : indexedTargets.filter(({ target }) => (target as { fileKey: string }).fileKey === fileKey);
+      ? targets.map((target, index) => ({ target, index }))
+      : targets.flatMap((target, index) =>
+          assertTargetFileKey(target, index, configPath) === fileKey ? [{ target, index }] : [],
+        );
 
   return selectedTargets.flatMap(({ target, index }) => readTargetFontReplacements(target, index, configPath) ?? []);
 };
