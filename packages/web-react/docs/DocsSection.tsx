@@ -1,8 +1,7 @@
 'use client';
 
 import React, { type ReactNode } from 'react';
-import { Container, Section, type StyleProps, Tag, useStyleProps } from '../src';
-import { mergeStyleProps } from '../src/utils';
+import { Container, Section, type StyleProps, Tag } from '../src';
 import DocsStack from './DocsStack';
 
 interface DocsSectionProps extends StyleProps {
@@ -26,11 +25,6 @@ const defaultProps: Partial<DocsSectionProps> = {
 const DocsSection = (props: DocsSectionProps) => {
   const propsWithDefaults = { ...defaultProps, ...props };
   const { children, container, hasPadding, hasStack, stackAlignment, title, tag, ...restProps } = propsWithDefaults;
-  const { styleProps, props: otherProps } = useStyleProps(restProps);
-  const mergedStyleProps = mergeStyleProps('section', {
-    styleProps,
-    otherProps,
-  });
 
   const heading = (
     <h2 className="docs-Heading">
@@ -51,12 +45,7 @@ const DocsSection = (props: DocsSectionProps) => {
   );
 
   return (
-    <Section
-      {...otherProps}
-      {...mergedStyleProps}
-      hasContainer={container === 'all'}
-      size={hasPadding ? 'xsmall' : undefined}
-    >
+    <Section {...restProps} hasContainer={container === 'all'} size={hasPadding ? 'xsmall' : undefined}>
       {content}
     </Section>
   );
