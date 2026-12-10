@@ -11,6 +11,7 @@ Skipped sources:
 - Component `web`, `html`, and `react` subpages (package `README` files)
 - The `all-components` catalog
 - Nested migration guides, Codemods, and all releases (`docs/migrations` guides, package `CHANGELOG` files, release schedule / names). The migrations Folder Landing is still extracted.
+- Docsite-owned token pages listed in `src/docsiteOwnedPaths.ts` (color palette, theme tokens, global `spirit-tokens` pages, and typography `device-tokens`). The docsite renders them from `@alma-oss/spirit-design-tokens`. The same list names the `border` and `breakpoint` folder indexes, which stay absent so the docsite generates a page listing their child pages.
 
 Until Cutover, re-running this command overwrites Owned Paths recorded in `owned-paths.json`. It never deletes a file that is not owned.
 
