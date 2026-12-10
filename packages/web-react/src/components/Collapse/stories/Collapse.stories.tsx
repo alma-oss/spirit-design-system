@@ -33,14 +33,14 @@ const meta: Meta<typeof Collapse> = {
     id: {
       control: 'text',
     },
+    isOpen: {
+      control: 'boolean',
+    },
     isOpenOnPrint: {
       control: 'boolean',
       table: {
         defaultValue: { summary: 'false' },
       },
-    },
-    isOpen: {
-      control: 'boolean',
     },
     transitionDuration: {
       control: 'number',

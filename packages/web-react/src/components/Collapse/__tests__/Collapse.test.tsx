@@ -273,4 +273,17 @@ describe('Collapse', () => {
       expect(element.localName).toBe('div');
     });
   });
+
+  it('should apply is-open-on-print class and not pass isOpenOnPrint to the DOM', () => {
+    render(
+      <Collapse id="collapse" isOpen={false} isOpenOnPrint data-testid="collapse-element">
+        Content
+      </Collapse>,
+    );
+
+    const element = screen.getByTestId('collapse-element');
+
+    expect(element).toHaveClass('is-open-on-print');
+    expect(element).not.toHaveAttribute('isOpenOnPrint');
+  });
 });

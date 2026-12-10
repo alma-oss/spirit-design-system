@@ -136,8 +136,8 @@ tails and SSR panels that use the native `hidden` attribute. Hide disposable sho
 | `collapsibleToBreakpoint` | \[`mobile` \| `tablet` \| `desktop`] | —       | ✕        | Handle for responsive breakpoint            |
 | `elementType`             | \[`span` \| `div`]                   | `div`   | ✕        | Type of element used as wrapper and content |
 | `id`                      | `string`                             | —       | ✓        | Component id                                |
-| `isOpenOnPrint`           | `bool`                               | `false` | ✕        | Open closed panel content when printing     |
 | `isOpen`                  | `bool`                               | —       | ✕        | Is open on initialization                   |
+| `isOpenOnPrint`           | `bool`                               | `false` | ✕        | Open closed panel content when printing     |
 | `transitionDuration`      | `number`                             | `250`   | ✕        | Transition duration in miliseconds          |
 
 On top of the API options, the components accept [additional attributes][readme-additional-attributes].

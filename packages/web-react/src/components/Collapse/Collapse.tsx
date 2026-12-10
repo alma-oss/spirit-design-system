@@ -21,8 +21,8 @@ const transitioningStyles = {
 
 const defaultProps: Partial<SpiritCollapseProps> = {
   elementType: 'div',
-  isOpenOnPrint: false,
   isOpen: false,
+  isOpenOnPrint: false,
   collapsibleToBreakpoint: undefined,
   transitionDuration: TRANSITION_DURATION,
 };
@@ -34,8 +34,8 @@ const Collapse = (props: SpiritCollapseProps) => {
     children,
     transitionDuration = TRANSITION_DURATION,
     collapsibleToBreakpoint,
-    isOpenOnPrint,
     isOpen,
+    isOpenOnPrint,
     ...otherProps
   } = propsWithDefaults;
   const Component = elementType as ElementType;
@@ -45,7 +45,7 @@ const Collapse = (props: SpiritCollapseProps) => {
   const collapseHeight = useResizeHeight(collapseElementRef);
 
   const { classProps, styleProps: collapseStyleProps } = useCollapseStyleProps(
-    isOpen as boolean,
+    isOpen,
     Component,
     collapseHeight,
     isOpenOnPrint,

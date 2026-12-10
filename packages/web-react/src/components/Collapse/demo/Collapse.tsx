@@ -31,6 +31,7 @@ export const content = (
 export const CollapseTrigger = ({ isOpen, ...rest }: any) => (
   <Button {...rest}>Collapse Trigger ({isOpen ? 'Open' : 'Closed'})</Button>
 );
+
 const Story: StoryFn<typeof Collapse> = () => {
   const { isOpen, ariaProps } = useCollapse(false, { id: 'collapse-id' });
 
