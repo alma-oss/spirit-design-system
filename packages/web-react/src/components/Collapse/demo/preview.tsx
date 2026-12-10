@@ -5,11 +5,11 @@ import React, { StrictMode } from 'react';
 import DocsSection from '../../../../docs/DocsSection';
 import { IconsProvider } from '../../../context';
 import CollapseDefault from './CollapseDefault';
-import CollapseOpenOnPrint from './CollapseOpenOnPrint';
 import CollapseHelperClass from './CollapseHelperClass';
 import CollapseHideTrigger from './CollapseHideTrigger';
 import CollapseMultipleTriggers from './CollapseMultipleTriggers';
 import CollapseOpenOnInit from './CollapseOpenOnInit';
+import CollapseOpenOnPrint from './CollapseOpenOnPrint';
 import CollapseVisibilityBreakpointDesktop from './CollapseVisibilityBreakpointDesktop';
 import CollapseVisibilityBreakpointTablet from './CollapseVisibilityBreakpointTablet';
 
