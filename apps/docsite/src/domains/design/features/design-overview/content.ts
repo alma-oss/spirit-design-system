@@ -7,7 +7,7 @@ import { routes } from '@local/domains/routing/routes';
 const GLOBAL_TOKENS_ROUTE = `${routes.design}/global-tokens`;
 
 export const hero = {
-  label: 'Spirit Design System',
+  label: 'Design',
   // The title has two lines. The first one stays, the last word of the second one is retyped again and again.
   title: {
     start: 'Built with purpose,',
@@ -15,14 +15,14 @@ export const hero = {
     words: ['impact', 'people', 'simplicity', 'scale'],
   },
   description:
-    'Spirit gives designers and developers the same components, tokens and guidelines. Design in Figma, build in HTML or React, and give it the colors of your brand.',
+    'Každý detail má své místo a každé rozhodnutí svůj důvod. Foundations, tokeny a pravidla, na kterých stavíme celý Spirit. Jednou promyšlené, všude připravené k použití.',
   primaryAction: { label: 'Button', href: '#' },
   secondaryAction: { label: 'Button', href: '#' },
   stats: [
-    { value: '5', label: 'let v plném provozu' },
-    { value: '400+', label: 'customizovatelných variables' },
-    { value: '70+', label: 'battle-tested components' },
-    { value: '500+', label: 'icons and illustrations' },
+    { value: '430+', label: 'design tokenů' },
+    { value: '75+', label: 'precizních komponent' },
+    { value: '40+', label: 'designových šablon' },
+    { value: '5', label: 'let iterací a rozvoje' },
   ],
 };
 
@@ -34,35 +34,36 @@ export const foundations = {
   },
   items: [
     {
-      title: 'Colors',
+      title: 'Barvy',
       href: `${routes.design}/colors/theme-tokens`,
       description:
-        'Sémantické tokeny pro texty, povrchy, stavy a interakce. Změna motivu nebo brandu nevyžaduje přepisování jednotlivých prvků.',
+        'Barvy, které vědí, co mají dělat. Sémantické tokeny pro texty, plochy, stavy i interakce. Samozřejmě s kontrastem podle WCAG AA.',
     },
     {
-      title: 'Typography',
+      title: 'Tokeny',
+      href: `${routes.design}/colors/theme-tokens`,
+      description:
+        'Základ, který drží všechno pohromadě. Globální tokeny definují strukturu, tematické dají systému výsledný vzhled. Nová značka? Žádný nový systém.',
+    },
+    {
+      title: 'Typografie',
       href: `${GLOBAL_TOKENS_ROUTE}/typography`,
       description:
-        'Typografická stupnice a styly pro čitelné rozhraní napříč zařízeními. Jasná hierarchie bez odhadování velikostí a řádkování.',
+        'Text podle svého účelu, ne podle náhodné velikosti. Od Display po Caption, od Label po Code. Každý styl má svou jasnou roli.',
     },
     {
-      title: 'Visual Assets',
+      title: 'Vizuální asety',
       href: '/icons',
       description:
-        'Sada rozestupů a mřížek pro skládání stránek. Udržuje stejný rytmus rozhraní bez ručního odměřování pixelů.',
-    },
-    {
-      title: 'Tokens',
-      href: `${routes.design}/colors/theme-tokens`,
-      description: 'Jednotná sada ikon a vizuálních prvků připravená k přímému použití v knihovnách i repozitářích.',
+        'Ikony a ilustrace, které drží pohromadě napříč produkty. Jedna škálovatelná sada připravená pro design i kód.',
     },
   ],
 };
 
 export const globalTokens = {
-  title: 'Global Tokens',
+  title: 'Globální tokeny',
   description:
-    'Shared design values that bring consistency to layouts, visual properties, and component behaviour across products.',
+    'Společné hodnoty, díky kterým layouty, vizuální styl i chování komponent drží pohromadě ve všech produktech.',
   // Temporary pictures in `public/design-overview`, until the final ones are drawn.
   items: [
     { title: 'Radius', picture: 'radius', href: `${GLOBAL_TOKENS_ROUTE}/radius` },
@@ -70,22 +71,61 @@ export const globalTokens = {
     { title: 'Spacing', picture: 'spacing', href: `${GLOBAL_TOKENS_ROUTE}/spacing` },
     { title: 'Breakpoint', picture: 'breakpoint', href: `${GLOBAL_TOKENS_ROUTE}/breakpoint` },
     { title: 'Container', picture: 'container', href: `${GLOBAL_TOKENS_ROUTE}/container` },
+    // There is no Section page among the global tokens yet, so the tile opens the Section component.
+    { title: 'Section', picture: 'section', href: `${routes.components}/section` },
     { title: 'Grid', picture: 'grid', href: `${GLOBAL_TOKENS_ROUTE}/grid` },
     { title: 'Shadows', picture: 'elevation', href: `${GLOBAL_TOKENS_ROUTE}/elevation-and-shadows` },
   ],
 };
 
-const feature = {
-  eyebrow: 'Přístupnost',
-  title: 'Přirozeně přístupné pro každého.',
-  description:
-    'Sémantické tokeny pro texty, povrchy, stavy a interakce. Změna motivu nebo brandu nevyžaduje přepisování jednotlivých prvků.',
-  points: ['Prověřeno UX odborníky', 'Prověřeno UX odborníky', 'Prověřeno UX odborníky'],
-};
-
 // Rows with a picture and a text. Every next row turns the sides around. The color tints the eyebrow and the points.
 export const features = [
-  { ...feature, color: '#2e8172' },
-  { ...feature, color: '#cf6633' },
-  { ...feature, color: '#2658a0' },
+  {
+    eyebrow: 'Přístupnost',
+    title: 'Snadné ovládání pro každého',
+    description:
+      'Přístupnost není něco, co řešíme až na konci. Je v DNA Spiritu od prvního návrhu. Barvy splňují WCAG AA a komponenty plně počítají s ovládáním klávesnicí, viditelným focusem i čtečkami obrazovky.',
+    points: [
+      'Kontrast podle WCAG AA',
+      'Dostatečná akční plocha',
+      'Ovládání klávesnicí a viditelný focus',
+      'Podpora čteček obrazovky',
+    ],
+    color: '#2e8172',
+  },
+  {
+    eyebrow: 'Kreativita',
+    title: 'Tvoje značka je vítaná',
+    description:
+      'Spirit se přizpůsobí tvé značce, ne naopak. Tematické tokeny řídí barvy, typografii, stíny i gradienty. Potřebuješ čtyři odstíny, nebo patnáct? Nastav si vlastní paletu a Spirit už pohlídá, aby všechno drželo konzistenci.',
+    points: [
+      'Vlastní typografie a barvy',
+      'Upravitelný vzhled komponent',
+      'Podpora gradientů a customizace',
+      'Ověřeno na pěti značkách',
+    ],
+    color: '#cf6633',
+  },
+  {
+    eyebrow: 'Šablony',
+    title: 'Nekresli to samé dvakrát',
+    description:
+      'Spousta věcí už byla vymyšlena, navržena a prověřena v reálném provozu. Máme šablony častých kompozic a designových bloků. Prohlédni si hotová řešení, inspiruj se a začni tam, kde ostatní teprve startují.',
+    points: ['40+ patternů a šablon', 'Ověřené UX na produktech', 'Kontinuální rozvoj'],
+    color: '#2658a0',
+  },
+];
+
+// The questions of this page. The heading of the section is shared with the homepage.
+export const faqItems = [
+  {
+    question: 'Můžu použít vlastní písmo?',
+    answer:
+      'Jasně! Spirit s vlastní typografií počítá. Rodinu písma, velikosti, řezy i řádkování snadno nastavíš pomocí tokenů a necháš je propsat celým systémem.',
+  },
+  {
+    question: 'Jak navrhnout novou komponentu?',
+    answer:
+      'Máš nápad na něco, co ve Spiritu chybí? Ozvi se nám na GitHubu. Pokud řešení dává smysl pro více produktů, rádi ho probereme a posuneme dál společně.',
+  },
 ];
