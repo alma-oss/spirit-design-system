@@ -1,4 +1,5 @@
 import { listSectionNav } from '@local/domains/content/contentNavigation';
+import { arrangeSectionNav } from '@local/domains/content/sectionNavLayout';
 import Sidebar from '@local/domains/content/ui/Sidebar';
 import { PageShellSidebar } from '@local/ui/PageShell';
 
@@ -11,7 +12,7 @@ interface DesignSidebarProps {
 
 // The navigation of the Design section for the pages that are not rendered from a Markdown Page.
 const DesignSidebar = async ({ currentPath }: DesignSidebarProps) => {
-  const nav = await listSectionNav(SECTION);
+  const nav = arrangeSectionNav(SECTION, await listSectionNav(SECTION));
 
   return (
     <PageShellSidebar label="Design">

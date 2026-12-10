@@ -1,8 +1,7 @@
 'use client';
 
-import { Navigation, NavigationAction, NavigationItem } from '@alma-oss/spirit-web-react';
 import { componentSegments } from '@local/domains/routing/routes';
-import NextLink from 'next/link';
+import { TabNavigation } from '@local/ui/TabNavigation';
 import { useSelectedLayoutSegment } from 'next/navigation';
 import { type ReactNode } from 'react';
 
@@ -23,20 +22,10 @@ const ComponentTabNavigationItems = ({ items }: ComponentTabNavigationItemsProps
   const selectedNav = viewSegments.includes(selectedSegment) ? selectedSegment : componentSegments.guidelines;
 
   return (
-    <Navigation aria-label="Component documentation" UNSAFE_style={{ whiteSpace: 'nowrap' }}>
-      {items.map((item) => (
-        <NavigationItem key={item.segment}>
-          <NavigationAction
-            elementType={NextLink}
-            href={item.href}
-            {...{ 'aria-current': selectedNav === item.segment ? 'page' : undefined }}
-            isSelected={selectedNav === item.segment}
-          >
-            {item.label}
-          </NavigationAction>
-        </NavigationItem>
-      ))}
-    </Navigation>
+    <TabNavigation
+      label="Component documentation"
+      items={items.map(({ href, label, segment }) => ({ href, label, isSelected: selectedNav === segment }))}
+    />
   );
 };
 
