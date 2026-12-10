@@ -84,7 +84,7 @@ $_hover-transition: 0.25s ease-out;
 .DesignOverviewHero__stat {
     display: flex;
     flex-direction: column;
-    gap: tokens.$space-800;
+    gap: tokens.$space-500;
 
     > dd {
         margin: 0;
@@ -138,12 +138,9 @@ $_hover-transition: 0.25s ease-out;
 .DesignOverviewTokens__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
+    // From tablet up, the eight tiles sit in two rows of four.
     @include breakpoint.up(tokens.$breakpoint-tablet) {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    @include breakpoint.up(tokens.$breakpoint-desktop) {
-        grid-template-columns: repeat(7, minmax(0, 1fr));
     }
 }
 
@@ -205,6 +202,12 @@ $_hover-transition: 0.25s ease-out;
     display: flex;
     flex-direction: column;
     gap: units.px-to-rem(24px);
+}
+
+.DesignOverviewFeatures__title {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-500;
 }
 
 .DesignOverviewFeatures__eyebrow {

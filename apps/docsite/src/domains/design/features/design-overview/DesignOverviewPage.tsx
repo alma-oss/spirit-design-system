@@ -2,32 +2,24 @@
 
 import { ButtonLink, Heading, Text } from '@alma-oss/spirit-web-react';
 import Cta from '@local/domains/homepage/Cta';
+import PageLabel from '@local/domains/homepage/PageLabel';
 import { Faq, Footer } from '@local/domains/homepage/Sections';
 import TypedTitle from '@local/domains/homepage/TypedTitle';
 import Image from 'next/image';
 import NextLink from 'next/link';
 import { type CSSProperties } from 'react';
-import { features, foundations, globalTokens, hero } from './content';
+import { faqItems, features, foundations, globalTokens, hero } from './content';
 import '@local/domains/homepage/Homepage.scss';
 import './DesignOverviewPage.scss';
 
 const Hero = () => (
   <section className="Homepage__section">
     <div className="Homepage__wrap">
-      <div className="HomepageHero__label">
-        <span
-          className="Homepage__square"
-          style={{ '--homepage-square': '#4dd7be' } as CSSProperties}
-          aria-hidden="true"
-        />
-        <Heading elementType="p" size="xsmall" fontWeight="semibold" marginBottom="space-0">
-          {hero.label}
-        </Heading>
-      </div>
+      <PageLabel section="design">{hero.label}</PageLabel>
 
       <div className="Homepage__grid">
         <div className="HomepageHero__main">
-          <TypedTitle {...hero.title} />
+          <TypedTitle {...hero.title} section="design" />
           <div className="HomepageHero__actions">
             <ButtonLink elementType={NextLink} href={hero.primaryAction.href} color="primary" size="medium">
               {hero.primaryAction.label}
@@ -52,10 +44,10 @@ const Hero = () => (
       <dl className="DesignOverviewHero__stats">
         {hero.stats.map(({ value, label }) => (
           <div key={label} className="DesignOverviewHero__stat">
-            <Heading elementType="dt" size="small" fontWeight="semibold" marginBottom="space-0">
+            <Heading elementType="dt" size="medium" fontWeight="semibold" marginBottom="space-0">
               {value}
             </Heading>
-            <Text elementType="dd" size="small" textColor="secondary" marginBottom="space-0">
+            <Text elementType="dd" size="medium" textColor="secondary" marginBottom="space-0">
               {label}
             </Text>
           </div>
@@ -145,12 +137,14 @@ const Features = () =>
           <div className="Homepage__placeholder DesignOverviewFeatures__image" aria-hidden="true" />
           <div className="DesignOverviewFeatures__body">
             <div className="DesignOverviewFeatures__text">
-              <Text fontWeight="semibold" marginBottom="space-500" UNSAFE_className="DesignOverviewFeatures__eyebrow">
-                {eyebrow}
-              </Text>
-              <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-                {title}
-              </Heading>
+              <div className="DesignOverviewFeatures__title">
+                <Text fontWeight="semibold" marginBottom="space-0" UNSAFE_className="DesignOverviewFeatures__eyebrow">
+                  {eyebrow}
+                </Text>
+                <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
+                  {title}
+                </Heading>
+              </div>
               <Text size="large" textColor="secondary" marginBottom="space-0">
                 {description}
               </Text>
@@ -160,9 +154,9 @@ const Features = () =>
                 // eslint-disable-next-line react/no-array-index-key -- the placeholder points share one text
                 <li key={pointIndex} className="DesignOverviewFeatures__point">
                   <span className="Homepage__square" aria-hidden="true" />
-                  <Heading elementType="span" size="xsmall" fontWeight="semibold" marginBottom="space-0">
+                  <Text elementType="span" marginBottom="space-0">
                     {point}
-                  </Heading>
+                  </Text>
                 </li>
               ))}
             </ul>
@@ -180,7 +174,7 @@ const DesignOverviewPage = () => (
     <Foundations />
     <GlobalTokens />
     <Features />
-    <Faq />
+    <Faq items={faqItems} />
     <Cta />
     <Footer />
   </div>
