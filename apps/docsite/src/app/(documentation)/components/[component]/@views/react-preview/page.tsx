@@ -1,4 +1,5 @@
 import { COMPONENTS_BAND_VARIANTS, ComponentsBand } from '@local/domains/components';
+import { ComponentAnatomy, loadAnatomy } from '@local/domains/components/features/component-anatomy';
 import { isComponentTabHidden } from '@local/domains/components/repositories/componentDocsRepository';
 import { getComponentViewsAvailability } from '@local/domains/components/repositories/componentsRepository';
 import { isValidComponentSlug, slugToComponentName } from '@local/domains/components/utils/componentSlug';
@@ -28,9 +29,15 @@ const ReactPreviewTabPage = async ({ params }: ReactPreviewTabProps) => {
 
   try {
     const { default: Preview } = await import(`@alma-oss/spirit-web-react/components/${componentName}/preview`);
+    const anatomy = await loadAnatomy(componentName);
 
     return (
       <ComponentsBand variant={COMPONENTS_BAND_VARIANTS.CONTENT}>
+        {anatomy && (
+          <ComponentAnatomy definition={anatomy.definition} label={anatomy.label}>
+            {anatomy.example}
+          </ComponentAnatomy>
+        )}
         <Preview />
       </ComponentsBand>
     );
