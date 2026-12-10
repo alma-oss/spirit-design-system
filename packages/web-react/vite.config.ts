@@ -22,7 +22,7 @@ const dtsPlugin = dts({
   rollupTypes: false,
   tsconfigPath: './config/tsconfig.prod.json',
   include: ['src/**/*'],
-  exclude: ['**/__tests__/**', '**/stories/**', '**/demo/', '**/figma/'],
+  exclude: ['**/__tests__/**', '**/stories/**', '**/demo/', '**/docs/', '**/figma/'],
   entryRoot: 'src',
   compilerOptions: {
     preserveConstEnums: true,
