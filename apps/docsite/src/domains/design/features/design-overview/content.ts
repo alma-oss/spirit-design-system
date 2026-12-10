@@ -7,7 +7,6 @@ import { routes } from '@local/domains/routing/routes';
 const GLOBAL_TOKENS_ROUTE = `${routes.design}/global-tokens`;
 
 export const hero = {
-  label: 'Design',
   // The title has two lines. The first one stays, the last word of the second one is retyped again and again.
   title: {
     start: 'Built with purpose,',
@@ -15,7 +14,7 @@ export const hero = {
     words: ['impact', 'people', 'simplicity', 'scale'],
   },
   description:
-    'Každý detail má své místo a každé rozhodnutí svůj důvod. Foundations, tokeny a pravidla, na kterých stavíme celý Spirit. Jednou promyšlené, všude připravené k použití.',
+    'Foundations, tokeny a pravidla, na kterých stavíme celý Spirit. Jednou promyšlené, všude připravené k použití.',
   primaryAction: { label: 'Button', href: '#' },
   secondaryAction: { label: 'Button', href: '#' },
   stats: [
