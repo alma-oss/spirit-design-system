@@ -20,6 +20,11 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   metadataBase: new URL(getSiteOrigin()),
+  // Temporary: remove together with the `X-Robots-Tag` header in `next.config.ts` when the docsite launches.
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 const RootLayout = ({ children }: RootLayoutProps) => (
