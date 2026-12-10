@@ -1,10 +1,10 @@
 'use client';
 
-import { Button, Collapse, Icon } from '@alma-oss/spirit-web-react';
+import { Button, Collapse, Icon, Text } from '@alma-oss/spirit-web-react';
 import { type ReactNode, useId, useState } from 'react';
 
 interface PageShellSidebarProps {
-  /** Text of the trigger that opens the navigation under the desktop breakpoint. */
+  /** Text of the trigger that opens the navigation under the desktop breakpoint, and the title above it from desktop up. */
   label: string;
   children: ReactNode;
 }
@@ -28,6 +28,9 @@ const PageShellSidebar = ({ label, children }: PageShellSidebarProps) => {
         <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} marginLeft="space-400" />
       </Button>
       <Collapse id={id} collapsibleToBreakpoint="desktop" isOpen={isOpen}>
+        <Text elementType="p" size="small" emphasis="bold" UNSAFE_className="PageShell__sidebarTitle">
+          {label}
+        </Text>
         {children}
       </Collapse>
     </>
