@@ -27,43 +27,36 @@ export const hero = {
 };
 
 export const foundations = {
-  // The first part of the title is lighter, the second one carries the message.
-  title: {
-    lead: 'Než začnete skládat obrazovky, potřebujete společný slovník.',
-    rest: 'Foundations definují základní vlastnosti rozhraní tak, aby se chovaly stejně v návrhu i v produkci.',
-  },
+  title: 'Foundations',
+  description: 'Definují vizuální základ a principy vzhledu rozhraní.',
   items: [
     {
       title: 'Barvy',
       href: `${routes.design}/colors/theme-tokens`,
-      description:
-        'Barvy, které vědí, co mají dělat. Sémantické tokeny pro texty, plochy, stavy i interakce. Samozřejmě s kontrastem podle WCAG AA.',
+      description: 'Promyšlený systém barev, který drží vizuální konzistenci a splňuje požadavky WCAG AA.',
     },
     {
       title: 'Tokeny',
       href: `${routes.design}/colors/theme-tokens`,
-      description:
-        'Základ, který drží všechno pohromadě. Globální tokeny definují strukturu, tematické dají systému výsledný vzhled. Nová značka? Žádný nový systém.',
+      description: 'Základ, který drží systém pohromadě. Flexibilní tokeny zajišťují konzistenci napříč značkami.',
     },
     {
       title: 'Typografie',
       href: `${GLOBAL_TOKENS_ROUTE}/typography`,
-      description:
-        'Text podle svého účelu, ne podle náhodné velikosti. Od Display po Caption, od Label po Code. Každý styl má svou jasnou roli.',
+      description: 'Promyšlená typografická škála pro každý typ obsahu. Od výrazných nadpisů po drobné popisky.',
     },
     {
       title: 'Vizuální asety',
       href: '/icons',
       description:
-        'Ikony a ilustrace, které drží pohromadě napříč produkty. Jedna škálovatelná sada připravená pro design i kód.',
+        'Jednotná sada ikon a ilustrací napříč produkty. Připravená pro design i vývoj a snadno škálovatelná.',
     },
   ],
 };
 
 export const globalTokens = {
   title: 'Globální tokeny',
-  description:
-    'Společné hodnoty, díky kterým layouty, vizuální styl i chování komponent drží pohromadě ve všech produktech.',
+  description: 'Sjednocují technické hodnoty a chování napříč produkty.',
   // Temporary pictures in `public/design-overview`, until the final ones are drawn.
   items: [
     { title: 'Radius', picture: 'radius', href: `${GLOBAL_TOKENS_ROUTE}/radius` },

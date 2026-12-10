@@ -61,15 +61,14 @@ const Hero = () => (
 const Foundations = () => (
   <section className="Homepage__section">
     <div className="Homepage__wrap">
-      <Heading
-        elementType="h2"
-        size="medium"
-        fontWeight="semibold"
-        marginBottom="space-0"
-        UNSAFE_className="DesignOverview__title"
-      >
-        <span className="DesignOverviewFoundations__lead">{foundations.title.lead}</span> {foundations.title.rest}
-      </Heading>
+      <div className="DesignOverview__title DesignOverview__header">
+        <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
+          {foundations.title}
+        </Heading>
+        <Text size="large" textColor="secondary" marginBottom="space-0">
+          {foundations.description}
+        </Text>
+      </div>
 
       <ul className="DesignOverviewFoundations__list">
         {foundations.items.map(({ title, href, description }) => (

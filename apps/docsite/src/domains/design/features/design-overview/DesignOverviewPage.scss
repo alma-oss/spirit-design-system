@@ -17,10 +17,11 @@ $_hover-transition: 0.25s ease-out;
     max-width: $_title-width;
 }
 
+// The same space between a heading and its text as in the sections of the homepage.
 .DesignOverview__header {
     display: flex;
     flex-direction: column;
-    gap: tokens.$space-800;
+    gap: tokens.$space-700;
 }
 
 // A whole item is a link. The picture lights up a little when the item is pointed at.
@@ -91,11 +92,7 @@ $_hover-transition: 0.25s ease-out;
     }
 }
 
-// Foundations: the first sentence of the heading is lighter
-.DesignOverviewFoundations__lead {
-    color: tokens.$text-tertiary;
-}
-
+// The lists of foundations and of global tokens sit under their headers.
 .DesignOverviewFoundations__list,
 .DesignOverviewTokens__list {
     display: grid;
