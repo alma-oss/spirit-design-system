@@ -1,4 +1,7 @@
-import { Heading, Link, Text } from '@alma-oss/spirit-web-react';
+'use client';
+
+import { ButtonLink, Heading, Link, Text } from '@alma-oss/spirit-web-react';
+import NextLink from 'next/link';
 import { type CSSProperties } from 'react';
 import { blog, details, faq, footer } from './content';
 
@@ -19,9 +22,8 @@ export const Details = () => (
         </div>
 
         <ul className="HomepageSplit__content HomepageDetails__list">
-          {details.items.map(({ title, description }, index) => (
-            // eslint-disable-next-line react/no-array-index-key -- the placeholder items share one text
-            <li key={index} className="HomepageDetails__item">
+          {details.items.map(({ title, description }) => (
+            <li key={title} className="HomepageDetails__item">
               <div className="Homepage__placeholder HomepageDetails__image" aria-hidden="true" />
               <div className="Homepage__text">
                 <Heading elementType="h3" size="xsmall" fontWeight="semibold" marginBottom="space-0">
@@ -52,19 +54,7 @@ export const Blog = () => (
           <li key={title}>
             <a href={href} className="HomepageBlog__post">
               <div className="Homepage__placeholder HomepageBlog__image" aria-hidden="true">
-                <span className="HomepageBlog__overlay">
-                  <span className="HomepageBlog__arrow">
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                      <path
-                        d="M6 14 14 6M7 6h7v7"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                </span>
+                <span className="HomepageBlog__overlay" />
               </div>
               <div className="HomepageBlog__body">
                 <span className="HomepageBlog__category" style={{ '--homepage-category': color } as CSSProperties}>
@@ -89,35 +79,41 @@ export const Blog = () => (
 
 type FaqItem = { question: string; answer: string };
 
-// The heading stays in place while the questions on the right scroll by.
+// A header with a button to the support channel, and the questions below it in two columns.
 // A page can pass its own questions; without them the homepage questions are used.
 export const Faq = ({ items = faq.items }: { items?: FaqItem[] }) => (
   <section className="Homepage__section">
     <div className="Homepage__wrap">
       <div className="Homepage__grid">
-        <div className="HomepageSplit__aside">
-          <div className="HomepageSplit__sticky">
-            <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-              {faq.title}
-            </Heading>
-          </div>
+        <div className="HomepageTiles__header">
+          <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
+            {faq.title}
+          </Heading>
+          <Text size="large" textColor="secondary" marginBottom="space-0">
+            {faq.description}
+          </Text>
         </div>
-
-        <ul className="HomepageSplit__content HomepageFaq__list">
-          {items.map(({ question, answer }) => (
-            <li key={question} className="HomepageFaq__item">
-              <div className="Homepage__text">
-                <Heading elementType="h3" size="xsmall" fontWeight="semibold" marginBottom="space-0">
-                  {question}
-                </Heading>
-                <Text textColor="secondary" marginBottom="space-0">
-                  {answer}
-                </Text>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="HomepageTiles__action">
+          <ButtonLink elementType={NextLink} href={faq.action.href} color="secondary" size="medium">
+            {faq.action.label}
+          </ButtonLink>
+        </div>
       </div>
+
+      <ul className="HomepageFaq__list">
+        {items.map(({ question, answer }) => (
+          <li key={question} className="HomepageFaq__item">
+            <div className="Homepage__text">
+              <Heading elementType="h3" size="xsmall" fontWeight="semibold" marginBottom="space-0">
+                {question}
+              </Heading>
+              <Text textColor="secondary" marginBottom="space-0">
+                {answer}
+              </Text>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 );
