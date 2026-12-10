@@ -11,17 +11,21 @@ export interface NavNode {
   href: string;
   /** Where the item leads when it has no page of its own. The `href` still says which branch the item is. */
   target?: string;
+  /** A folder with an `index.md`, which is a page of its own and not only a group of pages. */
+  hasPage?: boolean;
+  /** The name of a Spirit icon shown before the title. Only the first level of the sidebar shows it. */
+  icon?: string;
   children?: NavNode[];
 }
 
 // Folders whose pages have a set order. The listed pages come first, the rest follows by name.
 const NAV_ORDER: Record<string, string[]> = {
-  colors: ['theme-tokens', 'primitives'],
+  colors: ['primitives', 'theme-tokens'],
 };
 
 // Folders without a page of their own open one of their pages right away, without a redirect on the way.
 const NAV_TARGET: Record<string, string> = {
-  '/design/colors': '/design/colors/theme-tokens',
+  '/design/colors': '/design/colors/primitives',
 };
 
 const toSlug = (fileName: string) => fileName.replace(/\.md$/u, '');
@@ -51,17 +55,24 @@ const listSectionNavFromDir = async (dir: string, href: string): Promise<NavNode
       if (entry.isDirectory()) {
         const childHref = `${href}/${entry.name}`;
         const indexPath = path.join(dir, entry.name, 'index.md');
-        const [title, children] = await Promise.all([
+        const [title, children, hasPage] = await Promise.all([
           readTitle(indexPath, slugToDisplayName(entry.name)),
           listSectionNavFromDir(path.join(dir, entry.name), childHref),
+          fs.stat(indexPath).then(
+            (stat) => stat.isFile(),
+            () => false,
+          ),
         ]);
 
-        return {
+        const node: NavNode = {
           title,
           href: childHref,
+          ...(hasPage ? { hasPage: true } : {}),
           ...(NAV_TARGET[childHref] ? { target: NAV_TARGET[childHref] } : {}),
           ...(children.length > 0 ? { children } : {}),
         };
+
+        return node;
       }
 
       if (entry.name.endsWith('.md') && entry.name !== 'index.md') {
