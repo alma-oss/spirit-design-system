@@ -1,0 +1,73 @@
+@use '@alma-oss/spirit-web/src/scss/tools/units';
+@use '@tokens' as tokens;
+
+// Each sample reads its token value from `--token-sample-value`, set inline by `TokenSample` in TokenTag.tsx.
+.TokenSample {
+    display: block;
+    flex: none;
+}
+
+.TokenSample--color,
+.TokenSample--gradient,
+.TokenSample--radius,
+.TokenSample--border,
+.TokenSample--shadow {
+    width: units.px-to-rem(32px);
+    height: units.px-to-rem(32px);
+}
+
+// The translucent inner line keeps the lightest shades visible and disappears on the dark ones.
+.TokenSample--color {
+    border-radius: tokens.$radius-300;
+    background-color: var(--token-sample-value);
+    box-shadow: inset 0 0 0 tokens.$border-width-100 color-mix(in srgb, tokens.$text-primary 12%, transparent);
+}
+
+// A color with an opacity sits on a checkerboard, so the opacity itself can be seen.
+.TokenSample--transparent {
+    background-image:
+        linear-gradient(var(--token-sample-value), var(--token-sample-value)),
+        repeating-conic-gradient(tokens.$border-basic 0 25%, tokens.$background-primary 0 50%);
+    background-size:
+        100% 100%,
+        units.px-to-rem(10px) units.px-to-rem(10px);
+}
+
+.TokenSample--gradient {
+    border: tokens.$border-width-100 solid tokens.$border-basic;
+    border-radius: tokens.$radius-200;
+    background-image: var(--token-sample-value);
+}
+
+.TokenSample--spacing {
+    width: var(--token-sample-value);
+    height: units.px-to-rem(16px);
+    background-color: tokens.$selected-background-subtle;
+    box-shadow: inset 0 0 0 tokens.$border-width-100 tokens.$selected-border-basic;
+}
+
+.TokenSample--radius {
+    border: tokens.$border-width-200 solid tokens.$selected-border-basic;
+    border-radius: var(--token-sample-value);
+    background-color: tokens.$selected-background-subtle;
+}
+
+.TokenSample--border {
+    border: var(--token-sample-value) solid tokens.$border-basic;
+    background-color: tokens.$background-primary;
+}
+
+.TokenSample--shadow {
+    border-radius: tokens.$radius-200;
+    background-color: tokens.$background-primary;
+    box-shadow: var(--token-sample-value);
+}
+
+.TokenSample--typography {
+    font-style: var(--token-sample-font-style);
+    font-weight: var(--token-sample-font-weight);
+    font-size: var(--token-sample-font-size);
+    line-height: var(--token-sample-line-height);
+    font-family: var(--token-sample-font-family);
+    white-space: nowrap;
+}
