@@ -80,6 +80,7 @@ describe('resolveCanonicalFile', () => {
           {
             title: 'Spacing',
             href: '/design/global-tokens/spacing',
+            hasPage: true,
             children: [{ title: 'Customisation', href: '/design/global-tokens/spacing/customisation' }],
           },
         ],
