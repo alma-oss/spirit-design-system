@@ -1,7 +1,8 @@
 'use client';
 
 import { Heading } from '@alma-oss/spirit-web-react';
-import { useEffect, useState } from 'react';
+import { type CSSProperties, useEffect, useState } from 'react';
+import { getSectionColor, type PageSection } from './pageSections';
 
 // Timing of the typing, in milliseconds.
 const HOLD_DELAY = 2000;
@@ -17,10 +18,12 @@ interface TypedTitleProps {
   lead: string;
   /** The words that are typed one after another at the end of the second line. */
   words: string[];
+  /** The section of the page. The typed word takes the color of its square. */
+  section: PageSection;
 }
 
 // A title of two lines. The last word is deleted letter by letter and the next one is typed in its place.
-const TypedTitle = ({ start, lead, words }: TypedTitleProps) => {
+const TypedTitle = ({ start, lead, words, section }: TypedTitleProps) => {
   const [typing, setTyping] = useState({ wordIndex: 0, length: words[0].length, phase: 'hold' as Phase });
   const { wordIndex, length, phase } = typing;
 
@@ -72,7 +75,10 @@ const TypedTitle = ({ start, lead, words }: TypedTitleProps) => {
               {word}_
             </span>
           ))}
-          <span className="HomepageHero__typed">
+          <span
+            className="HomepageHero__typed"
+            style={{ '--homepage-typed': getSectionColor(section) } as CSSProperties}
+          >
             {words[wordIndex].slice(0, length)}
             <span className={`HomepageHero__cursor${phase === 'hold' ? ' is-blinking' : ''}`}>_</span>
           </span>
