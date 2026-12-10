@@ -37,7 +37,7 @@ export const Preview = () => (
       <DocsSection title="Multiple Triggers">
         <CollapseMultipleTriggers />
       </DocsSection>
-      <DocsSection title="Open on Print" tag="Print preview to test">
+      <DocsSection title="Open on Print" tag="Print preview to test" UNSAFE_className="hide-from-visual-tests">
         <CollapseOpenOnPrint />
       </DocsSection>
     </IconsProvider>
