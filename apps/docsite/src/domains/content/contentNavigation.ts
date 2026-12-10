@@ -9,6 +9,12 @@ import { buildAliasNav, collectAliasSlugs, listRepoDocAliases } from './repoAlia
 export interface NavNode {
   title: string;
   href: string;
+  /** Where the item leads when it has no page of its own. The `href` still says which branch the item is. */
+  target?: string;
+  /** A folder with an `index.md`, which is a page of its own and not only a group of pages. */
+  hasPage?: boolean;
+  /** The name of a Spirit icon shown before the title. Only the first level of the sidebar shows it. */
+  icon?: string;
   children?: NavNode[];
 }
 
@@ -29,14 +35,19 @@ const listSectionNavFromDir = async (dir: string, href: string): Promise<NavNode
       if (entry.isDirectory()) {
         const childHref = `${href}/${entry.name}`;
         const indexPath = path.join(dir, entry.name, 'index.md');
-        const [title, children] = await Promise.all([
+        const [title, children, hasPage] = await Promise.all([
           readTitle(indexPath, slugToDisplayName(entry.name)),
           listSectionNavFromDir(path.join(dir, entry.name), childHref),
+          fs.stat(indexPath).then(
+            (stat) => stat.isFile(),
+            () => false,
+          ),
         ]);
 
         return {
           title,
           href: childHref,
+          ...(hasPage ? { hasPage: true } : {}),
           ...(children.length > 0 ? { children } : {}),
         };
       }

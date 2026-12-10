@@ -1,4 +1,3 @@
-import { ScrollView } from '@alma-oss/spirit-web-react';
 import { type ComponentSpecTabId } from '@local/domains/components/repositories/componentSpecsRepository';
 import { COMPONENTS_BAND_VARIANTS, ComponentsBand } from '@local/domains/components/ui/ComponentsBand';
 import ComponentTabNavigationItems, { type TabItem } from '@local/domains/components/ui/ComponentTabNavigationItems';
@@ -50,11 +49,7 @@ const TAB_ITEMS: Record<ComponentSpecTabId, (component: string) => TabItem> = {
 
 const ComponentTabNavigation = ({ component, tabs }: ComponentTabNavigationProps) => (
   <ComponentsBand variant={COMPONENTS_BAND_VARIANTS.TABS}>
-    <div className="d-grid">
-      <ScrollView direction="horizontal" isScrollbarDisabled>
-        <ComponentTabNavigationItems items={tabs.map((id) => TAB_ITEMS[id](component))} />
-      </ScrollView>
-    </div>
+    <ComponentTabNavigationItems items={tabs.map((id) => TAB_ITEMS[id](component))} />
   </ComponentsBand>
 );
 
