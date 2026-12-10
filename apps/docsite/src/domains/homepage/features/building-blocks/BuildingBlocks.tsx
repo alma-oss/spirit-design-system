@@ -15,7 +15,6 @@ import {
 } from '@alma-oss/spirit-web-react';
 import NextLink from 'next/link';
 import { routes } from '../../../routing/routes';
-import Stats from '../../ui/Stats';
 import './BuildingBlocks.scss';
 import EducationForm from './EducationForm';
 import FilesCard from './FilesCard';
@@ -112,8 +111,6 @@ const BuildingBlocks = () => (
             </ButtonLink>
           </div>
         </div>
-
-        <Stats />
 
         <Stack spacing="space-1200">
           {rows.map((row) => (

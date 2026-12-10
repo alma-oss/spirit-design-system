@@ -18,7 +18,6 @@ $_sticky-top: units.px-to-rem(32px);
 $_transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 $_cta-background: #3c2480;
 $_default-square: #2e8172;
-$_label-icon: #fff;
 $_blog-overlay: rgb(32 32 32 / 24%);
 
 // The line between sections, the same gray as on the current homepage.
@@ -110,13 +109,6 @@ html:has(.Homepage) {
     background-color: var(--homepage-square, #{$_default-square});
 }
 
-// The square of the page label carries the icon of the section in white.
-.PageLabel__square {
-    display: grid;
-    place-items: center;
-    color: $_label-icon;
-}
-
 // A title with its description.
 .Homepage__text {
     display: flex;
@@ -125,12 +117,6 @@ html:has(.Homepage) {
 }
 
 // Hero
-.HomepageHero__label {
-    display: flex;
-    gap: tokens.$space-700;
-    align-items: center;
-    margin-bottom: units.px-to-rem(48px);
-}
 
 .HomepageHero__main {
     @include breakpoint.up(tokens.$breakpoint-tablet) {
@@ -194,29 +180,27 @@ html:has(.Homepage) {
     }
 }
 
+// The same height as the pictures in the hero of the Design page.
 .HomepageHero__image {
-    height: units.px-to-rem(280px);
+    height: units.px-to-rem(240px);
     margin-top: units.px-to-rem(56px);
 
     @include breakpoint.up(tokens.$breakpoint-tablet) {
-        height: units.px-to-rem(506px);
+        height: units.px-to-rem(400px);
     }
 }
 
 // Products: two previews that switch
-.HomepageProducts__title {
-    @include breakpoint.up(tokens.$breakpoint-tablet) {
-        grid-column: 1 / 9;
-    }
-}
-
+// The texts of the two products sit like the questions of the FAQ: one under the other on mobile,
+// half of the row each on tablet, and five columns each with an empty column between them on desktop.
 .HomepageProducts__views {
     display: grid;
-    gap: $_gutter;
-    margin-top: units.px-to-rem(56px);
+    gap: units.px-to-rem(64px) $_gutter;
+    margin-top: units.px-to-rem(48px);
 
     @include breakpoint.up(tokens.$breakpoint-tablet) {
         grid-template-columns: repeat(12, minmax(0, 1fr));
+        margin-top: units.px-to-rem(56px);
     }
 }
 
@@ -226,7 +210,15 @@ html:has(.Homepage) {
     gap: tokens.$space-500;
 
     @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-column: span 6;
+    }
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
         grid-column: span 5;
+
+        &:nth-child(even) {
+            grid-column: 7 / span 5;
+        }
     }
 }
 
@@ -244,6 +236,7 @@ html:has(.Homepage) {
         gap: 0;
         height: units.px-to-rem(440px);
         padding: $_gutter $_gutter 0;
+        margin-top: units.px-to-rem(56px);
     }
 }
 
@@ -350,12 +343,16 @@ html:has(.Homepage) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: $_gutter;
-    padding: 0;
-    margin: units.px-to-rem(48px) 0 0;
+    padding: $_section-space-mobile 0 0;
+    margin: $_section-space-mobile 0 0;
     list-style: none;
+    border-top: tokens.$border-width-100 solid $_section-line;
 
+    // The line above the logos has the same space around it as the lines between sections.
     @include breakpoint.up(tokens.$breakpoint-tablet) {
         grid-template-columns: repeat(6, minmax(0, 1fr));
+        padding-top: $_section-space;
+        margin-top: $_section-space;
     }
 }
 
@@ -473,20 +470,27 @@ html:has(.Homepage) {
 .HomepageDetails__list {
     display: flex;
     flex-direction: column;
-    gap: units.px-to-rem(48px);
-}
-
-.HomepageDetails__item {
-    display: flex;
-    flex-direction: column;
     gap: $_gutter;
 }
 
-.HomepageDetails__image {
-    height: units.px-to-rem(200px);
+// The same card as the foundations on the Design page: a picture on the left, the text on the right.
+.HomepageDetails__item {
+    display: flex;
+    gap: tokens.$space-800;
+    align-items: center;
 
-    @include breakpoint.up(tokens.$breakpoint-tablet) {
-        height: units.px-to-rem(320px);
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        gap: $_gutter;
+    }
+}
+
+.HomepageDetails__image {
+    flex: none;
+    width: units.px-to-rem(120px);
+    height: units.px-to-rem(146px);
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        width: units.px-to-rem(176px);
     }
 }
 
@@ -500,6 +504,7 @@ html:has(.Homepage) {
 
     @include breakpoint.up(tokens.$breakpoint-tablet) {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: units.px-to-rem(56px);
     }
 }
 
@@ -533,8 +538,6 @@ html:has(.Homepage) {
 .HomepageBlog__overlay {
     position: absolute;
     inset: 0;
-    display: grid;
-    place-items: center;
     background-color: $_blog-overlay;
     opacity: 0;
 
@@ -543,29 +546,9 @@ html:has(.Homepage) {
     }
 }
 
-.HomepageBlog__arrow {
-    display: grid;
-    place-items: center;
-    width: units.px-to-rem(48px);
-    height: units.px-to-rem(48px);
-    color: tokens.$text-primary;
-    border-radius: 50%;
-    background-color: tokens.$background-primary;
-    transform: scale(0.85);
-
-    @media (prefers-reduced-motion: no-preference) {
-        transition: transform 0.25s ease-out;
-    }
-}
-
 .HomepageBlog__post:hover .HomepageBlog__overlay,
 .HomepageBlog__post:focus-visible .HomepageBlog__overlay {
     opacity: 1;
-}
-
-.HomepageBlog__post:hover .HomepageBlog__arrow,
-.HomepageBlog__post:focus-visible .HomepageBlog__arrow {
-    transform: none;
 }
 
 // The name of the category above the title, written as an eyebrow in capitals.
@@ -585,14 +568,36 @@ html:has(.Homepage) {
 }
 
 // FAQ
-.HomepageFaq__item {
-    padding-block: units.px-to-rem(40px);
-    border-top: tokens.$border-width-100 solid tokens.$border-basic;
+.HomepageFaq__list {
+    display: grid;
+    gap: units.px-to-rem(64px) $_gutter;
+    padding: 0;
+    margin: units.px-to-rem(48px) 0 0;
+    list-style: none;
 
-    // The first question starts level with the heading, with no line above it.
-    &:first-child {
-        padding-top: 0;
-        border-top: 0;
+    // Two questions in a row from tablet up, on the 12 columns of the page.
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        margin-top: units.px-to-rem(56px);
+    }
+}
+
+// On tablet every question takes half of the row. On desktop it takes five columns,
+// so one column stays empty between the questions and the lines stay short.
+.HomepageFaq__item {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-column: span 6;
+    }
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        grid-column: span 5;
+
+        &:nth-child(even) {
+            grid-column: 7 / span 5;
+        }
     }
 }
 

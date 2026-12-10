@@ -4,11 +4,11 @@ import { Heading, Text } from '@alma-oss/spirit-web-react';
 import { useState } from 'react';
 import { products } from './content';
 
-const LOGOS_PATH = '/logos/grey';
+const LOGOS_PATH = '/logos/color';
 const PREVIEWS_PATH = '/homepage-products';
 
-// Two overlapping previews. Pointing at a preview, tapping it or reaching it with the keyboard brings it to the front.
-// The titles above the previews stay as they are.
+// A heading, two overlapping previews and the texts of both products under them. Pointing at a preview,
+// tapping it or reaching it with the keyboard brings it to the front.
 const Products = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -16,24 +16,14 @@ const Products = () => {
     <section className="Homepage__section HomepageProducts">
       <div className="Homepage__wrap">
         <div className="Homepage__grid">
-          <div className="HomepageProducts__title">
+          <div className="HomepageTiles__header">
             <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
               {products.title}
             </Heading>
+            <Text size="large" textColor="secondary" marginBottom="space-0">
+              {products.description}
+            </Text>
           </div>
-        </div>
-
-        <div className="HomepageProducts__views">
-          {products.views.map((view) => (
-            <div key={view.title} className="HomepageProducts__view">
-              <Heading elementType="h3" size="xsmall" fontWeight="semibold" marginBottom="space-0">
-                {view.title}
-              </Heading>
-              <Text textColor="secondary" marginBottom="space-0">
-                {view.description}
-              </Text>
-            </div>
-          ))}
         </div>
 
         <div className="HomepageProducts__stage">
@@ -56,6 +46,19 @@ const Products = () => {
               </span>
               <img className="HomepageProducts__screen" src={`${PREVIEWS_PATH}/${view.image}`} alt={view.title} />
             </button>
+          ))}
+        </div>
+
+        <div className="HomepageProducts__views">
+          {products.views.map((view) => (
+            <div key={view.title} className="HomepageProducts__view">
+              <Heading elementType="h3" size="xsmall" fontWeight="semibold" marginBottom="space-0">
+                {view.title}
+              </Heading>
+              <Text textColor="secondary" marginBottom="space-0">
+                {view.description}
+              </Text>
+            </div>
           ))}
         </div>
 

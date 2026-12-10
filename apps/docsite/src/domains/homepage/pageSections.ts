@@ -1,4 +1,4 @@
-// Every section of the docsite has its own color. Add a new section here and give it an icon in `PageLabel`.
+// Every section of the docsite has its own color. Add a new section here.
 const SECTION_COLORS = {
   spirit: '#2e8172',
   design: '#4dd7be',
