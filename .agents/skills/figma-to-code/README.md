@@ -45,8 +45,9 @@ The directory name stays `figma-to-code`; the slash command is `/spirit:figma-to
   the MCP can read. Load the Figma design-to-code skill before `get_design_context` when that skill
   is available.
 - **`@alma-oss/spirit-web-react`** installed in the target repository. The skill reads its types,
-  implementation, and `DEPRECATIONS.md` from `node_modules`. Versions older than v5 are supported
-  with a warning and a link to the v5 migration guide.
+  implementation, and `DEPRECATIONS.md` from `node_modules`. The skill compares it with the latest
+  published version. When the installed major is lower, it warns, suggests upgrading, links the
+  migration guide, and still generates code for the installed API.
 - A way to run and view the app (dev server, browser or browser automation) for the rendered check.
 - Optional: `/spirit:accessibility`. It is the single source of truth for accessibility rules; this
   skill does not copy them. Without it, the skill points the agent to the canonical
@@ -80,7 +81,13 @@ For Spirit maintainers, when you change a public web-react API that this skill n
 3. Confirm examples still type-check against current components.
 4. Keep paths in the skill relative to the published package (`node_modules/...`) or as GitHub
    `main` links, never relative to the monorepo, so the skill keeps working in other repositories.
-5. Keep `.claude/skills` as a symlink to `.agents/skills`. Cursor’s copy under
+   The one exception is the “Inside the Spirit Monorepo” section in `SKILL.md`. It is intentional:
+   inside this repository the working tree (`packages/web-react/src`) is the source of truth, even
+   when unreleased or not built, while consumers get the version they have installed. Do not merge
+   the two behaviors.
+5. Do not hard-code a major version in the skill’s version rules. They compare the installed major
+   with the latest published one, so a new major needs no edit here.
+6. Keep `.claude/skills` as a symlink to `.agents/skills`. Cursor’s copy under
    `.cursor/skills/skills/figma-to-code` must also point at the canonical `.agents` skill — do not
    maintain a second Markdown tree.
 

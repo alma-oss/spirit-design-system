@@ -50,29 +50,47 @@ Every “check the types / README / deprecations” instruction in this skill re
 Design tokens resolve from `node_modules/@alma-oss/spirit-design-tokens/types/` (for example
 `types/global-tokens/spacing.d.ts`).
 
-When working inside the Spirit monorepo itself, read the same files from `packages/web-react/` and
-`packages/design-tokens/`.
+### Inside the Spirit Monorepo
+
+In the Spirit monorepo the **working tree is the source of truth**, not the last published
+release. This is intentional: maintainers get the current, possibly unreleased, API, while
+consumer repositories get the version they have installed. Keep both behaviors when editing this
+skill.
+
+- Read `packages/web-react/src/` (types and implementation, which holds the defaults), the
+  component README next to it, and `packages/web-react/DEPRECATIONS.md`.
+- Read tokens from `packages/design-tokens/src/`.
+- Do not read `dist/`; it may be missing or stale when the packages are not built.
+- Skip the Version Check below.
 
 ### Version Check
 
-Read `version` from the installed `package.json` before generating code.
+Outside the monorepo, compare the installed version with the latest published one before
+generating code.
 
-- **v5 or newer** — follow this skill as written.
-- **Older than v5** — tell the user the installed version is older than this skill’s guidance,
-  emit the API that the installed types support, and link the [v5 migration guide][migration-v5]
-  for the upgrade path. Older packages ship a `MIGRATIONS.md` that predates v5, so do not rely on
-  it. Do not emit props the installed types reject. If a component this skill recommends is not
-  exported (for example `UNSTABLE_DisplayHeading` in v4), say so and use the closest exported
-  component. The references describe v5, so confirm each recommended prop (for example
-  `colorScheme`, `fontWeight`) exists in the installed type definitions before using it.
-- **Not installed** — target the latest published version and say so in the handoff.
+1. Read `version` from the installed `package.json`.
+2. Look up the latest published version, for example with
+   `npm view @alma-oss/spirit-web-react version`. If the lookup is not possible, say so and mark the
+   check as unverified in the handoff.
+3. Compare the major versions:
+   - **Same major** — follow this skill as written.
+   - **Installed major is lower** — warn the user, suggest upgrading, and link the
+     [migration guide][migration-guides] for the latest major (`migration-v<N>.md`). Meanwhile emit
+     the API that the installed types support. Do not rely on the packaged `MIGRATIONS.md`; older
+     packages predate newer guides. Do not emit props the installed types reject. If a component
+     this skill recommends is not exported, say so and use the closest exported component. The
+     references describe the latest major, so confirm each recommended prop exists in the installed
+     type definitions before using it.
+   - **Installed major is higher** — it is a prerelease. Follow the installed types and note that
+     this skill may lag behind.
+4. **Not installed** — target the latest published version and say so in the handoff.
 
 ## Source Authority
 
 Resolve conflicts in this order. A later source does not override an earlier one.
 
 1. **Valid APIs, defaults, deprecations, composition** — the installed package: types for props
-   and values, the implementation for defaults, `DEPRECATIONS.md`, then the component README. If they disagree, types win. Do not copy stale
+   and values, the implementation for defaults, `DEPRECATIONS.md`, then the component README. If they disagree, the installed package wins over the README. Do not copy stale
    README examples.
 2. **Component identity and variants** — Figma Code Connect mappings (when present).
 3. **Visual measurements, tokens, assets** — Figma design context, variables, and exported assets.
@@ -135,7 +153,7 @@ Figma frames often exist for editing, clipping, or naming — they are not 1:1 D
 7. Prefer `Box colorScheme` for semantic surfaces. Use component-specific color dictionaries; do
    not reuse Heading/Text colors on Box, Section, Link, or Button.
 
-Deprecated or removed APIs must not appear in new code. Current traps (v5; on older versions the
+Deprecated or removed APIs must not appear in new code. Current traps (latest major; on older versions the
 installed types decide, see [Version Check](#version-check)):
 
 - `emphasis` → `fontWeight` and `isItalic`
@@ -196,7 +214,7 @@ Validation is required, not optional. Use the target repository’s own tooling.
 implementation:
 
 1. Confirm every Spirit prop against the installed type definitions. A passing type check is not
-   proof: polymorphic props can accept unknown keys (notably in v4). Fix invalid token names and
+   proof: polymorphic props can accept unknown keys (notably in older majors). Fix invalid token names and
    removed APIs.
 2. Run the repository’s type check and linters on edited files and fix new issues.
 3. Run relevant unit tests.
@@ -212,7 +230,7 @@ If a gate cannot run, say so in the handoff (`verified` vs `unverified`) and lis
 
 ## Implementation Checklist
 
-- \[ \] Installed Spirit version checked; older-than-v5 mismatch reported to the user
+- \[ \] Installed Spirit version compared with the latest published one; major mismatch reported to the user
 - \[ \] Design acquired with `get_design_context`; missing data flagged, not guessed
 - \[ \] Code Connect intent kept; snippets normalized to installed APIs and defaults
 - \[ \] Icon identifiers unchanged (`Icon name`, `IconBox iconName`)
@@ -235,4 +253,4 @@ If a gate cannot run, say so in the handoff (`verified` vs `unverified`) and lis
 [a11y-patterns]: https://github.com/alma-oss/spirit-design-system/blob/main/.agents/skills/accessibility/references/accessibility-patterns.md
 [a11y-patterns-aria-controls]: https://github.com/alma-oss/spirit-design-system/blob/main/.agents/skills/accessibility/references/accessibility-patterns.md#conditional-aria-controls--disclosure-pattern-412
 [a11y-patterns-form-labels]: https://github.com/alma-oss/spirit-design-system/blob/main/.agents/skills/accessibility/references/accessibility-patterns.md#form-labels-332
-[migration-v5]: https://github.com/alma-oss/spirit-design-system/blob/main/docs/migrations/web-react/migration-v5.md
+[migration-guides]: https://github.com/alma-oss/spirit-design-system/tree/main/docs/migrations/web-react
