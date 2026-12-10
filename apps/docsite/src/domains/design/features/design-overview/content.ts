@@ -14,48 +14,47 @@ export const hero = {
     words: ['impact', 'people', 'simplicity', 'scale'],
   },
   description:
-    'Foundations, tokeny a pravidla, na kterých stavíme celý Spirit. Jednou promyšlené, všude připravené k použití.',
+    'Foundations, tokens and rules that all of Spirit is built on. Thought through once, ready to use everywhere.',
   primaryAction: { label: 'Button', href: '#' },
   secondaryAction: { label: 'Button', href: '#' },
   stats: [
-    { value: '430+', label: 'design tokenů' },
-    { value: '75+', label: 'precizních komponent' },
-    { value: '40+', label: 'designových šablon' },
-    { value: '5', label: 'let iterací a rozvoje' },
+    { value: '430+', label: 'design tokens' },
+    { value: '75+', label: 'precise components' },
+    { value: '40+', label: 'design templates' },
+    { value: '5', label: 'years of iteration and growth' },
   ],
 };
 
 export const foundations = {
   title: 'Foundations',
-  description: 'Definují vizuální základ a principy vzhledu rozhraní.',
+  description: 'They define the visual base and the principles behind how the interface looks.',
   items: [
     {
-      title: 'Barvy',
-      href: `${routes.design}/colors/theme-tokens`,
-      description: 'Promyšlený systém barev, který drží vizuální konzistenci a splňuje požadavky WCAG AA.',
+      title: 'Colors',
+      href: `${routes.design}/colors/primitives`,
+      description: 'A well-thought-out color system that keeps things visually consistent and meets WCAG AA.',
     },
     {
-      title: 'Tokeny',
+      title: 'Tokens',
       href: `${routes.design}/colors/theme-tokens`,
-      description: 'Základ, který drží systém pohromadě. Flexibilní tokeny zajišťují konzistenci napříč značkami.',
+      description: 'The base that holds the system together. Flexible tokens keep things consistent across brands.',
     },
     {
-      title: 'Typografie',
+      title: 'Typography',
       href: `${GLOBAL_TOKENS_ROUTE}/typography`,
-      description: 'Promyšlená typografická škála pro každý typ obsahu. Od výrazných nadpisů po drobné popisky.',
+      description: 'A considered type scale for every kind of content. From bold headings to the smallest labels.',
     },
     {
-      title: 'Vizuální asety',
+      title: 'Visual Assets',
       href: '/icons',
-      description:
-        'Jednotná sada ikon a ilustrací napříč produkty. Připravená pro design i vývoj a snadno škálovatelná.',
+      description: 'One set of icons and illustrations across products. Ready for design and code, and easy to scale.',
     },
   ],
 };
 
 export const globalTokens = {
-  title: 'Globální tokeny',
-  description: 'Sjednocují technické hodnoty a chování napříč produkty.',
+  title: 'Global Tokens',
+  description: 'They unify technical values and behavior across products.',
   // Temporary pictures in `public/design-overview`, until the final ones are drawn.
   items: [
     { title: 'Radius', picture: 'radius', href: `${GLOBAL_TOKENS_ROUTE}/radius` },
@@ -73,37 +72,37 @@ export const globalTokens = {
 // Rows with a picture and a text. Every next row turns the sides around. The color tints the eyebrow and the points.
 export const features = [
   {
-    eyebrow: 'Přístupnost',
-    title: 'Snadné ovládání pro každého',
+    eyebrow: 'Accessibility',
+    title: 'Easy to use for everyone',
     description:
-      'Přístupnost není něco, co řešíme až na konci. Je v DNA Spiritu od prvního návrhu. Barvy splňují WCAG AA a komponenty plně počítají s ovládáním klávesnicí, viditelným focusem i čtečkami obrazovky.',
+      'Accessibility isn’t something we leave for the end. It’s been in Spirit’s DNA since the very first sketch. Colors meet WCAG AA, and components fully support keyboard control, visible focus and screen readers.',
     points: [
-      'Kontrast podle WCAG AA',
-      'Dostatečná akční plocha',
-      'Ovládání klávesnicí a viditelný focus',
-      'Podpora čteček obrazovky',
+      'WCAG AA contrast',
+      'Large enough target areas',
+      'Keyboard control and visible focus',
+      'Screen reader support',
     ],
     color: '#2e8172',
   },
   {
-    eyebrow: 'Kreativita',
-    title: 'Tvoje značka je vítaná',
+    eyebrow: 'Creativity',
+    title: 'Your brand is welcome',
     description:
-      'Spirit se přizpůsobí tvé značce, ne naopak. Tematické tokeny řídí barvy, typografii, stíny i gradienty. Potřebuješ čtyři odstíny, nebo patnáct? Nastav si vlastní paletu a Spirit už pohlídá, aby všechno drželo konzistenci.',
+      'Spirit adapts to your brand, not the other way around. Theme tokens drive colors, typography, shadows and gradients. Need four shades, or fifteen? Set up your own palette and Spirit makes sure everything stays consistent.',
     points: [
-      'Vlastní typografie a barvy',
-      'Upravitelný vzhled komponent',
-      'Podpora gradientů a customizace',
-      'Ověřeno na pěti značkách',
+      'Custom typography and colors',
+      'Adjustable component look',
+      'Gradients and customization support',
+      'Proven on five brands',
     ],
     color: '#cf6633',
   },
   {
-    eyebrow: 'Šablony',
-    title: 'Nekresli to samé dvakrát',
+    eyebrow: 'Templates',
+    title: 'Don’t draw the same thing twice',
     description:
-      'Spousta věcí už byla vymyšlena, navržena a prověřena v reálném provozu. Máme šablony častých kompozic a designových bloků. Prohlédni si hotová řešení, inspiruj se a začni tam, kde ostatní teprve startují.',
-    points: ['40+ patternů a šablon', 'Ověřené UX na produktech', 'Kontinuální rozvoj'],
+      'A lot has already been figured out, designed and tested in real use. We have templates for common compositions and design blocks. Browse ready-made solutions, get inspired and start where others are only just getting going.',
+    points: ['40+ patterns and templates', 'UX proven in real products', 'Continuous development'],
     color: '#2658a0',
   },
 ];
@@ -111,13 +110,13 @@ export const features = [
 // The questions of this page. The heading of the section is shared with the homepage.
 export const faqItems = [
   {
-    question: 'Můžu použít vlastní písmo?',
+    question: 'Can I use my own font?',
     answer:
-      'Jasně! Spirit s vlastní typografií počítá. Rodinu písma, velikosti, řezy i řádkování snadno nastavíš pomocí tokenů a necháš je propsat celým systémem.',
+      'Sure! Spirit is ready for custom typography. Set the font family, sizes, weights and line height with tokens and let them flow through the whole system.',
   },
   {
-    question: 'Jak navrhnout novou komponentu?',
+    question: 'How do I propose a new component?',
     answer:
-      'Máš nápad na něco, co ve Spiritu chybí? Ozvi se nám na GitHubu. Pokud řešení dává smysl pro více produktů, rádi ho probereme a posuneme dál společně.',
+      'Got an idea for something Spirit is missing? Reach out to us on GitHub. If it makes sense for more products, we’ll gladly talk it through and take it further together.',
   },
 ];
