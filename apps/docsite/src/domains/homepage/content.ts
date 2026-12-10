@@ -9,27 +9,26 @@ export const hero = {
     words: ['impact', 'people', 'simplicity', 'scale'],
   },
   description:
-    'Jeden design systém. Pět produktů. Nekonečno možností. Spirit sjednocuje produkty Alma Career pomocí sdílených komponent, tokenů a pravidel.',
+    'One design system. Five products. Endless possibilities. Spirit unites Alma Career products through shared components, tokens and rules.',
   primaryAction: { label: 'Button', href: '#' },
   secondaryAction: { label: 'Button', href: '#' },
 };
 
 export const products = {
-  title: 'Navržený pro skutečný provoz',
-  description: 'Každý den slouží produktům, které používá přes 100 000 lidí.',
+  title: 'Built for real-world use',
+  description: 'Every day it powers products used by more than 100,000 people.',
   // The two views that switch in the preview.
   views: [
     {
       title: 'Jobs.cz',
       image: 'jobs-cz.jpg',
       description:
-        'Jobs.cz je komplexní pracovní portál s pokročilými funkcemi pro hledání práce, správu životopisu a personalizované pracovní nabídky.',
+        'Jobs.cz is a comprehensive job portal with advanced features for job search, CV management and personalized job offers.',
     },
     {
       title: 'Práce.cz',
       image: 'prace-cz.jpg',
-      description:
-        'Práce.cz je jeden z klíčových pracovních portálů Alma Career s dlouhodobě stabilní uživatelskou základnou.',
+      description: 'Práce.cz is one of Alma Career’s key job portals, with a long-standing, stable user base.',
     },
   ],
   // Six logos. An item without a file would show a gray placeholder.
@@ -44,7 +43,7 @@ export const products = {
 };
 
 const sectionDescription =
-  'Sdílená knihovna komponent, tokenů a layoutů pro produkty, které vyvíjí více týmů najednou. Navrženo pro přímou návaznost mezi Figmou, kódem a AI nástroji.';
+  'A shared library of components, tokens and layouts for products built by many teams at once. Designed for a direct link between Figma, code and AI tools.';
 
 const cardDescription = 'These rules and principles provide a shared foundation.';
 
@@ -66,97 +65,95 @@ export const develop = {
 };
 
 export const details = {
-  title: 'Jak přemýšlíme',
+  title: 'How we think',
   description:
-    'Spirit nevzniká proto, aby byl větší, ale lepší. Každé řešení musí mít smysl, fungovat v praxi a přinášet hodnotu napříč produkty.',
+    'Spirit doesn’t grow to be bigger, but to be better. Every solution has to make sense, work in practice and bring value across products.',
   items: [
     {
-      title: 'Využíváme, co funguje.',
-      description: 'Nová řešení tvoříme jen tehdy, když ta stávající nestačí.',
+      title: 'We use what works.',
+      description: 'We only create new solutions when the existing ones aren’t enough.',
     },
     {
-      title: 'Každý token má svůj důvod.',
-      description: 'Do systému přidáváme jen to, co přináší skutečnou hodnotu.',
+      title: 'Every token has its reason.',
+      description: 'We only add what brings real value to the system.',
     },
     {
-      title: 'Pevný základ, prostor pro volnost.',
-      description: 'Držíme konzistenci tam, kde je důležitá. Jinde necháváme prostor kreativitě.',
+      title: 'A solid base, room for freedom.',
+      description: 'We keep things consistent where it matters. Everywhere else, we leave room for creativity.',
     },
     {
-      title: 'Přístupnost od začátku.',
-      description: 'Myslíme na WCAG AA, klávesnici i čtečky obrazovky.',
+      title: 'Accessible from the start.',
+      description: 'We think of WCAG AA, keyboards and screen readers.',
     },
     {
-      title: 'Nejdřív ověřujeme, potom vydáváme.',
-      description: 'Každá komponenta prochází testováním, než se dostane do produkce.',
+      title: 'We test first, then release.',
+      description: 'Every component goes through testing before it reaches production.',
     },
   ],
 };
 
 export const blog = {
-  title: 'Komunitní akce a novinky ze Spiritu',
+  title: 'Community events and news from Spirit',
   // The category is a future section of the blog. The posts lead nowhere for now.
   posts: [
     {
       category: 'BRAINSTORMING',
       color: '#2e8172',
       href: '#',
-      title: 'Co čekat od nové verze?',
-      description: 'Zavedení emailových šablon, specifických tokenů a podpora více velikostí pro komponenty.',
+      title: 'What to expect from the new version?',
+      description: 'Email templates, specific tokens and support for more component sizes.',
     },
     {
       category: 'TEAM LIFE',
       color: '#cf6633',
       href: '#',
-      title: 'Jirka a Michal doručili',
-      description: 'Gratulujeme oběma tatínkům k novým přírůstkům do rodiny.',
+      title: 'Jirka and Michal delivered',
+      description: 'Congratulations to both dads on their new family additions.',
     },
     {
       category: 'COMPONENTS',
       color: '#3372cf',
       href: '#',
-      title: 'Nová komponenta: Control Button',
-      description: 'Jak funguje, co řeší a jak vypadá se dozvíte v playgroundu dokumentace.',
+      title: 'New component: Control Button',
+      description: 'See how it works, what it solves and how it looks in the documentation playground.',
     },
   ],
 };
 
 export const faq = {
   title: 'FAQ',
-  description: 'Každý dotaz vždy rádi zodpovíme.',
+  description: 'We’re always happy to answer any question.',
   // TODO: the link of the Slack support channel.
-  action: { label: 'Zeptat se na Slacku', href: '#' },
+  action: { label: 'Ask on Slack', href: '#' },
   items: [
     {
-      question: 'Kdo může Spirit používat?',
-      answer:
-        'Kdokoliv. Spirit je open-source design systém, který díky tematickým tokenům přizpůsobíš jakékoliv značce.',
+      question: 'Who can use Spirit?',
+      answer: 'Anyone. Spirit is an open-source design system that you can adapt to any brand with theme tokens.',
     },
     {
-      question: 'Můžu Spirit použít s vlastní značkou?',
-      answer: 'Rozhodně. Vlastní barvy, typografie i stíny nastavíš pomocí tematických tokenů.',
+      question: 'Can I use Spirit with my own brand?',
+      answer: 'Absolutely. Set your own colors, typography and shadows with theme tokens.',
     },
     {
-      question: 'Je Spirit přístupný?',
+      question: 'Is Spirit accessible?',
       answer:
-        'Ano. Staví na WCAG AA a podporuje klávesnici, focus stavy i čtečky obrazovky. Při úpravě barev vždy ověř jejich kontrast.',
+        'Yes. It builds on WCAG AA and supports keyboards, focus states and screen readers. Always check the contrast when you change colors.',
     },
     {
-      question: 'Nahrazuje Spirit vlastní design systém produktu?',
-      answer:
-        'Ne. Spirit tvoří společný základ, na kterém produktové systémy staví vlastní značku a specifické komponenty.',
+      question: 'Does Spirit replace a product’s own design system?',
+      answer: 'No. Spirit is the shared base on which product systems build their own brand and specific components.',
     },
     {
-      question: 'Co když něco chybí nebo nefunguje?',
+      question: 'What if something is missing or doesn’t work?',
       answer:
-        'Nahlas problém na GitHubu nebo ve Slacku. Máš řešení? Pošli pull request a pomoz ho zpřístupnit všem týmům.',
+        'Report the problem on GitHub or Slack. Got a fix? Send a pull request and help make it available to every team.',
     },
   ],
 };
 
 export const cta = {
-  title: 'Zapni Spirit na svém produktu',
-  description: 'Spojte se s námi a rádi vás provedeme celým procesem.',
+  title: 'Switch Spirit on in your product',
+  description: 'Get in touch and we’ll gladly guide you through the whole process.',
   action: { label: 'Explore Documentation', href: '#' },
 };
 
