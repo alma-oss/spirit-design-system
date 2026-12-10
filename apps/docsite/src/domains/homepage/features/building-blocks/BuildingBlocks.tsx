@@ -113,7 +113,7 @@ const BuildingBlocks = () => (
           </div>
         </div>
 
-        <Stats size="small" />
+        <Stats />
 
         <Stack spacing="space-1200">
           {rows.map((row) => (
