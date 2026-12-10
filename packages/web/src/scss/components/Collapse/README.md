@@ -83,7 +83,9 @@ the native `hidden` attribute. Hide disposable show-more triggers with the
 <button type="button" data-spirit-toggle="collapse" data-spirit-target="collapse-print" class="d-print-none">
   … more
 </button>
-<div id="collapse-print" class="Collapse is-open-on-print">…</div>
+<div id="collapse-print" class="Collapse is-open-on-print">
+  <div class="Collapse__content">…</div>
+</div>
 ```
 
 ## JavaScript Plugin

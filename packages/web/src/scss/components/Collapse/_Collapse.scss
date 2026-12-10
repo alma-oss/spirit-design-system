@@ -49,7 +49,7 @@
 // 1. Print must override closed state and JS inline height.
 // 2. Reveal closed SSR panels that use the native `hidden` attribute (`useDisclosureAria`).
 // 3. Reveal inline show-more tails that use `elementType="span"`.
-// 4. Print has no animation; the nested rule beats the reduced-motion transition on `.Collapse.is-transitioning`.
+// 4. Print has no animation.
 @include print.print() {
     .Collapse.is-open-on-print {
         /* stylelint-disable declaration-no-important -- 1. */
@@ -68,10 +68,5 @@
         &:is(span) {
             display: inline;
         }
-    }
-
-    // 4. Separate selector keeps class count within Stylelint limits.
-    .is-open-on-print.is-transitioning {
-        transition: none;
     }
 }
