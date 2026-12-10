@@ -423,8 +423,8 @@ assets. A library publish of a file whose key matches a target syncs the generat
 {
   "tokens": {
     "branch": "feature/figma-tokens-sync-{brand}",
-    "commitMessage": "chore(tokens): sync {brand} tokens from Figma",
-    "pullRequestTitle": "Chore(tokens): Sync {brand} tokens from Figma",
+    "commitMessage": "chore(design-tokens): sync {brand} tokens from Figma",
+    "pullRequestTitle": "Chore(design-tokens): Sync {brand} tokens from Figma",
     "targets": [
       {
         "fileKey": "BXRF3VABXQm2TGkL0nwS4i",

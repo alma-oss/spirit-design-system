@@ -652,12 +652,12 @@ describe('discoverPublishTargets', () => {
       {
         brand: 'Spirit',
         branch: 'chore/figma-tokens-sync-spirit-design-system-packages-design-tokens-src',
-        commitMessage: 'chore(tokens): sync Spirit tokens from Figma',
+        commitMessage: 'chore(design-tokens): sync Spirit tokens from Figma',
       },
       {
         brand: 'Other',
         branch: 'tokens/spirit-design-system-other-tokens',
-        commitMessage: 'chore(tokens): sync Other tokens from Figma',
+        commitMessage: 'chore(design-tokens): sync Other tokens from Figma',
       },
     ]);
   });

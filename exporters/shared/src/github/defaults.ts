@@ -10,6 +10,6 @@ export const DEFAULT_ASSETS_GIT_TEMPLATES = {
 /** Branch, commit and pull request templates used when a repository sets none under `tokens`. */
 export const DEFAULT_TOKENS_GIT_TEMPLATES = {
   branch: 'chore/figma-tokens-sync-{slug}',
-  commitMessage: 'chore(tokens): sync {brand} tokens from Figma',
-  pullRequestTitle: 'chore(tokens): sync {brand} tokens from Figma',
+  commitMessage: 'chore(design-tokens): sync {brand} tokens from Figma',
+  pullRequestTitle: 'chore(design-tokens): sync {brand} tokens from Figma',
 } as const satisfies DefaultGitTemplates;
