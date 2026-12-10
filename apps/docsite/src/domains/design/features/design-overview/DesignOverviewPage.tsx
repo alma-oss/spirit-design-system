@@ -2,7 +2,6 @@
 
 import { ButtonLink, Heading, Text } from '@alma-oss/spirit-web-react';
 import Cta from '@local/domains/homepage/Cta';
-import PageLabel from '@local/domains/homepage/PageLabel';
 import { Faq, Footer } from '@local/domains/homepage/Sections';
 import TypedTitle from '@local/domains/homepage/TypedTitle';
 import Image from 'next/image';
@@ -15,8 +14,6 @@ import './DesignOverviewPage.scss';
 const Hero = () => (
   <section className="Homepage__section">
     <div className="Homepage__wrap">
-      <PageLabel section="design">{hero.label}</PageLabel>
-
       <div className="Homepage__grid">
         <div className="HomepageHero__main">
           <TypedTitle {...hero.title} section="design" />
