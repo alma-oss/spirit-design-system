@@ -1,3 +1,5 @@
 ---
 title: Spirit Tokens
 ---
+
+<SpacingTokens />
