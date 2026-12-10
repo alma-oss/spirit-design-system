@@ -87,8 +87,11 @@ export const Blog = () => (
   </section>
 );
 
+type FaqItem = { question: string; answer: string };
+
 // The heading stays in place while the questions on the right scroll by.
-export const Faq = () => (
+// A page can pass its own questions; without them the homepage questions are used.
+export const Faq = ({ items = faq.items }: { items?: FaqItem[] }) => (
   <section className="Homepage__section">
     <div className="Homepage__wrap">
       <div className="Homepage__grid">
@@ -101,7 +104,7 @@ export const Faq = () => (
         </div>
 
         <ul className="HomepageSplit__content HomepageFaq__list">
-          {faq.items.map(({ question, answer }) => (
+          {items.map(({ question, answer }) => (
             <li key={question} className="HomepageFaq__item">
               <div className="Homepage__text">
                 <Heading elementType="h3" size="xsmall" fontWeight="semibold" marginBottom="space-0">

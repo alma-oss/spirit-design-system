@@ -1,24 +1,20 @@
 'use client';
 
-import { ButtonLink, Heading, Text } from '@alma-oss/spirit-web-react';
+import { ButtonLink, Text } from '@alma-oss/spirit-web-react';
 import NextLink from 'next/link';
 import { hero } from './content';
+import PageLabel from './PageLabel';
 import TypedTitle from './TypedTitle';
 
 // The homepage hero: the title with the typed word, two buttons, a description and a place for an image.
 const Hero = () => (
   <section className="Homepage__section HomepageHero">
     <div className="Homepage__wrap">
-      <div className="HomepageHero__label">
-        <span className="Homepage__square HomepageHero__square" aria-hidden="true" />
-        <Heading elementType="p" size="xsmall" fontWeight="semibold" marginBottom="space-0">
-          {hero.label}
-        </Heading>
-      </div>
+      <PageLabel section="spirit">{hero.label}</PageLabel>
 
       <div className="Homepage__grid HomepageHero__intro">
         <div className="HomepageHero__main">
-          <TypedTitle {...hero.title} />
+          <TypedTitle {...hero.title} section="spirit" />
           <div className="HomepageHero__actions">
             <ButtonLink elementType={NextLink} href={hero.primaryAction.href} color="primary" size="medium">
               {hero.primaryAction.label}
