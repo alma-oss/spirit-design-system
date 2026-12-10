@@ -5,13 +5,25 @@ const context = { brand: 'Spirit', out: 'src', owner: 'alma-oss', repo: 'repo', 
 
 describe('default git templates', () => {
   it.each([
-    ['assets', DEFAULT_ASSETS_GIT_TEMPLATES, 'icons', 'Chore(icons): Sync Spirit icons from Figma', 'spirit'],
-    ['tokens', DEFAULT_TOKENS_GIT_TEMPLATES, 'tokens', 'chore(tokens): sync Spirit tokens from Figma', 'spirit'],
-  ])('should resolve the %s defaults', (_name, defaults, scope, title, branchSuffix) => {
+    [
+      'assets',
+      DEFAULT_ASSETS_GIT_TEMPLATES,
+      'chore(icons): sync Spirit icons from Figma',
+      'Chore(icons): Sync Spirit icons from Figma',
+      'chore/figma-icons-sync-spirit',
+    ],
+    [
+      'tokens',
+      DEFAULT_TOKENS_GIT_TEMPLATES,
+      'chore(design-tokens): sync Spirit tokens from Figma',
+      'chore(design-tokens): sync Spirit tokens from Figma',
+      'chore/figma-tokens-sync-spirit',
+    ],
+  ])('should resolve the %s defaults', (_name, defaults, commitMessage, title, branch) => {
     const resolved = resolveGitTemplates({}, {}, context, defaults);
 
     expect(resolved.title).toBe(title);
-    expect(resolved.commitMessage).toBe(`chore(${scope}): sync Spirit ${scope} from Figma`);
-    expect(assertSafeGitBranch(resolved.branch)).toBe(`chore/figma-${scope}-sync-${branchSuffix}`);
+    expect(resolved.commitMessage).toBe(commitMessage);
+    expect(assertSafeGitBranch(resolved.branch)).toBe(branch);
   });
 });
