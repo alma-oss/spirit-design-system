@@ -138,6 +138,17 @@ const nextConfig: NextConfig = {
 
     return config;
   },
+  // Temporary: the docsite is not ready to be found through search engines yet. Remove this header and
+  // `robots` in `src/app/layout.tsx` when it launches. Crawling must stay allowed (no `Disallow` in robots.txt),
+  // otherwise crawlers never read `noindex`. The header also covers non-HTML routes (`/md`, `/llms.txt`).
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ];
+  },
   // Existing pages are static, so a query param cannot change their body.
   // beforeFiles runs before those pages and only when format=md is present.
   // Only documented sections are rewritten, so /md, /llms.txt, /_next, and /api stay untouched.
