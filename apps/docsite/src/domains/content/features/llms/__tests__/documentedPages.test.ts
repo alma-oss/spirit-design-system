@@ -157,6 +157,27 @@ describe('fetchDocumentedPage', () => {
     await expect(fetchDocumentedPage([], options)).resolves.toBeNull();
   });
 
+  it('should render token tags on design pages as tables', async () => {
+    const options = await createFixture();
+
+    await writeFile(
+      path.join(options.contentRoot ?? '', 'design', 'spacing.md'),
+      dedent(`
+        ---
+        title: Spacing
+        ---
+
+        <SpacingTokens />
+      `),
+    );
+
+    const page = await fetchDocumentedPage(['design', 'spacing'], options);
+
+    expect(page).toContain('| Token | Value |');
+    expect(page).toContain('| space-700 | 1rem (16px) |');
+    expect(page).not.toContain('<SpacingTokens');
+  });
+
   it('uses the front-matter title when the page is only links', async () => {
     const options = await createFixture();
     const introduction = await fetchDocumentedPage(['introduction'], options);

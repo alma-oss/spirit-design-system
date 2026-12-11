@@ -2,25 +2,7 @@
 title: Spirit Tokens
 ---
 
-grid / spacing
-
-32px
-
-32px
-
-desktop
-
-32px
-
-32px
-
-tablet
-
-16px
-
-16px
-
-mobile
+<GridTokens />
 
 | Name   | Mobile     | Tablet     | Desktop    |
 | ------ | ---------- | ---------- | ---------- |

@@ -3,6 +3,7 @@ import { type NavNode, listSectionNav } from '@local/domains/content/contentNavi
 import { readAllowedMarkdown, resolveCanonicalFile } from '@local/domains/content/contentRepository';
 import { slugToDisplayName, titleForSiblingPage } from '@local/domains/content/pageTitle';
 import { parseCanonicalFrontmatter } from '@local/domains/content/parseFrontmatter';
+import { renderTokenTagsAsMarkdown } from '@local/domains/tokens/model/tokenTags';
 import { bulletList, pageFromSource, pagePath, type DocumentedPage, type Roots } from './page';
 
 const findNavNode = (nodes: NavNode[], href: string): NavNode | undefined => {
@@ -82,7 +83,9 @@ const renderCanonicalPage = async (slug: string[], roots: Roots): Promise<Docume
       ? resolved.title
       : titleForSiblingPage(last, parent, frontMatterTitle(raw) || resolved.title || '');
 
-  return pageFromSource(pagePath(slug), section, title, raw, frontMatterTitle(raw) || title);
+  const source = resolved.isCanonical ? renderTokenTagsAsMarkdown(raw) : raw;
+
+  return pageFromSource(pagePath(slug), section, title, source, frontMatterTitle(raw) || title);
 };
 
 export const collectCanonicalPages = async (

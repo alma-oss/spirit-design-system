@@ -4,11 +4,7 @@ title: Spirit Tokens
 
 ### Border width
 
-| Width            | value (px) |
-| ---------------- | ---------- |
-| border-width-0   | 0px        |
-| border-width-100 | 1px        |
-| border-width-200 | 2px        |
+<BorderTokens />
 
 ### Border type
 
