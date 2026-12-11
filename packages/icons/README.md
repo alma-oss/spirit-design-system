@@ -115,7 +115,7 @@ FIGMA_ACCESS_TOKEN=your-token yarn icons:sync
 The command adds, updates, and deletes SVGs so the directory exactly matches Figma. It does not rewrite icon colors;
 color normalization remains part of the package build.
 
-Maintainers can run the **Sync Assets** workflow from GitHub Actions. It discovers repositories that opted in with a
+Maintainers can run the **Figma Library Publish** workflow (`figma-library-publish.yaml`) from GitHub Actions. It discovers repositories that opted in with a
 root `spirit.config.json` `assets` section and opens or updates one pull request per configured target.
 
 [esm-only]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
