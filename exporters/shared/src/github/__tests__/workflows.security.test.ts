@@ -131,27 +131,12 @@ describe('Figma sync workflows security policy', () => {
       expect(workflow).toContain(`matrix: ${expression('fromJSON(inputs.matrix)')}`);
     });
 
-    it('should sync assets without a file key or a pull request body', async () => {
-      const step = stepOf(await readWorkflow(SYNC_WORKFLOW), 'Sync assets from Figma');
+    it('should sync through a single step that writes the pull request body and passes fileKey when set', async () => {
+      const step = stepOf(await readWorkflow(SYNC_WORKFLOW), 'Sync from Figma');
 
-      expect(step).toContain(`if: ${expression("inputs.kind == 'assets'")}`);
-      expect(step).not.toContain('--file-key');
-      expect(step).not.toContain('--body-path');
-    });
-
-    it('should sync tokens for one target by its complete identity and write the pull request body', async () => {
-      const step = stepOf(await readWorkflow(SYNC_WORKFLOW), 'Sync tokens from Figma');
-
-      expect(step).toContain(`if: ${expression("inputs.kind == 'tokens'")}`);
       expect(step).toContain(`FILE_KEY: ${expression('matrix.fileKey')}`);
       expect(step).toContain('--file-key="$FILE_KEY"');
       expect(step).toContain('--body-path="$PR_BODY_PATH"');
-    });
-
-    it('should build the pull request body by hand only for assets', async () => {
-      const step = stepOf(await readWorkflow(SYNC_WORKFLOW), 'Build pull request body');
-
-      expect(step).toContain(`if: ${expression("inputs.kind == 'assets'")}`);
     });
   });
 

@@ -99,34 +99,20 @@ jobs:
           persist-credentials: false
           show-progress: false
 
-      - name: Sync assets from Figma
-        if: ${{ inputs.kind == 'assets' }}
+      - name: Sync from Figma
         run: |
-          node standalone.mjs sync \
-            --config="target/$CONFIG_FILE" \
-            --repository-root=target \
-            --brand="$BRAND" \
-            --out="$OUT" \
+          args=(
+            --config="target/$CONFIG_FILE"
+            --repository-root=target
+            --brand="$BRAND"
+            --out="$OUT"
             --publish-notes-path="$NOTES_PATH"
-        env:
-          BRAND: ${{ matrix.brand }}
-          CONFIG_FILE: ${{ matrix.configFile }}
-          DISPATCH_DESCRIPTION: ${{ github.event.client_payload.description }}
-          FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
-          NOTES_PATH: ${{ runner.temp }}/figma-publish-notes.txt
-          OUT: ${{ matrix.out }}
-
-      - name: Sync tokens from Figma
-        if: ${{ inputs.kind == 'tokens' }}
-        run: |
-          node standalone.mjs sync \
-            --config="target/$CONFIG_FILE" \
-            --repository-root=target \
-            --file-key="$FILE_KEY" \
-            --brand="$BRAND" \
-            --out="$OUT" \
-            --publish-notes-path="$NOTES_PATH" \
             --body-path="$PR_BODY_PATH"
+          )
+          if [ -n "$FILE_KEY" ]; then
+            args+=(--file-key="$FILE_KEY")
+          fi
+          node standalone.mjs sync "${args[@]}"
         env:
           BRAND: ${{ matrix.brand }}
           CONFIG_FILE: ${{ matrix.configFile }}
@@ -136,25 +122,6 @@ jobs:
           NOTES_PATH: ${{ runner.temp }}/figma-publish-notes.txt
           OUT: ${{ matrix.out }}
           PR_BODY_PATH: ${{ runner.temp }}/figma-pr-body.md
-
-      - name: Build pull request body
-        if: ${{ inputs.kind == 'assets' }}
-        env:
-          BRAND: ${{ matrix.brand }}
-          NOTES_PATH: ${{ runner.temp }}/figma-publish-notes.txt
-          PR_BODY_PATH: ${{ runner.temp }}/figma-pr-body.md
-        run: |
-          {
-            printf '%s\n\n' '## Summary'
-            printf '%s\n' "- synchronize ${BRAND} SVG icons directly from the configured Figma file"
-            printf '%s\n\n' "- add, update, or remove icons to match the configured \`Brand=${BRAND}\` variants"
-            if [ -s "$NOTES_PATH" ]; then
-              printf '%s\n\n' '## Figma Publish Notes'
-              cat "$NOTES_PATH"
-              printf '\n'
-            fi
-            printf '%s\n' 'This pull request is managed by the Figma asset sync workflow in alma-oss/spirit-design-system.'
-          } > "$PR_BODY_PATH"
 
       - name: Open or update pull request
         env:
