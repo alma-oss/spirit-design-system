@@ -9,6 +9,7 @@ import {
 
 export type BreadcrumbsStrings = {
   back?: TranslatableString;
+  navAria?: TranslatableString;
 };
 
 type BreadcrumbsItem = {

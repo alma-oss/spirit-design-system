@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import React from 'react';
 import {
   classNamePrefixProviderTest,
@@ -55,7 +55,7 @@ describe('Breadcrumbs', () => {
   });
 
   it('should use the default aria-label on the root element', () => {
-    const dom = render(
+    render(
       <Breadcrumbs
         items={[
           { title: 'test', url: '/test' },
@@ -64,7 +64,49 @@ describe('Breadcrumbs', () => {
       />,
     );
 
-    expect(dom.container.querySelector('nav')).toHaveAttribute('aria-label', 'Breadcrumb');
+    expect(screen.getByRole('navigation')).toHaveAttribute('aria-label', 'Breadcrumb');
+  });
+
+  it('should override aria-label via strings.navAria', () => {
+    render(
+      <Breadcrumbs
+        items={[
+          { title: 'test', url: '/test' },
+          { title: 'test_2', url: '/test_2' },
+        ]}
+        strings={{ navAria: 'Drobečková navigace' }}
+      />,
+    );
+
+    expect(screen.getByRole('navigation')).toHaveAttribute('aria-label', 'Drobečková navigace');
+  });
+
+  it('should allow overriding aria-label with a direct aria-label prop', () => {
+    render(
+      <Breadcrumbs
+        aria-label="Custom navigation"
+        items={[
+          { title: 'test', url: '/test' },
+          { title: 'test_2', url: '/test_2' },
+        ]}
+      />,
+    );
+
+    expect(screen.getByRole('navigation')).toHaveAttribute('aria-label', 'Custom navigation');
+  });
+
+  it('should fall back to the default aria-label when aria-label is undefined', () => {
+    render(
+      <Breadcrumbs
+        aria-label={undefined}
+        items={[
+          { title: 'test', url: '/test' },
+          { title: 'test_2', url: '/test_2' },
+        ]}
+      />,
+    );
+
+    expect(screen.getByRole('navigation')).toHaveAttribute('aria-label', 'Breadcrumb');
   });
 
   it('should render the default back item from the translation catalog', () => {

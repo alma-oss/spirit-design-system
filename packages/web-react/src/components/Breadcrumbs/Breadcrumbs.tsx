@@ -14,14 +14,22 @@ const defaultProps: Partial<SpiritBreadcrumbsProps> = {
 
 const Breadcrumbs = <E extends ElementType = 'nav'>(props: SpiritBreadcrumbsProps<E>): React.JSX.Element => {
   const propsWithDefaults = { ...defaultProps, ...props };
-  const { children, elementType, goBackTitle, items, strings, ...restProps } = propsWithDefaults;
+  const {
+    'aria-label': ariaLabel,
+    children,
+    elementType,
+    goBackTitle,
+    items,
+    strings,
+    ...restProps
+  } = propsWithDefaults;
   const Component = elementType as ElementType;
   const { classProps, props: modifiedProps } = useBreadcrumbsStyleProps({ ...restProps });
   const { styleProps, props: otherProps } = useStyleProps(modifiedProps);
   const mergedStyleProps = mergeStyleProps(Component, { classProps: classProps.root, styleProps });
   const { back: resolvedBackLabel, nav: resolvedAriaLabel } = useStringsProp({
     back: { value: strings?.back, deprecated: goBackTitle, key: 'breadcrumbs.back' },
-    nav: { key: 'breadcrumbs.ariaLabel' },
+    nav: { value: strings?.navAria, key: 'breadcrumbs.ariaLabel' },
   });
 
   useDeprecationMessage({
@@ -34,7 +42,7 @@ const Breadcrumbs = <E extends ElementType = 'nav'>(props: SpiritBreadcrumbsProp
   const isLast = (index: number, itemsCount: number) => index === itemsCount - 1;
 
   return (
-    <Component {...otherProps} {...mergedStyleProps} aria-label={resolvedAriaLabel}>
+    <Component {...otherProps} {...mergedStyleProps} aria-label={ariaLabel ?? resolvedAriaLabel}>
       <ol>
         {children ||
           items?.map((item, index) => (
