@@ -22,7 +22,10 @@ export interface UseSelectionAriaProps {
   tagCount: number;
   /** Called with the index of the tag to remove (keyboard or remove button) */
   onRemoveAtIndex: (index: number) => void;
-  /** The selection element (`role="grid"`) — used to focus tag rows after arrow navigation or removal */
+  /**
+   * The selection element (`role="grid"`) — used to focus tag rows after arrow navigation or removal.
+   * It must be focusable (`tabIndex={-1}`) to receive focus after the last tag is removed.
+   */
   selectionRef?: RefObject<HTMLElement | null>;
   /**
    * When the popover is open and owns focus, do not move focus to tags and take tags
@@ -33,7 +36,7 @@ export interface UseSelectionAriaProps {
   isDisabled?: boolean;
   /**
    * Where to move focus after removing a tag.
-   * - `adjacent` (default): next/previous tag, or nowhere when none remain
+   * - `adjacent` (default): next/previous tag, or the selection element when none remain
    * - `input`: call `onFocusInput` (e.g. Combobox filter after Gmail-style delete)
    */
   focusAfterRemove?: 'adjacent' | 'input';
@@ -73,7 +76,7 @@ const focusTagRow = (selectionRef: RefObject<HTMLElement | null> | undefined, ro
  * @param props.isDisabled
  * @param props.focusAfterRemove
  * @param props.onFocusInput
- * @returns {{ getKeyboardGridRowProps: (index: number) => SelectionGridRowProps, removeTagAtIndex: (index: number) => void, focusTagAtIndex: (index: number) => void }} Keyboard helpers for selection tag rows
+ * @returns {{ getKeyboardGridRowProps: (index: number) => SelectionGridRowProps, removeTagAtIndex: (index: number) => void, focusTagAtIndex: (index: number) => void, isFocusWithin: boolean }} Keyboard helpers for selection tag rows and whether focus is inside the tag area
  */
 export const useSelectionAria = ({
   onRemoveAtIndex,
@@ -87,6 +90,8 @@ export const useSelectionAria = ({
   getKeyboardGridRowProps: (index: number) => SelectionGridRowProps;
   removeTagAtIndex: (index: number) => void;
   focusTagAtIndex: (index: number) => void;
+  /** `true` while focus is inside a tag row; drives `aria-live` on the selection element */
+  isFocusWithin: boolean;
 } => {
   const [activeTagIndex, setActiveTagIndex] = useState(0);
   const [focusedRowIndex, setFocusedRowIndex] = useState<number | null>(null);
@@ -95,6 +100,7 @@ export const useSelectionAria = ({
   const [focusRequestId, setFocusRequestId] = useState(0);
   const prevTagCountRef = useRef<number | null>(null);
   const pendingFocusRowRef = useRef<number | null>(null);
+  const pendingFocusSelectionRef = useRef(false);
 
   useIsomorphicLayoutEffect(() => {
     const previousCount = prevTagCountRef.current;
@@ -111,6 +117,12 @@ export const useSelectionAria = ({
 
     if (tagCount === 0) {
       prevTagCountRef.current = 0;
+
+      // The removed last tag held focus: move it to the selection element instead of dropping it to <body>.
+      if (pendingFocusSelectionRef.current) {
+        pendingFocusSelectionRef.current = false;
+        selectionRef?.current?.focus();
+      }
 
       return;
     }
@@ -129,7 +141,7 @@ export const useSelectionAria = ({
     }
 
     prevTagCountRef.current = tagCount;
-  }, [isPopoverOpen, tagCount]);
+  }, [isPopoverOpen, selectionRef, tagCount]);
 
   useIsomorphicLayoutEffect(() => {
     const rowIndex = pendingFocusRowRef.current;
@@ -163,6 +175,8 @@ export const useSelectionAria = ({
         if (!isPopoverOpen) {
           pendingFocusRowRef.current = nextActive;
         }
+      } else if (!isPopoverOpen) {
+        pendingFocusSelectionRef.current = true;
       }
 
       setFocusedRowIndex(null);
@@ -261,5 +275,10 @@ export const useSelectionAria = ({
     [activeTagIndex, focusedRowIndex, isDisabled, isPopoverOpen, removeAt, tagCount],
   );
 
-  return { getKeyboardGridRowProps, removeTagAtIndex: removeAt, focusTagAtIndex };
+  return {
+    getKeyboardGridRowProps,
+    removeTagAtIndex: removeAt,
+    focusTagAtIndex,
+    isFocusWithin: focusedRowIndex !== null,
+  };
 };

@@ -58,8 +58,11 @@ useSelectionAria(props: UseSelectionAriaProps): {
   getKeyboardGridRowProps: (index: number) => SelectionGridRowProps
   removeTagAtIndex: (index: number) => void
   focusTagAtIndex: (index: number) => void
+  isFocusWithin: boolean
 }
 ```
+
+`isFocusWithin` is `true` while focus is inside a tag row. Use it to arm the selection live region: `aria-live={isFocusWithin ? 'polite' : 'off'}`. The region is intentionally near-inert, as in React Aria's tag group: additions from the input or popover happen outside the tag area and are announced by the option itself, and removals are announced by focus moving to the adjacent tag. It only announces a tag that appears while focus is already inside the tag area, such as a programmatic or external add. With the default `focusAfterRemove="adjacent"`, removing the last tag focuses `selectionRef`, so give that element `tabIndex={-1}`.
 
 ## Deferred (needs Collection Wiring)
 
