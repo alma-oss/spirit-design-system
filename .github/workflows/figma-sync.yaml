@@ -1,11 +1,15 @@
-name: 🎨 Sync Tokens
+name: 🎨 Sync Figma Library
 
-# Reusable workflow called by figma-library-publish.yaml; it is not triggered directly.
+# Reusable workflow called by figma-library-publish.yaml once per kind; it is not triggered directly.
 on:
   workflow_call:
     inputs:
+      kind:
+        description: Sync to run, `assets` for SVG icons or `tokens` for design tokens
+        required: true
+        type: string
       matrix:
-        description: Tokens sync matrix discovered by the router, as JSON
+        description: Sync matrix discovered by the router, as JSON
         required: true
         type: string
     secrets:
@@ -18,7 +22,7 @@ on:
 
 jobs:
   sync:
-    name: Synchronize tokens
+    name: Synchronize ${{ inputs.kind }}
     runs-on: ubuntu-24.04
     environment: figma
     timeout-minutes: 15
@@ -67,7 +71,7 @@ jobs:
       - name: Download sync CLI
         uses: actions/download-artifact@v8.0.2
         with:
-          name: spirit-tokens-cli
+          name: spirit-${{ inputs.kind }}-cli
 
       - name: Generate GitHub App token
         id: app-token
@@ -95,16 +99,20 @@ jobs:
           persist-credentials: false
           show-progress: false
 
-      - name: Sync tokens from Figma
+      - name: Sync from Figma
         run: |
-          node standalone.mjs sync \
-            --config="target/$CONFIG_FILE" \
-            --repository-root=target \
-            --file-key="$FILE_KEY" \
-            --brand="$BRAND" \
-            --out="$OUT" \
-            --publish-notes-path="$NOTES_PATH" \
+          args=(
+            --config="target/$CONFIG_FILE"
+            --repository-root=target
+            --brand="$BRAND"
+            --out="$OUT"
+            --publish-notes-path="$NOTES_PATH"
             --body-path="$PR_BODY_PATH"
+          )
+          if [ -n "$FILE_KEY" ]; then
+            args+=(--file-key="$FILE_KEY")
+          fi
+          node standalone.mjs sync "${args[@]}"
         env:
           BRAND: ${{ matrix.brand }}
           CONFIG_FILE: ${{ matrix.configFile }}
