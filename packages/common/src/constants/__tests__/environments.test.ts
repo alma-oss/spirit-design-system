@@ -5,7 +5,7 @@ describe('environments', () => {
 
   beforeEach(() => {
     // Most important - it clears the cache
-    jest.resetModules();
+    vi.resetModules();
     // Make a copy
     process.env = { ...OLD_ENV };
   });

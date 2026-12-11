@@ -5,7 +5,7 @@ import info from '../info';
 
 describe('info', () => {
   beforeEach(() => {
-    jest.spyOn(console, 'info').mockImplementation(() => {});
+    vi.spyOn(console, 'info').mockImplementation(() => {});
   });
 
   afterEach(() => {
