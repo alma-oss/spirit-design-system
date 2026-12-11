@@ -35,6 +35,10 @@
     }
 }
 
+.DropdownPopover--compact {
+    padding: theme.$padding-compact;
+}
+
 .DropdownPopover.is-open {
     display: block;
 }

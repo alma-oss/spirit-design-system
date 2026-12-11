@@ -28,6 +28,24 @@ describe('DropdownPopover', () => {
     expect(popover).toHaveTextContent('Popover');
   });
 
+  it('should have compact modifier class when isCompact is set', () => {
+    const dom = render(
+      <DropdownPopover aria-label="Options" isCompact>
+        Popover
+      </DropdownPopover>,
+    );
+    const popover = dom.container.querySelector('.DropdownPopover') as HTMLElement;
+
+    expect(popover).toHaveClass('DropdownPopover--compact');
+  });
+
+  it('should not have compact modifier class by default', () => {
+    const dom = render(<DropdownPopover aria-label="Options">Popover</DropdownPopover>);
+    const popover = dom.container.querySelector('.DropdownPopover') as HTMLElement;
+
+    expect(popover).not.toHaveClass('DropdownPopover--compact');
+  });
+
   it('should have role="dialog" by default', () => {
     const dom = render(<DropdownPopover aria-label="Options">Popover</DropdownPopover>);
     const popover = dom.container.querySelector('.DropdownPopover') as HTMLElement;
