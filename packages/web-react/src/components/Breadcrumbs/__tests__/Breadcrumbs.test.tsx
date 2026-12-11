@@ -67,6 +67,48 @@ describe('Breadcrumbs', () => {
     expect(dom.container.querySelector('nav')).toHaveAttribute('aria-label', 'Breadcrumb');
   });
 
+  it('should override aria-label via strings.navAria', () => {
+    const dom = render(
+      <Breadcrumbs
+        items={[
+          { title: 'test', url: '/test' },
+          { title: 'test_2', url: '/test_2' },
+        ]}
+        strings={{ navAria: 'Drobečková navigace' }}
+      />,
+    );
+
+    expect(dom.container.querySelector('nav')).toHaveAttribute('aria-label', 'Drobečková navigace');
+  });
+
+  it('should allow overriding aria-label with a direct aria-label prop', () => {
+    const dom = render(
+      <Breadcrumbs
+        aria-label="Custom navigation"
+        items={[
+          { title: 'test', url: '/test' },
+          { title: 'test_2', url: '/test_2' },
+        ]}
+      />,
+    );
+
+    expect(dom.container.querySelector('nav')).toHaveAttribute('aria-label', 'Custom navigation');
+  });
+
+  it('should fall back to the default aria-label when aria-label is undefined', () => {
+    const dom = render(
+      <Breadcrumbs
+        aria-label={undefined}
+        items={[
+          { title: 'test', url: '/test' },
+          { title: 'test_2', url: '/test_2' },
+        ]}
+      />,
+    );
+
+    expect(dom.container.querySelector('nav')).toHaveAttribute('aria-label', 'Breadcrumb');
+  });
+
   it('should render the default back item from the translation catalog', () => {
     const dom = render(
       <Breadcrumbs

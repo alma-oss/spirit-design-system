@@ -40,6 +40,7 @@ Override the Back label or the landmark name with `strings`:
   items={items}
   strings={{
     back: { key: 'navigation.back' },
+    navAria: 'Breadcrumb navigation',
   }}
 />
 ```
@@ -62,13 +63,13 @@ Use custom content for the ordered list as component's children instead of passi
 
 ### API
 
-| Name          | Type                | Default | Required | Description                                                |
-| ------------- | ------------------- | ------- | -------- | ---------------------------------------------------------- |
-| `children`    | `ReactNode`         | —       | ✕        | Custom content to override items rendering from array      |
-| `elementType` | `ElementType`       | `nav`   | ✕        | Type of element used as wrapper                            |
-| `goBackTitle` | `string`            | —       | ✕        | _Deprecated, use `strings.back`_                           |
-| `items`       | `BreadcrumbsItem[]` | —       | ✕        | Navigation menu items                                      |
-| `strings`     | `{ back? }`         | —       | ✕        | Optional copy overrides; see [Translations](#translations) |
+| Name          | Type                  | Default | Required | Description                                                |
+| ------------- | --------------------- | ------- | -------- | ---------------------------------------------------------- |
+| `children`    | `ReactNode`           | —       | ✕        | Custom content to override items rendering from array      |
+| `elementType` | `ElementType`         | `nav`   | ✕        | Type of element used as wrapper                            |
+| `goBackTitle` | `string`              | —       | ✕        | _Deprecated, use `strings.back`_                           |
+| `items`       | `BreadcrumbsItem[]`   | —       | ✕        | Navigation menu items                                      |
+| `strings`     | `{ back?, navAria? }` | —       | ✕        | Optional copy overrides; see [Translations](#translations) |
 
 On top of the API options, the components accept [additional attributes][readme-additional-attributes].
 If you need more control over the styling of a component, you can use [style props][readme-style-props]
@@ -78,11 +79,12 @@ and [escape hatches][readme-escape-hatches].
 
 Override optional copy with [`strings`][readme-component-strings]. Omitted keys use the built-in English default.
 
-| Key    | Default key        | English default | Description                            |
-| ------ | ------------------ | --------------- | -------------------------------------- |
-| `back` | `breadcrumbs.back` | `Go back`       | Visible go-back item (small viewports) |
+| Key       | Default key             | English default | Description                                     |
+| --------- | ----------------------- | --------------- | ----------------------------------------------- |
+| `back`    | `breadcrumbs.back`      | `Go back`       | Visible go-back item (small viewports)          |
+| `navAria` | `breadcrumbs.ariaLabel` | `Breadcrumb`    | Screen-reader-only name of the `<nav>` landmark |
 
-The landmark name stays the catalog default `breadcrumbs.ariaLabel` (`Breadcrumb`).
+You can also override the landmark name directly with the `aria-label` attribute.
 
 ### Deprecation Notice
 

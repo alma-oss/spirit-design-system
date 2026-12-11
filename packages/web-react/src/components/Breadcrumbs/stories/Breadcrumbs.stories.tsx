@@ -27,6 +27,7 @@ const meta: Meta<typeof Breadcrumbs> = {
     elementType: 'nav',
     strings: {
       back: 'Back',
+      navAria: 'Breadcrumb',
     },
     items: [
       {
