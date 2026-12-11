@@ -59,6 +59,8 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
         - 'actions/upload-artifact@v7.0.2'
+    '.github/workflows/figma-token-check.yaml':
+        - 'slackapi/slack-github-action@v1.27.1'
     '.github/workflows/figma-tokens-sync.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.3.0'
