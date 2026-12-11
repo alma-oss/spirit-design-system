@@ -78,8 +78,8 @@ Illustrations should use a separate target because they are not part of the 24×
 
 ## Usage
 
-Set `FIGMA_ACCESS_TOKEN` to a Figma personal access token with `file_content:read` and access to the Asset File, then
-run:
+Set `FIGMA_ACCESS_TOKEN` to the shared Figma token described in
+[Renew the Figma Access Token](../README.md#renew-the-figma-access-token), then run:
 
 ```shell
 yarn icons:sync
@@ -108,7 +108,7 @@ A Figma library publish starts the router workflow `figma-library-publish.yaml`,
 repositories once and calls this exporter's reusable workflow `figma-assets-sync.yaml` for the assets and the tokens
 exporter's `figma-tokens-sync.yaml` for product tokens. See [ADR 019][adr-019] for the decision and the
 [tokens exporter README][tokens-readme] for the connections and the step-by-step workflow. The router can also be started manually, optionally with a Figma file key. Credentials live in the `figma`
-GitHub Actions environment.
+GitHub Actions environment. Renew the token in [Renew the Figma Access Token](../README.md#renew-the-figma-access-token).
 
 The router authenticates as the GitHub App and probes the supported root config filenames in each repository the App
 can access via the GitHub Contents API. Discovery resolves the repository default branch to an exact commit and reads
@@ -130,8 +130,8 @@ to a dry run:
 yarn workspace @alma-oss/spirit-assets-exporter webhooks --dry-run
 ```
 
-It reads `FIGMA_ACCESS_TOKEN` (with `webhooks:read` and `webhooks:write` access), `FIGMA_WEBHOOK_ENDPOINT`, and
-`FIGMA_WEBHOOK_PASSCODE`. It creates missing library publish webhooks and reactivates matching paused webhooks. The Make
+It reads `FIGMA_ACCESS_TOKEN` (scopes in [Renew the Figma Access Token](../README.md#renew-the-figma-access-token)),
+`FIGMA_WEBHOOK_ENDPOINT`, and `FIGMA_WEBHOOK_PASSCODE`. It creates missing library publish webhooks and reactivates matching paused webhooks. The Make
 scenario behind that endpoint (one Custom webhook for every file, GitHub `repository_dispatch`, secrets in the `figma`
 environment) is documented under [Make bridge][make-bridge] in the tokens exporter README.
 

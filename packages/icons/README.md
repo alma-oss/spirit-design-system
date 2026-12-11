@@ -105,8 +105,8 @@ For more information, please see the [Next.js documentation][nextjs-transpile-pa
 The [Figma Assets file][figma-assets] is the source of truth for icons. Component sets named `Icons/{icon-name}` contain
 Brand variants; this repository synchronizes only the `Brand=Spirit` variant into `src/svg`.
 
-To synchronize locally, create a Figma personal access token with the `file_content:read` scope and access to the Assets
-file, then run:
+To synchronize locally, set `FIGMA_ACCESS_TOKEN` to the shared token from
+[Renew the Figma Access Token](../../exporters/README.md#renew-the-figma-access-token), then run:
 
 ```shell
 FIGMA_ACCESS_TOKEN=your-token yarn icons:sync

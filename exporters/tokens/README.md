@@ -148,7 +148,8 @@ The `export:figma` script runs the adapter from Node.js and writes the generated
 file are kept.
 
 The `fileKey` is the part of the Figma file URL after `/design/`. The token is read from `FIGMA_ACCESS_TOKEN`, either
-set in the shell or in an `exporters/tokens/.env` file (`FIGMA_ACCESS_TOKEN=...`, ignored by Git).
+set in the shell or in an `exporters/tokens/.env` file (`FIGMA_ACCESS_TOKEN=...`, ignored by Git). Use the shared token
+and its scopes from [Renew the Figma Access Token](../README.md#renew-the-figma-access-token).
 
 ```shell
 yarn workspace @alma-oss/spirit-tokens-exporter export:figma --target <out>
