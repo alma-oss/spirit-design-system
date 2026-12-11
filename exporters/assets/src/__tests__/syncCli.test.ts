@@ -205,4 +205,72 @@ describe('runSyncCli', () => {
     expect(tokens).toEqual(['environment-token', '']);
     expect(messages).toEqual(['No asset changes to deliver.']);
   });
+
+  it('should write the pull request body when --body-path is provided', async () => {
+    const repositoryRoot = await mkdtemp(path.join(os.tmpdir(), 'spirit-assets-sync-body-'));
+    const bodyPath = path.join(repositoryRoot, 'pr-body.md');
+
+    try {
+      await writeFile(
+        path.join(repositoryRoot, 'spirit.config.json'),
+        '{"assets":{"fileKey":"figma-file","targets":[{"brand":"Spirit","out":"svg","assets":["icons"]}]}}',
+      );
+
+      await runSyncCli(
+        ['sync', '--repository-root', repositoryRoot, '--brand', 'Spirit', '--out', 'svg', '--body-path', bodyPath],
+        {
+          log: jest.fn(),
+          resolveNotes: async () => 'Added arrow icon',
+          sync: async () => ({
+            targets: [{ brand: 'Spirit', changes: [], exported: 1, out: 'svg' }],
+          }),
+          token: 'token',
+        },
+      );
+
+      const body = await readFile(bodyPath, 'utf8');
+
+      expect(body).toContain('## Summary');
+      expect(body).toContain('synchronize Spirit SVG icons directly from the configured Figma file');
+      expect(body).toContain('`Brand=Spirit`');
+      expect(body).toContain('## Figma Publish Notes\n\nAdded arrow icon');
+      expect(body).toContain('alma-oss/spirit-design-system');
+
+      await runSyncCli(
+        ['sync', '--repository-root', repositoryRoot, '--brand', 'Spirit', '--out', 'svg', '--body-path', bodyPath],
+        {
+          log: jest.fn(),
+          resolveNotes: async () => '',
+          sync: async () => ({
+            targets: [{ brand: 'Spirit', changes: [], exported: 1, out: 'svg' }],
+          }),
+          token: 'token',
+        },
+      );
+
+      expect(await readFile(bodyPath, 'utf8')).not.toContain('## Figma Publish Notes');
+    } finally {
+      await rm(repositoryRoot, { recursive: true, force: true });
+    }
+  });
+
+  it('should reject --body-path when multiple targets are selected', async () => {
+    const repositoryRoot = await mkdtemp(path.join(os.tmpdir(), 'spirit-assets-sync-multi-'));
+
+    try {
+      await writeFile(
+        path.join(repositoryRoot, 'spirit.config.json'),
+        '{"assets":{"fileKey":"figma-file","targets":[{"brand":"Spirit","out":"svg","assets":["icons"]},{"brand":"Jobs","out":"jobs","assets":["icons"]}]}}',
+      );
+
+      await expect(
+        runSyncCli(['sync', '--repository-root', repositoryRoot, '--body-path', path.join(repositoryRoot, 'body.md')], {
+          log: jest.fn(),
+          token: 'token',
+        }),
+      ).rejects.toThrow('--body-path requires selecting one target with --brand and --out.');
+    } finally {
+      await rm(repositoryRoot, { recursive: true, force: true });
+    }
+  });
 });

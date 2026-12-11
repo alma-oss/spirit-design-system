@@ -12,10 +12,12 @@ import sade from 'sade';
 import packageJson from '../../package.json';
 import { filterTargets } from '../config/resolve';
 import { ConfigError } from '../errors';
+import { buildPullRequestBody } from '../providers/github';
 import { syncAssets } from '../sync';
 import type { ChangeType, ResolvedAssetsConfig, SyncResult } from '../types';
 
 interface SyncCliOptions {
+  bodyPath?: string | boolean;
   brand?: string | boolean;
   config?: string | boolean;
   out?: string | boolean;
@@ -45,6 +47,7 @@ export const SYNC_FLAGS_REQUIRING_VALUE = [
   '--brand',
   '--out',
   '--publish-notes-path',
+  '--body-path',
 ] as const;
 
 const countChangesByType = (target: SyncResult['targets'][number], type: ChangeType): number =>
@@ -94,6 +97,7 @@ export const registerSyncCommand = (
     .option('--brand', 'Synchronize only this brand')
     .option('--out', 'Synchronize only this output path')
     .option('--publish-notes-path', 'Write Figma publish notes to this file')
+    .option('--body-path', 'Write the pull request body to this file')
     .action(async (opts: SyncCliOptions) => {
       const optionValues = opts as SyncCliOptions & Record<string, string | boolean | undefined>;
       const configPath = readOption(optionValues, 'config', 'c');
@@ -101,33 +105,47 @@ export const registerSyncCommand = (
       const brand = readOption(optionValues, 'brand', 'brand');
       const out = readOption(optionValues, 'out', 'out');
       const publishNotesPath = readOption(optionValues, 'publishNotesPath', 'publish-notes-path');
+      const bodyPath = readOption(optionValues, 'bodyPath', 'body-path');
 
       if (requireRepositoryRoot && !repositoryRoot) {
         throw new ConfigError('--repository-root is required.');
       }
 
       const loadedConfig = await loadSyncConfig(configPath, repositoryRoot);
+      const config = filterTargets(loadedConfig, brand, out);
 
-      if (publishNotesPath) {
+      if (bodyPath && config.targets.length !== 1) {
+        throw new ConfigError('--body-path requires selecting one target with --brand and --out.');
+      }
+
+      const writeOutput = options.writeFile ?? writeFile;
+      let notes = '';
+
+      if (publishNotesPath || bodyPath) {
         const resolveNotes = options.resolveNotes ?? resolvePublishNotes;
-        const notes = await resolveNotes({
+        notes = await resolveNotes({
           description: process.env.DISPATCH_DESCRIPTION,
           fetch: options.fetch,
           fileKey: loadedConfig.fileKey,
           logError: options.log,
           token: options.token ?? process.env.FIGMA_ACCESS_TOKEN,
         });
-        const writeNotes = options.writeFile ?? writeFile;
-        await writeNotes(publishNotesPath, notes);
+
+        if (publishNotesPath) {
+          await writeOutput(publishNotesPath, notes);
+        }
       }
 
-      const config = filterTargets(loadedConfig, brand, out);
       const sync = options.sync ?? syncAssets;
       const result = await sync({
         config,
         fetch: options.fetch,
         token: options.token ?? process.env.FIGMA_ACCESS_TOKEN ?? '',
       });
+
+      if (bodyPath) {
+        await writeOutput(bodyPath, buildPullRequestBody(config.targets[0].brand, notes));
+      }
 
       await printResult(result, options.log, options.writeSummary);
     });

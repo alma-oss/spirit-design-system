@@ -1,11 +1,15 @@
-name: 🎨 Sync Assets
+name: 🎨 Sync Figma Library
 
-# Reusable workflow called by figma-library-publish.yaml; it is not triggered directly.
+# Reusable workflow called by figma-library-publish.yaml once per kind; it is not triggered directly.
 on:
   workflow_call:
     inputs:
+      kind:
+        description: Sync to run, `assets` for SVG icons or `tokens` for design tokens
+        required: true
+        type: string
       matrix:
-        description: Assets sync matrix discovered by the router, as JSON
+        description: Sync matrix discovered by the router, as JSON
         required: true
         type: string
     secrets:
@@ -18,7 +22,7 @@ on:
 
 jobs:
   sync:
-    name: Synchronize assets
+    name: Synchronize ${{ inputs.kind }}
     runs-on: ubuntu-24.04
     environment: figma
     timeout-minutes: 15
@@ -36,6 +40,7 @@ jobs:
           BRANCH: ${{ matrix.branch }}
           BRAND: ${{ matrix.brand }}
           COMMIT_MESSAGE: ${{ matrix.commitMessage }}
+          FILE_KEY: ${{ matrix.fileKey }}
           OUT: ${{ matrix.out }}
           OWNER: ${{ matrix.owner }}
           REF: ${{ matrix.ref }}
@@ -52,7 +57,7 @@ jobs:
             printf '::add-mask::%s\n' "$value"
           }
 
-          for value in "$BASE" "$BRANCH" "$BRAND" "$COMMIT_MESSAGE" "$OUT" "$OWNER" "$REF" "$REPO" "$SLUG" "$TITLE" "$OWNER/$REPO"; do
+          for value in "$BASE" "$BRANCH" "$BRAND" "$COMMIT_MESSAGE" "$FILE_KEY" "$OUT" "$OWNER" "$REF" "$REPO" "$SLUG" "$TITLE" "$OWNER/$REPO"; do
             if [ -n "$value" ]; then
               escape_and_mask "$value"
             fi
@@ -66,7 +71,7 @@ jobs:
       - name: Download sync CLI
         uses: actions/download-artifact@v8.0.2
         with:
-          name: spirit-assets-cli
+          name: spirit-${{ inputs.kind }}-cli
 
       - name: Generate GitHub App token
         id: app-token
@@ -94,39 +99,29 @@ jobs:
           persist-credentials: false
           show-progress: false
 
-      - name: Sync assets from Figma
+      - name: Sync from Figma
         run: |
-          node standalone.mjs sync \
-            --config="target/$CONFIG_FILE" \
-            --repository-root=target \
-            --brand="$BRAND" \
-            --out="$OUT" \
+          args=(
+            --config="target/$CONFIG_FILE"
+            --repository-root=target
+            --brand="$BRAND"
+            --out="$OUT"
             --publish-notes-path="$NOTES_PATH"
+            --body-path="$PR_BODY_PATH"
+          )
+          if [ -n "$FILE_KEY" ]; then
+            args+=(--file-key="$FILE_KEY")
+          fi
+          node standalone.mjs sync "${args[@]}"
         env:
           BRAND: ${{ matrix.brand }}
           CONFIG_FILE: ${{ matrix.configFile }}
           DISPATCH_DESCRIPTION: ${{ github.event.client_payload.description }}
+          FILE_KEY: ${{ matrix.fileKey }}
           FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
           NOTES_PATH: ${{ runner.temp }}/figma-publish-notes.txt
           OUT: ${{ matrix.out }}
-
-      - name: Build pull request body
-        env:
-          BRAND: ${{ matrix.brand }}
-          NOTES_PATH: ${{ runner.temp }}/figma-publish-notes.txt
           PR_BODY_PATH: ${{ runner.temp }}/figma-pr-body.md
-        run: |
-          {
-            printf '%s\n\n' '## Summary'
-            printf '%s\n' "- synchronize ${BRAND} SVG icons directly from the configured Figma file"
-            printf '%s\n\n' "- add, update, or remove icons to match the configured \`Brand=${BRAND}\` variants"
-            if [ -s "$NOTES_PATH" ]; then
-              printf '%s\n\n' '## Figma Publish Notes'
-              cat "$NOTES_PATH"
-              printf '\n'
-            fi
-            printf '%s\n' 'This pull request is managed by the Figma asset sync workflow in alma-oss/spirit-design-system.'
-          } > "$PR_BODY_PATH"
 
       - name: Open or update pull request
         env:
