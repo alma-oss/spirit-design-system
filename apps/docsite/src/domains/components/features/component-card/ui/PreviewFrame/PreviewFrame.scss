@@ -3,8 +3,7 @@
 .PreviewFrame {
     display: grid;
     place-items: center;
-    min-height: units.px-to-rem(165); // illustration 156 × 125 px + padding; keeps placeholder cards the same height
-    padding-block: var(--spirit-space-500);
+    min-height: 0;
     overflow: hidden;
     user-select: none;
     pointer-events: none;
