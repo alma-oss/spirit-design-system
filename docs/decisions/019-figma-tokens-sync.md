@@ -37,4 +37,4 @@ must be able to opt in without a change in this repository.
 
 [adr-013]: 013-figma-assets-sync.md
 [adding-a-brand]: ../../exporters/tokens/README.md#adding-a-brand
-[tokens-readme]: ../../exporters/tokens/README.md#connections-and-workflow
+[tokens-readme]: ../../exporters/README.md#automated-delivery
