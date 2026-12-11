@@ -1,5 +1,10 @@
-// Temporary homepage colors. These are not Spirit design tokens.
+// Temporary docsite values. These are not Spirit design tokens.
 // Do not add them to @alma-oss/spirit-design-tokens.
+
+// Maximum width of the page. The docsite is wider than the Spirit default (80rem), so wide screens are used
+// up to 1600px. `globals.scss` passes it to the Spirit Container. Styles that follow the container edges use it
+// too, because every stylesheet loads its own copy of the Spirit tokens with the default width.
+$container-max-width: 100rem;
 
 // Decorative section rails, the hero rule, and the footer top border.
 $section-line: #e9e9e9;
