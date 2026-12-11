@@ -196,6 +196,7 @@ __metadata:
     "@next/eslint-plugin-next": "catalog:lint"
     "@next/mdx": "catalog:content"
     "@next/third-parties": "catalog:docsite"
+    "@paper-design/shaders-react": "catalog:docsite"
     "@testing-library/dom": "catalog:test"
     "@testing-library/react": "catalog:test"
     "@types/matter-js": "catalog:types"
@@ -8866,6 +8867,28 @@ __metadata:
   version: 11.21.2
   resolution: "@oxc-resolver/binding-win32-x64-msvc@npm:11.21.2"
   conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@paper-design/shaders-react@npm:0.0.82":
+  version: 0.0.82
+  resolution: "@paper-design/shaders-react@npm:0.0.82"
+  dependencies:
+    "@paper-design/shaders": "npm:0.0.82"
+  peerDependencies:
+    "@types/react": ^18 || ^19
+    react: ^18 || ^19
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10/587e89e1ddfa683ed96f7ee333700e0ca127536b31d8fa9a095658ba564b55dd2c6d6a9b4e20ed9ca3e283738cf97adb135217483e050f3a42ed861e360afe82
+  languageName: node
+  linkType: hard
+
+"@paper-design/shaders@npm:0.0.82":
+  version: 0.0.82
+  resolution: "@paper-design/shaders@npm:0.0.82"
+  checksum: 10/03d64e551e3f5b8292f42e10c79f0e4eaadd4fa0997628eea0e2dbfb16303438b415455331e751bfaab0d589b8b116cef7a5a58ed9c247d68114914d1cc5a440
   languageName: node
   linkType: hard
 

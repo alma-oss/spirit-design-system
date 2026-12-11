@@ -1,0 +1,62 @@
+@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@tokens' as tokens;
+
+$_sidebar-width: 256px;
+$_aside-width: 200px;
+
+// On wide screens the content stops growing so lines of text stay comfortable to read.
+$_content-max-width: 768px;
+
+// Pages with side columns span the whole window. The header and footer follow, so the logo stays above the
+// navigation; pages without the shell keep the regular container width.
+body:has(.PageShell) .Container {
+    max-width: none;
+}
+
+.PageShell {
+    display: grid;
+    gap: tokens.$space-1000;
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        grid-template-columns: $_sidebar-width minmax(0, 1fr) $_aside-width;
+    }
+}
+
+.PageShell__sidebar {
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        grid-column: 1;
+    }
+}
+
+// The content keeps its place on desktop even when a side column is missing, so pages stay aligned.
+// A grid item is as wide as its track, and long code or tables must scroll inside it instead of widening the page.
+.PageShell__main {
+    min-width: 0;
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        grid-column: 2;
+    }
+}
+
+.PageShell__content {
+    max-width: $_content-max-width;
+    margin-inline: auto;
+}
+
+.PageShell__aside {
+    display: none;
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        display: block;
+        grid-column: 3;
+    }
+}
+
+.PageShell__sticky {
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        position: sticky;
+        top: tokens.$space-900;
+        max-height: calc(100vh - #{2 * tokens.$space-900});
+        overflow-y: auto;
+    }
+}
