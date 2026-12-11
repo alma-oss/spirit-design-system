@@ -23,6 +23,7 @@ const Breadcrumbs = <E extends ElementType = 'nav'>(props: SpiritBreadcrumbsProp
     back: { value: strings?.back, deprecated: goBackTitle, key: 'breadcrumbs.back' },
     nav: { value: strings?.navAria, key: 'breadcrumbs.ariaLabel' },
   });
+  const { 'aria-label': ariaLabel = resolvedAriaLabel, ...restOtherProps } = otherProps;
 
   useDeprecationMessage({
     method: 'property',
@@ -34,7 +35,7 @@ const Breadcrumbs = <E extends ElementType = 'nav'>(props: SpiritBreadcrumbsProp
   const isLast = (index: number, itemsCount: number) => index === itemsCount - 1;
 
   return (
-    <Component aria-label={resolvedAriaLabel} {...otherProps} {...mergedStyleProps}>
+    <Component {...restOtherProps} {...mergedStyleProps} aria-label={ariaLabel}>
       <ol>
         {children ||
           items?.map((item, index) => (

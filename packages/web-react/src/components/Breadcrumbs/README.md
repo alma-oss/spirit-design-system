@@ -40,6 +40,7 @@ Override the Back label or the landmark name with `strings`:
   items={items}
   strings={{
     back: { key: 'navigation.back' },
+    navAria: 'Breadcrumb navigation',
   }}
 />
 ```

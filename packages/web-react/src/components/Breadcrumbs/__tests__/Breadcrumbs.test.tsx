@@ -95,6 +95,20 @@ describe('Breadcrumbs', () => {
     expect(dom.container.querySelector('nav')).toHaveAttribute('aria-label', 'Custom navigation');
   });
 
+  it('should fall back to the default aria-label when aria-label is undefined', () => {
+    const dom = render(
+      <Breadcrumbs
+        aria-label={undefined}
+        items={[
+          { title: 'test', url: '/test' },
+          { title: 'test_2', url: '/test_2' },
+        ]}
+      />,
+    );
+
+    expect(dom.container.querySelector('nav')).toHaveAttribute('aria-label', 'Breadcrumb');
+  });
+
   it('should render the default back item from the translation catalog', () => {
     const dom = render(
       <Breadcrumbs
