@@ -8,7 +8,12 @@ const SYNC_WORKFLOWS = [
   { file: 'figma-assets-sync.yaml', artifact: 'spirit-assets-cli' },
   { file: 'figma-tokens-sync.yaml', artifact: 'spirit-tokens-cli' },
 ];
-const ALL_WORKFLOWS = [...SYNC_WORKFLOWS.map(({ file }) => file), 'figma-library-publish.yaml', 'figma-webhooks.yaml'];
+const ALL_WORKFLOWS = [
+  ...SYNC_WORKFLOWS.map(({ file }) => file),
+  'figma-library-publish.yaml',
+  'figma-token-check.yaml',
+  'figma-webhooks.yaml',
+];
 
 // `${{ ... }}` is built from parts so these checks never match their own source
 const expression = (value: string): string => ['$', '{{ ', value, ' }}'].join('');

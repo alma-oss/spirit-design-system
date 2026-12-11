@@ -22,13 +22,20 @@ jobs:
         env:
           FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
         run: |
-          status=$(curl --silent --output /dev/null --write-out '%{http_code}' \
+          # Only 401 and 403 mean a bad token. Any other status (a Figma outage, a network error) is retried and then
+          # skipped with a warning, so it does not alert the channel. The next daily run checks again.
+          status=$(curl --silent --output /dev/null --write-out '%{http_code}' --retry 3 --retry-all-errors \
             --header "X-Figma-Token: $FIGMA_ACCESS_TOKEN" \
-            https://api.figma.com/v1/me)
+            https://api.figma.com/v1/me) || true
 
-          if [ "$status" != '200' ]; then
+          if [ "$status" = '401' ] || [ "$status" = '403' ]; then
             echo "::error::Figma rejected FIGMA_ACCESS_TOKEN (HTTP $status). Renew it: see exporters/README.md"
             exit 1
+          fi
+
+          if [ "$status" != '200' ]; then
+            echo "::warning::Figma returned HTTP $status, so FIGMA_ACCESS_TOKEN could not be checked"
+            exit 0
           fi
 
           echo "FIGMA_ACCESS_TOKEN is valid"
