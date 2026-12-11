@@ -72,6 +72,22 @@ The component provides auto toggle attributes and classes, like `.is-open` when 
 It also provides `.is-transitioning` class switching during animation. This means that `.Collapse.is-transitioning` during
 opening and `.Collapse.is-open.is-transitioning` during closing.
 
+## Open on Print
+
+By default, closed Collapse panels stay closed when printing. Add the `is-open-on-print` class to opt in.
+When set, that panel reveals its content in print — including `span` show-more tails and SSR panels that use
+the native `hidden` attribute. Hide disposable show-more triggers with the
+[`d-print-none`][utilities-display] utility.
+
+```html
+<button type="button" data-spirit-toggle="collapse" data-spirit-target="collapse-print" class="d-print-none">
+  … more
+</button>
+<div id="collapse-print" class="Collapse is-open-on-print">
+  <div class="Collapse__content">…</div>
+</div>
+```
+
 ## JavaScript Plugin
 
 For full functionality, you need to provide JavaScript which will handle toggling of the Collapse component.
@@ -124,3 +140,4 @@ Or feel free to write controlling scripts yourself.
 
 [dictionary-breakpoint]: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#breakpoint
 [web-readme]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web/README.md
+[utilities-display]: https://github.com/alma-oss/spirit-design-system/blob/main/docs/development/utilities.md#display

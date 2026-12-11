@@ -6,14 +6,23 @@ title: Utilities
 
 Controls the display mode of an element with the [display](https://developer.mozilla.org/en-US/docs/Web/CSS/display) CSS property.
 
-| CSS value    | All breakpoints | Tablet and larger     | Desktop and larger     |
-| ------------ | --------------- | --------------------- | ---------------------- |
-| block        | d-block         | d-tablet-block        | d-desktop-block        |
-| flex         | d-flex          | d-tablet-flex         | d-desktop-flex         |
-| inline       | d-inline        | d-tablet-inline       | d-desktop-inline       |
-| inline-block | d-inline-block  | d-tablet-inline-block | d-desktop-inline-block |
-| inline-flex  | d-inline-flex   | d-tablet-inline-flex  | d-desktop-inline-flex  |
-| none         | d-none          | d-tablet-none         | d-desktop-none         |
+| CSS value    | All breakpoints | Tablet and larger     | Desktop and larger     | Print                |
+| ------------ | --------------- | --------------------- | ---------------------- | -------------------- |
+| block        | d-block         | d-tablet-block        | d-desktop-block        | d-print-block        |
+| contents     | d-contents      | d-tablet-contents     | d-desktop-contents     | d-print-contents     |
+| flex         | d-flex          | d-tablet-flex         | d-desktop-flex         | d-print-flex         |
+| grid         | d-grid          | d-tablet-grid         | d-desktop-grid         | d-print-grid         |
+| inline       | d-inline        | d-tablet-inline       | d-desktop-inline       | d-print-inline       |
+| inline-block | d-inline-block  | d-tablet-inline-block | d-desktop-inline-block | d-print-inline-block |
+| inline-flex  | d-inline-flex   | d-tablet-inline-flex  | d-desktop-inline-flex  | d-print-inline-flex  |
+| none         | d-none          | d-tablet-none         | d-desktop-none         | d-print-none         |
+
+Use print utilities to reveal content that is collapsed or hidden on screen (for example list items behind “show more”),
+or to hide interactive chrome such as show-more toggles when printing. Pair `d-none` with a matching
+`d-print-*` class whose display value matches the component’s own display (for example `d-print-block` or
+`d-print-inline-block`) on the hidden content, and `d-print-none` on the toggle. To open closed Collapse
+panels in print, add the `is-open-on-print` class (or the React `isOpenOnPrint` prop) and hide their
+triggers with `d-print-none`.
 
 ## Margin
 
