@@ -105,8 +105,8 @@ For more information, please see the [Next.js documentation][nextjs-transpile-pa
 The [Figma Assets file][figma-assets] is the source of truth for icons. Component sets named `Icons/{icon-name}` contain
 Brand variants; this repository synchronizes only the `Brand=Spirit` variant into `src/svg`.
 
-To synchronize locally, set `FIGMA_ACCESS_TOKEN` to the shared token from
-[Renew the Figma Access Token](../../exporters/README.md#renew-the-figma-access-token), then run:
+To synchronize locally, create a Figma personal access token with the `file_content:read` scope and access to the Assets
+file, then run:
 
 ```shell
 FIGMA_ACCESS_TOKEN=your-token yarn icons:sync
@@ -116,7 +116,8 @@ The command adds, updates, and deletes SVGs so the directory exactly matches Fig
 color normalization remains part of the package build.
 
 Maintainers can run the **Sync Assets** workflow from GitHub Actions. It discovers repositories that opted in with a
-root `spirit.config.json` `assets` section and opens or updates one pull request per configured target.
+root `spirit.config.json` `assets` section and opens or updates one pull request per configured target. For renewing
+the shared CI token, see [Renew the Figma Access Token](../../exporters/README.md#renew-the-figma-access-token).
 
 [esm-only]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 [figma-assets]: https://www.figma.com/design/UMd06VnGrAE5xheb4C8QEg/Assets

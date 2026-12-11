@@ -6,9 +6,12 @@ This page covers the shared setup that both exporters depend on.
 ## Renew the Figma Access Token
 
 The shared personal access token is named `figma-export-tokens-assets`. It serves both the assets exporter and the
-tokens exporter. Figma expires it after 90 days. GitHub Actions reads it as the `FIGMA_ACCESS_TOKEN` secret of the
-[`figma` environment][figma-github-environment]. Local asset and token export reads the same variable from the shell, or
-from an ignored `.env` file.
+tokens exporter in CI. Figma expires it after 90 days. GitHub Actions reads it as the `FIGMA_ACCESS_TOKEN` secret of the
+[`figma` environment][figma-github-environment].
+
+This section is for maintainers who manage the CI secret. Contributors running exports locally should create their own
+Figma personal access token with the scopes listed in the [assets exporter](assets/README.md) or
+[tokens exporter](tokens/README.md) README.
 
 Renew the token when the Slack reminder arrives, about a week before it expires:
 
@@ -37,13 +40,7 @@ Renew the token when the Slack reminder arrives, about a week before it expires:
    links back to this section:
 
 ```text
-/remind #spirit-design-system-support_cs_en "figma-export-tokens-assets expires in about a week. Renew FIGMA_ACCESS_TOKEN: https://github.com/alma-oss/spirit-design-system/blob/main/exporters/README.md#renew-the-figma-access-token" on <month> <day> at 9am
-```
-
-The token that expires in March 2027 needs its reminder on 04.03.2027:
-
-```text
-/remind #spirit-design-system-support_cs_en "figma-export-tokens-assets expires in about a week. Renew FIGMA_ACCESS_TOKEN: https://github.com/alma-oss/spirit-design-system/blob/main/exporters/README.md#renew-the-figma-access-token" on 04.03.2027 at 9am
+/remind #spirit-design-system-support_cs_en "figma-export-tokens-assets expires in about a week. Renew FIGMA_ACCESS_TOKEN: https://github.com/alma-oss/spirit-design-system/blob/main/exporters/README.md#renew-the-figma-access-token" on <day>.<month>.<year> at 9am
 ```
 
 [figma-github-environment]: https://github.com/alma-oss/spirit-design-system/settings/environments

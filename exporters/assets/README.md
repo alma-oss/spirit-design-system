@@ -78,8 +78,9 @@ Illustrations should use a separate target because they are not part of the 24×
 
 ## Usage
 
-Set `FIGMA_ACCESS_TOKEN` to the shared Figma token described in
-[Renew the Figma Access Token](../README.md#renew-the-figma-access-token), then run:
+Set `FIGMA_ACCESS_TOKEN` to a Figma personal access token with `file_content:read` and access to the Asset File (for
+shared automation-token renewal, see [Renew the Figma Access Token](../README.md#renew-the-figma-access-token)), then
+run:
 
 ```shell
 yarn icons:sync
@@ -130,8 +131,9 @@ to a dry run:
 yarn workspace @alma-oss/spirit-assets-exporter webhooks --dry-run
 ```
 
-It reads `FIGMA_ACCESS_TOKEN` (scopes in [Renew the Figma Access Token](../README.md#renew-the-figma-access-token)),
-`FIGMA_WEBHOOK_ENDPOINT`, and `FIGMA_WEBHOOK_PASSCODE`. It creates missing library publish webhooks and reactivates matching paused webhooks. The Make
+It reads `FIGMA_ACCESS_TOKEN` (with `webhooks:read` and `webhooks:write` access; for shared automation-token renewal,
+see [Renew the Figma Access Token](../README.md#renew-the-figma-access-token)), `FIGMA_WEBHOOK_ENDPOINT`, and
+`FIGMA_WEBHOOK_PASSCODE`. It creates missing library publish webhooks and reactivates matching paused webhooks. The Make
 scenario behind that endpoint (one Custom webhook for every file, GitHub `repository_dispatch`, secrets in the `figma`
 environment) is documented under [Make bridge][make-bridge] in the tokens exporter README.
 
