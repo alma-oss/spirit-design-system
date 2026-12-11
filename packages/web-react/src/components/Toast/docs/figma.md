@@ -1,5 +1,0 @@
----
-title: Toast
----
-
-<iframe src="https://embed.figma.com/design/w9Ca4hvkuYLshsrHu1bYwT/Spirit-UI-KIT?node-id=16999-2380&amp;node-type=canvas&amp;t=HGIORbScrBarUYSE-0&amp;embed-host=supernova" title="Embedded content" />

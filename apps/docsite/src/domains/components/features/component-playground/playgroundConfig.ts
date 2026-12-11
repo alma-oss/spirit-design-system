@@ -35,13 +35,17 @@ export interface PlaygroundConfig {
   controls: PlaygroundControl[];
   /** Link to the component's Storybook, shown below the controls. */
   storybookUrl?: string;
-  /** Link to the component in Figma, shown below the controls. */
-  figmaUrl?: string;
 }
 
-export interface PlaygroundFile extends PlaygroundConfig {
+export interface PlaygroundFile {
+  /** Link to the component's Storybook. */
+  storybookUrl?: string;
+  /** Link to the component in Figma. */
+  figmaUrl?: string;
   /** Tab route segments (e.g. `web-preview`) that are not offered for this component. */
   hiddenTabs?: string[];
+  /** The interactive playground, present only for components registered in `PLAYGROUND_COMPONENTS`. */
+  playground: PlaygroundConfig | null;
 }
 
 const isOptionalBoolean = (value: unknown) => value === undefined || typeof value === 'boolean';
@@ -80,16 +84,13 @@ const isHiddenTabs = (value: unknown) =>
   value === undefined || (Array.isArray(value) && value.every((tab) => typeof tab === 'string'));
 
 /**
- * Returns a playground definition, or null when the component is unknown or a control is incomplete.
+ * Returns the parsed `docs/playground.json`, or null when the file is malformed. Links and hidden tabs work for
+ * any component. The playground itself is produced only for registered components with valid controls.
  *
  * @param value
  */
 export const parsePlaygroundFile = (value: unknown): PlaygroundFile | null => {
-  if (!isRecord(value) || typeof value.component !== 'string' || !isPlaygroundComponentName(value.component)) {
-    return null;
-  }
-
-  if (!Array.isArray(value.controls) || !value.controls.every(isPlaygroundControl)) {
+  if (!isRecord(value) || typeof value.component !== 'string') {
     return null;
   }
 
@@ -97,11 +98,27 @@ export const parsePlaygroundFile = (value: unknown): PlaygroundFile | null => {
     return null;
   }
 
-  return {
-    component: value.component,
-    controls: value.controls,
+  const links = {
     ...(typeof value.storybookUrl === 'string' ? { storybookUrl: value.storybookUrl } : {}),
     ...(typeof value.figmaUrl === 'string' ? { figmaUrl: value.figmaUrl } : {}),
-    ...(Array.isArray(value.hiddenTabs) ? { hiddenTabs: value.hiddenTabs } : {}),
+  };
+  const hiddenTabs = Array.isArray(value.hiddenTabs) ? { hiddenTabs: value.hiddenTabs } : {};
+
+  if (!isPlaygroundComponentName(value.component)) {
+    return { ...links, ...hiddenTabs, playground: null };
+  }
+
+  if (!Array.isArray(value.controls) || !value.controls.every(isPlaygroundControl)) {
+    return null;
+  }
+
+  return {
+    ...links,
+    ...hiddenTabs,
+    playground: {
+      component: value.component,
+      controls: value.controls,
+      ...(links.storybookUrl ? { storybookUrl: links.storybookUrl } : {}),
+    },
   };
 };

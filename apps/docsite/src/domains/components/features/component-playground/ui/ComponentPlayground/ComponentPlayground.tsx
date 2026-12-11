@@ -29,7 +29,7 @@ const registry: Record<PlaygroundComponentName, ComponentType<PlaygroundComponen
 const getInitialValues = (controls: PlaygroundControl[]) =>
   Object.fromEntries(controls.map((control) => [control.name, control.defaultValue ?? false]));
 
-const ComponentPlayground = ({ component, controls, storybookUrl = '', figmaUrl = '' }: PlaygroundConfig) => {
+const ComponentPlayground = ({ component, controls, storybookUrl = '' }: PlaygroundConfig) => {
   const id = useId();
   const [values, setValues] = useState<Record<string, PlaygroundValue>>(() => getInitialValues(controls));
   const [device, setDevice] = useState<Device>('desktop');
@@ -76,7 +76,6 @@ const ComponentPlayground = ({ component, controls, storybookUrl = '', figmaUrl 
         values={values}
         resetCount={resetCount}
         storybookUrl={storybookUrl}
-        figmaUrl={figmaUrl}
         onReset={resetValues}
         onValueChange={setValue}
       />

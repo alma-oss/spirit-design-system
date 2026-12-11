@@ -9,8 +9,9 @@ const componentDirectory = (slug: string, repoRoot: string) =>
   path.join(repoRoot, componentDocsDirectory, slugToComponentName(slug));
 
 /**
- * Interactive playground definition (`docs/playground.json`), present only for components that have one.
- * An unknown component or a control that does not match the schema is treated as no playground.
+ * Component docs config (`docs/playground.json`): links, hidden tabs, and the interactive playground for
+ * registered components. A missing file, invalid JSON, or a control that does not match the schema is treated
+ * as no file.
  *
  * @param slug
  * @param repoRoot

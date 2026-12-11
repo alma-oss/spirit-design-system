@@ -4,7 +4,8 @@
 
 Until Cutover, `yarn supernova:extract` (from the monorepo root) overwrites repository-relative Owned Paths. See [scripts/supernova-extract/README.md](../../scripts/supernova-extract/README.md).
 
-- Component Tab Pages (`packages/web-react/src/components/<Component>/docs/{overview,design,accessibility,figma}.md`) feed the component app shell.
+- Component Tab Pages (`packages/web-react/src/components/<Component>/docs/{overview,design,accessibility}.md`) feed the component app shell.
+  The Figma link of a component lives in its `docs/playground.json`.
 - Introduction, design, development, and the migrations landing are read from the repository [`docs/`](../../docs) tree.
 - Other sections are filesystem routes with a section sidebar (`/introduction`, `/design`, `/development`, `/migrations`, `/releases`).
 - Nested `/migrations` routes and `/releases` render existing repository Markdown (`docs/migrations`, package CHANGELOGs) instead of extracted copies. The `/migrations` landing remains extracted.

@@ -10,7 +10,6 @@ export interface ComponentTabAvailability {
   overview: boolean;
   design: boolean;
   accessibility: boolean;
-  figma: boolean;
 }
 
 export type ComponentTab = ComponentDocTab;
@@ -40,13 +39,9 @@ export const getComponentTabAvailability = async (
     }),
   );
 
-  const [overview = false, design = false, accessibility = false, figmaFile = false] = availability;
-  const playground = figmaFile ? await getComponentPlayground(slug, repoRoot) : null;
+  const [overview = false, design = false, accessibility = false] = availability;
 
-  // The Figma tab only embeds the Figma file; a component whose playground links to Figma does not need it.
-  const figma = figmaFile && !playground?.figmaUrl;
-
-  return { overview, design, accessibility, figma };
+  return { overview, design, accessibility };
 };
 
 // Opens or closes a fenced example. The same marker (` ``` ` or `~~~`) closes the fence it opened.

@@ -1,4 +1,4 @@
-const COMPONENT_TABS = new Set(['overview', 'design', 'accessibility', 'figma']);
+const COMPONENT_TABS = new Set(['overview', 'design', 'accessibility']);
 
 export function slugToDisplayName(slug: string): string {
   return slug

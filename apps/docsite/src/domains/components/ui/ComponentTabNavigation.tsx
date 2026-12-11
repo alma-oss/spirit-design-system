@@ -31,9 +31,6 @@ const ComponentTabNavigation = async ({ component, hiddenTabs = [] }: ComponentT
           },
         ]
       : []),
-    ...(tabs.figma
-      ? [{ href: routes.componentTabs.figma(component), label: 'Figma', segment: componentSegments.figma }]
-      : []),
     ...(sources.web
       ? [{ href: routes.componentTabs.web(component), label: 'Web', segment: componentSegments.web }]
       : []),

@@ -1,4 +1,4 @@
-import { Button, Divider, Flex, Link, Stack, Text } from '@alma-oss/spirit-web-react';
+import { Divider, Flex, Link, Stack, Text } from '@alma-oss/spirit-web-react';
 import { type PlaygroundControl } from '../../playgroundConfig';
 import { PlaygroundControlField, type PlaygroundValue } from '../PlaygroundControlField';
 
@@ -8,7 +8,6 @@ interface PlaygroundPanelProps {
   values: Record<string, PlaygroundValue>;
   resetCount: number;
   storybookUrl: string;
-  figmaUrl: string;
   onReset: () => void;
   onValueChange: (name: string, value: PlaygroundValue) => void;
 }
@@ -19,7 +18,6 @@ const PlaygroundPanel = ({
   values,
   resetCount,
   storybookUrl,
-  figmaUrl,
   onReset,
   onValueChange,
 }: PlaygroundPanelProps) => (
@@ -50,25 +48,14 @@ const PlaygroundPanel = ({
       </Stack>
     </Stack>
 
-    {(storybookUrl || figmaUrl) && (
+    {storybookUrl && (
       <>
         <Divider />
-        <Stack spacing="space-700">
-          {figmaUrl && (
-            <div className="ComponentPlayground__action">
-              <Button elementType="a" href={figmaUrl} target="_blank" rel="noreferrer" color="tertiary" size="small">
-                Open in Figma
-              </Button>
-            </div>
-          )}
-          {storybookUrl && (
-            <Flex alignmentX="center">
-              <Link href={storybookUrl} target="_blank" rel="noreferrer" underlined="always">
-                Open in Storybook
-              </Link>
-            </Flex>
-          )}
-        </Stack>
+        <Flex alignmentX="center">
+          <Link href={storybookUrl} target="_blank" rel="noreferrer" underlined="always">
+            Open in Storybook
+          </Link>
+        </Flex>
       </>
     )}
   </aside>
