@@ -13,6 +13,7 @@
     "../src/**/stories/**/*",
     "../src/**/*.stories.*",
     "../src/**/demo/**/*",
+    "../src/**/docs/**/*",
     "../src/**/*.demo.*",
     "../src/**/figma/**/*",
     "../src/**/*.figma.*",

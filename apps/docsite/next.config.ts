@@ -65,6 +65,7 @@ const nextConfig: NextConfig = {
       '../../packages/web/src/scss/components/**/preview.html',
       '../../packages/web-react/src/components/**/README.md',
       '../../packages/web-react/src/components/**/preview/index.ts',
+      '../../packages/web-react/src/components/**/docs/anatomy.tsx',
       '../../docs/component-categories.yaml',
     ],
     '/components/[component]/web-preview': [
