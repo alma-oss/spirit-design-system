@@ -1,7 +1,11 @@
 # Forms
 
 Conversion heuristics for screens that contain fields and submit/cancel actions. Confirm field APIs
-from current component source. Accessibility patterns live in `/spirit:accessibility`.
+from the installed types. For accessibility rules, use `/spirit:accessibility` when installed;
+otherwise look up these topics in its canonical files on GitHub `main`:
+[Form Labels][a11y-patterns-form-labels] (including personal-data `autoComplete`),
+[Conditional `aria-controls`][a11y-patterns-aria-controls] for checkbox-revealed fields, and
+[Forms][a11y-checklist-forms] (including password `autocomplete`).
 
 ## Native Form Wrapper
 
@@ -40,3 +44,7 @@ reversed cluster to the right on tablet+ (ActionGroup README).
   <Button color="secondary">Cancel</Button>
 </ActionGroup>
 ```
+
+[a11y-checklist-forms]: https://github.com/alma-oss/spirit-design-system/blob/main/.agents/skills/accessibility/references/accessibility-checklist.md#forms
+[a11y-patterns-aria-controls]: https://github.com/alma-oss/spirit-design-system/blob/main/.agents/skills/accessibility/references/accessibility-patterns.md#conditional-aria-controls--disclosure-pattern-412
+[a11y-patterns-form-labels]: https://github.com/alma-oss/spirit-design-system/blob/main/.agents/skills/accessibility/references/accessibility-patterns.md#form-labels-332

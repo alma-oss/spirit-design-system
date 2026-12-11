@@ -1,8 +1,8 @@
 # Typography
 
-Canonical docs: Heading, Text, CaptionText, ActionText, and Link READMEs under
-`packages/web-react/src/components/`. Color unions live in
-`packages/web-react/src/types/shared/colors.ts` and `dictionaries.ts`.
+Canonical docs: Heading, Text, CaptionText, ActionText, and Link READMEs (GitHub `main`). In
+`node_modules/@alma-oss/spirit-web-react/`, color unions live in `dist/types/shared/colors.d.ts` and
+`dist/types/shared/dictionaries.d.ts`.
 
 Visual style and HTML semantics are independent decisions.
 
@@ -35,7 +35,8 @@ Figma **Display/\*** styles map to `UNSTABLE_DisplayHeading`, not `Heading`. `el
 required. Display tokens have no weight axis — do not pass `fontWeight` or `emphasis`. Omit `size`
 when it is `medium`. `isItalic` is styling only.
 
-Canonical docs: `packages/web-react/src/components/UNSTABLE_DisplayHeading/`.
+Canonical docs: the [`UNSTABLE_DisplayHeading` README][display-heading-readme] on GitHub `main`;
+types in `dist/components/UNSTABLE_DisplayHeading/types.d.ts`.
 
 ## Weight and Italic
 
@@ -99,3 +100,5 @@ Flex or Grid. Leave the last child alone. Stack already resets direct-child marg
 
 Button, ButtonLink, Link, and similar controls ship their own action typography. Do not wrap their
 children in `ActionText` unless the design shows standalone action text outside a control.
+
+[display-heading-readme]: https://github.com/alma-oss/spirit-design-system/tree/main/packages/web-react/src/components/UNSTABLE_DisplayHeading/README.md
