@@ -13,7 +13,11 @@ This section is for maintainers who manage the CI secret. Contributors running e
 Figma personal access token with the scopes listed in the [assets exporter](assets/README.md) or
 [tokens exporter](tokens/README.md) README.
 
-Renew the token when the Slack reminder arrives, about a week before it expires:
+A daily workflow, `.github/workflows/figma-token-check.yaml`, calls the Figma API with the token. It fails when Figma
+rejects the token and posts a notification to `#spirit-design-system-notifications_en`. The check runs only after the
+token stops working, so note the expiry date when you create the token and renew it before then.
+
+Renew the token when the daily check fails, or before the expiry date:
 
 1. In Figma, open [Settings → Security → Personal access tokens][figma-personal-access-tokens].
 2. Generate a new token named `figma-export-tokens-assets` and set the expiration to 90 days.
@@ -36,12 +40,7 @@ Renew the token when the Slack reminder arrives, about a week before it expires:
 5. Update the `FIGMA_ACCESS_TOKEN` secret on the [`figma` environment][figma-github-environment]. The sync workflow runs
    in that environment.
 6. Revoke the previous `figma-export-tokens-assets` token in Figma.
-7. Post the next reminder to `#spirit-design-system-support_cs_en`, one week before the new expiration. The message
-   links back to this section:
-
-```text
-/remind #spirit-design-system-support_cs_en "figma-export-tokens-assets expires in about a week. Renew FIGMA_ACCESS_TOKEN: https://github.com/alma-oss/spirit-design-system/blob/main/exporters/README.md#renew-the-figma-access-token" on <day>.<month>.<year> at 9am
-```
+7. Rerun the **Figma Token Check** workflow to confirm the new secret works.
 
 [figma-github-environment]: https://github.com/alma-oss/spirit-design-system/settings/environments
 [figma-personal-access-tokens]: https://help.figma.com/hc/en-us/articles/8085703771159-Manage-personal-access-tokens

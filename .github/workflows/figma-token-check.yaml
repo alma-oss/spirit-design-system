@@ -1,0 +1,89 @@
+name: 🎨 Figma Token Check
+
+# Checks every day that the shared Figma access token still authenticates. A rejected token fails the run and posts a
+# notification to #spirit-design-system-notifications_en. It never changes a secret.
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  token:
+    name: Check FIGMA_ACCESS_TOKEN
+    runs-on: ubuntu-24.04
+    environment: figma
+    timeout-minutes: 5
+
+    steps:
+      - name: Verify token
+        env:
+          FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
+        run: |
+          status=$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            --header "X-Figma-Token: $FIGMA_ACCESS_TOKEN" \
+            https://api.figma.com/v1/me)
+
+          if [ "$status" != '200' ]; then
+            echo "::error::Figma rejected FIGMA_ACCESS_TOKEN (HTTP $status). Renew it: see exporters/README.md"
+            exit 1
+          fi
+
+          echo "FIGMA_ACCESS_TOKEN is valid"
+
+      - name: Notify Slack when failure
+        uses: slackapi/slack-github-action@v1.27.1
+        if: failure()
+        with:
+          channel-id: ${{ secrets.SLACK_CHANNEL_ID }} # Slack channel-id of #spirit-design-system-notifications_en
+          payload: |
+            {
+              "attachments": [
+                {
+                  "color": "#ff0000",
+                  "blocks": [
+                    {
+                      "type": "header",
+                      "text": {
+                        "type": "plain_text",
+                        "text": ":warning: Figma access token expired or invalid",
+                        "emoji": true
+                      }
+                    },
+                    {
+                      "type": "section",
+                      "text": {
+                        "type": "mrkdwn",
+                        "text": "Hey <!channel>, the daily `FIGMA_ACCESS_TOKEN` check failed. Renew `figma-export-tokens-assets` in Figma and update the `figma` environment secret."
+                      }
+                    },
+                    {
+                      "type": "actions",
+                      "elements": [
+                        {
+                          "type": "button",
+                          "text": {
+                            "type": "plain_text",
+                            "text": ":book: Renewal Guide"
+                          },
+                          "url": "${{ github.server_url }}/${{ github.repository }}/blob/main/exporters/README.md#renew-the-figma-access-token"
+                        },
+                        {
+                          "type": "button",
+                          "text": {
+                            "type": "plain_text",
+                            "text": ":github: Open failed GitHub Action"
+                          },
+                          "url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_NOTIFICATIONS_TOKEN }} # Webhook from Slack Application
+          SLACK_WEBHOOK_TYPE: INCOMING_WEBHOOK
