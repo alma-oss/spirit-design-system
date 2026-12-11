@@ -1,5 +1,5 @@
 ---
-title: Palette
+title: Primitives
 ---
 
 These raw values are mapped to design tokens, which are then used throughout the system to ensure consistency. Palette is entirely under the user’s control, allowing you to define and adjust them to align with your brand’s unique requirements.
@@ -564,4 +564,4 @@ Theme Tokens
 
 See how Theme Tokens work
 
-](/design/theme-tokens/themes)
+](/design/colors/themes)
