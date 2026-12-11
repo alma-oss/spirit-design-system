@@ -177,7 +177,7 @@ anything else in that directory is removed:
 #### Automated Delivery
 
 A Figma library publish of a configured tokens file starts the router workflow `figma-library-publish.yaml` of the Spirit
-repository. It reads `tokens.targets` of each GitHub App repository once, and `figma-tokens-sync.yaml` opens or updates
+repository. It reads `tokens.targets` of each GitHub App repository once, and the reusable workflow `figma-sync.yaml` with `kind: tokens` opens or updates
 one pull request per source whose `fileKey` matches the published file. The pull request lists the changed token files
 and the Figma publish notes. A publish from a file that no repository configures syncs nothing. See [ADR 019][adr-019] for the decision and
 [Connections and Workflow](#connections-and-workflow) for the step-by-step flow.
@@ -242,8 +242,8 @@ flowchart LR
     make[Make scenario]
     subgraph spirit[Spirit repository]
         router[figma-library-publish]
-        assetsSync[figma-assets-sync]
-        tokensSync[figma-tokens-sync]
+        assetsSync["figma-sync (kind: assets)"]
+        tokensSync["figma-sync (kind: tokens)"]
         webhooks[figma-webhooks]
     end
     subgraph products[Product repositories]

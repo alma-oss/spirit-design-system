@@ -81,8 +81,9 @@ jobs:
     name: Assets
     needs: discover
     if: ${{ !cancelled() && needs.discover.outputs.has-assets == 'true' && needs.discover.outputs.assets-ready == 'true' }}
-    uses: ./.github/workflows/figma-assets-sync.yaml
+    uses: ./.github/workflows/figma-sync.yaml
     with:
+      kind: assets
       matrix: ${{ needs.discover.outputs.assets-matrix }}
     secrets: inherit
     permissions:
@@ -92,8 +93,9 @@ jobs:
     name: Tokens
     needs: discover
     if: ${{ !cancelled() && needs.discover.outputs.has-tokens == 'true' && needs.discover.outputs.tokens-ready == 'true' }}
-    uses: ./.github/workflows/figma-tokens-sync.yaml
+    uses: ./.github/workflows/figma-sync.yaml
     with:
+      kind: tokens
       matrix: ${{ needs.discover.outputs.tokens-matrix }}
     secrets: inherit
     permissions:

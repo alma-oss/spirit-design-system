@@ -4,11 +4,8 @@ import path from 'node:path';
 const workflowsDirectory = path.resolve(import.meta.dirname, '../../../../../.github/workflows');
 const readWorkflow = (name: string): Promise<string> => readFile(path.join(workflowsDirectory, name), 'utf8');
 
-const SYNC_WORKFLOWS = [
-  { file: 'figma-assets-sync.yaml', artifact: 'spirit-assets-cli' },
-  { file: 'figma-tokens-sync.yaml', artifact: 'spirit-tokens-cli' },
-];
-const ALL_WORKFLOWS = [...SYNC_WORKFLOWS.map(({ file }) => file), 'figma-library-publish.yaml', 'figma-webhooks.yaml'];
+const SYNC_WORKFLOW = 'figma-sync.yaml';
+const ALL_WORKFLOWS = [SYNC_WORKFLOW, 'figma-library-publish.yaml', 'figma-webhooks.yaml'];
 
 // `${{ ... }}` is built from parts so these checks never match their own source
 const expression = (value: string): string => ['$', '{{ ', value, ' }}'].join('');
@@ -51,10 +48,28 @@ const runScriptLines = (workflow: string): string[] => {
   return scripts;
 };
 
+/**
+ * The text of one step of a job, from its `- name:` line up to the next step.
+ *
+ * @param workflow - Workflow source.
+ * @param name - Name of the step.
+ */
+const stepOf = (workflow: string, name: string): string => {
+  const start = workflow.indexOf(`      - name: ${name}\n`);
+
+  if (start === -1) {
+    throw new Error(`Step "${name}" is missing`);
+  }
+
+  const end = workflow.indexOf('\n      - name:', start + 1);
+
+  return workflow.slice(start, end === -1 ? undefined : end);
+};
+
 describe('Figma sync workflows security policy', () => {
-  describe.each(SYNC_WORKFLOWS)('$file', ({ file, artifact }) => {
+  describe('figma-sync.yaml', () => {
     it('should be a reusable workflow without triggers of its own or a concurrency group', async () => {
-      const workflow = await readWorkflow(file);
+      const workflow = await readWorkflow(SYNC_WORKFLOW);
 
       expect(workflow).toMatch(/^on:\n {2}workflow_call:/m);
       expect(workflow).not.toMatch(
@@ -64,15 +79,15 @@ describe('Figma sync workflows security policy', () => {
       expect(workflow).not.toContain('concurrency:');
     });
 
-    it('should download the standalone CLI prepared by the router', async () => {
-      const workflow = await readWorkflow(file);
+    it('should download the standalone CLI of its kind prepared by the router', async () => {
+      const workflow = await readWorkflow(SYNC_WORKFLOW);
 
-      expect(workflow).toContain(`name: ${artifact}`);
+      expect(workflow).toContain(`name: spirit-${expression('inputs.kind')}-cli`);
       expect(workflow).toContain('uses: actions/download-artifact@');
     });
 
     it('should keep private target metadata out of public job names and artifacts', async () => {
-      const workflow = await readWorkflow(file);
+      const workflow = await readWorkflow(SYNC_WORKFLOW);
 
       expect(workflow).not.toMatch(/name:\s+.*matrix\./);
       expect(workflow).not.toContain('name: figma-publish-notes');
@@ -80,7 +95,7 @@ describe('Figma sync workflows security policy', () => {
     });
 
     it('should check out only the inspected config revision and output directory', async () => {
-      const workflow = await readWorkflow(file);
+      const workflow = await readWorkflow(SYNC_WORKFLOW);
 
       expect(workflow).toContain(`ref: ${expression('matrix.ref')}`);
       expect(workflow).not.toContain('filter:');
@@ -93,7 +108,7 @@ describe('Figma sync workflows security policy', () => {
     });
 
     it('should not pass untrusted pull request text through GitHub output delimiters', async () => {
-      const workflow = await readWorkflow(file);
+      const workflow = await readWorkflow(SYNC_WORKFLOW);
 
       expect(workflow).not.toContain(['body: $', '{{'].join(''));
       expect(workflow).toContain('--body-path "$PR_BODY_PATH"');
@@ -101,7 +116,7 @@ describe('Figma sync workflows security policy', () => {
     });
 
     it('should scope the GitHub App token to the target repository', async () => {
-      const workflow = await readWorkflow(file);
+      const workflow = await readWorkflow(SYNC_WORKFLOW);
 
       expect(workflow).toContain(`owner: ${expression('matrix.owner')}`);
       expect(workflow).toContain(`repositories: ${expression('matrix.repo')}`);
@@ -110,19 +125,18 @@ describe('Figma sync workflows security policy', () => {
     });
 
     it('should run the matrix jobs independently', async () => {
-      const workflow = await readWorkflow(file);
+      const workflow = await readWorkflow(SYNC_WORKFLOW);
 
       expect(workflow).toContain('fail-fast: false');
       expect(workflow).toContain(`matrix: ${expression('fromJSON(inputs.matrix)')}`);
     });
-  });
 
-  describe('figma-tokens-sync.yaml', () => {
-    it('should select a token target by its complete identity', async () => {
-      const workflow = await readWorkflow('figma-tokens-sync.yaml');
+    it('should sync through a single step that writes the pull request body and passes fileKey when set', async () => {
+      const step = stepOf(await readWorkflow(SYNC_WORKFLOW), 'Sync from Figma');
 
-      expect(workflow).toContain(`FILE_KEY: ${expression('matrix.fileKey')}`);
-      expect(workflow).toContain('--file-key="$FILE_KEY"');
+      expect(step).toContain(`FILE_KEY: ${expression('matrix.fileKey')}`);
+      expect(step).toContain('--file-key="$FILE_KEY"');
+      expect(step).toContain('--body-path="$PR_BODY_PATH"');
     });
   });
 
@@ -135,7 +149,7 @@ describe('Figma sync workflows security policy', () => {
       expect(workflow).not.toMatch(/^ {2}(?:push|pull_request|pull_request_target):/m);
     });
 
-    it('should discover once and route to both sync workflows without making them wait for each other', async () => {
+    it('should discover once and route to the sync workflow for both kinds without making them wait for each other', async () => {
       const workflow = await readWorkflow('figma-library-publish.yaml');
 
       expect(workflow.match(/exporter discover$/gm)).toHaveLength(1);
@@ -143,8 +157,9 @@ describe('Figma sync workflows security policy', () => {
       expect(workflow).toContain('yarn workspace @alma-oss/spirit-tokens-exporter build:standalone');
       expect(workflow).toContain('name: spirit-assets-cli');
       expect(workflow).toContain('name: spirit-tokens-cli');
-      expect(workflow).toContain('uses: ./.github/workflows/figma-assets-sync.yaml');
-      expect(workflow).toContain('uses: ./.github/workflows/figma-tokens-sync.yaml');
+      expect(workflow.match(/uses: \.\/\.github\/workflows\/figma-sync\.yaml$/gm)).toHaveLength(2);
+      expect(workflow).toContain('uses: ./.github/workflows/figma-sync.yaml\n    with:\n      kind: assets\n');
+      expect(workflow).toContain('uses: ./.github/workflows/figma-sync.yaml\n    with:\n      kind: tokens\n');
       expect(workflow).toContain(`matrix: ${expression('needs.discover.outputs.assets-matrix')}`);
       expect(workflow).toContain(`matrix: ${expression('needs.discover.outputs.tokens-matrix')}`);
       expect(workflow.match(/needs: discover$/gm)).toHaveLength(2);
