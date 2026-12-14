@@ -10746,18 +10746,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@supernovaio/sdk-exporters@npm:2.6.2":
-  version: 2.6.2
-  resolution: "@supernovaio/sdk-exporters@npm:2.6.2"
+"@supernovaio/sdk-exporters@npm:2.7.2":
+  version: 2.7.2
+  resolution: "@supernovaio/sdk-exporters@npm:2.7.2"
   dependencies:
     "@rollup/rollup-darwin-x64": "npm:4.59.0"
-    "@supernova-studio/client": "npm:1.98.0"
-    "@supernova-studio/model": "npm:1.98.0"
+    "@supernova-studio/client": "npm:1.98.3"
+    "@supernova-studio/model": "npm:1.98.3"
     fuse.js: "npm:6.6.2"
   dependenciesMeta:
     "@rollup/rollup-darwin-x64":
       optional: true
-  checksum: 10/c82784c597222da7738550caf0024960e4df162d8d009d285d7d3a6ddeb77def40c95003ef443b5464f8060895ea23779654aee4d72d08092309c4660d396821
+  checksum: 10/2f183e3f5196edcdd8da0489f0dbf8c8767cffdb888ea7a3051ab18d0836a27014f7ffa35d72a670e34375007eb9e4bd51c0ad89bfec9fd16e11e16ba072610c
   languageName: node
   linkType: hard
 
