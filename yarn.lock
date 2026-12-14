@@ -8313,72 +8313,72 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nx/nx-darwin-arm64@npm:23.3.2":
-  version: 23.3.2
-  resolution: "@nx/nx-darwin-arm64@npm:23.3.2"
+"@nx/nx-darwin-arm64@npm:23.3.3":
+  version: 23.3.3
+  resolution: "@nx/nx-darwin-arm64@npm:23.3.3"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@nx/nx-darwin-x64@npm:23.3.2":
-  version: 23.3.2
-  resolution: "@nx/nx-darwin-x64@npm:23.3.2"
+"@nx/nx-darwin-x64@npm:23.3.3":
+  version: 23.3.3
+  resolution: "@nx/nx-darwin-x64@npm:23.3.3"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@nx/nx-freebsd-x64@npm:23.3.2":
-  version: 23.3.2
-  resolution: "@nx/nx-freebsd-x64@npm:23.3.2"
+"@nx/nx-freebsd-x64@npm:23.3.3":
+  version: 23.3.3
+  resolution: "@nx/nx-freebsd-x64@npm:23.3.3"
   conditions: os=freebsd & cpu=x64
   languageName: node
   linkType: hard
 
-"@nx/nx-linux-arm-gnueabihf@npm:23.3.2":
-  version: 23.3.2
-  resolution: "@nx/nx-linux-arm-gnueabihf@npm:23.3.2"
+"@nx/nx-linux-arm-gnueabihf@npm:23.3.3":
+  version: 23.3.3
+  resolution: "@nx/nx-linux-arm-gnueabihf@npm:23.3.3"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
 
-"@nx/nx-linux-arm64-gnu@npm:23.3.2":
-  version: 23.3.2
-  resolution: "@nx/nx-linux-arm64-gnu@npm:23.3.2"
+"@nx/nx-linux-arm64-gnu@npm:23.3.3":
+  version: 23.3.3
+  resolution: "@nx/nx-linux-arm64-gnu@npm:23.3.3"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@nx/nx-linux-arm64-musl@npm:23.3.2":
-  version: 23.3.2
-  resolution: "@nx/nx-linux-arm64-musl@npm:23.3.2"
+"@nx/nx-linux-arm64-musl@npm:23.3.3":
+  version: 23.3.3
+  resolution: "@nx/nx-linux-arm64-musl@npm:23.3.3"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@nx/nx-linux-x64-gnu@npm:23.3.2":
-  version: 23.3.2
-  resolution: "@nx/nx-linux-x64-gnu@npm:23.3.2"
+"@nx/nx-linux-x64-gnu@npm:23.3.3":
+  version: 23.3.3
+  resolution: "@nx/nx-linux-x64-gnu@npm:23.3.3"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@nx/nx-linux-x64-musl@npm:23.3.2":
-  version: 23.3.2
-  resolution: "@nx/nx-linux-x64-musl@npm:23.3.2"
+"@nx/nx-linux-x64-musl@npm:23.3.3":
+  version: 23.3.3
+  resolution: "@nx/nx-linux-x64-musl@npm:23.3.3"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@nx/nx-win32-arm64-msvc@npm:23.3.2":
-  version: 23.3.2
-  resolution: "@nx/nx-win32-arm64-msvc@npm:23.3.2"
+"@nx/nx-win32-arm64-msvc@npm:23.3.3":
+  version: 23.3.3
+  resolution: "@nx/nx-win32-arm64-msvc@npm:23.3.3"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@nx/nx-win32-x64-msvc@npm:23.3.2":
-  version: 23.3.2
-  resolution: "@nx/nx-win32-x64-msvc@npm:23.3.2"
+"@nx/nx-win32-x64-msvc@npm:23.3.3":
+  version: 23.3.3
+  resolution: "@nx/nx-win32-x64-msvc@npm:23.3.3"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -26605,9 +26605,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nx@npm:23.3.2, nx@npm:>=23.1.0 < 24.0.0":
-  version: 23.3.2
-  resolution: "nx@npm:23.3.2"
+"nx@npm:23.3.3, nx@npm:>=23.1.0 < 24.0.0":
+  version: 23.3.3
+  resolution: "nx@npm:23.3.3"
   dependencies:
     "@clack/core": "npm:1.4.3"
     "@clack/prompts": "npm:1.7.0"
@@ -26616,16 +26616,16 @@ __metadata:
     "@emnapi/wasi-threads": "npm:1.0.4"
     "@jest/diff-sequences": "npm:30.0.1"
     "@napi-rs/wasm-runtime": "npm:0.2.4"
-    "@nx/nx-darwin-arm64": "npm:23.3.2"
-    "@nx/nx-darwin-x64": "npm:23.3.2"
-    "@nx/nx-freebsd-x64": "npm:23.3.2"
-    "@nx/nx-linux-arm-gnueabihf": "npm:23.3.2"
-    "@nx/nx-linux-arm64-gnu": "npm:23.3.2"
-    "@nx/nx-linux-arm64-musl": "npm:23.3.2"
-    "@nx/nx-linux-x64-gnu": "npm:23.3.2"
-    "@nx/nx-linux-x64-musl": "npm:23.3.2"
-    "@nx/nx-win32-arm64-msvc": "npm:23.3.2"
-    "@nx/nx-win32-x64-msvc": "npm:23.3.2"
+    "@nx/nx-darwin-arm64": "npm:23.3.3"
+    "@nx/nx-darwin-x64": "npm:23.3.3"
+    "@nx/nx-freebsd-x64": "npm:23.3.3"
+    "@nx/nx-linux-arm-gnueabihf": "npm:23.3.3"
+    "@nx/nx-linux-arm64-gnu": "npm:23.3.3"
+    "@nx/nx-linux-arm64-musl": "npm:23.3.3"
+    "@nx/nx-linux-x64-gnu": "npm:23.3.3"
+    "@nx/nx-linux-x64-musl": "npm:23.3.3"
+    "@nx/nx-win32-arm64-msvc": "npm:23.3.3"
+    "@nx/nx-win32-x64-msvc": "npm:23.3.3"
     "@tybys/wasm-util": "npm:0.9.0"
     "@yarnpkg/lockfile": "npm:1.1.0"
     "@zkochan/js-yaml": "npm:0.0.7"
@@ -26748,7 +26748,7 @@ __metadata:
   bin:
     nx: ./dist/bin/nx.js
     nx-cloud: ./dist/bin/nx-cloud.js
-  checksum: 10/c2bcedc064f42851c69d95352b3cac5aa71c845e349cf035af79562be2714591548538f4827ed7d17b7801c4d8f9d64edacf8571c952134ae63000aa9d046aae
+  checksum: 10/ff247f2325f541f2ac26486020f017bcc4bb6a566402763b131558cd17cdca41603765d23c88a55504b8604c27bf284e55bd932209c730cd4a6076f8c1e48294
   languageName: node
   linkType: hard
 
