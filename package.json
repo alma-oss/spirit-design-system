@@ -114,6 +114,7 @@
     "cross-spawn@npm:^6.0.0": "7.1.2",
     "cross-spawn@npm:^7.0.3": "7.1.2",
     "cross-spawn@npm:^7.0.6": "7.1.2",
+    "csstype": "3.2.4",
     "form-data@npm:~2.3.2": "2.5.6",
     "form-data@npm:^4.0.0": "4.0.6",
     "glob@npm:10.3.10": "14.0.8",
