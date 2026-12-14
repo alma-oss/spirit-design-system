@@ -407,7 +407,7 @@ export const paginationRadiusDesktop = '624.9375rem';
 
 export const heroGradientAngleMobile = '90deg';
 export const heroGradientAngleTablet = '90deg';
-export const heroGradientAngleDesktop = '90deg';
+export const heroGradientAngleDesktop = '95deg';
 
 export const heroMarginTopMobile = '1.25rem';
 export const heroMarginTopTablet = '2rem';
