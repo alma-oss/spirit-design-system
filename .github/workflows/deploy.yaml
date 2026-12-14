@@ -84,7 +84,7 @@ jobs:
       - name: Generate GitHub App token
         id: app-token
         if: always() && github.event_name == 'pull_request'
-        uses: actions/create-github-app-token@v3.3.0
+        uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ secrets.GH_APP_CLIENT_ID }}
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
