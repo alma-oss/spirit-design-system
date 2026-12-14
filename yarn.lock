@@ -6904,7 +6904,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@netlify/blobs@npm:11.1.9, @netlify/blobs@npm:^11.0.3, @netlify/blobs@npm:^11.1.9":
+"@netlify/blobs@npm:11.1.12, @netlify/blobs@npm:^11.1.12":
+  version: 11.1.12
+  resolution: "@netlify/blobs@npm:11.1.12"
+  dependencies:
+    "@netlify/dev-utils": "npm:6.1.1"
+    "@netlify/otel": "npm:^7.0.9"
+    "@netlify/runtime-utils": "npm:3.1.0"
+  checksum: 10/248c670aedfa2396b09e51f90544c3eddae942ff5c6daf0cdff0fabf704dc2f5dfdff9790359138a0c99d00a72ed75ea062cc2d33888741ef9566ebb2c28c2b0
+  languageName: node
+  linkType: hard
+
+"@netlify/blobs@npm:^11.0.3, @netlify/blobs@npm:^11.1.9":
   version: 11.1.9
   resolution: "@netlify/blobs@npm:11.1.9"
   dependencies:
@@ -6935,7 +6946,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@netlify/build@npm:^37.9.0":
+"@netlify/build@npm:^37.10.2":
   version: 37.10.2
   resolution: "@netlify/build@npm:37.10.2"
   dependencies:
@@ -7001,12 +7012,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@netlify/cache@npm:4.2.1":
-  version: 4.2.1
-  resolution: "@netlify/cache@npm:4.2.1"
+"@netlify/cache@npm:4.2.2":
+  version: 4.2.2
+  resolution: "@netlify/cache@npm:4.2.2"
   dependencies:
-    "@netlify/runtime-utils": "npm:3.0.1"
-  checksum: 10/03d77a2a029827fbd8627449454bfc406d68921cd5a5019dd80f67804a7a5a1a58bc26cb6f2e2c22aa4a30e1b182bafb916a630f7dc4dac1ddf94f208aa9cc78
+    "@netlify/runtime-utils": "npm:3.1.0"
+  checksum: 10/c2046e557e2826c2737708d7b8b33b981034826e5cd0b3da98cd5233aec2459cca71f799ddf76f0ed98fae8265ba2089af4a32bb1fc169cfb8da0274811bfd62
   languageName: node
   linkType: hard
 
@@ -7116,25 +7127,25 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@netlify/dev@npm:^5.1.16":
-  version: 5.2.0
-  resolution: "@netlify/dev@npm:5.2.0"
+"@netlify/dev@npm:^5.2.6":
+  version: 5.2.6
+  resolution: "@netlify/dev@npm:5.2.6"
   dependencies:
     "@netlify/ai": "npm:^1.0.4"
-    "@netlify/blobs": "npm:11.1.9"
+    "@netlify/blobs": "npm:11.1.12"
     "@netlify/config": "npm:^25.6.1"
     "@netlify/database-dev": "npm:1.0.2"
-    "@netlify/dev-utils": "npm:6.1.0"
-    "@netlify/edge-functions-dev": "npm:2.0.8"
-    "@netlify/functions-dev": "npm:2.0.18"
-    "@netlify/headers": "npm:3.0.6"
-    "@netlify/images": "npm:2.0.7"
-    "@netlify/redirects": "npm:4.1.4"
-    "@netlify/runtime": "npm:5.0.14"
-    "@netlify/server-dev": "npm:0.1.8"
+    "@netlify/dev-utils": "npm:6.1.1"
+    "@netlify/edge-functions-dev": "npm:2.0.11"
+    "@netlify/functions-dev": "npm:2.0.21"
+    "@netlify/headers": "npm:3.0.7"
+    "@netlify/images": "npm:2.0.8"
+    "@netlify/redirects": "npm:4.1.5"
+    "@netlify/runtime": "npm:5.0.17"
+    "@netlify/server-dev": "npm:0.1.11"
     "@netlify/static": "npm:4.0.1"
     ulid: "npm:^3.0.0"
-  checksum: 10/be4e7f6e942495e334064c54009a5fd95870b23a2d138631aedbcf6dfb4f239645b6f5faaf9255cc48b5cf53afb2d143c63cecbd49e82a16a43de0bcb6beaf67
+  checksum: 10/058e14698ec88ccaa7cbb44db6d4702f364bc1fa17cea2246ad71da46bc90b7df627ec59f02968b93ac4d24fcb219a2a7ed8204f6647e083a27af1686e50a862
   languageName: node
   linkType: hard
 
@@ -7175,17 +7186,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@netlify/edge-functions-dev@npm:2.0.8":
-  version: 2.0.8
-  resolution: "@netlify/edge-functions-dev@npm:2.0.8"
+"@netlify/edge-functions-dev@npm:2.0.11":
+  version: 2.0.11
+  resolution: "@netlify/edge-functions-dev@npm:2.0.11"
   dependencies:
-    "@netlify/dev-utils": "npm:6.1.0"
+    "@netlify/dev-utils": "npm:6.1.1"
     "@netlify/edge-bundler": "npm:^16.2.0"
     "@netlify/edge-functions": "npm:4.0.4"
     "@netlify/edge-functions-bootstrap": "npm:2.16.0"
-    "@netlify/runtime-utils": "npm:3.0.1"
+    "@netlify/runtime-utils": "npm:3.1.0"
     get-port: "npm:^7.1.0"
-  checksum: 10/85084b8738de18955cb46b1d65e40a46296b15e0002d2a8aea81894d783f76069195f0708ce8097d350ac85d2fc790a39a15dc18c99752e889e52df5dc345a25
+  checksum: 10/13586c7e18f19735e9b22985b2ef823a4be720ae41b6cf1d4baf093b0658fa9f96fa910a8e3354821f6964c9b1f9bef8124b4c7a3dfb7ef09a8ddf77f239543b
   languageName: node
   linkType: hard
 
@@ -7198,13 +7209,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@netlify/functions-dev@npm:2.0.18":
-  version: 2.0.18
-  resolution: "@netlify/functions-dev@npm:2.0.18"
+"@netlify/functions-dev@npm:2.0.21":
+  version: 2.0.21
+  resolution: "@netlify/functions-dev@npm:2.0.21"
   dependencies:
-    "@netlify/blobs": "npm:11.1.9"
-    "@netlify/dev-utils": "npm:6.1.0"
-    "@netlify/functions": "npm:6.1.1"
+    "@netlify/blobs": "npm:11.1.12"
+    "@netlify/dev-utils": "npm:6.1.1"
+    "@netlify/functions": "npm:6.1.2"
     "@netlify/zip-it-and-ship-it": "npm:^16.6.0"
     cron-parser: "npm:^5.0.0"
     decache: "npm:^4.6.2"
@@ -7215,7 +7226,7 @@ __metadata:
     semver: "npm:^7.6.3"
     source-map-support: "npm:^0.5.21"
     yauzl: "npm:^3.4.0"
-  checksum: 10/c77c45d52f653113998b4d420cc4641f5eb11539363270c36da92aa2dbd1c2aa1eb1080be006164c48a71bd8830ca902fd9be2d9759be67ec91bc4e7edb7115f
+  checksum: 10/6ea85792de03a9073ed4edbaa5b6b34a4f66a688fbcf8b64e15756fce7d0539256d1ad4663cd505b567912635d480a69f0c1b6f2eec9eef6b9d4c0980dfc2023
   languageName: node
   linkType: hard
 
@@ -7229,13 +7240,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@netlify/functions@npm:6.1.1":
-  version: 6.1.1
-  resolution: "@netlify/functions@npm:6.1.1"
+"@netlify/functions@npm:6.1.2":
+  version: 6.1.2
+  resolution: "@netlify/functions@npm:6.1.2"
   dependencies:
-    "@netlify/cache": "npm:4.2.1"
+    "@netlify/cache": "npm:4.2.2"
     "@netlify/types": "npm:3.3.1"
-  checksum: 10/f00bea7d5519d8fa7bc38d9a2bc9ac96a618112658e04d2836ab472d55f3bb8abc4dbccde29d1d213e964afc4230bfffe67ed881d02734cbc2bbf8ad5957752b
+  checksum: 10/3a86a6118977a655a5e3f5e01a77f0ae7ca9f1363edf11af430f31e98ef64f163eb2f5a90b454b0fb99ec6cf2489eb6da3a27cf791a7ad81fd677344ef1c9ffe
   languageName: node
   linkType: hard
 
@@ -7260,16 +7271,25 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@netlify/headers@npm:3.0.6":
-  version: 3.0.6
-  resolution: "@netlify/headers@npm:3.0.6"
+"@netlify/headers@npm:3.0.7":
+  version: 3.0.7
+  resolution: "@netlify/headers@npm:3.0.7"
   dependencies:
     "@netlify/headers-parser": "npm:^10.1.1"
-  checksum: 10/1248d4ec5236922eed732dd8079c8029f2b390a0df128270bb06b4b004cdc5158a0f760a27c69102f560afd3f9aefaf19ed3da2c55e70fb401453f2cd11c639b
+  checksum: 10/411d8c96eb4a5f91e5db072c73e5581bcdbdec6ec13f3e8e94e9e825ac7b7afa12aff8f13de4e1421ede614ae9f5223792df523dc27ad9868ea2457e2f102551
   languageName: node
   linkType: hard
 
-"@netlify/images@npm:2.0.7, @netlify/images@npm:^2.0.5":
+"@netlify/images@npm:2.0.8":
+  version: 2.0.8
+  resolution: "@netlify/images@npm:2.0.8"
+  dependencies:
+    ipx: "npm:^4.0.0"
+  checksum: 10/6a14e06120377bc4e59b401478cda9824c1b891ffdc6de89dc03c3fb4bf887c24045485f5056e74ebb69e083de245df11794fb7a6fa9a9dbc3ce9ca7f37c37f1
+  languageName: node
+  linkType: hard
+
+"@netlify/images@npm:^2.0.5":
   version: 2.0.7
   resolution: "@netlify/images@npm:2.0.7"
   dependencies:
@@ -7467,6 +7487,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@netlify/otel@npm:^7.0.9":
+  version: 7.0.9
+  resolution: "@netlify/otel@npm:7.0.9"
+  dependencies:
+    "@opentelemetry/api": "npm:1.9.1"
+    "@opentelemetry/core": "npm:2.12.0"
+    "@opentelemetry/instrumentation": "npm:^0.223.0"
+    "@opentelemetry/resources": "npm:2.12.0"
+    "@opentelemetry/sdk-trace-node": "npm:2.12.0"
+  checksum: 10/01b7c1572587248288046cb686266ee129fc7f969cec7a564edbc7c4806fc52f1c057454da81a9a56285cab0ed6da0deb9daa33db5af41ec056e18b560c2a709
+  languageName: node
+  linkType: hard
+
 "@netlify/plugins-list@npm:^6.81.12":
   version: 6.81.15
   resolution: "@netlify/plugins-list@npm:6.81.15"
@@ -7498,16 +7531,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@netlify/redirects@npm:4.1.4":
-  version: 4.1.4
-  resolution: "@netlify/redirects@npm:4.1.4"
+"@netlify/redirects@npm:4.1.5":
+  version: 4.1.5
+  resolution: "@netlify/redirects@npm:4.1.5"
   dependencies:
-    "@netlify/dev-utils": "npm:6.1.0"
+    "@netlify/dev-utils": "npm:6.1.1"
     "@netlify/redirect-matcher": "npm:^0.8.0"
     "@netlify/redirect-parser": "npm:^16.1.1"
     cookie: "npm:^2.0.0"
     jsonwebtoken: "npm:9.0.3"
-  checksum: 10/6e56ccb3580b1dae23f03fd16c2661c3784939d8966c6d5f6c6e45658240c783dbfaaf6c9f054fa04ed8d96354f5d3432a19cbb7dc966a7c0c9de9c6ab2fbde2
+  checksum: 10/332297ed1c5456132a0f47c6298ac53c975ef829c787423986dd2952bba6a7e6779faf72755cc69a625d56676ce1fb2d1b64d7e2fad2897cdb429c7b5b8972e6
   languageName: node
   linkType: hard
 
@@ -7527,30 +7560,26 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@netlify/runtime@npm:5.0.14":
-  version: 5.0.14
-  resolution: "@netlify/runtime@npm:5.0.14"
+"@netlify/runtime-utils@npm:3.1.0":
+  version: 3.1.0
+  resolution: "@netlify/runtime-utils@npm:3.1.0"
+  checksum: 10/6f52cad8ce7b7287ec15aca4013f6b842d3ce6f173c6a94e69f9298933ae5260e093beda53fe8ac1cfcf6db2d040dba82156430833db303632d5a70ab2c758e8
+  languageName: node
+  linkType: hard
+
+"@netlify/runtime@npm:5.0.17":
+  version: 5.0.17
+  resolution: "@netlify/runtime@npm:5.0.17"
   dependencies:
-    "@netlify/blobs": "npm:^11.1.9"
-    "@netlify/cache": "npm:4.2.1"
-    "@netlify/runtime-utils": "npm:3.0.1"
+    "@netlify/blobs": "npm:^11.1.12"
+    "@netlify/cache": "npm:4.2.2"
+    "@netlify/runtime-utils": "npm:3.1.0"
     "@netlify/types": "npm:3.3.1"
-  checksum: 10/efd44c5ef985d4778597b1e00918f1668ed010fec776891ba5e35ad2f597009def179aef0d4ba7c13c472396b32ec199915ebaf508af1a92249a56dc5d7aadd8
+  checksum: 10/7bdc9b480b1e398f64cfbe589bedce148c0642365398be1bea550cd05408a8c676dbcbfd78a8cfe4c8a2300ca2385a972c030132310dcef3362ce08687d1f28f
   languageName: node
   linkType: hard
 
-"@netlify/server-dev@npm:0.1.8":
-  version: 0.1.8
-  resolution: "@netlify/server-dev@npm:0.1.8"
-  dependencies:
-    "@netlify/dev-utils": "npm:6.1.0"
-    "@netlify/serverless-functions-api": "npm:^2.21.2"
-    get-port: "npm:^7.1.0"
-  checksum: 10/5b084ca94da880773ebf6f2238b41ce014107a29713fd974a97cd3e02da92668d922562aba4c584893426f819fc326428d207ce565a6947b739b848bc19a6da6
-  languageName: node
-  linkType: hard
-
-"@netlify/server-dev@npm:^0.1.10":
+"@netlify/server-dev@npm:0.1.11, @netlify/server-dev@npm:^0.1.11":
   version: 0.1.11
   resolution: "@netlify/server-dev@npm:0.1.11"
   dependencies:
@@ -7688,10 +7717,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@next/env@npm:16.5.0":
-  version: 16.5.0
-  resolution: "@next/env@npm:16.5.0"
-  checksum: 10/fc6e84d78f6ee9704fe225327fcf247176d9c2d4bf42f30ce88535ccc0139c9b8c4295be1192fc60168a7a87f97b1d63bb49533348752270787012a5ea2f3caa
+"@next/env@npm:16.5.1":
+  version: 16.5.1
+  resolution: "@next/env@npm:16.5.1"
+  checksum: 10/7ab0571b2e92d6206f09f449ef4dd6ed0996e8b4e6e4e5eaddd135861e1e9dbcc683d8dc9bcdfbca293fc75274b74d2845918566f19eed05642990d101e81494
   languageName: node
   linkType: hard
 
@@ -7704,19 +7733,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@next/eslint-plugin-next@npm:16.5.0":
-  version: 16.5.0
-  resolution: "@next/eslint-plugin-next@npm:16.5.0"
+"@next/eslint-plugin-next@npm:16.5.1":
+  version: 16.5.1
+  resolution: "@next/eslint-plugin-next@npm:16.5.1"
   dependencies:
     "@eslint-community/eslint-utils": "npm:4.9.1"
     fast-glob: "npm:3.3.1"
-  checksum: 10/a33b34f14d09862eb729793a0bc8b46eb2bce6e1045617c579733930bb5c5b4ec2d0a9b00cc6b0acc4df218017e321454bcec84576e993e713f134ad8b65395e
+  checksum: 10/82c91426dfcae3b9e99caafb3ac394af1bd66e406806a9eadeef805efecee4aaa5f1f4253e570c848f37274ad45630e11765f8e86fc55a6a4e511757f18cfa9c
   languageName: node
   linkType: hard
 
-"@next/mdx@npm:16.5.0":
-  version: 16.5.0
-  resolution: "@next/mdx@npm:16.5.0"
+"@next/mdx@npm:16.5.1":
+  version: 16.5.1
+  resolution: "@next/mdx@npm:16.5.1"
   dependencies:
     source-map: "npm:^0.7.0"
   peerDependencies:
@@ -7727,7 +7756,7 @@ __metadata:
       optional: true
     "@mdx-js/react":
       optional: true
-  checksum: 10/0036b63a3d97347768039123a62b89b491664575c04a040e675a30f56c42bf5257af8743bad117ce1fd4136653ed6a88bbdb348a0c60a821b7e2752cb7910dae
+  checksum: 10/ba1f2aae614b3e30b43ca66b8b0608eb8bd004448e2ee3018de07021ca4061db57713d326cf98c1c76d1e129098bb5068f8b75550574efacfe9554f7a6ff3e30
   languageName: node
   linkType: hard
 
@@ -7855,71 +7884,71 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@next/swc-darwin-arm64@npm:16.5.0":
-  version: 16.5.0
-  resolution: "@next/swc-darwin-arm64@npm:16.5.0"
+"@next/swc-darwin-arm64@npm:16.5.1":
+  version: 16.5.1
+  resolution: "@next/swc-darwin-arm64@npm:16.5.1"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@next/swc-darwin-x64@npm:16.5.0":
-  version: 16.5.0
-  resolution: "@next/swc-darwin-x64@npm:16.5.0"
+"@next/swc-darwin-x64@npm:16.5.1":
+  version: 16.5.1
+  resolution: "@next/swc-darwin-x64@npm:16.5.1"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@next/swc-linux-arm64-gnu@npm:16.5.0":
-  version: 16.5.0
-  resolution: "@next/swc-linux-arm64-gnu@npm:16.5.0"
+"@next/swc-linux-arm64-gnu@npm:16.5.1":
+  version: 16.5.1
+  resolution: "@next/swc-linux-arm64-gnu@npm:16.5.1"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@next/swc-linux-arm64-musl@npm:16.5.0":
-  version: 16.5.0
-  resolution: "@next/swc-linux-arm64-musl@npm:16.5.0"
+"@next/swc-linux-arm64-musl@npm:16.5.1":
+  version: 16.5.1
+  resolution: "@next/swc-linux-arm64-musl@npm:16.5.1"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@next/swc-linux-x64-gnu@npm:16.5.0":
-  version: 16.5.0
-  resolution: "@next/swc-linux-x64-gnu@npm:16.5.0"
+"@next/swc-linux-x64-gnu@npm:16.5.1":
+  version: 16.5.1
+  resolution: "@next/swc-linux-x64-gnu@npm:16.5.1"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@next/swc-linux-x64-musl@npm:16.5.0":
-  version: 16.5.0
-  resolution: "@next/swc-linux-x64-musl@npm:16.5.0"
+"@next/swc-linux-x64-musl@npm:16.5.1":
+  version: 16.5.1
+  resolution: "@next/swc-linux-x64-musl@npm:16.5.1"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@next/swc-win32-arm64-msvc@npm:16.5.0":
-  version: 16.5.0
-  resolution: "@next/swc-win32-arm64-msvc@npm:16.5.0"
+"@next/swc-win32-arm64-msvc@npm:16.5.1":
+  version: 16.5.1
+  resolution: "@next/swc-win32-arm64-msvc@npm:16.5.1"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@next/swc-win32-x64-msvc@npm:16.5.0":
-  version: 16.5.0
-  resolution: "@next/swc-win32-x64-msvc@npm:16.5.0"
+"@next/swc-win32-x64-msvc@npm:16.5.1":
+  version: 16.5.1
+  resolution: "@next/swc-win32-x64-msvc@npm:16.5.1"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"@next/third-parties@npm:16.5.0":
-  version: 16.5.0
-  resolution: "@next/third-parties@npm:16.5.0"
+"@next/third-parties@npm:16.5.1":
+  version: 16.5.1
+  resolution: "@next/third-parties@npm:16.5.1"
   dependencies:
     third-party-capital: "npm:1.0.20"
   peerDependencies:
     next: ^13.0.0 || ^14.0.0 || ^15.0.0 || ^16.0.0
     react: ^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0
-  checksum: 10/df17e5622ba4823e06c948cc4d407f6fac1079b3738f028649997bd001c68a14f933aa28a3a06eb1da187f0f2e927c78d408f52e4441e9674cf429a23196ecc8
+  checksum: 10/0c494da0704ec92975ea0fa1cc1c7d2e3b3a28769b027ed321feee2afd7c1282def280038f2cbe33deaab666ffc5542ff90006507469df1d3b2627d84ea85aee
   languageName: node
   linkType: hard
 
@@ -25667,19 +25696,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"netlify-cli@npm:27.23.0":
-  version: 27.23.0
-  resolution: "netlify-cli@npm:27.23.0"
+"netlify-cli@npm:27.23.1":
+  version: 27.23.1
+  resolution: "netlify-cli@npm:27.23.1"
   dependencies:
     "@fastify/static": "npm:^10.0.0"
     "@inquirer/prompts": "npm:^8.7.2"
     "@netlify/ai": "npm:^1.0.2"
     "@netlify/api": "npm:^15.1.6"
     "@netlify/blobs": "npm:^11.1.9"
-    "@netlify/build": "npm:^37.9.0"
+    "@netlify/build": "npm:^37.10.2"
     "@netlify/build-info": "npm:^11.3.1"
     "@netlify/config": "npm:^25.8.0"
-    "@netlify/dev": "npm:^5.1.16"
+    "@netlify/dev": "npm:^5.2.6"
     "@netlify/dev-utils": "npm:^6.1.1"
     "@netlify/edge-bundler": "npm:^16.2.0"
     "@netlify/edge-functions": "npm:^4.0.3"
@@ -25689,7 +25718,7 @@ __metadata:
     "@netlify/local-functions-proxy": "npm:^2.0.3"
     "@netlify/redirect-matcher": "npm:^0.7.0"
     "@netlify/redirect-parser": "npm:^16.1.1"
-    "@netlify/server-dev": "npm:^0.1.10"
+    "@netlify/server-dev": "npm:^0.1.11"
     "@netlify/zip-it-and-ship-it": "npm:^16.7.0"
     "@opentelemetry/api": "npm:~1.9.0"
     "@pnpm/tabtab": "npm:^0.5.4"
@@ -25769,7 +25798,7 @@ __metadata:
   bin:
     netlify: bin/run.js
     ntl: bin/run.js
-  checksum: 10/01b751dd32689e6790c311f676fa3f495ad8ffb035115e17cbe4cb4aa33d7d7cd70069fe9073c11f9ba2acc42b7a285dc10cba549fd9570ecf0fe0dc7aea0f86
+  checksum: 10/4f81ec8e4201ce643cef835c03e0cb27592f1d3c1a30792ac62f4b16888ec4e995714514436448e3ee0605b4d44b486ab078e66abfef21760dffc5c33882eeb5
   languageName: node
   linkType: hard
 
@@ -25790,20 +25819,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"next@npm:16.5.0":
-  version: 16.5.0
-  resolution: "next@npm:16.5.0"
+"next@npm:16.5.1":
+  version: 16.5.1
+  resolution: "next@npm:16.5.1"
   dependencies:
-    "@next/env": "npm:16.5.0"
+    "@next/env": "npm:16.5.1"
     "@next/safe-image-optimization": "npm:0.0.5"
-    "@next/swc-darwin-arm64": "npm:16.5.0"
-    "@next/swc-darwin-x64": "npm:16.5.0"
-    "@next/swc-linux-arm64-gnu": "npm:16.5.0"
-    "@next/swc-linux-arm64-musl": "npm:16.5.0"
-    "@next/swc-linux-x64-gnu": "npm:16.5.0"
-    "@next/swc-linux-x64-musl": "npm:16.5.0"
-    "@next/swc-win32-arm64-msvc": "npm:16.5.0"
-    "@next/swc-win32-x64-msvc": "npm:16.5.0"
+    "@next/swc-darwin-arm64": "npm:16.5.1"
+    "@next/swc-darwin-x64": "npm:16.5.1"
+    "@next/swc-linux-arm64-gnu": "npm:16.5.1"
+    "@next/swc-linux-arm64-musl": "npm:16.5.1"
+    "@next/swc-linux-x64-gnu": "npm:16.5.1"
+    "@next/swc-linux-x64-musl": "npm:16.5.1"
+    "@next/swc-win32-arm64-msvc": "npm:16.5.1"
+    "@next/swc-win32-x64-msvc": "npm:16.5.1"
     "@swc/helpers": "npm:0.5.24"
     baseline-browser-mapping: "npm:^2.9.19"
     caniuse-lite: "npm:^1.0.30001579"
@@ -25847,7 +25876,7 @@ __metadata:
       optional: true
   bin:
     next: ./dist/bin/next
-  checksum: 10/82281c278a510864ca57b9fd5e6da3be0d8053b332b8707dbd04e6afe1f521bf9e621bf808d037dfa75ff7a3e0ff3c3e54c384ecf90ffbbad3fbc4baf25fa59a
+  checksum: 10/c88c1a8b1f7e33f07b1cb7f3e3db0d50420af97149826b2d86f18e62ae25b6784bda49fd6ac58a67d42d72f168849b01e59b0d666bdea3f2d34dc654c2cd4546
   languageName: node
   linkType: hard
 
