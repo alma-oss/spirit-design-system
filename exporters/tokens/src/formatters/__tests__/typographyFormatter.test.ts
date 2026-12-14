@@ -18,9 +18,18 @@ describe('typographyFormatter', () => {
   });
 
   describe('key-value templates', () => {
-    it('should quote JS values with whitespace only', () => {
-      expect(jsKeyValueTemplate('fontStyle', 'italic')).toBe('fontStyle: italic');
-      expect(jsKeyValueTemplate('fontFamily', 'Inter sans')).toBe('fontFamily: "Inter sans"');
+    it.each([
+      ['fontFamily', 'monospace', 'fontFamily: "monospace"'],
+      ['fontFamily', 'Inter sans', 'fontFamily: "Inter sans"'],
+      ['fontFamily', "'Inter', sans-serif", 'fontFamily: "\'Inter\', sans-serif"'],
+      ['fontFamily', "'Neue Kabel', 'Arial'", "fontFamily: \"'Neue Kabel', 'Arial'\""],
+      ['fontStyle', "'italic'", "fontStyle: 'italic'"],
+      ['fontWeight', 600, 'fontWeight: 600'],
+      ['lineHeight', '1.4286', 'lineHeight: 1.4286'],
+      ['fontFamily', '"Inter"', 'fontFamily: "Inter"'],
+      ['letterSpacing', '-0.5', 'letterSpacing: -0.5'],
+    ])('should format JS %s', (key, value, expected) => {
+      expect(jsKeyValueTemplate(key, value)).toBe(expected);
     });
 
     it.each([

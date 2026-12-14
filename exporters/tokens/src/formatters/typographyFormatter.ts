@@ -11,8 +11,17 @@ export const scssObjectTemplate = (strings: string[]) => `(
 ${strings.join(',\n')},
 )`;
 
+const isNumericLiteral = (value: string): boolean => /^-?\d+(\.\d+)?$/.test(value);
+// Only a value wrapped in a single pair of quotes is already a valid JS string. `'Neue Kabel', 'Arial'` starts and ends
+// with a quote but holds a font stack, so it must still be wrapped, hence `[^']*` / `[^"]*`.
+const isQuotedString = (value: string): boolean => /^'[^']*'$/.test(value) || /^"[^"]*"$/.test(value);
+
 export const jsKeyValueTemplate: KeyValueTemplateCallback = (key, value) => {
-  return `${key}: ${/\s/.test(value as string) ? `"${value}"` : value}`;
+  if (typeof value === 'number' || isNumericLiteral(value) || isQuotedString(value)) {
+    return `${key}: ${value}`;
+  }
+
+  return `${key}: ${JSON.stringify(value)}`;
 };
 
 export const scssKeyValueTemplate: KeyValueTemplateCallback = (key, value) => {
