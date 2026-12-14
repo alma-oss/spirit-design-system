@@ -32,10 +32,12 @@ help: ## Outputs this help screen
 
 # Node.js 25+ no longer bundles Corepack, so install it when it is missing. Node.js 24 and older keep the bundled one.
 # `--force` lets Corepack replace an existing `yarn` binary (for example Yarn 1), which npm would refuse to overwrite.
-install: ## Install dependencies
+# `husky` creates the untracked `.husky/_`. Yarn 4 does not run the root `prepare` script, so `yarn install` never does.
+install: ## Install dependencies and set up git hooks
 	command -v corepack >/dev/null || npm install --global --force corepack
 	corepack enable
 	$(PKG_MANAGER) $(PKG_MANAGER_INSTALL) $(PKG_MANAGER_FLAGS) && touch node_modules
+	$(PKG_MANAGER) husky
 
 outdated: ## List outdated dependencies
 	$(PKG_MANAGER) outdated || true
