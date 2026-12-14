@@ -30,6 +30,8 @@ Folders with their own rules have a nested `AGENTS.md`:
 
 - Use the Node version in `.nvmrc`. Use Yarn only, never `npm` or `pnpm`.
 - Install with `make install`, then build the packages with `make build` before starting an app.
+- In a new git worktree, run `make install` before the first commit.
+  It also creates `.husky/_`, without which git silently skips commitlint and the other hooks.
 - Never run `yarn add`. Add a dependency through Yarn Catalogs:
   1. Add the version under `catalogs:` in `.yarnrc.yml`.
   2. Reference it in `package.json` as `"<package>": "catalog:<catalog-name>"`.

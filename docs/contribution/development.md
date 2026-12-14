@@ -43,7 +43,7 @@ After you have set up all the requirements run the following command in your ter
 make install
 ```
 
-This will install all of the dependencies for every package in our project.
+This will install all of the dependencies for every package in our project and set up the git hooks.
 In addition, it allows us to link between packages that we are developing.
 
 This strategy is particularly useful during development and tooling like Lerna
