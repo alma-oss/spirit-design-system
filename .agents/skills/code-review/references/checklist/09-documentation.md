@@ -10,6 +10,8 @@
   ancestor needs `position: relative`"); leave out internals, preview links, and name-dropping.
 - **Link, don't duplicate** (minor) — Link to the other component's docs, `docs/development/utilities.md`,
   or MDN instead of repeating them. New utilities and helpers are documented there.
+- **Reference-style links** (minor) — Links in a Markdown file use reference style (`[text][id]`), with the
+  definitions at the bottom of the file sorted alphabetically by id. Flag inline `[text](url)` links in new or changed text.
 - **Version-agnostic** (minor) — Component READMEs describe the current API; "new in" notes and
   upgrade instructions belong in `docs/migrations/`.
 - **Progressive structure** (minor) — Examples go from basic to complex, one per code block, with
