@@ -1,4 +1,10 @@
-import { Inter, Roboto_Mono as RobotoMono } from 'next/font/google';
+import {
+  Cal_Sans as CalSans,
+  Geist,
+  Geist_Mono as GeistMono,
+  Inter,
+  Roboto_Mono as RobotoMono,
+} from 'next/font/google';
 
 // Bindings are required by next/font. Importing this module emits @font-face
 // for Spirit's `'Inter'` and `'Roboto Mono'` families; the class names are unused.
@@ -11,6 +17,25 @@ export const inter = Inter({
 export const robotoMono = RobotoMono({
   subsets: ['latin', 'latin-ext'],
   style: ['normal', 'italic'],
+  display: 'swap',
+});
+
+// TEMPORARY: font families of the facelift, used by the typography styles in `facelift/@tokens.scss`.
+// Remove together with that folder.
+export const calSans = CalSans({
+  weight: '400',
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  adjustFontFallback: false,
+});
+
+export const geist = Geist({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+});
+
+export const geistMono = GeistMono({
+  subsets: ['latin', 'latin-ext'],
   display: 'swap',
 });
 

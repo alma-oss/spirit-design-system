@@ -9,6 +9,10 @@
 
 @forward '@alma-oss/spirit-web/src/scss';
 
+// TEMPORARY: values of the color tokens after the facelift. Must load after the Spirit styles.
+// Remove together with `_facelift-tokens.scss` once the token package has these values.
+@use 'facelift-tokens';
+
 // 1. Expand the page to fill the viewport height to be ready for various themes.
 // 2. Make the footer sticky.
 

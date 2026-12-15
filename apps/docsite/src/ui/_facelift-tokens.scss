@@ -1,0 +1,168 @@
+// TEMPORARY: simulation of the docsite facelift ("Spirit docs identity", variant E).
+//
+// These are the values the color tokens of `theme-light-default` have in Figma and will have in
+// `@alma-oss/spirit-design-tokens` after the next export. No token is renamed or added; 133 of the 230 color
+// tokens get a new value. Until that export is merged, this file sets the same CSS variables on the same
+// selectors as the token package does, so the docsite looks the way it will with the updated tokens.
+//
+// To remove: delete this file and its `@use` in `globals.scss`. Nothing else depends on it.
+// Do not add values that are not going to be in the token package.
+
+@use 'sass:map';
+@use 'sass:meta';
+@use 'themes/theme-light-default' as theme-light-default;
+@use '@alma-oss/spirit-web/src/scss/tools/themes' as themes-tools;
+
+$_colors: (
+    accent-01-background-basic: #7847ff,
+    accent-01-background-subtle: #f1edff,
+    accent-01-border-basic: #7847ff,
+    accent-01-border-subtle: #e4daff,
+    accent-01-content-basic: #6039cc,
+    accent-01-content-subtle: #fdfdfc,
+    accent-01-state-active: #6039cc,
+    accent-01-state-default: #7847ff,
+    accent-01-state-hover: #6c40e5,
+    accent-02-background-basic: #ffcb3b,
+    accent-02-background-subtle: #fff5d8,
+    accent-02-border-basic: #ffcb3b,
+    accent-02-border-subtle: #ffeab1,
+    accent-02-content-basic: #715918,
+    accent-02-content-subtle: #202020,
+    accent-02-state-active: #a07f23,
+    accent-02-state-default: #ffcb3b,
+    accent-02-state-hover: #d0a52f,
+    accent-03-background-basic: #fd7e40,
+    accent-03-background-subtle: #ffe5d9,
+    accent-03-border-basic: #fd7e40,
+    accent-03-border-subtle: #fecbb3,
+    accent-03-content-basic: #a04e26,
+    accent-03-content-subtle: #202020,
+    accent-03-state-active: #a04e26,
+    accent-03-state-default: #fd7e40,
+    accent-03-state-hover: #cf6633,
+    accent-04-background-basic: #4dd7be,
+    accent-04-background-subtle: #dbf7f2,
+    accent-04-border-basic: #4dd7be,
+    accent-04-border-subtle: #b8efe5,
+    accent-04-content-basic: #1f564c,
+    accent-04-content-subtle: #202020,
+    accent-04-state-active: #2e8172,
+    accent-04-state-default: #4dd7be,
+    accent-04-state-hover: #3eac98,
+    background-interactive-state-active: #e5e5e5,
+    background-interactive-state-hover: #f4f4f4,
+    background-tertiary: #e5e5e5,
+    border-interactive-state-active: #535353,
+    border-interactive-state-default: #7f7f7f,
+    border-interactive-state-hover: #666,
+    border-interactive-state-selected: #202020,
+    component-button-plain-content: #202020,
+    component-button-plain-state-active: #e5e5e5,
+    component-button-plain-state-hover: #f4f4f4,
+    component-button-primary-border: #fff0,
+    component-button-primary-state-active: #535353,
+    component-button-primary-state-default: #202020,
+    component-button-primary-state-hover: #404040,
+    component-button-secondary-border: #202020,
+    component-button-secondary-content: #202020,
+    component-button-secondary-state-active: #e5e5e5,
+    component-button-secondary-state-default: #fff0,
+    component-button-secondary-state-hover: #f4f4f4,
+    component-button-tertiary-border: #fff0,
+    component-button-tertiary-state-active: #e5e5e5,
+    component-button-tertiary-state-default: #fff0,
+    component-button-tertiary-state-hover: #f4f4f4,
+    component-header-border: #d9d9d9,
+    component-navigation-item-background-state-active: #e5e5e5,
+    component-navigation-item-background-state-hover: #f4f4f4,
+    component-navigation-item-background-state-selected: #f4f4f4,
+    component-navigation-item-state-active: #202020,
+    component-navigation-item-state-default: #666,
+    component-navigation-item-state-hover: #202020,
+    component-navigation-item-state-selected: #202020,
+    component-navigation-item-stripe-state-selected: #7847ff,
+    component-navigation-item-stripe-state-unselected: #d9d9d9,
+    component-pagination-selected-border: #202020,
+    component-pagination-selected-state-active: #535353,
+    component-pagination-selected-state-default: #202020,
+    component-pagination-selected-state-hover: #404040,
+    component-pagination-unselected-content: #202020,
+    component-pagination-unselected-state-active: #e5e5e5,
+    component-pagination-unselected-state-hover: #f4f4f4,
+    component-pricing-plan-highlighted-background: #f9f9f9,
+    component-pricing-plan-highlighted-border: #202020,
+    component-pricing-plan-highlighted-content: #202020,
+    component-toggle-selected-border: #202020,
+    component-toggle-selected-state-active: #535353,
+    component-toggle-selected-state-default: #202020,
+    component-toggle-selected-state-hover: #404040,
+    component-toggle-unselected-border: #7f7f7f,
+    component-toggle-unselected-content: #fdfdfc,
+    component-toggle-unselected-state-active: #535353,
+    component-toggle-unselected-state-default: #7f7f7f,
+    component-toggle-unselected-state-hover: #666,
+    disabled-background: #f4f4f4,
+    disabled-border: #d9d9d9,
+    disabled-content: #7f7f7f,
+    disabled-foreground: #bfbfbf,
+    emotion-danger-state-active: #940000,
+    emotion-danger-state-hover: #940000,
+    emotion-informative-state-active: #00428c,
+    emotion-informative-state-hover: #00428c,
+    emotion-success-state-active: #286533,
+    emotion-success-state-hover: #286533,
+    emotion-warning-state-active: #9d5100,
+    emotion-warning-state-hover: #9d5100,
+    focus-focus-ring-color-01: #7847ff,
+    form-field-fill-background-state-hover: #f9f9f9,
+    form-field-fill-border-state-active: #535353,
+    form-field-fill-border-state-hover: #666,
+    form-field-fill-border-state-selected: #202020,
+    form-field-helper-text: #666,
+    form-field-outline-background-state-active: #fdfdfc,
+    form-field-outline-background-state-hover: #f9f9f9,
+    form-field-outline-border-state-active: #535353,
+    form-field-outline-border-state-default: #7f7f7f,
+    form-field-outline-border-state-hover: #666,
+    form-field-outline-border-state-selected: #202020,
+    link-primary-state-active: #000,
+    link-primary-state-default: #202020,
+    link-primary-state-hover: #535353,
+    link-secondary-state-active: #202020,
+    link-secondary-state-default: #666,
+    link-secondary-state-hover: #535353,
+    link-state-visited: #535353,
+    link-tertiary-state-active: #202020,
+    link-tertiary-state-default: #666,
+    link-tertiary-state-hover: #535353,
+    neutral-border-subtle: #d9d9d9,
+    selected-background-basic: #fdfdfc,
+    selected-background-subtle: #f4f4f4,
+    selected-border-basic: #d9d9d9,
+    selected-border-subtle: #d9d9d9,
+    selected-content-basic: #fdfdfc,
+    selected-state-active: #535353,
+    selected-state-default: #202020,
+    selected-state-hover: #404040,
+    text-secondary: #666,
+    text-tertiary: #bfbfbf,
+);
+
+// 1. The same selector the token package uses for the default theme, so nested `.theme-light-default`
+//    blocks get the new values too. Other themes (`.theme-light-on-brand`) are left as they are.
+// 2. Icons drawn as background images (checkbox, toggle, slider, tooltip) have their colors written
+//    into the image at build time, so they are generated again from the new values.
+
+// 1.
+:root,
+.theme-light-default {
+    @each $name, $value in $_colors {
+        --spirit-color-#{$name}: #{$value};
+    }
+
+    // 2.
+    @include themes-tools.generate-background-image-urls(
+        $themed-tokens: map.merge(meta.module-variables(theme-light-default), $_colors)
+    );
+}
