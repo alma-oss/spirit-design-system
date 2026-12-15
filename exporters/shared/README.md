@@ -1,7 +1,7 @@
 # Spirit Exporter Shared
 
-`@alma-oss/spirit-exporter-shared` holds the code that the [assets exporter](../assets/README.md) and the
-[tokens exporter](../tokens/README.md) share: config loading and GitHub delivery. The package is private and not
+`@alma-oss/spirit-exporter-shared` holds the code that the [assets exporter][assets-readme] and the
+[tokens exporter][tokens-readme] share: config loading and GitHub delivery. The package is private and not
 published to npm.
 
 ## Entry Points
@@ -28,7 +28,7 @@ published to npm.
 - Creates and reactivates Figma library publish webhooks.
 - Provides the `deliver` command of the standalone CLI.
 
-The delivery behavior is documented once, in [Automated Delivery](../README.md#automated-delivery). This package
+The delivery behavior is documented once, in [Automated Delivery][automated-delivery]. This package
 README only describes the code.
 
 ## Commands
@@ -38,3 +38,7 @@ yarn workspace @alma-oss/spirit-exporter-shared test        # lint, types, and u
 yarn workspace @alma-oss/spirit-exporter-shared test:unit   # unit tests only
 yarn workspace @alma-oss/spirit-exporter-shared types       # type check
 ```
+
+[assets-readme]: ../assets/README.md
+[automated-delivery]: ../README.md#automated-delivery
+[tokens-readme]: ../tokens/README.md
