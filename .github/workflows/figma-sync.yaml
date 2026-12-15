@@ -22,7 +22,7 @@ on:
 
 jobs:
   sync:
-    name: Synchronize ${{ inputs.kind }}
+    name: Synchronize ${{ inputs.kind }} (${{ matrix.brand }})
     runs-on: ubuntu-24.04
     environment: figma
     timeout-minutes: 15
@@ -38,7 +38,6 @@ jobs:
         env:
           BASE: ${{ matrix.base }}
           BRANCH: ${{ matrix.branch }}
-          BRAND: ${{ matrix.brand }}
           COMMIT_MESSAGE: ${{ matrix.commitMessage }}
           FILE_KEY: ${{ matrix.fileKey }}
           OUT: ${{ matrix.out }}
@@ -57,7 +56,7 @@ jobs:
             printf '::add-mask::%s\n' "$value"
           }
 
-          for value in "$BASE" "$BRANCH" "$BRAND" "$COMMIT_MESSAGE" "$FILE_KEY" "$OUT" "$OWNER" "$REF" "$REPO" "$SLUG" "$TITLE" "$OWNER/$REPO"; do
+          for value in "$BASE" "$BRANCH" "$COMMIT_MESSAGE" "$FILE_KEY" "$OUT" "$OWNER" "$REF" "$REPO" "$SLUG" "$TITLE" "$OWNER/$REPO"; do
             if [ -n "$value" ]; then
               escape_and_mask "$value"
             fi
