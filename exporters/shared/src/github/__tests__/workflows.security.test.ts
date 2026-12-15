@@ -86,10 +86,11 @@ describe('Figma sync workflows security policy', () => {
       expect(workflow).toContain('uses: actions/download-artifact@');
     });
 
-    it('should keep private target metadata out of public job names and artifacts', async () => {
+    it('should show only the brand in public job names and keep other target metadata out', async () => {
       const workflow = await readWorkflow(SYNC_WORKFLOW);
 
-      expect(workflow).not.toMatch(/name:\s+.*matrix\./);
+      expect(workflow).toContain(`name: Synchronize ${expression('inputs.kind')} (${expression('matrix.brand')})`);
+      expect(workflow).not.toMatch(/name:\s+.*matrix\.(?!brand\b)/);
       expect(workflow).not.toContain('name: figma-publish-notes');
       expect(workflow).not.toContain('Download Figma publish notes');
     });
