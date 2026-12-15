@@ -137,7 +137,7 @@ jobs:
 
       - name: Notify Slack when failure
         id: Slack
-        uses: slackapi/slack-github-action@v1.27.1
+        uses: slackapi/slack-github-action@v4.1.0
         if: ${{ !cancelled() && needs.test.result == 'failure' }}
         with:
           channel-id: ${{ secrets.SLACK_CHANNEL_ID }} # Slack channel-id of #spirit-design-system-notifications_en
