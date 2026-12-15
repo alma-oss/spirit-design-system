@@ -9,6 +9,7 @@
       "dependsOn": ["^build"],
       "inputs": [
         "default",
+        "^default",
         "{workspaceRoot}/docs/introduction/**/*.md",
         "{workspaceRoot}/docs/design/**/*.md",
         "{workspaceRoot}/docs/development/**/*.md",
