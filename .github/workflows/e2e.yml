@@ -140,9 +140,12 @@ jobs:
         uses: slackapi/slack-github-action@v4.1.0
         if: ${{ !cancelled() && needs.test.result == 'failure' }}
         with:
-          channel-id: ${{ secrets.SLACK_CHANNEL_ID }} # Slack channel-id of #spirit-design-system-notifications_en
+          errors: true
+          method: chat.postMessage
+          token: ${{ secrets.SLACK_BOT_TOKEN }}
           payload: |
             {
+              "channel": "${{ secrets.SLACK_CHANNEL_ID }}",
               "attachments": [
                 {
                   "color": "#ff0000",
@@ -202,6 +205,3 @@ jobs:
                 }
               ]
             }
-        env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_NOTIFICATIONS_TOKEN }} # Webhook from Slack Application
-          SLACK_WEBHOOK_TYPE: INCOMING_WEBHOOK
