@@ -100,3 +100,93 @@ jobs:
     secrets: inherit
     permissions:
       contents: read
+
+  notify:
+    name: Notify Slack
+    needs: [discover, assets, tokens]
+    if: ${{ !cancelled() && (needs.discover.result == 'failure' || needs.discover.outputs.has-assets == 'true' || needs.discover.outputs.has-tokens == 'true') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Build Slack summary payload
+        env:
+          ASSETS_BRANDS: ${{ toJSON(fromJSON(needs.discover.outputs.assets-matrix || '{"include":[]}').include.*.brand) }}
+          ASSETS_RESULT: ${{ needs.assets.result }}
+          DISCOVER_RESULT: ${{ needs.discover.result }}
+          PAYLOAD_PATH: ${{ runner.temp }}/slack-payload.json
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+          TOKENS_BRANDS: ${{ toJSON(fromJSON(needs.discover.outputs.tokens-matrix || '{"include":[]}').include.*.brand) }}
+          TOKENS_RESULT: ${{ needs.tokens.result }}
+        run: |
+          node --input-type=module -e '
+            import { writeFileSync } from "node:fs";
+            const brandsOf = (raw) =>
+              [...new Set(JSON.parse(raw || "[]").map((brand) => String(brand).trim()).filter(Boolean))];
+            const escapeMrkdwn = (value) =>
+              value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            const formatLine = (label, result, brands) => {
+              const escapedBrands = brands.map(escapeMrkdwn);
+              const suffix = escapedBrands.length > 0 ? ` (${escapedBrands.join(", ")})` : "";
+              return `*${label}:* \`${result}\`${suffix}`;
+            };
+            const discover = process.env.DISCOVER_RESULT;
+            const assets = process.env.ASSETS_RESULT;
+            const tokens = process.env.TOKENS_RESULT;
+            const failed = [discover, assets, tokens].includes("failure");
+            const lines = [];
+            if (discover === "failure") {
+              lines.push(`*Discovery:* \`${discover}\``);
+            }
+            lines.push(formatLine("Assets", assets, brandsOf(process.env.ASSETS_BRANDS)));
+            lines.push(formatLine("Tokens", tokens, brandsOf(process.env.TOKENS_BRANDS)));
+            const payload = {
+              channel: process.env.SLACK_CHANNEL_ID,
+              attachments: [
+                {
+                  color: failed ? "#ff0000" : "#36a64f",
+                  blocks: [
+                    {
+                      type: "header",
+                      text: {
+                        type: "plain_text",
+                        text: failed
+                          ? ":x: Figma Library Publish failed"
+                          : ":green_circle: Figma Library Publish completed",
+                        emoji: true,
+                      },
+                    },
+                    {
+                      type: "section",
+                      text: {
+                        type: "mrkdwn",
+                        text: lines
+                          .map((line) => (line.length > 1400 ? `${line.slice(0, 1399)}…` : line))
+                          .join("\n"),
+                      },
+                    },
+                    {
+                      type: "actions",
+                      elements: [
+                        {
+                          type: "button",
+                          text: { type: "plain_text", text: "GitHub Action" },
+                          url: process.env.RUN_URL,
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            };
+            writeFileSync(process.env.PAYLOAD_PATH, JSON.stringify(payload));
+          '
+
+      - name: Notify Slack
+        uses: slackapi/slack-github-action@v4.1.0
+        with:
+          errors: true
+          method: chat.postMessage
+          token: ${{ secrets.SLACK_BOT_TOKEN }}
+          payload-file-path: ${{ runner.temp }}/slack-payload.json
+          payload-templated: false
