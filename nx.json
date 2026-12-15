@@ -44,10 +44,13 @@
       "cache": true
     },
     "test:unit": {
+      "cache": true,
       "inputs": ["default", "^default"]
     },
     "test:unit:coverage": {
-      "inputs": ["default", "^default"]
+      "cache": true,
+      "inputs": ["default", "^default"],
+      "outputs": ["{projectRoot}/.coverage"]
     }
   },
   "neverConnectToCloud": true,
