@@ -8,6 +8,8 @@ import {
   type MarkdownHeadingTag,
 } from '@local/domains/content/markdownHeadings';
 import Embed from '@local/domains/content/ui/Embed';
+import { TOKEN_TAGS, type TokenTagName } from '@local/domains/tokens';
+import TokenTag from '@local/domains/tokens/ui/TokenTag';
 import type { MDXComponents } from 'mdx/types';
 
 const markdownHeading =
@@ -31,6 +33,14 @@ export const componentBlockHeadingComponents = Object.fromEntries(
   MARKDOWN_HEADING_TAGS.map((tag) => [tag, componentBlockHeading(tag)]),
 );
 
+// Token tags only appear on `docs/design` token pages, so their section titles use the page h3 scale.
+const tokenTagComponents = Object.fromEntries(
+  (Object.keys(TOKEN_TAGS) as TokenTagName[]).map((name) => [
+    name,
+    ({ group }) => <TokenTag name={name} group={group} headingProps={markdownHeadingPropsByTag.h3} />,
+  ]),
+);
+
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     h1: () => null,
@@ -47,6 +57,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       </div>
     ),
     iframe: Embed,
+    ...tokenTagComponents,
     ...components,
   };
 }
