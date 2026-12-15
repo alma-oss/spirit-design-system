@@ -102,27 +102,15 @@ For more information, please see the [Next.js documentation][nextjs-transpile-pa
 
 ## Synchronizing Icons From Figma
 
-The [Figma Assets file][figma-assets] is the source of truth for icons. This repository synchronizes the `Brand=Spirit`
-variants from `Icons/{icon-name}` component sets into `src/svg`.
+Icons are synchronized from the [Figma Assets file][figma-assets] (`Brand=Spirit`) into `src/svg` using the
+[assets exporter][assets-exporter]; color normalization remains part of the package build. For local sync instructions,
+automated delivery, and CI token renewal, see the [assets exporter README][assets-exporter] and
+[Exporters README][exporters-readme].
 
-To synchronize locally, create a Figma personal access token with the `file_content:read` scope and access to the Assets
-file, then run:
-
-```shell
-FIGMA_ACCESS_TOKEN=your-token yarn icons:sync
-```
-
-The command adds, updates, and deletes SVGs so the directory exactly matches Figma. It does not rewrite icon colors;
-color normalization remains part of the package build.
-
-Maintainers can run the **Sync Assets** workflow from GitHub Actions. It discovers repositories that opted in with a
-root `spirit.config.json` `assets` section and opens or updates one pull request per configured target. For renewing
-the shared CI token, see [Renew the Figma Access Token][figma-token-renewal].
-
-[assets-exporter]: https://github.com/alma-oss/spirit-design-system/tree/main/exporters/assets/README.md
+[assets-exporter]: https://github.com/alma-oss/spirit-design-system/blob/main/exporters/assets/README.md
 [esm-only]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+[exporters-readme]: https://github.com/alma-oss/spirit-design-system/blob/main/exporters/README.md
 [figma-assets]: https://www.figma.com/design/UMd06VnGrAE5xheb4C8QEg/Assets
-[figma-token-renewal]: https://github.com/alma-oss/spirit-design-system/blob/main/exporters/README.md#renew-the-figma-access-token
 [nextjs-transpile-packages]: https://nextjs.org/docs/pages/api-reference/next-config-js/transpilePackages
 [react-svgr]: https://react-svgr.com/
 [spirit-web]: https://github.com/alma-oss/spirit-design-system/tree/main/packages/web
