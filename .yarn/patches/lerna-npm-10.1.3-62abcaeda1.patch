@@ -1,7 +1,7 @@
-diff --git a/dist/chunk-EB6RZPL6.js b/dist/chunk-EB6RZPL6.js
-index 9477c535e42b3794de06532f405560093937f964..18abcbf5b305dd021ea900bd8141a30866c9fe07 100644
---- a/dist/chunk-EB6RZPL6.js
-+++ b/dist/chunk-EB6RZPL6.js
+diff --git a/dist/chunk-BUSIYCCS.js b/dist/chunk-BUSIYCCS.js
+index 0b4a4a6e682cae57c5e34fc37b560a7d2bb57e3e..b729cd3bf26623fe97916ac4dbb2be45957363dd 100644
+--- a/dist/chunk-BUSIYCCS.js
++++ b/dist/chunk-BUSIYCCS.js
 @@ -195,6 +195,47 @@ var require2 = createRequire(import.meta.url);
  function factory(argv) {
    return new PublishCommand(argv);
@@ -89,10 +89,10 @@ index 9477c535e42b3794de06532f405560093937f964..18abcbf5b305dd021ea900bd8141a308
      this.annotateGitHead();
      await this.serializeChanges();
      await this.packUpdated();
-diff --git a/dist/chunk-WC2B4V4E.js b/dist/chunk-WC2B4V4E.js
-index be3166d89a2c6707626b70adaa5f68735311c585..e5016b4c28293464485d7b9a22e25c3eb2b81897 100644
---- a/dist/chunk-WC2B4V4E.js
-+++ b/dist/chunk-WC2B4V4E.js
+diff --git a/dist/chunk-UFWJYOZK.js b/dist/chunk-UFWJYOZK.js
+index 8b32ff83581977134770f823b9b71e16ed9e444a..96d0d35407dba2289fb16fb3673a9ca5f78a98bb 100644
+--- a/dist/chunk-UFWJYOZK.js
++++ b/dist/chunk-UFWJYOZK.js
 @@ -3285,8 +3285,47 @@ async function createProjectGraphWithPackages(projectGraph, projectFileMap, pack
    });
    return projectGraphWithOrderedNodes;
@@ -141,7 +141,7 @@ index be3166d89a2c6707626b70adaa5f68735311c585..e5016b4c28293464485d7b9a22e25c3e
    const isWorkspaceSpec = /^workspace:/.test(spec);
    let workspaceSpec;
    let workspaceAlias;
-@@ -6070,7 +6109,22 @@ async function npmPublish(pkg, tarFilePath, options, conf, otpCache) {
+@@ -6109,7 +6148,22 @@ async function npmPublish(pkg, tarFilePath, options, conf, otpCache) {
        manifestContent.publishConfig.tag = opts.defaultTag;
      }
      if (manifestContent.publishConfig) {
