@@ -6,6 +6,7 @@ import sade from 'sade';
 import { stringify as stringifyYaml } from 'yaml';
 
 import { urlToRelativeMarkdownPath } from './buildOutputPath.js';
+import { isDocsiteOwnedPath } from './docsiteOwnedPaths.js';
 import { titleForCanonicalPage } from './pageTitle.js';
 import { isExcludedCatalogPage, isExcludedComponentSubpage, isExcludedRepoBackedPage } from './filterUrls.js';
 import { extractMarkdownFromHtml } from './htmlToMarkdown.js';
@@ -87,7 +88,7 @@ function renderReport(m: ExtractManifest): string {
     '',
     '## Skipped Pages',
     '',
-    'Excluded component web / html / react tabs, the all-components catalog, and repo-backed migrations / releases.',
+    'Excluded component web / html / react tabs, the all-components catalog, repo-backed migrations / releases, and docsite-owned token pages.',
     '',
   ];
 
@@ -195,6 +196,18 @@ async function runFromOptions(opts: {
         outFile: '',
         status: 'skipped' as PageStatus,
         message: e instanceof Error ? `Excluded: ${e.message}` : `Excluded: ${String(e)}`,
+      });
+      // eslint-disable-next-line no-continue
+      continue;
+    }
+
+    if (isDocsiteOwnedPath(relativePath)) {
+      pages.push({
+        sourceUrl: u,
+        sourcePath: pageUrl.pathname,
+        outFile: '',
+        status: 'skipped' as PageStatus,
+        message: `Excluded: docsite-owned page (${relativePath})`,
       });
       // eslint-disable-next-line no-continue
       continue;
