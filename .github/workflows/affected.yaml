@@ -139,3 +139,22 @@ jobs:
             echo ""
             echo "<sub>base: \`${NX_BASE:-n/a}\` · head: \`${NX_HEAD:-n/a}\`</sub>"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # Nx selects affected tasks by their declared inputs, so a file that is not an input of an app's `build`
+      # does not mark that app affected. This lists which changed files touch which tasks, to debug a missing app.
+      - name: Explain affected tasks
+        continue-on-error: true
+        env:
+          NO_COLOR: '1'
+          NX_VERBOSE_LOGGING: false
+        run: |
+          {
+            echo ""
+            echo "<details><summary>Why these tasks are affected</summary>"
+            echo ""
+            echo '```text'
+            yarn nx affected -t build -t e2e --base="$NX_BASE" --head="$NX_HEAD" --explain
+            echo '```'
+            echo ""
+            echo "</details>"
+          } >> "$GITHUB_STEP_SUMMARY"
