@@ -1,0 +1,11 @@
+// The name column takes a fixed share, so the value columns start at the same place in every table of a page.
+// The longest theme token names (about 50 characters) do not fit in that share without squeezing the value columns,
+// so the table layout still widens the column for them.
+.TokenTable__name {
+    width: 40%;
+}
+
+// A theme color table has two value columns, which split the rest equally.
+.TokenTable__themeValue {
+    width: 30%;
+}

@@ -2,12 +2,12 @@
 title: Spirit Tokens
 ---
 
-| Radius      | All breakpoints | Value (px) |
-| ----------- | --------------- | ---------- |
-| radius-0    | rounded-0       | 0px        |
-| radius-100  | rounded-100     | 2px        |
-| radius-200  | rounded-200     | 4px        |
-| radius-300  | rounded-300     | 8px        |
-| radius-400  | rounded-400     | 12px       |
-| radius-500  | rounded-500     | 16px       |
-| radius-full | rounded-full    | 9999px     |
+Each radius token has a utility class with the same step for all breakpoints, for example `radius-300` and `rounded-300`.
+
+<RadiusTokens />
+
+## Component Radii
+
+Buttons, form fields, and pagination have their own radius tokens with a value for each breakpoint.
+
+<RadiusTokens group="component" />
