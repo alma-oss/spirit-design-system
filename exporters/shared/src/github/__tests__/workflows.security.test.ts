@@ -166,7 +166,7 @@ describe('Figma sync workflows security policy', () => {
       expect(workflow.match(/needs: discover$/gm)).toHaveLength(2);
       expect(workflow).not.toMatch(/needs: \[?(?:assets|tokens)/);
       expect(workflow).not.toContain('always()');
-      expect(workflow.match(/!cancelled\(\)/g)).toHaveLength(4);
+      expect(workflow.match(/!cancelled\(\)/g)).toHaveLength(5);
     });
 
     it('should take the file key from the dispatch payload or the manual input only through the environment', async () => {
@@ -185,6 +185,14 @@ describe('Figma sync workflows security policy', () => {
 
       expect(workflow).toMatch(/^permissions:\n {2}contents: read\n/m);
       expect(workflow).not.toContain('contents: write');
+    });
+
+    it('should not pass full sync matrices into the notify job environment', async () => {
+      const workflow = await readWorkflow('figma-library-publish.yaml');
+      const notifyStep = stepOf(workflow, 'Build Slack summary payload');
+
+      expect(notifyStep).not.toMatch(/:\s*\$\{\{\s*needs\.discover\.outputs\.(?:assets|tokens)-matrix\s*\}\}/);
+      expect(notifyStep).toContain('.include.*.brand');
     });
   });
 
