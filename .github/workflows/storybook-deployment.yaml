@@ -81,9 +81,12 @@ jobs:
         if: always() && (steps.chromatic.outcome == 'success' || steps.chromatic.outcome == 'failure')
         uses: slackapi/slack-github-action@v4.1.0
         with:
-          channel-id: ${{ secrets.SLACK_CHANNEL_ID }} # Slack channel-id of #spirit-design-system-notifications_en
+          errors: true
+          method: chat.postMessage
+          token: ${{ secrets.SLACK_BOT_TOKEN }}
           payload: |
             {
+              "channel": "${{ secrets.SLACK_CHANNEL_ID }}",
               "attachments": [
                 {
                   "color": "${{ steps.chromatic.outcome == 'success' && '#36a64f' || '#ff0000' }}",
@@ -122,6 +125,3 @@ jobs:
                 }
               ]
             }
-        env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_NOTIFICATIONS_TOKEN }}
-          SLACK_WEBHOOK_TYPE: INCOMING_WEBHOOK
