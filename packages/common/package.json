@@ -54,22 +54,21 @@
     "lint": "eslint ./",
     "lint:fix": "yarn lint --fix",
     "test": "npm-run-all --serial lint types test:unit:coverage",
-    "test:unit": "jest",
-    "test:unit:watch": "yarn test:unit --watchAll",
-    "test:unit:coverage": "yarn test:unit --coverage",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:unit:coverage": "vitest run --coverage",
     "types": "tsc"
   },
   "devDependencies": {
     "@eslint/compat": "catalog:lint",
     "@eslint/eslintrc": "catalog:lint",
-    "@types/jest": "catalog:types",
     "@types/node": "catalog:types",
     "eslint": "catalog:lint",
     "eslint-config-spirit": "workspace:^",
-    "jest": "catalog:test",
-    "jest-config-spirit": "workspace:^",
     "npm-run-all2": "catalog:script",
-    "ts-node": "catalog:script",
-    "typescript": "catalog:types"
+    "typescript": "catalog:types",
+    "vite": "catalog:build",
+    "vitest": "catalog:test",
+    "vitest-config-spirit": "workspace:^"
   }
 }

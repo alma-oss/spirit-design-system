@@ -13,7 +13,6 @@ const config: Config = {
   projects: [
     '<rootDir>/packages/web-react/jest.config.ts',
     '<rootDir>/packages/web/jest.config.ts',
-    '<rootDir>/packages/common/jest.config.ts',
     '<rootDir>/packages/analytics/jest.config.ts',
     '<rootDir>/packages/icons/jest.config.ts',
     '<rootDir>/packages/codemods/jest.config.ts',

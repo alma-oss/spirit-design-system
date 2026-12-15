@@ -8,7 +8,7 @@ describe('cssLengthToPixels', () => {
   const setBrowserEnvironment = (rootFontSize: string) => {
     globalWithDom.document = { documentElement: {} as HTMLElement } as Document;
     globalWithDom.window = {
-      getComputedStyle: jest.fn().mockReturnValue({ fontSize: rootFontSize } as CSSStyleDeclaration),
+      getComputedStyle: vi.fn().mockReturnValue({ fontSize: rootFontSize } as CSSStyleDeclaration),
     } as unknown as Window;
   };
 
@@ -18,7 +18,7 @@ describe('cssLengthToPixels', () => {
   };
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
     globalWithDom.document = originalDocument;
     globalWithDom.window = originalWindow;
   });

@@ -1,5 +1,11 @@
 {
   "extends": "../../configs/typescript-config-spirit/base",
+  "compilerOptions": {
+    // Replaces the base `types` and `typeRoots`: the base lists `jest` types, which hide `vitest/globals`.
+    // Drop this override once every package is on Vitest.
+    "types": ["node", "vitest/globals"],
+    "typeRoots": ["../../node_modules/@types", "../../node_modules"]
+  },
   "include": ["./src/**/*"],
   "exclude": ["./node_modules"]
 }
