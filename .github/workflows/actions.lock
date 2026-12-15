@@ -48,7 +48,7 @@ workflows:
         - 'actions/github-script@v9.0.0'
         - 'actions/setup-node@v7.2.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'slackapi/slack-github-action@v1.27.1'
+        - 'slackapi/slack-github-action@v4.1.0'
     '.github/workflows/figma-library-publish.yaml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
@@ -101,7 +101,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
         - 'chromaui/action@v18.17.0'
-        - 'slackapi/slack-github-action@v1.27.1'
+        - 'slackapi/slack-github-action@v4.1.0'
     '.github/workflows/supernova.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
@@ -194,9 +194,9 @@ dependencies:
         commit: 'sha1-0c5077e51419868618aeaa5fe8019c62421857d6'
         owner_id: 108928776
         repo_id: 512644635
-    'slackapi/slack-github-action@v1.27.1':
-        ref: 'v1.27.1'
-        commit: 'sha1-fcfb566f8b0aab22203f066d80ca1d7e4b5d05b3'
+    'slackapi/slack-github-action@v4.1.0':
+        ref: 'v4.1.0'
+        commit: 'sha1-0bc3581177d9a0f8d555e07689384b376528e8fa'
         owner_id: 6962987
         repo_id: 306439799
     'timonvs/pr-labeler-action@v5.0.0':

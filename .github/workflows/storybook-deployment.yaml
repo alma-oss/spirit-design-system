@@ -79,7 +79,7 @@ jobs:
 
       - name: Notify Slack with Chromatic URL
         if: always() && (steps.chromatic.outcome == 'success' || steps.chromatic.outcome == 'failure')
-        uses: slackapi/slack-github-action@v1.27.1
+        uses: slackapi/slack-github-action@v4.1.0
         with:
           channel-id: ${{ secrets.SLACK_CHANNEL_ID }} # Slack channel-id of #spirit-design-system-notifications_en
           payload: |
