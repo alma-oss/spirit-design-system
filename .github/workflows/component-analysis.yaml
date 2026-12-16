@@ -3,6 +3,7 @@ name: 🧩 Component Analysis
 on:
   schedule:
     - cron: '0 6 * * 1' # every Monday at 6:00
+  workflow_dispatch:
 
 jobs:
   omlet_analyze:
@@ -20,7 +21,7 @@ jobs:
         uses: $/.github/actions/setup-install
 
       - name: Analyze
-        run: npx omlet analyze
+        run: npx omlet analyze --fail-on-parse-error --hook-script ./scripts/omlet/hook.mjs
         env:
           # Self-hosted Omlet instance; the token must be generated for this instance
           OMLET_BASE_URL: https://omlet.spirit.design
