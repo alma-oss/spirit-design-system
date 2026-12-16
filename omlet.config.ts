@@ -1,4 +1,4 @@
-module.exports = {
+export default {
   include: [
     'packages/web-react/src/**/*.{jsx,tsx,js,ts}',
   ],
