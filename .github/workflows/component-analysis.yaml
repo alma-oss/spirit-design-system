@@ -22,4 +22,6 @@ jobs:
       - name: Analyze
         run: npx omlet analyze
         env:
+          # Self-hosted Omlet instance; the token must be generated for this instance
+          OMLET_BASE_URL: https://omlet.spirit.design
           OMLET_TOKEN: ${{ secrets.OMLET_TOKEN }}
