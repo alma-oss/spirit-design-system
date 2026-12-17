@@ -6,7 +6,7 @@ A component lives in `src/components/<Component>/`. Use `Button` as the referenc
 
 - `<Component>.tsx` with `use<Component>Props.ts` and `use<Component>StyleProps.ts` hooks
 - `index.ts` exports the public API and makes the folder a package entry point
-- `README.md` documents the API; keep its examples identical to the `web` package README
+- `README.md` documents the API; keep its examples identical to the `web` package README. A README that its component spec lists under `$extensions.spirit.readme` is built, so edit its sections in `docs/components/<slug>/sections` and run `yarn readme:build`, see [`docs/components/README.md`][component-specs]
 - `demo/` holds one file per example and `demo/preview.tsx`, which renders them in `DocsSection`s
 - `stories/<Component>.stories.tsx` holds the Storybook stories
 - `__tests__/` holds the unit tests (`<Component>.test.tsx`, hook tests) and `<Component>.accessibility.test.tsx`

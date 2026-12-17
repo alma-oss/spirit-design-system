@@ -37,3 +37,19 @@ $extensions:
         source:
           kind: markdown
           path: ../../../packages/web-react/src/components/Button/README.md
+
+  spirit.readme:
+    context: READMEs of the component that are built from sections, see ../README.md. Run `yarn readme:build` after a change.
+    web:
+      output: ../../../packages/web/src/scss/components/Button/README.md
+      parts:
+        - section: web/usage
+        - section: web/accessibility
+    web-react:
+      output: ../../../packages/web-react/src/components/Button/README.md
+      parts:
+        - section: web-react/usage
+        - section: web-react/accessibility
+        - api:
+            type: "SpiritButtonProps<'button', void, void>"
+        - section: web-react/api-notes

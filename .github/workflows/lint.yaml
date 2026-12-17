@@ -88,3 +88,21 @@ jobs:
 
       - name: Check Code-Style Format
         run: yarn format:check
+
+  readme:
+    name: 📖 Component READMEs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      HUSKY: 0
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Node and Install Dependencies
+        uses: $/.github/actions/setup-install
+
+      # Not affected-based: a section, a spec, or a JSDoc comment is not part of the project of the build script
+      - name: Check Component READMEs
+        run: yarn readme:check

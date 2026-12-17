@@ -138,28 +138,29 @@ It's crucial to combine it with [Text Hyphens](#text-hyphens) to maintain readab
 
 ## API
 
-| Name            | Type                                                                     | Default   | Required | Description                                    |
-| --------------- | ------------------------------------------------------------------------ | --------- | -------- | ---------------------------------------------- |
-| `children`      | `ReactNode`                                                              | —         | ✓        | Content of the Tag                             |
-| `color`         | \[[EmotionColorType][readme-generated-types] \| `neutral` \| `selected`] | `neutral` | ✕        | Color of the component                         |
-| `elementType`   | `React.Element`                                                          | `span`    | ✕        | HTML tag                                       |
-| `isDisabled`    | `bool`                                                                   | `false`   | ✕        | Whether the tag is disabled                    |
-| `isSubtle`      | `bool`                                                                   | `false`   | ✕        | If is Subtle color variant used                |
-| `ref`           | `ForwardedRef<HTMLSpanElement>`                                          | —         | ✕        | Tag element reference                          |
-| `size`          | [Size Extended dictionary][dictionary-size]                              | `medium`  | ✕        | Size of the Tag                                |
-| `textHyphens`   | \[`none` \| `auto` \| `manual`]                                          | —         | ✕        | Hyphens strategy applied to the tag content    |
-| `textWordBreak` | \[`normal` \| `anywhere` \| `long-words`]                                | —         | ✕        | Word break strategy applied to the tag content |
+| Name            | Type                                                                       | Default   | Required | Description                                                                                                                                                       |
+| --------------- | -------------------------------------------------------------------------- | --------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `children`      | `ReactNode`                                                                | —         | ✕        | The content to display in the component.                                                                                                                          |
+| `color`         | [EmotionColorNamesType][readme-generated-types] \| `neutral` \| `selected` | `neutral` | ✕        | The color variant of the tag, either an emotion color, `neutral` or `selected`.                                                                                   |
+| `elementType`   | `ElementType`                                                              | `span`    | ✕        | The HTML element or React component to render. When changed, the component will render as the specified element while preserving all component-specific behavior. |
+| `isDisabled`    | `boolean`                                                                  | `false`   | ✕        | Whether the tag is disabled.                                                                                                                                      |
+| `isSubtle`      | `boolean`                                                                  | `false`   | ✕        | Whether the subtle color variant of the tag is used.                                                                                                              |
+| `size`          | [Size Extended dictionary][dictionary-size]                                | `medium`  | ✕        | The size variant of the tag.                                                                                                                                      |
+| `textHyphens`   | `auto` \| `none` \| `manual`                                               | —         | ✕        | Hyphens strategy applied to the tag content.                                                                                                                      |
+| `textWordBreak` | `normal` \| `anywhere` \| `long-words`                                     | —         | ✕        | Word break strategy applied to the tag content.                                                                                                                   |
 
 On top of the API options, the components accept [additional attributes][readme-additional-attributes].
 If you need more control over the styling of a component, you can use [style props][readme-style-props]
-and [escape hatches][readme-escape-hatches].
+and [escape hatches][readme-escape-hatches]. For controlling inherited and shared props from ancestors, use
+[context props][readme-props-context] mechanisms. The `ref` is forwarded to the root element of the component.
 
 For detailed information see [Tag][tag] component.
 
-[dictionary-size]: https://github.com/alma-oss/spirit-design-system/tree/main/docs/DICTIONARIES.md#size
+[dictionary-size]: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#size
 [readme-additional-attributes]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#additional-attributes
 [readme-escape-hatches]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#escape-hatches
 [readme-generated-types]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#types-generated-from-design-tokens
+[readme-props-context]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#shared-and-inherited-props
 [readme-style-props]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#style-props
 [scott-o-hara-disabling-a-link]: https://www.scottohara.me/blog/2021/05/28/disabled-links.html
 [tag]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web/src/scss/components/Tag/README.md

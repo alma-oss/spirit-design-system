@@ -81,6 +81,8 @@ While working on Spirit, here are tasks that you might want to run:
 | `lint`          | top, package | Executes linting using ESLint                                                     |
 | `lint:fix`      | top, package | Executes linting using ESLint , fix linting issues in files                       |
 | `types`         | top, package | Executes type checking using TypeScript Compiler                                  |
+| `readme:build`  | top          | Builds the component READMEs from the sections of their specs                     |
+| `readme:check`  | top          | Fails when a component README differs from the build, also run in CI              |
 
 In addition, you can use `yarn` to run `bin` files using the `yarn <bin>` syntax.
 For example, if you wanted to use `lerna` to run a script in every package you could do the following:

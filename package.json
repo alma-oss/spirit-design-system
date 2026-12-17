@@ -71,6 +71,8 @@
     "post-changelog": "yarn workspace @alma-oss/spirit-post-changelog post-changelog",
     "post-release-notes": "yarn workspace @alma-oss/spirit-post-release-notes post-release-notes",
     "supernova:extract": "yarn workspace @alma-oss/spirit-supernova-extract extract",
+    "readme:build": "yarn workspace @alma-oss/spirit-component-readme build",
+    "readme:check": "yarn workspace @alma-oss/spirit-component-readme check",
     "release": "npm-run-all --serial build packages:publish",
     "version": "yarn format:fix:changelog"
   },

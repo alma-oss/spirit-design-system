@@ -29,6 +29,9 @@ docs/migrations/index.md
 docs/components/*/overview.md
 docs/components/*/design.md
 docs/components/*/accessibility.md
+# Sections are fragments of a README, the built README is linted
+docs/components/*/sections
+docs/sections
 
 # Generated extract sidecar
 scripts/supernova-extract/REPORT.md

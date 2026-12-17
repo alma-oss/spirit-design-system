@@ -1,0 +1,123 @@
+# Links for the types in the API table of a component README, see docs/components/README.md#component-readme.
+# A prop whose TypeScript type uses one of the listed types gets the link in its type cell. The build adds the
+# link definitions to the README, so sections do not need them.
+- types: [SizesDictionaryType, ButtonSizesType]
+  text: Size dictionary
+  label: dictionary-size
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#size
+- types: [SizeExtendedDictionaryType]
+  text: Size Extended dictionary
+  label: dictionary-size
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#size
+- types: [AlignmentXDictionaryType]
+  text: AlignmentX dictionary
+  label: dictionary-alignment
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#alignment
+- types: [AlignmentXExtendedDictionaryType]
+  text: AlignmentXExtended dictionary
+  label: dictionary-alignment
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#alignment
+- types: [AlignmentYDictionaryType]
+  text: AlignmentY dictionary
+  label: dictionary-alignment
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#alignment
+- types: [AlignmentYExtendedDictionaryType]
+  text: AlignmentYExtended dictionary
+  label: dictionary-alignment
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#alignment
+- types: [TextAlignmentDictionaryType]
+  text: Text Alignment dictionary
+  label: dictionary-alignment
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#alignment
+- types: [BorderColorsDictionaryType]
+  text: Border Color dictionary
+  label: dictionary-border
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#border
+- types: [BorderRadiiDictionaryType]
+  text: Border Radii dictionary
+  label: dictionary-border
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#border
+- types: [BorderStylesDictionaryType]
+  text: Border Style dictionary
+  label: dictionary-border
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#border
+- types: [BorderWidthsDictionaryType]
+  text: Border Width dictionary
+  label: dictionary-border
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#border
+- types: [BackgroundColorsDictionaryType]
+  text: Background Color dictionary
+  label: dictionary-color
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#color
+- types: [ComponentButtonColorsDictionaryType]
+  text: Component Button dictionary
+  label: dictionary-color
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#color
+- types: [LinkColorsDictionaryType]
+  text: Link Color dictionary
+  label: dictionary-color
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#color
+- types: [TextColorsDictionaryType]
+  text: Text Color dictionary
+  label: dictionary-color
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#color
+- types: [IntensityDictionaryType]
+  text: Intensity dictionary
+  label: dictionary-intensity
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#intensity
+- types: [DirectionDictionaryType]
+  text: Direction dictionary
+  label: dictionary-direction
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#direction
+- types: [DirectionExtendedDictionaryType]
+  text: DirectionExtended dictionary
+  label: dictionary-direction
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#direction
+- types: [EmphasisDictionaryType]
+  text: Emphasis dictionary
+  label: dictionary-emphasis
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#emphasis
+- types: [FontWeightDictionaryType]
+  text: Font Weight dictionary
+  label: dictionary-font-weight
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#font-weight
+- types: [BackgroundGradientsDictionaryType]
+  text: Background Gradient dictionary
+  label: dictionary-gradient
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#gradient
+- types: [PlacementDictionaryType]
+  text: Placement dictionary
+  label: dictionary-placement
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#placement
+- types: [ValidationStatesDictionaryType]
+  text: Validation dictionary
+  label: dictionary-validation
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#validation
+- types: [ShapeVariantDictionaryType]
+  text: Shape Variant dictionary
+  label: dictionary-variant
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#variant
+- types: [FillVariantDictionaryType]
+  text: Fill Variants dictionary
+  label: dictionary-variant
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#variant
+- types: [AccentColorNamesType]
+  text: AccentColorNamesType
+  label: readme-generated-types
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#types-generated-from-design-tokens
+- types: [ComponentButtonColorNamesType]
+  text: ComponentButtonColorNamesType
+  label: readme-generated-types
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#types-generated-from-design-tokens
+- types: [EmotionColorNamesType]
+  text: EmotionColorNamesType
+  label: readme-generated-types
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#types-generated-from-design-tokens
+- types: [TextColorNamesType]
+  text: TextColorNamesType
+  label: readme-generated-types
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#types-generated-from-design-tokens
+- types: [ContainerSizesType]
+  text: ContainerSizesType
+  label: readme-generated-types
+  url: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#types-generated-from-design-tokens

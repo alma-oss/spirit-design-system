@@ -45,3 +45,17 @@ $extensions:
         source:
           kind: react-preview
           component: Tag
+
+  spirit.readme:
+    context: READMEs of the component that are built from sections, see ../README.md. Run `yarn readme:build` after a change.
+    web:
+      output: ../../../packages/web/src/scss/components/Tag/README.md
+      parts:
+        - section: web/usage
+    web-react:
+      output: ../../../packages/web-react/src/components/Tag/README.md
+      parts:
+        - section: web-react/usage
+        - api:
+            type: "SpiritTagProps<'span', void, void>"
+        - section: web-react/api-notes
