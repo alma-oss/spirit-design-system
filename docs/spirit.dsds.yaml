@@ -71,6 +71,9 @@ refs:
   - href: ./components/container/Container.dsds.yaml
     rel: file
     role: Container component
+  - href: ./components/contextual-help/ContextualHelp.dsds.yaml
+    rel: file
+    role: ContextualHelp component
   - href: ./components/control-button/ControlButton.dsds.yaml
     rel: file
     role: ControlButton component
@@ -122,6 +125,9 @@ refs:
   - href: ./components/helper-text/HelperText.dsds.yaml
     rel: file
     role: HelperText component
+  - href: ./components/hidden/Hidden.dsds.yaml
+    rel: file
+    role: Hidden component
   - href: ./components/icon/Icon.dsds.yaml
     rel: file
     role: Icon component
@@ -158,6 +164,12 @@ refs:
   - href: ./components/navigation/Navigation.dsds.yaml
     rel: file
     role: Navigation component
+  - href: ./components/no-ssr/NoSsr.dsds.yaml
+    rel: file
+    role: NoSsr component
+  - href: ./components/offcanvas/Offcanvas.dsds.yaml
+    rel: file
+    role: Offcanvas component
   - href: ./components/pagination/Pagination.dsds.yaml
     rel: file
     role: Pagination component
@@ -233,6 +245,9 @@ refs:
   - href: ./components/text-field/TextField.dsds.yaml
     rel: file
     role: TextField component
+  - href: ./components/text-field-base/TextFieldBase.dsds.yaml
+    rel: file
+    role: TextFieldBase component
   - href: ./components/tile/Tile.dsds.yaml
     rel: file
     role: Tile component

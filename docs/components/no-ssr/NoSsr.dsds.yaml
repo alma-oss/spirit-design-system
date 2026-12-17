@@ -1,0 +1,23 @@
+kind: component
+id: no-ssr
+name: NoSsr
+description: The NoSsr component disables rendering of any wrapped component by server prerender.
+
+metadata:
+  status:
+    status: stable
+
+# Spirit docsite presentation, see ../../README.md. Other DSDS tools skip this namespace.
+$extensions:
+  spirit.docsite:
+    context: Tabs of the component page on the Spirit docsite, in the order they are shown.
+    tabs:
+      - id: guidelines
+        placeholder: true
+        source:
+          kind: markdown
+          path: ./overview.md
+      - id: react
+        source:
+          kind: markdown
+          path: ../../../packages/web-react/src/components/NoSsr/README.md
