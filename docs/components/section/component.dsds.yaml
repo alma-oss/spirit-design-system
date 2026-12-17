@@ -1,0 +1,38 @@
+kind: component
+id: section
+name: Section
+description: 'The Section component is a fundamental building block to group related content into semantically meaningful areas, enhancing both the structure and readability of your pages.'
+
+metadata:
+  status:
+    status: stable
+
+# Spirit docsite presentation, see ../README.md. Other DSDS tools skip this namespace.
+$extensions:
+  spirit.docsite:
+    context: Tabs of the component page on the Spirit docsite, in the order they are shown.
+    tabs:
+      - id: guidelines
+        source:
+          kind: markdown
+          path: ./overview.md
+      - id: accessibility
+        source:
+          kind: markdown
+          path: ./accessibility.md
+      - id: web
+        source:
+          kind: markdown
+          path: ../../../packages/web/src/scss/components/Section/README.md
+      - id: react
+        source:
+          kind: markdown
+          path: ../../../packages/web-react/src/components/Section/README.md
+      - id: web-preview
+        source:
+          kind: web-preview
+          path: ../../../packages/web/src/scss/components/Section/preview.html
+      - id: react-preview
+        source:
+          kind: react-preview
+          component: Section

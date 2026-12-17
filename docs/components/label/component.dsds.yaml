@@ -1,0 +1,43 @@
+kind: component
+id: label
+name: Label
+description: Label is a standalone component used to display labels for form field components.
+
+metadata:
+  status:
+    status: stable
+
+refs:
+  - href: https://www.figma.com/design/w9Ca4hvkuYLshsrHu1bYwT/SPIRIT-DESIGN-SYSTEM--UI-Kit-?node-id=26437-2180
+    rel: design
+    role: Figma component
+
+# Spirit docsite presentation, see ../README.md. Other DSDS tools skip this namespace.
+$extensions:
+  spirit.docsite:
+    context: Tabs of the component page on the Spirit docsite, in the order they are shown.
+    tabs:
+      - id: guidelines
+        source:
+          kind: markdown
+          path: ./overview.md
+      - id: accessibility
+        source:
+          kind: markdown
+          path: ./accessibility.md
+      - id: web
+        source:
+          kind: markdown
+          path: ../../../packages/web/src/scss/components/Label/README.md
+      - id: react
+        source:
+          kind: markdown
+          path: ../../../packages/web-react/src/components/Label/README.md
+      - id: web-preview
+        source:
+          kind: web-preview
+          path: ../../../packages/web/src/scss/components/Label/preview.html
+      - id: react-preview
+        source:
+          kind: react-preview
+          component: Label

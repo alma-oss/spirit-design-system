@@ -1,0 +1,38 @@
+kind: component
+id: input-details
+name: InputDetails
+description: InputDetails is a shared component for rendering supplementary content below form field labels.
+
+metadata:
+  status:
+    status: stable
+
+# Spirit docsite presentation, see ../README.md. Other DSDS tools skip this namespace.
+$extensions:
+  spirit.docsite:
+    context: Tabs of the component page on the Spirit docsite, in the order they are shown.
+    tabs:
+      - id: guidelines
+        source:
+          kind: markdown
+          path: ./overview.md
+      - id: accessibility
+        source:
+          kind: markdown
+          path: ./accessibility.md
+      - id: web
+        source:
+          kind: markdown
+          path: ../../../packages/web/src/scss/components/InputDetails/README.md
+      - id: react
+        source:
+          kind: markdown
+          path: ../../../packages/web-react/src/components/InputDetails/README.md
+      - id: web-preview
+        source:
+          kind: web-preview
+          path: ../../../packages/web/src/scss/components/InputDetails/preview.html
+      - id: react-preview
+        source:
+          kind: react-preview
+          component: InputDetails
