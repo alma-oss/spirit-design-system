@@ -1,0 +1,31 @@
+# The Spirit Design System, written in the Design System Documentation Schema (DSDS).
+#
+# The docsite builds every component page from the documents listed here, and from nothing else.
+# See docs/README.md for how to add a component.
+$schema: https://designsystemdocspec.org/v0.25.1/dsds.bundled.yaml
+schemaVersion: '0.25.1'
+
+name: Spirit Design System
+
+entries:
+  - kind: system
+    id: spirit
+    name: Spirit Design System
+    description: The design system of Alma Career with React components.
+    metadata:
+      status:
+        status: stable
+      platforms: [react, web]
+
+# Every component is its own document in components/<id>/<Name>.dsds.yaml. `rel: file` is the DSDS way to point at them.
+# Keep the list sorted by id.
+refs:
+  - href: ./components/button/Button.dsds.yaml
+    rel: file
+    role: Button component
+  - href: ./components/card/Card.dsds.yaml
+    rel: file
+    role: Card component
+  - href: ./components/text/Text.dsds.yaml
+    rel: file
+    role: Text component
