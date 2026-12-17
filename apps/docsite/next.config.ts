@@ -25,13 +25,14 @@ const mdxPluginOptions: { remarkPlugins: StringPluginTuple[]; rehypePlugins: Str
 };
 
 const documentedMarkdownTracing = [
-  '../../docs/components/**/*.md',
+  '../../docs/components/**/*.{md,yaml}',
   '../../docs/contribution/**/*.md',
   '../../docs/decisions/**/*.md',
   '../../docs/design/**/*.md',
   '../../docs/development/**/*.md',
   '../../docs/introduction/**/*.md',
   '../../docs/migrations/**/*.md',
+  '../../docs/spirit.dsds.yaml',
   '../../packages/codemods/README.md',
   '../../packages/icons/src/svg/*.svg',
   '../../packages/web/CHANGELOG.md',
@@ -61,11 +62,15 @@ const nextConfig: NextConfig = {
     '/assets/icons/svg/sprite.svg': ['../../packages/web/public/icons/svg/sprite.svg'],
     '/assets/images/[name]': ['../../static/assets/images/*.svg'],
     '/components/**': [
+      '../../docs/component-categories.yaml',
+      // Component specs (with `docs/spirit.dsds.yaml`) list the components, their tabs, and the tab sources, and are
+      // read at runtime.
+      '../../docs/components/**/*.{md,yaml}',
+      '../../docs/spirit.dsds.yaml',
       '../../packages/web/src/scss/components/**/README.md',
       '../../packages/web/src/scss/components/**/preview.html',
       '../../packages/web-react/src/components/**/README.md',
       '../../packages/web-react/src/components/**/preview/index.ts',
-      '../../docs/component-categories.yaml',
     ],
     '/components/[component]/web-preview': [
       '../../packages/web/src/scss/components/**/preview.html',
@@ -74,18 +79,19 @@ const nextConfig: NextConfig = {
     ],
     '/helpers/[helper]': ['../../packages/web/src/scss/helpers/**/preview.html'],
     '/*': [
-      '../../docs/components/**/*.md',
+      '../../docs/components/**/*.{md,yaml}',
       '../../docs/contribution/**/*.md',
       '../../docs/decisions/**/*.md',
       '../../docs/design/**/*.md',
       '../../docs/development/**/*.md',
       '../../docs/introduction/**/*.md',
       '../../docs/migrations/**/*.md',
+      '../../docs/spirit.dsds.yaml',
       '../../packages/codemods/README.md',
       '../../packages/web/CHANGELOG.md',
       '../../packages/web-react/CHANGELOG.md',
-      // The component header and playground read these at runtime: the README for the description and
-      // docs/playground.json for the playground, so they must ship with the built app.
+      // Read at runtime, so they must ship with the built app: the specs give the component header its
+      // description, and docs/playground.json feeds the playground.
       '../../packages/web-react/src/components/*/README.md',
       '../../packages/web-react/src/components/**/docs/*.json',
     ],
