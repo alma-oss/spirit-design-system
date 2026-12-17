@@ -5,7 +5,7 @@ import { parsePlaygroundConfig, type PlaygroundConfig } from '../playgroundConfi
 /**
  * The interactive playground of a registered component, from `docs/playground.json`. A missing file, invalid JSON,
  * an unregistered component, or a control that does not match the schema means no playground. The component's
- * links and hidden tabs are read separately by `getComponentMetadata`, so they stay available in all these cases.
+ * Storybook link is read separately by `getComponentMetadata`, so it stays available in all these cases.
  *
  * @param slug
  * @param repoRoot
