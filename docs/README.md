@@ -111,7 +111,7 @@ Rules for the sections:
 - Split a section only where a generated part has to come in between, or where the text is reused by more than one README. A section ends where a generated API table begins.
 - A section starts with its own heading and holds the example code. Sections in `common/` are used by more than one README, so keep code that differs between Web and React in `web/` and `web-react/`.
 - A section keeps its reference-style link definitions at its end. The build merges them, sorted, at the end of the README. One label with two different URLs, or a link without a definition, fails the build.
-- A README is a build result. Do not edit it by hand, edit the sections and run the commands below.
+- A README is a build result. Do not edit it by hand, edit the sections and run the commands below. A hand edit is overwritten by the next build, and the `Component READMEs` job of the CI fails until the README matches the build.
 
 The `api` part reads the props with [react-docgen-typescript][react-docgen-typescript] from the type in `type`. It writes `## API` above the table. `title` and `level` change the heading, for example `level: 3` for the table of a subcomponent. Use as many `api` parts as the README has tables:
 
@@ -138,7 +138,7 @@ Commands, run from the repository root:
 ```bash
 yarn readme:build          # write the READMEs of all components
 yarn readme:build button   # write the READMEs of one component
-yarn readme:check          # fail when a README differs from the build, also part of `yarn test`
+yarn readme:check          # fail when a README differs from the build, also part of `yarn test` and run in CI
 ```
 
 The tool is documented in [scripts/component-readme/README.md][component-readme].
