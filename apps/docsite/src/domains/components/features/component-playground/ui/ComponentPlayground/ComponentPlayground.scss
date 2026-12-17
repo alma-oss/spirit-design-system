@@ -2,15 +2,23 @@
 @use '@alma-oss/spirit-web/src/scss/tools/units';
 @use '@tokens' as tokens;
 
+$_grid-gap-mobile: tokens.$grid-spacing-mobile;
+$_grid-gap: tokens.$grid-spacing-desktop;
+
+// The playground lies on the page without a box. Its preview and its panel sit in the columns of the page grid.
 .ComponentPlayground {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    border: tokens.$border-width-100 solid tokens.$border-basic;
-    border-radius: tokens.$radius-500;
-    background-color: tokens.$background-primary;
+    gap: $_grid-gap-mobile;
 
     @include breakpoint.up(tokens.$breakpoint-tablet) {
         grid-template-columns: minmax(0, 1fr) units.px-to-rem(414);
+        gap: $_grid-gap;
+    }
+
+    // The panel takes the last 4 of the 12 columns of the page grid.
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        grid-template-columns: minmax(0, 1fr) calc((100% + #{$_grid-gap}) / 3 - #{$_grid-gap});
     }
 }
 
@@ -19,7 +27,6 @@
     flex-direction: column;
     gap: var(--spirit-space-800);
     min-width: 0;
-    padding: var(--spirit-space-1000);
 }
 
 .ComponentPlayground__preview {
@@ -53,8 +60,14 @@
 .ComponentPlayground__code {
     position: relative;
     padding: var(--spirit-space-800);
+    border: tokens.$border-width-100 solid tokens.$border-basic;
     border-radius: tokens.$radius-500;
-    background-color: tokens.$background-secondary;
+    background-color: tokens.$background-primary;
+}
+
+.ComponentPlayground__snippet code {
+    // The browser gives a code element its own monospace font, so it takes the Code Small style of the snippet.
+    font: inherit;
 }
 
 .ComponentPlayground__snippet {
@@ -65,6 +78,17 @@
     white-space: pre;
     color: tokens.$text-primary;
     background: none;
+}
+
+// Three lines stay visible and the third fades out into the box.
+.ComponentPlayground__snippet--collapsed {
+    max-height: calc(3lh);
+    overflow-y: hidden;
+    mask-image: linear-gradient(to bottom, #000 30%, transparent);
+}
+
+.ComponentPlayground__expand {
+    margin-top: var(--spirit-space-600);
 }
 
 .ComponentPlayground__copy {
@@ -79,12 +103,9 @@
     gap: var(--spirit-space-1000);
     min-width: 0;
     padding: var(--spirit-space-1000);
-    border-top: tokens.$border-width-100 solid tokens.$border-basic;
-
-    @include breakpoint.up(tokens.$breakpoint-tablet) {
-        border-top: 0;
-        border-left: tokens.$border-width-100 solid tokens.$border-basic;
-    }
+    border: tokens.$border-width-100 solid tokens.$border-basic;
+    border-radius: tokens.$radius-500;
+    background-color: tokens.$background-primary;
 }
 
 // Full width is a layout decision, so the button stretches through its grid wrapper.

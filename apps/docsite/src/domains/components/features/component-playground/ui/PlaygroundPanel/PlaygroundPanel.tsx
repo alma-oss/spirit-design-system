@@ -56,17 +56,24 @@ const PlaygroundPanel = ({
         <Stack spacing="space-700">
           {figmaUrl && (
             <div className="ComponentPlayground__action">
-              <Button elementType="a" href={figmaUrl} target="_blank" rel="noreferrer" color="tertiary" size="small">
+              <Button elementType="a" href={figmaUrl} target="_blank" rel="noreferrer" color="primary" size="small">
                 Open in Figma
               </Button>
             </div>
           )}
           {storybookUrl && (
-            <Flex alignmentX="center">
-              <Link href={storybookUrl} target="_blank" rel="noreferrer" underlined="always">
+            <div className="ComponentPlayground__action">
+              <Button
+                elementType="a"
+                href={storybookUrl}
+                target="_blank"
+                rel="noreferrer"
+                color="secondary"
+                size="small"
+              >
                 Open in Storybook
-              </Link>
-            </Flex>
+              </Button>
+            </div>
           )}
         </Stack>
       </>

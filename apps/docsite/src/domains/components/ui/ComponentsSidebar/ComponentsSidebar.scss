@@ -19,13 +19,14 @@ $_sidebar-width: units.px-to-rem(256px);
 }
 
 .ComponentDetail__main {
+    position: relative;
     min-width: 0;
 }
 
 // Between two components only the content under the tabs is new, so the router scrolls to its first block and the
 // page opened in its middle. With this margin the same scroll ends at the very top, at the title of the component.
 // The sidebar sets the attribute while its links are used, so switching the tabs keeps the place on the page.
-:root[data-component-switch] .ComponentDetail__views > :first-child {
+:root[data-component-switch] .ComponentDetail__content > :first-child {
     scroll-margin-top: 100000px;
 }
 

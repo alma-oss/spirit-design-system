@@ -1,0 +1,53 @@
+@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@alma-oss/spirit-web/src/scss/tools/units';
+@use '@tokens' as tokens;
+
+// The same width as the table of contents of the other documentation pages.
+$_width: units.px-to-rem(200px);
+$_gap: tokens.$space-1200;
+
+.ComponentDetail__views {
+    position: relative;
+}
+
+// The content of the tab makes room for the table of contents.
+.ComponentDetail__content .ComponentsBand__container--content {
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        padding-inline-end: calc(var(--container-padding-inline) + #{$_width} + #{$_gap});
+    }
+}
+
+// A heading opened from the table of contents stays clear of the fixed header.
+.ComponentDetail__content :is(h2, h3) {
+    scroll-margin-top: calc(var(--docs-header-offset, 0px) + #{tokens.$space-900});
+}
+
+.ComponentTableOfContents {
+    position: absolute;
+    inset: 0;
+    display: none;
+    pointer-events: none;
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        display: block;
+    }
+}
+
+.ComponentTableOfContents__container {
+    display: flex;
+    justify-content: flex-end;
+    height: 100%;
+}
+
+.ComponentTableOfContents__column {
+    width: $_width;
+}
+
+.ComponentTableOfContents__sticky {
+    position: sticky;
+    top: var(--docs-header-offset, 0);
+    max-height: calc(100vh - var(--docs-header-offset, 0px));
+    padding-block: tokens.$space-1400 tokens.$space-900;
+    overflow-y: auto;
+    pointer-events: auto;
+}

@@ -21,15 +21,11 @@ import { type PageLink } from './pageLinks';
 const TOAST_DURATION = 3000;
 
 interface PageActionsProps {
-  title: string;
-  description?: string;
   links: readonly PageLink[];
 }
 
-const copyMarkdown = (title: string, description: string) =>
-  [`# ${title}`, description, window.location.href].filter(Boolean).join('\n\n');
-
-const PageActions = ({ title, description = '', links }: PageActionsProps) => {
+// Shares the page: the button copies its address and nothing else. The menu next to it opens the page elsewhere.
+const PageActions = ({ links }: PageActionsProps) => {
   const id = useId();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isToastOpen, setIsToastOpen] = useState(false);
@@ -47,14 +43,12 @@ const PageActions = ({ title, description = '', links }: PageActionsProps) => {
     return () => window.clearTimeout(timeout);
   }, [isToastOpen]);
 
-  const copyPage = async () => {
+  const copyLink = async () => {
     try {
-      await navigator.clipboard.writeText(copyMarkdown(title, description));
-      setIsDropdownOpen(false);
+      await navigator.clipboard.writeText(window.location.href);
       setIsToastOpen(true);
     } catch {
       // A denied clipboard write must not report success.
-      setIsDropdownOpen(false);
     }
   };
 
@@ -66,7 +60,9 @@ const PageActions = ({ title, description = '', links }: PageActionsProps) => {
   return (
     <>
       <SplitButton color="secondary" size="small">
-        <Button onClick={copyPage}>Copy page</Button>
+        <Button isSymmetrical onClick={copyLink} aria-label="Copy link to this page" title="Copy link">
+          <Icon name="link" />
+        </Button>
         <Dropdown
           id={`${id}-page-actions`}
           isOpen={isDropdownOpen}
@@ -78,16 +74,8 @@ const PageActions = ({ title, description = '', links }: PageActionsProps) => {
             <Icon name="chevron-down" />
           </DropdownTrigger>
           <DropdownPopover aria-label="Page actions">
-            <Item elementType="button" startSlot={<Icon name="placeholder" />} onClick={copyPage}>
-              <Label>Copy page as Markdown</Label>
-            </Item>
             {links.map((link) => (
-              <Item
-                key={link.label}
-                elementType="button"
-                startSlot={<Icon name="placeholder" />}
-                onClick={() => openAction(link.href)}
-              >
+              <Item key={link.label} elementType="button" onClick={() => openAction(link.href)}>
                 <Label>{link.label}</Label>
               </Item>
             ))}
@@ -98,7 +86,7 @@ const PageActions = ({ title, description = '', links }: PageActionsProps) => {
         ? createPortal(
             <Toast alignmentX="center" alignmentY="bottom">
               <ToastBar id={`${id}-toast`} isOpen={isToastOpen}>
-                <ToastBarMessage>Copied to clipboard</ToastBarMessage>
+                <ToastBarMessage>Link copied</ToastBarMessage>
               </ToastBar>
             </Toast>,
             document.body,

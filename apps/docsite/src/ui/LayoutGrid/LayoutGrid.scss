@@ -1,0 +1,31 @@
+@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@tokens' as tokens;
+
+// The columns are tinted like the layout grid in Figma. A design aid only, so the color is not a token.
+$_column-color: rgb(255 0 0 / 8%);
+
+.LayoutGrid {
+    position: absolute;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.LayoutGrid__container {
+    display: grid;
+    grid-template-columns: repeat(tokens.$grid-columns, minmax(0, 1fr));
+    column-gap: tokens.$grid-spacing-mobile;
+    height: 100%;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        column-gap: tokens.$grid-spacing-tablet;
+    }
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        column-gap: tokens.$grid-spacing-desktop;
+    }
+}
+
+.LayoutGrid__column {
+    background-color: $_column-color;
+}

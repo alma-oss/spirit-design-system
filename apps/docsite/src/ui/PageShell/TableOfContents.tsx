@@ -10,6 +10,8 @@ interface TableOfContentsProps {
   /** Selector of the headings to list. A long page can list its main headings only. */
   headingsSelector?: string;
   title?: string;
+  /** The fewest headings worth a list. With fewer, the table is left out. */
+  minAnchors?: number;
 }
 
 interface Anchor {
@@ -51,6 +53,7 @@ const TableOfContents = ({
   contentSelector,
   headingsSelector = HEADINGS_SELECTOR,
   title = 'On this page',
+  minAnchors = 1,
 }: TableOfContentsProps) => {
   const pathname = usePathname();
   const [anchors, setAnchors] = useState<Anchor[]>([]);
@@ -65,40 +68,64 @@ const TableOfContents = ({
       return undefined;
     }
 
-    const found = collectAnchors(root, headingsSelector);
+    let observer: IntersectionObserver | null = null;
+    let frame = 0;
+    let hasScrolledToHash = false;
 
-    setAnchors(found);
+    const watch = () => {
+      const found = collectAnchors(root, headingsSelector);
 
-    // The ids are set after the page loads, so the browser could not scroll to the anchor from the address yet.
-    const target = window.location.hash
-      ? document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
-      : null;
+      setAnchors(found);
+      observer?.disconnect();
+      observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((entry) => entry.isIntersecting);
 
-    target?.scrollIntoView();
+          if (visible) {
+            setActiveId(visible.target.id);
+          }
+        },
+        { rootMargin: '0px 0px -70% 0px' },
+      );
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting);
+      found.forEach(({ id }) => {
+        const heading = document.getElementById(id);
 
-        if (visible) {
-          setActiveId(visible.target.id);
+        if (heading) {
+          observer?.observe(heading);
         }
-      },
-      { rootMargin: '0px 0px -70% 0px' },
-    );
+      });
 
-    found.forEach(({ id }) => {
-      const heading = document.getElementById(id);
+      // The ids are set after the page loads, so the browser could not scroll to the anchor from the address yet.
+      const target = window.location.hash
+        ? document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
+        : null;
 
-      if (heading) {
-        observer.observe(heading);
+      if (target && !hasScrolledToHash) {
+        hasScrolledToHash = true;
+        target.scrollIntoView();
       }
+    };
+
+    watch();
+
+    // The content can arrive after the address changes, for example when a tab of a component is opened, so the
+    // list follows the content as it changes. The table must not sit inside the content, or it would watch itself.
+    const mutations = new MutationObserver(() => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(watch);
     });
 
-    return () => observer.disconnect();
+    mutations.observe(root, { childList: true, subtree: true });
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      mutations.disconnect();
+      observer?.disconnect();
+    };
   }, [contentSelector, headingsSelector, pathname]);
 
-  if (anchors.length === 0) {
+  if (anchors.length < minAnchors) {
     return null;
   }
 

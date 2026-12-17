@@ -7,6 +7,8 @@ import { useEffect, useRef } from 'react';
 import './ComponentsSidebar.scss';
 
 const SWITCH_ATTRIBUTE = 'data-component-switch';
+// Other controls that open another component, like the previous and next buttons, carry this attribute.
+const SWITCH_TRIGGER_ATTRIBUTE = 'data-component-switch-trigger';
 
 interface ComponentsSidebarProps {
   /** All components, in the order they are listed. */
@@ -21,13 +23,15 @@ const ComponentsSidebar = ({ nodes, currentPath }: ComponentsSidebarProps) => {
   const sidebarRef = useRef<HTMLElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
 
-  // The stylesheet sends the page to its top only when the reader last used the sidebar. The mark stays when the
+  // The stylesheet sends the page to its top only when the reader last used the sidebar or another switch control. The mark stays when the
   // sidebar is mounted again with the next component, because the router scrolls after that.
   useEffect(() => {
     const markSwitch = (event: Event) => {
       const isInSidebar = event.target instanceof Node && Boolean(sidebarRef.current?.contains(event.target));
+      const isSwitchTrigger =
+        event.target instanceof Element && Boolean(event.target.closest(`[${SWITCH_TRIGGER_ATTRIBUTE}]`));
 
-      document.documentElement.toggleAttribute(SWITCH_ATTRIBUTE, isInSidebar);
+      document.documentElement.toggleAttribute(SWITCH_ATTRIBUTE, isInSidebar || isSwitchTrigger);
     };
 
     document.addEventListener('pointerdown', markSwitch, true);

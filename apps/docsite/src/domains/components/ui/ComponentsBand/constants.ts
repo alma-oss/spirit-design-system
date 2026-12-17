@@ -3,6 +3,7 @@ export const COMPONENTS_BAND_VARIANTS = {
   HEADING: 'heading',
   GRID: 'grid',
   DETAIL_HEADER: 'detailHeader',
+  PLAYGROUND: 'playground',
   TABS: 'tabs',
   CONTENT: 'content',
 } as const;

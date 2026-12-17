@@ -26,6 +26,9 @@ const registry: Record<PlaygroundComponentName, ComponentType<PlaygroundComponen
   Button: Button as ComponentType<PlaygroundComponentProps>,
 };
 
+// The switch of the preview size is hidden until it gets another form. The preview then stays at the desktop size.
+const SHOW_DEVICE_SWITCH = false;
+
 const getInitialValues = (controls: PlaygroundControl[]) =>
   Object.fromEntries(controls.map((control) => [control.name, control.defaultValue ?? false]));
 
@@ -54,7 +57,7 @@ const ComponentPlayground = ({ component, controls, storybookUrl = '', figmaUrl 
   return (
     <div className="ComponentPlayground">
       <div className="ComponentPlayground__main">
-        <PlaygroundDeviceSwitch id={id} device={device} onDeviceChange={setDevice} />
+        {SHOW_DEVICE_SWITCH && <PlaygroundDeviceSwitch id={id} device={device} onDeviceChange={setDevice} />}
 
         <div className="ComponentPlayground__preview">
           <div

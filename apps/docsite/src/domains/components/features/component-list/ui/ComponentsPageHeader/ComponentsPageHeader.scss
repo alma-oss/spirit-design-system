@@ -46,13 +46,6 @@ $_line-space: tokens.$space-1400; // the same space on both sides of the line as
     color: tokens.$text-primary;
 }
 
-.ComponentsPageHeader__action {
-    @include breakpoint.up(tokens.$breakpoint-tablet) {
-        grid-column: 9 / 13;
-        justify-self: end;
-    }
-}
-
 .ComponentsPageHeader__toolbar {
     isolation: isolate; // keeps the layers of the sort toggle below the menu of the page actions
     display: flex;

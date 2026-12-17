@@ -15,6 +15,7 @@ $_listing-max-width: units.px-to-rem(1280);
 
 // The listing has no lines. The detail keeps the vertical lines of the page on the whole height of its blocks.
 .ComponentsBand__container--detailHeader,
+.ComponentsBand__container--playground,
 .ComponentsBand__container--tabs,
 .ComponentsBand__container--content {
     border-inline: 1px solid var(--spirit-color-border-basic);
@@ -38,15 +39,36 @@ $_listing-max-width: units.px-to-rem(1280);
 }
 
 .ComponentsBand__container--detailHeader {
-    padding-top: var(--spirit-space-1400);
+    padding-top: var(--spirit-space-1200);
+    padding-bottom: var(--spirit-space-1000);
+}
+
+// The title and the playground each end with a line over the whole width, like the tab strip under them.
+.ComponentsBand--detailHeader,
+.ComponentsBand--playground {
+    border-bottom: tokens.$border-width-100 solid tokens.$border-basic;
+}
+
+.ComponentsBand__container--playground {
+    padding-block: var(--spirit-space-1000);
+}
+
+// The playground lies on a canvas: the checkerboard that marks a transparent background in design tools.
+.ComponentsBand--playground {
+    $_square: tokens.$space-500;
+
+    background: repeating-conic-gradient(tokens.$background-secondary 0 25%, tokens.$background-primary 0 50%) 0 0 /
+        calc(2 * #{$_square}) calc(2 * #{$_square});
 }
 
 .ComponentsBand--tabs {
     border-bottom: tokens.$border-width-100 solid tokens.$border-basic;
 }
 
+// The strip keeps its space above, and the line of the band runs along the bottom edge of its items, so the stripe
+// of the open section lies on the line.
 .ComponentsBand__container--tabs {
-    padding-block: var(--spirit-space-1000);
+    padding-top: var(--spirit-space-1000);
 }
 
 .ComponentsBand__container--content {
@@ -54,10 +76,23 @@ $_listing-max-width: units.px-to-rem(1280);
     padding-bottom: var(--spirit-space-1100);
 }
 
-// Dividers between content blocks stay inside the container. The last block has no divider of its own: the page
-// footer draws the full-width line.
+// Content blocks follow each other without a divider, which would run under the table of contents. The space above
+// the next block alone separates them.
 .ComponentsBand--content:not(:last-child) .ComponentsBand__container--content {
-    border-bottom: tokens.$border-width-100 solid tokens.$border-basic;
+    padding-bottom: 0;
+}
+
+// The last paragraph, list or table of a block keeps no space under itself, so every block is the same distance from
+// the next one, whatever it ends with.
+.ComponentsBand__container--content .MarkdownContent > :last-child {
+    // The tables of the content set their space with a utility class, which wins without the flag.
+    // stylelint-disable-next-line declaration-no-important -- overrides the margin utility of the last table
+    margin-bottom: 0 !important;
+}
+
+// A list keeps the space under its items, so its last item drops it too.
+.MarkdownContent > :is(ul, ol):last-child > li:last-child {
+    margin-bottom: 0;
 }
 
 // Room under the cards, before the next category or the footer.

@@ -1,7 +1,6 @@
 'use client';
 
 import { Text } from '@alma-oss/spirit-web-react';
-import { listingPageLinks, PageActions } from '@local/domains/components/ui/PageActions';
 import { ComponentSearch } from '../../../component-list-search';
 import { ComponentSortToggle } from '../../../component-list-sort';
 import './ComponentsPageHeader.scss';
@@ -9,7 +8,7 @@ import './ComponentsPageHeader.scss';
 const PAGE_TITLE = 'Components';
 const PAGE_DESCRIPTION = 'Explore the Spirit components, see how they look, and find the one you need.';
 
-// The same header as the sections of the homepage: the title with its description on the left, the action on the right.
+// The same header as the sections of the homepage: the title with its description.
 const ComponentsPageHeader = () => (
   <div className="ComponentsPageHeader">
     <div className="ComponentsPageHeader__intro">
@@ -18,9 +17,6 @@ const ComponentsPageHeader = () => (
         <Text elementType="p" size="xlarge" textColor="secondary" marginBottom="space-0">
           {PAGE_DESCRIPTION}
         </Text>
-      </div>
-      <div className="ComponentsPageHeader__action">
-        <PageActions title={PAGE_TITLE} description={PAGE_DESCRIPTION} links={listingPageLinks} />
       </div>
     </div>
 
