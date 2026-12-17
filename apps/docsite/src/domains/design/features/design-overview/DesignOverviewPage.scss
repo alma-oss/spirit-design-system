@@ -1,0 +1,158 @@
+@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@alma-oss/spirit-web/src/scss/tools/units';
+@use '@tokens' as tokens;
+
+// The content keeps to the width of the widest Spirit container inside the 1600px frame, like the components listing.
+$_content-max-width: units.px-to-rem(1280);
+$_hero-height: units.px-to-rem(400);
+$_hero-text-width: units.px-to-rem(800);
+$_section-header-width: units.px-to-rem(592);
+$_card-picture-size: units.px-to-rem(200);
+$_card-picture-size-mobile: units.px-to-rem(112);
+$_card-text-width: units.px-to-rem(360);
+$_page-gap: tokens.$space-1600;
+$_section-gap: tokens.$space-1400; // the space on both sides of the line above a section
+
+.DesignOverview {
+    display: flex;
+    flex-direction: column;
+    gap: $_page-gap;
+    padding-block: tokens.$space-1100 tokens.$space-1600;
+}
+
+// The header band takes the whole frame of the page.
+.DesignOverview__hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: $_hero-height;
+    padding: tokens.$space-700;
+    text-align: center;
+    border-radius: tokens.$radius-500;
+    background-image: linear-gradient(to bottom, #f4f4f4, #f5effa);
+}
+
+.DesignOverview__heroText {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-800;
+    max-width: $_hero-text-width;
+}
+
+.Container.DesignOverview__content {
+    --spirit-container-max-width: #{$_content-max-width};
+
+    display: flex;
+    flex-direction: column;
+    gap: $_section-gap;
+}
+
+.DesignOverview__section,
+.DesignOverview__sectionHeader,
+.DesignOverview__text {
+    display: flex;
+    flex-direction: column;
+}
+
+// A line divides each section from the content above it.
+.DesignOverview__section {
+    gap: tokens.$space-1200;
+    padding-top: $_section-gap;
+    border-top: tokens.$border-width-100 solid tokens.$border-basic;
+}
+
+.DesignOverview__sectionHeader {
+    gap: tokens.$space-700;
+    max-width: $_section-header-width;
+}
+
+.DesignOverview__tiles,
+.DesignOverview__cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.DesignOverview__picture {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: tokens.$radius-500;
+    background-color: tokens.$background-secondary;
+}
+
+// Titles are in the color of links, also those of items that have no page yet.
+.DesignOverview__title {
+    color: tokens.$link-primary-state-default;
+}
+
+// Large tiles, two in a row, with the text below them.
+.DesignOverview__tiles {
+    gap: tokens.$space-900 tokens.$space-800;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.DesignOverview__tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-700;
+}
+
+.DesignOverview__tile > .DesignOverview__picture {
+    aspect-ratio: 598 / 356;
+}
+
+.DesignOverview__tile > .DesignOverview__text {
+    gap: tokens.$space-400;
+}
+
+// Cards with a square picture next to the text, two in a row on desktops.
+.DesignOverview__cards {
+    gap: tokens.$space-1000;
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.DesignOverview__card {
+    position: relative;
+    display: flex;
+    gap: tokens.$space-700;
+    align-items: center;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        gap: tokens.$space-1000;
+    }
+}
+
+.DesignOverview__picture--card {
+    flex: none;
+    width: $_card-picture-size-mobile;
+    height: $_card-picture-size-mobile;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        width: $_card-picture-size;
+        height: $_card-picture-size;
+    }
+}
+
+.DesignOverview__text--card {
+    gap: tokens.$space-300;
+    max-width: $_card-text-width;
+}
+
+.DesignOverview__image {
+    width: 50%;
+    height: auto;
+}
+
+.DesignOverview__picture--card > .DesignOverview__image {
+    width: 75%;
+}
