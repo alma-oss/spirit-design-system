@@ -1,5 +1,5 @@
 {
-  "description": "Canonical Page sources that stay in the repository. repoAliases.ts parses aliases into routes. componentDocs lists which parts a component page renders and where those files live.",
+  "description": "Canonical Page sources that stay in the repository. repoAliases.ts parses aliases into routes. componentDocs.directory is where the React components and their playgrounds live; spirit.dsds.yaml lists the component pages.",
   "aliases": [
     {
       "slug": ["migrations", "codemods"],
@@ -28,8 +28,7 @@
     }
   ],
   "componentDocs": {
-    "directory": "packages/web-react/src/components",
-    "tabs": ["overview", "design", "accessibility"]
+    "directory": "packages/web-react/src/components"
   },
   "migrationPackages": {
     "web": "web",
