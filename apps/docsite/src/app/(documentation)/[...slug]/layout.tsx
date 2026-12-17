@@ -1,15 +1,13 @@
 import fs from 'node:fs/promises';
-import { Flex, Section } from '@alma-oss/spirit-web-react';
 import { isDocSection, isSafeSlug } from '@local/domains/content/constants';
 import { listSectionNav } from '@local/domains/content/contentNavigation';
 import { resolveCanonicalFile } from '@local/domains/content/contentRepository';
 import { slugToDisplayName, titleForSiblingPage } from '@local/domains/content/pageTitle';
 import { parseCanonicalFrontmatter } from '@local/domains/content/parseFrontmatter';
-import Cover from '@local/domains/content/ui/Cover';
 import Sidebar from '@local/domains/content/ui/Sidebar';
+import { PageIntro, PageShell, PageShellSidebar, TableOfContents } from '@local/ui/PageShell';
 import { notFound } from 'next/navigation';
 import { type ReactNode } from 'react';
-import styles from './layout.module.scss';
 
 interface DocsSlugLayoutProps {
   children: ReactNode;
@@ -49,20 +47,19 @@ const DocsSlugLayout = async ({ children, params }: DocsSlugLayoutProps) => {
   }));
 
   return (
-    <>
-      <Cover title={title} breadcrumbs={breadcrumbs} />
-      <Section size="xlarge">
-        <Flex
-          direction={{ mobile: 'vertical', desktop: 'horizontal' }}
-          alignmentX="stretch"
-          alignmentY="stretch"
-          spacing="space-1200"
-        >
-          {nav.length > 0 && <Sidebar nodes={nav} currentPath={currentPath} />}
-          <div className={styles.SectionBody}>{children}</div>
-        </Flex>
-      </Section>
-    </>
+    <PageShell
+      sidebar={
+        nav.length > 0 && (
+          <PageShellSidebar label={slugToDisplayName(section)}>
+            <Sidebar nodes={nav} currentPath={currentPath} />
+          </PageShellSidebar>
+        )
+      }
+      aside={<TableOfContents contentSelector=".PageShell__content" />}
+    >
+      <PageIntro title={title} breadcrumbs={breadcrumbs} />
+      {children}
+    </PageShell>
   );
 };
 
