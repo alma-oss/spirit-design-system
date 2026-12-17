@@ -1,0 +1,23 @@
+kind: component
+id: text-field-base
+name: TextFieldBase
+description: This is React implementation of the abstract component TextFieldBase for the purposes of the form components TextField and TextArea.
+
+metadata:
+  status:
+    status: stable
+
+# Spirit docsite presentation, see ../README.md. Other DSDS tools skip this namespace.
+$extensions:
+  spirit.docsite:
+    context: Tabs of the component page on the Spirit docsite, in the order they are shown.
+    tabs:
+      - id: guidelines
+        placeholder: true
+        source:
+          kind: markdown
+          path: ./overview.md
+      - id: react
+        source:
+          kind: markdown
+          path: ../../../packages/web-react/src/components/TextFieldBase/README.md
