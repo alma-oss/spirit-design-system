@@ -1,0 +1,286 @@
+// stylelint-disable selector-class-pattern, selector-nested-pattern -- a draft of the page, not production code
+@use '@tokens' as tokens;
+@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@alma-oss/spirit-web/src/scss/tools/typography';
+@use '@alma-oss/spirit-web/src/scss/tools/units';
+
+// The hero of the homepage: a sentence with changing words, two buttons, a claim and a row of logos.
+
+// The space between the content and the edge of the screen.
+$_edge-mobile: tokens.$space-700;
+$_edge: tokens.$space-1200;
+
+// The height of the header of the page. The gradient of the hero reaches up under it.
+$_header-height: units.px-to-rem(72px);
+
+// The line and the numbers under the hero.
+$_usage-width: units.px-to-rem(1216px);
+$_gap-mobile: tokens.$space-700;
+$_gap: tokens.$space-1000;
+$_stage-space-mobile: tokens.$space-1400;
+$_stage-space: units.px-to-rem(128px);
+$_stats-space-mobile: tokens.$space-1100;
+$_stats-space: tokens.$space-1300;
+
+$_word-transition: 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+
+// The background of the hero is as wide as the screen, the page must not scroll sideways because of it.
+.Home {
+    position: relative;
+    z-index: 0;
+    overflow-x: clip;
+}
+
+// Hero
+.HomeHero {
+    position: relative;
+    z-index: 10;
+    padding: $_edge-mobile $_edge-mobile 0;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        padding-inline: $_edge;
+
+        // The title of the first section comes out from under the hero. This space keeps it below
+        // the logos until they have left the middle of the screen.
+        padding-bottom: units.px-to-rem(272px);
+    }
+}
+
+// On the current homepage the hero stands alone, no section title comes out from under it.
+.Home--plain .HomeHero {
+    padding-bottom: 0;
+}
+
+.HomeHero__box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: tokens.$space-1300;
+    text-align: center;
+}
+
+// The part of the hero above the line.
+.HomeHero__stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding-top: tokens.$space-1000;
+    padding-bottom: $_stage-space-mobile;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        padding-top: units.px-to-rem(120px);
+        padding-bottom: $_stage-space;
+    }
+}
+
+// One line under the hero, in the color of the line under the header.
+.HomeHero__divider {
+    // From one side of the screen to the other, past the side paddings of the hero.
+    flex: none;
+    align-self: flex-start;
+    width: 100vw;
+    height: tokens.$border-width-100;
+    margin-block: 0;
+    margin-right: 0;
+    margin-left: calc(50% - 50vw);
+    border: 0;
+    background-color: tokens.$border-basic;
+}
+
+// The numbers of the Design page: four in a row, two on a phone.
+.HomeHero__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $_gap-mobile;
+    width: 100%;
+    max-width: $_usage-width;
+    margin: $_stats-space-mobile 0 0;
+    text-align: left;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: $_gap;
+        margin-top: $_stats-space;
+    }
+}
+
+.HomeHero__stat {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-500;
+
+    > dd {
+        margin: 0;
+    }
+}
+
+.HomeHero__content {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-1100;
+    align-items: center;
+}
+
+.HomeHero__title {
+    @include typography.generate(tokens.$display-medium);
+
+    margin: 0;
+    color: tokens.$text-primary;
+
+    // From tablet up the text follows the width of the screen, up to the size of Display Medium.
+    // The longest row (the third one with its longest word) is 18.3em wide. On a tablet it fills
+    // the hero from side to side (the first value). From about 1040px up the text is smaller than
+    // the screen allows, so the pills have room around them (the second value). Between the two
+    // the text keeps 44px, so its size never jumps.
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        font-size: min(
+            #{units.px-to-rem(72px)},
+            max(
+                min(calc((100vw - 2 * #{$_edge}) / 18.7), #{units.px-to-rem(44px)}),
+                calc((100vw - 2 * #{$_edge}) / 21.5)
+            )
+        );
+    }
+}
+
+// From tablet up every line stays on its own row, so a longer or shorter word never moves
+// the text to another row. On smaller screens the sentence wraps as it needs.
+.HomeHero__line {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        display: block;
+        white-space: nowrap;
+    }
+}
+
+.HomeHero__line + .HomeHero__line {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        margin-top: 0.18em;
+    }
+}
+
+// A pill with an icon and a changing word. Its sizes follow the size of the text:
+// at 72px the pill is 108px high, the icon is 51px.
+.HomeHeroWord {
+    display: inline-flex;
+
+    // At least 16px between the icon and the word, also with the smaller text on a phone.
+    gap: max(#{units.px-to-rem(16px)}, 0.25em);
+    align-items: center;
+    height: 1.5em;
+
+    // The round end eats into the space after the word, so the right side gets more room.
+    padding: 0 0.5em 0 0.4em;
+    margin: 0.09em 0.1em;
+    font: inherit;
+    letter-spacing: inherit;
+    vertical-align: middle;
+    color: var(--home-word-text);
+    border: 0;
+    border-radius: tokens.$radius-full;
+    background-color: var(--home-word-background);
+    cursor: pointer;
+}
+
+.HomeHeroWord__icon {
+    flex: none;
+    width: 0.714em;
+    height: 0.714em;
+    color: var(--home-word-icon);
+}
+
+// On a phone the pill is as wide as its longest word, so a change never moves the lines.
+// From tablet up it follows the width of the current word.
+.HomeHeroWord__window {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--home-word-max-width, auto);
+    height: 100%;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        justify-content: flex-start;
+        width: var(--home-word-width, auto);
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition: width $_word-transition;
+        }
+    }
+}
+
+// The letters of the current word. The script moves each of them from its old place to the new one.
+.HomeHeroWord__letters {
+    display: flex;
+    flex: none;
+    white-space: nowrap;
+}
+
+// "Cap height to baseline" of Figma: the box of a letter reaches from the top of the capitals to the
+// baseline, so the word stands in the optical middle of the pill. Browsers without it keep the full line.
+.HomeHeroWord__letter {
+    display: block;
+    text-box: trim-both cap alphabetic;
+}
+
+// With that, the pill moves up from the middle of the small letters of the line to the middle of its
+// capitals, so the word in the pill stands on the same baseline as the words around it.
+@supports (text-box: trim-both cap alphabetic) {
+    .HomeHeroWord {
+        position: relative;
+        bottom: calc((1cap - 1ex) / 2);
+    }
+}
+
+// The copies of the letters that are leaving.
+.HomeHeroWord__leaving {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+}
+
+.HomeHeroWord__letter--leaving {
+    position: absolute;
+}
+
+.HomeHeroWord__measure {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    white-space: nowrap;
+    visibility: hidden;
+}
+
+.HomeHeroWord--accent-01 {
+    // A lighter violet than the token, so the text can be dark like on the other three pills.
+    --home-word-background: #ae91ff;
+    --home-word-text: #{tokens.$text-primary};
+
+    // Violet 11 of the palette, no token holds it yet.
+    --home-word-icon: #3c2480;
+}
+
+.HomeHeroWord--accent-02 {
+    --home-word-background: #{tokens.$accent-02-background-basic};
+    --home-word-text: #{tokens.$accent-02-content-subtle};
+    --home-word-icon: #{tokens.$accent-02-content-basic};
+}
+
+.HomeHeroWord--accent-03 {
+    --home-word-background: #{tokens.$accent-03-background-basic};
+    --home-word-text: #{tokens.$accent-03-content-subtle};
+
+    // Orange 700 of the palette, no token holds it yet.
+    --home-word-icon: #72371a;
+}
+
+.HomeHeroWord--accent-04 {
+    --home-word-background: #{tokens.$accent-04-background-basic};
+    --home-word-text: #{tokens.$accent-04-content-subtle};
+    --home-word-icon: #{tokens.$accent-04-content-basic};
+}

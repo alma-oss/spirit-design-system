@@ -4,8 +4,18 @@ import { Container, Flex, Header as SpiritHeader, HeaderLogo } from '@alma-oss/s
 import { Menu } from '@local/ui/Menu';
 import SpiritLogo from '@local/ui/SpiritLogo';
 import NextLink from 'next/link';
+import { usePathname } from 'next/navigation';
 import React from 'react';
 import { routes } from '../../domains/routing/routes';
+import FloatingHeader from './FloatingHeader';
+
+// TEMPORARY: the pages that try out the concept of the new header. All the other pages keep the current one.
+const FLOATING_HEADER_ROUTES = [routes.design, routes.components];
+
+const hasFloatingHeader = (pathname: string | null) =>
+  !!pathname &&
+  (pathname === routes.homepage ||
+    FLOATING_HEADER_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`)));
 
 interface HeaderProps {
   /**
@@ -24,21 +34,29 @@ interface HeaderProps {
   disableClientRouting?: boolean;
 }
 
-const Header = ({ disableClientRouting = false }: HeaderProps) => (
-  <SpiritHeader hasBottomDivider>
-    <Container>
-      <Flex alignmentX="left" spacingX="space-1000">
-        <HeaderLogo
-          elementType={disableClientRouting ? 'a' : NextLink}
-          href={routes.homepage}
-          aria-label="Spirit Development Preview"
-        >
-          <SpiritLogo />
-        </HeaderLogo>
-        <Menu />
-      </Flex>
-    </Container>
-  </SpiritHeader>
-);
+const Header = ({ disableClientRouting = false }: HeaderProps) => {
+  const pathname = usePathname();
+
+  if (hasFloatingHeader(pathname)) {
+    return <FloatingHeader />;
+  }
+
+  return (
+    <SpiritHeader hasBottomDivider>
+      <Container>
+        <Flex alignmentX="left" spacingX="space-1000">
+          <HeaderLogo
+            elementType={disableClientRouting ? 'a' : NextLink}
+            href={routes.homepage}
+            aria-label="Spirit Development Preview"
+          >
+            <SpiritLogo />
+          </HeaderLogo>
+          <Menu />
+        </Flex>
+      </Container>
+    </SpiritHeader>
+  );
+};
 
 export default Header;

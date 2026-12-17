@@ -104,6 +104,9 @@ const nextConfig: NextConfig = {
     implementation: 'sass-embedded',
     quietDeps: true,
     loadPaths: [
+      // TEMPORARY: typography of the facelift. This folder holds a stand-in for `@tokens`, so it must be
+      // first. Remove together with `src/ui/facelift`.
+      join(pathDir, 'src/ui/facelift'),
       join(pathDir, '../../node_modules'),
       join(pathDir, '../../node_modules/@alma-oss/spirit-design-tokens/scss'),
     ],

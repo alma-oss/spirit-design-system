@@ -1,6 +1,27 @@
-@use '@alma-oss/spirit-web/src/scss/tools/units';
+@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@tokens' as tokens;
 
+// The same gap as between the cards of the list below.
+$_grid-gap: tokens.$space-800;
+
+// The search is as wide as one card of the list, so it keeps to the grid of the page. On mobile, where a card
+// takes the whole row, it fills the room next to the sort toggle.
 .ComponentSearch {
-    flex: 0 1 units.px-to-rem(279);
+    flex: 1 1 0;
+    min-width: 0;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        flex: 0 0 calc((100% - #{$_grid-gap}) / 2);
+    }
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        flex-basis: calc((100% - #{$_grid-gap * 2}) / 3);
+    }
+}
+
+// Safari keeps a text input at its default width inside the field, so the field grew over the right edge of the
+// page. The input may shrink to the room that is left next to the icon.
+.ComponentSearch input {
+    width: 100%;
     min-width: 0;
 }

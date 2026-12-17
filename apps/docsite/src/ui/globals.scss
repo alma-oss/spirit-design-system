@@ -1,8 +1,18 @@
+// 0. The docsite has its own maximum width of the page.
+//    The token must be configured before anything else loads the tokens.
+@use '../domains/homepage/ui/docsite-tokens' as docsite;
+@use '@tokens' as tokens with (
+    $container-xlarge-max-width: docsite.$container-max-width // 0.
+);
+@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@alma-oss/spirit-web/src/scss/tools/typography';
+@use '@almacareer/cookie-consent-manager/CookieConsentManager';
+
 @forward '@alma-oss/spirit-web/src/scss';
 
-@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
-@use '@almacareer/cookie-consent-manager/CookieConsentManager';
-@use '@tokens' as tokens;
+// TEMPORARY: values of the color tokens after the facelift. Must load after the Spirit styles.
+// Remove together with `_facelift-tokens.scss` once the token package has these values.
+@use 'facelift-tokens';
 
 // 1. Expand the page to fill the viewport height to be ready for various themes.
 // 2. Make the footer sticky.
@@ -106,4 +116,18 @@ body {
 
 .docs-border-bottom-basic {
     border-bottom: 1px solid var(--spirit-color-border-basic);
+}
+
+// TEMPORARY: the facelift ("Spirit docs identity", variant E) draws buttons with an 8px radius (Figma Docsite config) instead of
+// the pill shape the Button component has by default. Remove to get pill buttons back.
+:root {
+    --spirit-button-border-radius: var(--spirit-radius-300);
+}
+
+// TEMPORARY (facelift): Cal Sans is for the Display styles only, all headings are in Geist. The title of a
+// documentation page is in Display Small; the Heading component has no such size, so this class sets it.
+// `:root` makes the rule win over the heading style of Spirit on the same element.
+// stylelint-disable-next-line selector-class-pattern
+:root .docs-display-small {
+    @include typography.generate(tokens.$display-small);
 }

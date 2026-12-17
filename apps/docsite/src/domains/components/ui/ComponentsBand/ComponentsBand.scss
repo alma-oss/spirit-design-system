@@ -1,4 +1,9 @@
+@use '@alma-oss/spirit-web/src/scss/tools/units';
 @use '@tokens' as tokens;
+
+// The listing keeps to the width of the widest Spirit container inside the 1600px frame of the docsite, so the header and
+// the footer stay where they are on the other pages.
+$_listing-max-width: units.px-to-rem(1280);
 
 .ComponentsBand {
     background-color: var(--spirit-color-background-primary);
@@ -6,20 +11,24 @@
 
 .ComponentsBand__container {
     box-sizing: border-box;
+}
+
+// The listing has no lines. The detail keeps the vertical lines of the page on the whole height of its blocks.
+.ComponentsBand__container--detailHeader,
+.ComponentsBand__container--tabs,
+.ComponentsBand__container--content {
     border-inline: 1px solid var(--spirit-color-border-basic);
 }
 
+// The same space above the title as on the detail of a component.
 .ComponentsBand__container--header {
     padding-top: var(--spirit-space-1400);
-    padding-bottom: var(--spirit-space-1100);
+    padding-bottom: var(--spirit-space-1400); // the same space under the line as between the categories
 }
 
 .ComponentsBand__container--heading {
     padding-top: var(--spirit-space-1400);
     padding-bottom: var(--spirit-space-1100);
-
-    // Closes the heading of a category. Without headings (alphabetical sort) the line of the page header is used.
-    border-bottom: 1px solid var(--spirit-color-border-basic);
 }
 
 // The page footer draws its own line over the whole width, so the last listing block lets it overlap its bottom line.
@@ -51,11 +60,14 @@
     border-bottom: tokens.$border-width-100 solid tokens.$border-basic;
 }
 
-.ComponentsBand--header {
-    border-bottom: 1px solid var(--spirit-color-border-basic);
+// Room under the cards, before the next category or the footer.
+.ComponentsBand__container--grid {
+    padding-bottom: var(--spirit-space-1200);
 }
 
-// The grid fills the whole container, so its lines meet the vertical lines of the page. The cells have their own padding.
+// The Spirit container reads its width from this property, so the listing blocks narrow while the page frame stays.
+.ComponentsBand__container.ComponentsBand__container--header,
+.ComponentsBand__container.ComponentsBand__container--heading,
 .ComponentsBand__container.ComponentsBand__container--grid {
-    padding-inline: 0;
+    --spirit-container-max-width: #{$_listing-max-width};
 }

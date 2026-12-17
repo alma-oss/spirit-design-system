@@ -8,7 +8,7 @@ interface DocsCoverProps {
 
 const Cover = ({ title, breadcrumbs }: DocsCoverProps) => (
   <Section size="xlarge">
-    <Heading elementType="h1" size="xlarge" emphasis="bold">
+    <Heading elementType="h1" size="xlarge" emphasis="bold" UNSAFE_className="docs-display-small">
       {title}
     </Heading>
     <Breadcrumbs>

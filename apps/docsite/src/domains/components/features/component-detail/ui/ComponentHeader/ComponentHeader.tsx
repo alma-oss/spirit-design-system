@@ -36,7 +36,13 @@ const ComponentHeader = ({ description = '', links, children = null }: Component
           </Breadcrumbs>
 
           <div className="ComponentHeader__title">
-            <Heading elementType="h1" size="large" fontWeight="semibold" marginBottom="space-0">
+            <Heading
+              elementType="h1"
+              size="large"
+              fontWeight="semibold"
+              marginBottom="space-0"
+              UNSAFE_className="docs-display-small"
+            >
               <Flex elementType="span" alignmentX="stretch" alignmentY="center" spacing="space-1000">
                 {currentPage.name}
                 {isComponentUnstable && (

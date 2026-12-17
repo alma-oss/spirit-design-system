@@ -6,7 +6,7 @@ import useIsComponentUnstable from '@local/hooks/useIsComponentUnstable';
 import Image from 'next/image';
 import NextLink from 'next/link';
 import React from 'react';
-import type { ComponentCatalogEntry } from '../../../component-catalog';
+import { type ComponentCatalogEntry, isUtilityComponent } from '../../../component-catalog';
 import { PreviewFrame } from '../PreviewFrame';
 import './ComponentCard.scss';
 
@@ -19,10 +19,10 @@ const ComponentCard = ({ entry }: ComponentCardProps) => {
   const isUnstable = useIsComponentUnstable(component.toLowerCase());
 
   return (
-    <li className="ComponentCard">
-      <PreviewFrame>{illustration && <Image src={illustration} width={156} height={125} alt="" />}</PreviewFrame>
+    <li className={isUtilityComponent(component) ? 'ComponentCard ComponentCard--utility' : 'ComponentCard'}>
+      <PreviewFrame>{illustration && <Image src={illustration} width={216} height={173} alt="" />}</PreviewFrame>
       <span className="ComponentCard__badge">
-        <Tag size="xsmall" color={isUnstable ? EmotionColors.WARNING : EmotionColors.SUCCESS} isSubtle>
+        <Tag size="small" color={isUnstable ? EmotionColors.WARNING : EmotionColors.SUCCESS} isSubtle>
           {isUnstable ? 'Unstable' : 'Stable'}
         </Tag>
       </span>
@@ -33,11 +33,11 @@ const ComponentCard = ({ entry }: ComponentCardProps) => {
           color="primary"
           underlined="never"
           isStretched
-          UNSAFE_className="typography-body-medium-semibold ComponentCard__name"
+          UNSAFE_className="typography-heading-small-semibold ComponentCard__name"
         >
           {component}
         </Link>
-        <p className="typography-body-small-regular text-secondary ComponentCard__description">{description}</p>
+        <p className="typography-body-medium-regular text-secondary ComponentCard__description">{description}</p>
       </div>
     </li>
   );

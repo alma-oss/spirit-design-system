@@ -1,0 +1,837 @@
+// TEMPORARY: simulation of the docsite facelift ("Spirit docs identity", variant E), typography part.
+//
+// Stands in for `@tokens` of `@alma-oss/spirit-design-tokens` while the docsite is built: `next.config.ts`
+// puts this folder first in the Sass load paths, so every `@use '@tokens'` (in the docsite and in Spirit
+// itself) gets the token package with the typography styles below instead of the published ones.
+// Typography cannot be overridden with CSS variables like the colors are, because Spirit writes the
+// font properties directly into the component styles at build time.
+//
+// Listed in the identity: display-*, heading-xlarge-bold, heading-large-bold, heading-medium-bold,
+// heading-small-semibold, heading-xsmall-semibold, body-{xlarge,large,medium,small}-regular, label-small,
+// action-medium, eyebrow, code-small-regular. The remaining styles follow the same rule as their group
+// (family, and size where the group has a new one) and must be checked against Figma.
+//
+// To remove: delete this folder and its load path in `next.config.ts`, and the three fonts in `fonts.ts`.
+//
+// Generated from the values of the identity.
+// Changed by hand after that: all heading-* styles are in Geist with real weights (regular 400, semibold 600,
+// bold 700), so Cal Sans stays for display-* only.
+// The heading sizes were raised too (desktop 40, 32, 26, 22, 18), so no heading is smaller than the body text beside it.
+// stylelint-disable
+
+@forward '@alma-oss/spirit-design-tokens/scss/@tokens' with (
+    $action-large: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.3333,
+        ),
+    )
+    !default,
+    $action-medium: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.25,
+        ),
+    )
+    !default,
+    $action-small: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 0.875rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.1429,
+        ),
+    )
+    !default,
+    $body-large-bold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.5556,
+        ),
+    )
+    !default,
+    $body-large-regular: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.5556,
+        ),
+    )
+    !default,
+    $body-large-semibold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.5556,
+        ),
+    )
+    !default,
+    $body-medium-bold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.5,
+        ),
+    )
+    !default,
+    $body-medium-regular: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.5,
+        ),
+    )
+    !default,
+    $body-medium-semibold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.5,
+        ),
+    )
+    !default,
+    $body-small-bold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 0.875rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.4286,
+        ),
+    )
+    !default,
+    $body-small-regular: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 0.875rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.4286,
+        ),
+    )
+    !default,
+    $body-small-semibold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 0.875rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.4286,
+        ),
+    )
+    !default,
+    $body-xlarge-bold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.5556,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.25rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.5,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.25rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.5,
+        ),
+    )
+    !default,
+    $body-xlarge-regular: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.5556,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.25rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.5,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.25rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.5,
+        ),
+    )
+    !default,
+    $body-xlarge-semibold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.5556,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.25rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.5,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.25rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.5,
+        ),
+    )
+    !default,
+    $body-xsmall-bold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 0.75rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.6667,
+        ),
+    )
+    !default,
+    $body-xsmall-regular: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 0.75rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.6667,
+        ),
+    )
+    !default,
+    $body-xsmall-semibold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 0.75rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.6667,
+        ),
+    )
+    !default,
+    $caption: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 0.875rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.4286,
+        ),
+    )
+    !default,
+    $code-large-bold: (
+        mobile: (
+            font-family: "'Geist Mono', monospace",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.5556,
+        ),
+    )
+    !default,
+    $code-large-regular: (
+        mobile: (
+            font-family: "'Geist Mono', monospace",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.5556,
+        ),
+    )
+    !default,
+    $code-medium-bold: (
+        mobile: (
+            font-family: "'Geist Mono', monospace",
+            font-size: 1rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.5,
+        ),
+    )
+    !default,
+    $code-medium-regular: (
+        mobile: (
+            font-family: "'Geist Mono', monospace",
+            font-size: 1rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.5,
+        ),
+    )
+    !default,
+    $code-small-bold: (
+        mobile: (
+            font-family: "'Geist Mono', monospace",
+            font-size: 0.875rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.4286,
+        ),
+    )
+    !default,
+    $code-small-regular: (
+        mobile: (
+            font-family: "'Geist Mono', monospace",
+            font-size: 0.875rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.4286,
+        ),
+    )
+    !default,
+    $display-large: (
+        mobile: (
+            font-family: "'Cal Sans', sans-serif",
+            font-size: 3rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.0833,
+        ),
+        tablet: (
+            font-family: "'Cal Sans', sans-serif",
+            font-size: 5.625rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1,
+        ),
+        desktop: (
+            font-family: "'Cal Sans', sans-serif",
+            font-size: 5.625rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1,
+        ),
+    )
+    !default,
+    $display-medium: (
+        mobile: (
+            font-family: "'Cal Sans', sans-serif",
+            font-size: 2.5rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.1,
+        ),
+        tablet: (
+            font-family: "'Cal Sans', sans-serif",
+            font-size: 4.5rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.0556,
+        ),
+        desktop: (
+            font-family: "'Cal Sans', sans-serif",
+            font-size: 4.5rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.0556,
+        ),
+    )
+    !default,
+    $display-small: (
+        mobile: (
+            font-family: "'Cal Sans', sans-serif",
+            font-size: 2.25rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.1111,
+        ),
+        tablet: (
+            font-family: "'Cal Sans', sans-serif",
+            font-size: 3.5rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.0714,
+        ),
+        desktop: (
+            font-family: "'Cal Sans', sans-serif",
+            font-size: 3.5rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.0714,
+        ),
+    )
+    !default,
+    $eyebrow: (
+        mobile: (
+            font-family: "'Geist Mono', monospace",
+            font-size: 0.75rem,
+            font-style: normal,
+            font-weight: 500,
+            line-height: 1.3333,
+        ),
+    )
+    !default,
+    $heading-large-bold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.75rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.1429,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 2rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.125,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 2rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.125,
+        ),
+    )
+    !default,
+    $heading-large-regular: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.75rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.1429,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 2rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.125,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 2rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.125,
+        ),
+    )
+    !default,
+    $heading-large-semibold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.75rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.1429,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 2rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.125,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 2rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.125,
+        ),
+    )
+    !default,
+    $heading-medium-bold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.5rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.25,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.625rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.2308,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.625rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.2308,
+        ),
+    )
+    !default,
+    $heading-medium-regular: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.5rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.25,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.625rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.2308,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.625rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.2308,
+        ),
+    )
+    !default,
+    $heading-medium-semibold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.5rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.25,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.625rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.2308,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.625rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.2308,
+        ),
+    )
+    !default,
+    $heading-small-bold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.25rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.3,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.375rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.2727,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.375rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.2727,
+        ),
+    )
+    !default,
+    $heading-small-regular: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.25rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.3,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.375rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.2727,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.375rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.2727,
+        ),
+    )
+    !default,
+    $heading-small-semibold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.25rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.3,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.375rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.2727,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.375rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.2727,
+        ),
+    )
+    !default,
+    $heading-xlarge-bold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 2rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.125,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 2.5rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.1,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 2.5rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.1,
+        ),
+    )
+    !default,
+    $heading-xlarge-regular: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 2rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.125,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 2.5rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.1,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 2.5rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.1,
+        ),
+    )
+    !default,
+    $heading-xlarge-semibold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 2rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.125,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 2.5rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.1,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 2.5rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.1,
+        ),
+    )
+    !default,
+    $heading-xsmall-bold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.3333,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.3333,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 700,
+            line-height: 1.3333,
+        ),
+    )
+    !default,
+    $heading-xsmall-regular: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.3333,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.3333,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.3333,
+        ),
+    )
+    !default,
+    $heading-xsmall-semibold: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.3333,
+        ),
+        tablet: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.3333,
+        ),
+        desktop: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 600,
+            line-height: 1.3333,
+        ),
+    )
+    !default,
+    $input-large: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.5556,
+        ),
+    )
+    !default,
+    $input-medium: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.5,
+        ),
+    )
+    !default,
+    $input-small: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 0.875rem,
+            font-style: normal,
+            font-weight: 400,
+            line-height: 1.4286,
+        ),
+    )
+    !default,
+    $label-large: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.125rem,
+            font-style: normal,
+            font-weight: 500,
+            line-height: 1.3333,
+        ),
+    )
+    !default,
+    $label-medium: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1rem,
+            font-style: normal,
+            font-weight: 500,
+            line-height: 1.25,
+        ),
+    )
+    !default,
+    $label-small: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 0.875rem,
+            font-style: normal,
+            font-weight: 500,
+            line-height: 1.1429,
+        ),
+    )
+    !default,
+    $label-xlarge: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 1.25rem,
+            font-style: normal,
+            font-weight: 500,
+            line-height: 1.4,
+        ),
+    )
+    !default,
+    $label-xsmall: (
+        mobile: (
+            font-family: "'Geist', sans-serif",
+            font-size: 0.75rem,
+            font-style: normal,
+            font-weight: 500,
+            line-height: 1.3333,
+        ),
+    )
+    !default
+);

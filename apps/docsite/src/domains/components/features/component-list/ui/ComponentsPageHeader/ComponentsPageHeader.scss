@@ -1,44 +1,68 @@
+@use '@tokens' as tokens;
+@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@alma-oss/spirit-web/src/scss/tools/typography';
 @use '@alma-oss/spirit-web/src/scss/tools/units';
 
+// The same sizes as the header of a section of the homepage.
+$_gutter: units.px-to-rem(32px);
+$_toolbar-space: tokens.$space-1200;
+$_line-space: tokens.$space-1400; // the same space on both sides of the line as between the categories
+
+// A line under the whole header divides it from the list, the same way a line divides two categories.
 .ComponentsPageHeader {
     display: flex;
     flex-direction: column;
-    gap: var(--spirit-space-1300);
+    gap: $_toolbar-space;
+    padding-bottom: $_line-space;
+    border-bottom: tokens.$border-width-100 solid tokens.$border-basic;
 }
 
-.ComponentsPageHeader__top {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spirit-space-800);
-    align-items: flex-start;
-    justify-content: space-between;
-}
+// Twelve columns: the title and its description take eight, the action the last four.
+.ComponentsPageHeader__intro {
+    position: relative; // the menu of the page actions opens over the search and the sort toggle below
+    z-index: 1;
+    display: grid;
+    gap: $_gutter;
 
-.ComponentsPageHeader__top > :last-child,
-.ComponentsPageHeader__toolbar > :last-child {
-    // Keep the Copy page button and the search on the right edge even when they wrap onto their own line.
-    margin-left: auto;
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
 }
 
 .ComponentsPageHeader__text {
     display: flex;
-    flex: 1 1 units.px-to-rem(384);
     flex-direction: column;
-    gap: var(--spirit-space-1000);
-    min-width: 0;
-    max-width: units.px-to-rem(592);
+    gap: tokens.$space-700;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-column: 1 / 9;
+    }
 }
 
 .ComponentsPageHeader__title {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spirit-space-700);
+    @include typography.generate(tokens.$display-small);
+
+    margin: 0;
+    color: tokens.$text-primary;
+}
+
+.ComponentsPageHeader__action {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-column: 9 / 13;
+        justify-self: end;
+    }
 }
 
 .ComponentsPageHeader__toolbar {
+    isolation: isolate; // keeps the layers of the sort toggle below the menu of the page actions
     display: flex;
     flex-wrap: wrap;
     gap: var(--spirit-space-800);
     align-items: center;
     justify-content: space-between;
+}
+
+.ComponentsPageHeader__toolbar > :last-child {
+    // Keep the sort toggle on the right edge even when it wraps onto its own line.
+    margin-left: auto;
 }
