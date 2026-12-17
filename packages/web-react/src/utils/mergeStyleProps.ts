@@ -84,7 +84,8 @@ export function mergeStyleProps(ElementTag: ElementTypeProp, styleProps: StylePr
   };
 
   // Merge class names from all relevant properties
-  const mergedClasses = Object.values(styleProps).flatMap(extractClassNames).filter(Boolean).join(' ');
+  // An empty string would render as an empty `class` attribute, so fall back to `undefined`
+  const mergedClasses = Object.values(styleProps).flatMap(extractClassNames).filter(Boolean).join(' ') || undefined;
 
   // Merge styles and CSS variables from all relevant properties
   const mergedStyles = Object.values(styleProps)
