@@ -23,15 +23,15 @@ copy those skills here.
 
 The detail layout is `ComponentHeader`, then `ComponentTabNavigation`, then the view.
 
-- The layout reads component metadata (links and `hiddenTabs`) with `getComponentMetadata` and the
-  interactive playground with `getComponentPlayground`, separately. A missing or broken playground never drops
-  the metadata.
+- The layout reads the component spec with `getComponentSpec` (description and tabs), the component links with
+  `getComponentMetadata`, and the interactive playground with `getComponentPlayground`. A missing or broken
+  playground never drops the links.
 - `getComponentMetadata` is the only place that knows where metadata comes from. It reads
   `docs/playground.json` for now; a future source (for example a design system spec) replaces only this
   function. Do not read component links from `playground.json` anywhere else.
 - Render `ComponentPlayground` inside the header only when `getComponentPlayground` returns a playground.
   `parsePlaygroundConfig` produces one only for a name in `PLAYGROUND_COMPONENTS` with valid controls.
-- There is no Figma tab and no Figma embed. Do not add a `figma.md`.
+- There is no Figma tab and no Figma embed. Do not add a `figma.md` or a `figma` tab to a spec.
 - Do not put `ComponentCover` back on the detail page.
 - Leave the `/components` listing as the card grid (`ComponentsBand` + `ComponentsPageHeader`). Do not
   restore the text list.
@@ -95,8 +95,9 @@ component docs. `parsePlaygroundConfig` is the gate. Do not render a component t
 Tabs are Spirit `Navigation` and `NavigationAction` inside the `tabs` band. `Tabs` only does in-page panes,
 so do not copy `.Tabs` classes onto the route links.
 
-Keep both filters: `hiddenTabs` from `playground.json`, and `getComponentViewsAvailability` for sources that
-are not on disk.
+The component spec (`docs/components/<folder>/<Name>.dsds.yaml`, listed in `docs/spirit.dsds.yaml`) is the only
+source of the tabs, their order, and their files. Do not show a tab because its file exists, and do not hide
+one by a setting elsewhere. To add or remove a tab, edit the spec. See `docs/README.md`.
 
 ## Headings
 
