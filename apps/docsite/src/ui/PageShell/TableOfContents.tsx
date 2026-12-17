@@ -7,6 +7,8 @@ import { useEffect, useState } from 'react';
 interface TableOfContentsProps {
   /** Selector of the element whose headings are listed. */
   contentSelector: string;
+  /** Selector of the headings to list. A long page can list its main headings only. */
+  headingsSelector?: string;
   title?: string;
 }
 
@@ -26,10 +28,10 @@ const slugify = (text: string) =>
     .replace(/^-|-$/g, '');
 
 // Reads the headings of the rendered content, so it works with any page without a change in the content pipeline.
-const collectAnchors = (root: Element): Anchor[] => {
+const collectAnchors = (root: Element, headingsSelector: string): Anchor[] => {
   const usedIds = new Set<string>();
 
-  return [...root.querySelectorAll<HTMLElement>(HEADINGS_SELECTOR)].map((heading, index) => {
+  return [...root.querySelectorAll<HTMLElement>(headingsSelector)].map((heading, index) => {
     const text = heading.textContent ?? '';
     let id = heading.id || slugify(text) || `section-${index}`;
 
@@ -45,7 +47,11 @@ const collectAnchors = (root: Element): Anchor[] => {
   });
 };
 
-const TableOfContents = ({ contentSelector, title = 'On this page' }: TableOfContentsProps) => {
+const TableOfContents = ({
+  contentSelector,
+  headingsSelector = HEADINGS_SELECTOR,
+  title = 'On this page',
+}: TableOfContentsProps) => {
   const pathname = usePathname();
   const [anchors, setAnchors] = useState<Anchor[]>([]);
   const [activeId, setActiveId] = useState('');
@@ -59,7 +65,7 @@ const TableOfContents = ({ contentSelector, title = 'On this page' }: TableOfCon
       return undefined;
     }
 
-    const found = collectAnchors(root);
+    const found = collectAnchors(root, headingsSelector);
 
     setAnchors(found);
 
@@ -90,7 +96,7 @@ const TableOfContents = ({ contentSelector, title = 'On this page' }: TableOfCon
     });
 
     return () => observer.disconnect();
-  }, [contentSelector, pathname]);
+  }, [contentSelector, headingsSelector, pathname]);
 
   if (anchors.length === 0) {
     return null;

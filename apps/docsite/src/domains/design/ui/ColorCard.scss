@@ -1,0 +1,160 @@
+@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@alma-oss/spirit-web/src/scss/tools/reset';
+@use '@alma-oss/spirit-web/src/scss/tools/units';
+@use '@tokens' as tokens;
+
+$_row-padding: tokens.$space-500;
+$_sample-height: units.px-to-rem(40);
+$_sample-line: color-mix(in srgb, tokens.$text-primary 12%, transparent);
+$_checker-size: units.px-to-rem(10);
+$_value-column-width: units.px-to-rem(176);
+
+// Cards in a list have the same room above and below. `ColorCardList` puts a `Divider` between them.
+.ColorCardList > .ColorCard {
+    padding-block: tokens.$space-1200;
+}
+
+.ColorCard__list {
+    @include reset.list();
+}
+
+// The column headers need the grid of the card, which starts on tablet.
+.ColorCard__header {
+    display: none;
+}
+
+// A row has samples, a name, and values. On mobile the values sit under the name.
+.ColorCard__row {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: tokens.$space-900;
+    align-items: center;
+    padding-block: $_row-padding;
+}
+
+// With more value columns the name comes first, and the values with their samples sit under it on mobile.
+.ColorCard__row--valueColumns {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: tokens.$space-400;
+}
+
+.ColorCard__samples {
+    display: flex;
+    width: units.px-to-rem(80);
+}
+
+// A value with its own sample in front of it.
+.ColorCard__pair {
+    display: flex;
+    gap: tokens.$space-500;
+    align-items: center;
+}
+
+// The sample shows a color from the content, so it comes in as a custom property instead of a token.
+// The translucent inner line keeps the lightest shades visible and disappears on the dark ones.
+.ColorCard__sample {
+    flex: 1;
+    height: $_sample-height;
+    border-radius: tokens.$radius-300;
+    background-color: var(--color-card-sample);
+    box-shadow: inset 0 0 0 tokens.$border-width-100 $_sample-line;
+}
+
+// A color with an opacity sits on a checkerboard, so the opacity itself can be seen.
+.ColorCard__sample--transparent {
+    background:
+        linear-gradient(var(--color-card-sample), var(--color-card-sample)),
+        repeating-conic-gradient(tokens.$border-basic 0 25%, tokens.$background-primary 0 50%) 0 0 / #{$_checker-size}
+            #{$_checker-size};
+}
+
+// On a set backdrop the transparent color looks the way it does on the surface of its theme.
+.ColorCard__groups--backdrop .ColorCard__sample--transparent {
+    background:
+        linear-gradient(var(--color-card-sample), var(--color-card-sample)),
+        linear-gradient(var(--color-card-backdrop), var(--color-card-backdrop));
+}
+
+// Next to its value the sample is a square.
+.ColorCard__pair .ColorCard__sample {
+    flex: none;
+    width: $_sample-height;
+}
+
+.ColorCard__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ColorCard__name {
+    overflow-wrap: anywhere;
+}
+
+.ColorCard__value {
+    white-space: nowrap;
+}
+
+// A group title belongs to the rows under it: more room above, less below.
+.ColorCard__groupTitle {
+    padding-block: tokens.$space-1000 tokens.$space-500;
+}
+
+.ColorCard__group:first-of-type .ColorCard__groupTitle {
+    padding-top: tokens.$space-600;
+}
+
+// From tablet up there is one grid for the whole card: every value column is as wide as its widest value,
+// and every group, list, and row takes the columns over, so all values of the card start on the same lines.
+// Spirit `Grid` has equal columns only, so the tracks are set here.
+@include breakpoint.up(tokens.$breakpoint-tablet) {
+    .ColorCard__groups {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr) repeat(var(--color-card-values), max-content);
+        column-gap: tokens.$space-900;
+    }
+
+    .ColorCard__header,
+    .ColorCard__group,
+    .ColorCard__list,
+    .ColorCard__row {
+        display: grid;
+        grid-template-columns: subgrid;
+        grid-column: 1 / -1;
+    }
+
+    .ColorCard__groupTitle {
+        grid-column: 1 / -1;
+    }
+
+    // Without the sample column the values come right after the names. The columns have a set width,
+    // so they start on the same line in every card of the page.
+    .ColorCard__groups--valueColumns {
+        grid-template-columns: minmax(0, 1fr) repeat(var(--color-card-values), $_value-column-width);
+    }
+
+    // The labels start in the first value column, above the samples.
+    .ColorCard__headerLabel:first-child {
+        grid-column-start: 2;
+    }
+
+    // A subgrid keeps its own gap, so the row repeats the gap of the card.
+    .ColorCard__row {
+        column-gap: tokens.$space-900;
+    }
+
+    // The name and the values become cells of the row.
+    .ColorCard__text {
+        display: contents;
+    }
+
+    // The opacity comes before the color, so the colors end on one line.
+    .ColorCard__value {
+        text-align: end;
+    }
+
+    // The column header names the value, so the label inside the row is not needed.
+    .ColorCard__valueLabel {
+        display: none;
+    }
+}
