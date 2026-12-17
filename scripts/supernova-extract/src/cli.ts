@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import sade from 'sade';
 import { stringify as stringifyYaml } from 'yaml';
 
-import { urlToRelativeMarkdownPath } from './buildOutputPath.js';
+import { COMPONENT_DOCS_DIRECTORY, urlToRelativeMarkdownPath } from './buildOutputPath.js';
 import { isDocsiteOwnedPath } from './docsiteOwnedPaths.js';
 import { titleForCanonicalPage } from './pageTitle.js';
 import { isExcludedCatalogPage, isExcludedComponentSubpage, isExcludedRepoBackedPage } from './filterUrls.js';
@@ -170,7 +170,7 @@ async function runFromOptions(opts: {
         ? 'Excluded: already in the repository (docs/migrations, CHANGELOGs, release schedule)'
         : isExcludedCatalogPage(pageUrl)
           ? 'Excluded: all-components catalog (docsite /components is generated from packages)'
-          : 'Excluded: component web, html, react, or figma subpage (READMEs and playground.json are the sources)';
+          : 'Excluded: component web, html, react, or figma subpage (READMEs and component specs are the sources)';
 
       pages.push({
         sourceUrl: u,
@@ -213,8 +213,8 @@ async function runFromOptions(opts: {
       continue;
     }
 
-    if (relativePath.startsWith('packages/web-react/src/components/')) {
-      const componentDir = path.dirname(path.dirname(resolveOwnedPath(repoRoot, relativePath)));
+    if (relativePath.startsWith(`${COMPONENT_DOCS_DIRECTORY}/`)) {
+      const componentDir = path.dirname(resolveOwnedPath(repoRoot, relativePath));
 
       try {
         const stat = await fs.stat(componentDir);
@@ -228,7 +228,7 @@ async function runFromOptions(opts: {
           sourcePath: pageUrl.pathname,
           outFile: '',
           status: 'skipped' as PageStatus,
-          message: `Excluded: no matching web-react component directory for ${relativePath}`,
+          message: `Excluded: no matching component spec folder for ${relativePath}`,
         });
         // eslint-disable-next-line no-continue
         continue;

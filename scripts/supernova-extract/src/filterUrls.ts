@@ -4,7 +4,7 @@ import { cleanPathSegment } from './cleanSlug.js';
  * Skip pages that are already sourced from the repo:
  * - `web-*` and `html-*` (Spirit Web / HTML tab — package README + previews)
  * - `react-*` (Spirit Web React — package README)
- * - `figma-*` (Figma tab — the link lives in the component `docs/playground.json`)
+ * - `figma-*` (Figma tab — the link lives in the component spec as a `rel: design` ref)
  * - `all-components-*` (docsite `/components` index is generated from packages)
  * - Nested `migrations/*` pages and all `releases/*` (docs/migrations guides, CHANGELOGs)
  *   The migrations Folder Landing is unique Supernova copy and is still extracted.
