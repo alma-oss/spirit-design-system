@@ -1,0 +1,47 @@
+kind: component
+id: picker
+name: Picker
+description: Picker is a form control that allows users to select one or more options from a dropdown and displays the selected values as tags.
+
+metadata:
+  status:
+    status: experimental
+
+refs:
+  - href: https://www.figma.com/design/w9Ca4hvkuYLshsrHu1bYwT/SPIRIT-DESIGN-SYSTEM--UI-Kit-?node-id=42905-8182
+    rel: design
+    role: Figma component
+
+# Spirit docsite presentation, see ../../README.md. Other DSDS tools skip this namespace.
+$extensions:
+  spirit.docsite:
+    context: Tabs of the component page on the Spirit docsite, in the order they are shown.
+    tabs:
+      - id: guidelines
+        source:
+          kind: markdown
+          path: ./overview.md
+      - id: design
+        source:
+          kind: markdown
+          path: ./design.md
+      - id: accessibility
+        source:
+          kind: markdown
+          path: ./accessibility.md
+      - id: web
+        source:
+          kind: markdown
+          path: ../../../packages/web/src/scss/components/UNSTABLE_Picker/README.md
+      - id: react
+        source:
+          kind: markdown
+          path: ../../../packages/web-react/src/components/UNSTABLE_Picker/README.md
+      - id: web-preview
+        source:
+          kind: web-preview
+          path: ../../../packages/web/src/scss/components/UNSTABLE_Picker/preview.html
+      - id: react-preview
+        source:
+          kind: react-preview
+          component: UNSTABLE_Picker

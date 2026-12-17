@@ -1,0 +1,38 @@
+kind: component
+id: input-addon
+name: InputAddon
+description: InputAddon is a layout wrapper for controls placed beside an input inside InputContainer (for example a password visibility toggle or trailing icon button).
+
+metadata:
+  status:
+    status: stable
+
+# Spirit docsite presentation, see ../../README.md. Other DSDS tools skip this namespace.
+$extensions:
+  spirit.docsite:
+    context: Tabs of the component page on the Spirit docsite, in the order they are shown.
+    tabs:
+      - id: guidelines
+        source:
+          kind: markdown
+          path: ./overview.md
+      - id: accessibility
+        source:
+          kind: markdown
+          path: ./accessibility.md
+      - id: web
+        source:
+          kind: markdown
+          path: ../../../packages/web/src/scss/components/InputAddon/README.md
+      - id: react
+        source:
+          kind: markdown
+          path: ../../../packages/web-react/src/components/InputAddon/README.md
+      - id: web-preview
+        source:
+          kind: web-preview
+          path: ../../../packages/web/src/scss/components/InputAddon/preview.html
+      - id: react-preview
+        source:
+          kind: react-preview
+          component: InputAddon
