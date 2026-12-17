@@ -1,4 +1,4 @@
-import { componentSlugToDirectoryName, urlToRelativeMarkdownPath } from '../buildOutputPath';
+import { urlToRelativeMarkdownPath } from '../buildOutputPath';
 import { cleanPathSegment } from '../cleanSlug';
 import { isExcludedCatalogPage, isExcludedComponentSubpage, isSkippedExtractUrl } from '../filterUrls';
 import { extractMarkdownFromHtml } from '../htmlToMarkdown';
@@ -24,9 +24,9 @@ describe('cleanPathSegment', () => {
 });
 
 describe('urlToRelativeMarkdownPath', () => {
-  it('maps component tabs to Component Tab Pages', () => {
+  it('should map component tabs to the component folder of the spec', () => {
     expect(urlToRelativeMarkdownPath(new URL('https://spirit.supernova-docs.io/latest/components/button/overview-oxxMcy7u'))).toEqual({
-      relativePath: 'packages/web-react/src/components/Button/docs/overview.md',
+      relativePath: 'docs/components/button/overview.md',
       sourceSection: 'components',
     });
     expect(
@@ -34,7 +34,7 @@ describe('urlToRelativeMarkdownPath', () => {
         new URL('https://spirit.supernova-docs.io/latest/components/unstable-combobox/design-iZBfrVzQ'),
       ),
     ).toEqual({
-      relativePath: 'packages/web-react/src/components/UNSTABLE_Combobox/docs/design.md',
+      relativePath: 'docs/components/unstable-combobox/design.md',
       sourceSection: 'components',
     });
   });
@@ -54,14 +54,6 @@ describe('urlToRelativeMarkdownPath', () => {
     expect(
       urlToRelativeMarkdownPath(new URL('https://spirit.supernova-docs.io/latest/migrations/migrations-abcDEF12')).relativePath,
     ).toBe('docs/migrations/index.md');
-  });
-});
-
-describe('componentSlugToDirectoryName', () => {
-  it('maps stable and unstable URL slugs to existing component directory conventions', () => {
-    expect(componentSlugToDirectoryName('file-upload')).toBe('FileUpload');
-    expect(componentSlugToDirectoryName('text-field-base')).toBe('TextFieldBase');
-    expect(componentSlugToDirectoryName('unstable-combobox')).toBe('UNSTABLE_Combobox');
   });
 });
 
@@ -260,8 +252,8 @@ describe('titleForCanonicalPage', () => {
     expect(titleForCanonicalPage('docs/design/global-tokens/spacing/customisation.md', 'Spacing')).toBe('Customisation');
   });
 
-  it('keeps component tab titles and Folder Landings', () => {
-    expect(titleForCanonicalPage('packages/web-react/src/components/Button/docs/overview.md', 'Button')).toBe('Button');
+  it('should keep component tab titles and Folder Landings', () => {
+    expect(titleForCanonicalPage('docs/components/button/overview.md', 'Button')).toBe('Button');
     expect(titleForCanonicalPage('docs/design/global-tokens/spacing/index.md', 'Spacing')).toBe('Spacing');
     expect(titleForCanonicalPage('docs/development/utilities.md', 'Utilities')).toBe('Utilities');
   });

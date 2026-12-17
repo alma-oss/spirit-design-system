@@ -22,12 +22,10 @@ export function titleForCanonicalPage(relativePath: string, extractedTitle: stri
   const leaf = isIndex ? (parts.at(-2) ?? last) : last;
   const parent = isIndex ? parts.at(-3) : parts.at(-2);
 
-  const isColocatedComponentTab =
-    parts.slice(0, 4).join('/') === 'packages/web-react/src/components' &&
-    parts.at(-2) === 'docs' &&
-    COMPONENT_TABS.has(last);
+  const isComponentTab =
+    parts.length === 4 && parts.slice(0, 2).join('/') === 'docs/components' && COMPONENT_TABS.has(last);
 
-  if (isColocatedComponentTab) {
+  if (isComponentTab) {
     return extractedTitle;
   }
 

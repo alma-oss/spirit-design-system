@@ -26,7 +26,9 @@ docs/design
 docs/development
 docs/introduction
 docs/migrations/index.md
-packages/web-react/src/components/*/docs
+docs/components/*/overview.md
+docs/components/*/design.md
+docs/components/*/accessibility.md
 
 # Generated extract sidecar
 scripts/supernova-extract/REPORT.md

@@ -39,8 +39,8 @@ describe('deleteStaleOwnedPaths', () => {
   it('deletes previously owned files that are no longer extracted and leaves unowned files', async () => {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), 'owned-paths-'));
 
-    const oldPath = 'packages/web-react/src/components/FileUpload/docs/overview.md';
-    const nextPath = 'packages/web-react/src/components/FileUpload/docs/design.md';
+    const oldPath = 'docs/components/file-upload/overview.md';
+    const nextPath = 'docs/components/file-upload/design.md';
 
     await fs.mkdir(path.dirname(path.join(root, oldPath)), { recursive: true });
     await fs.writeFile(path.join(root, oldPath), 'owned-old', 'utf8');
@@ -85,10 +85,14 @@ describe('removeStagingDump', () => {
 
 describe('isAllowedOwnedPath', () => {
   it('should allow component tab pages except figma.md', () => {
-    const dir = 'packages/web-react/src/components/Button/docs';
+    const dir = 'docs/components/button';
 
     expect(isAllowedOwnedPath(`${dir}/overview.md`)).toBe(true);
     expect(isAllowedOwnedPath(`${dir}/accessibility.md`)).toBe(true);
     expect(isAllowedOwnedPath(`${dir}/figma.md`)).toBe(false);
+  });
+
+  it('should reject component tab pages outside the component spec folders', () => {
+    expect(isAllowedOwnedPath('packages/web-react/src/components/Button/docs/overview.md')).toBe(false);
   });
 });

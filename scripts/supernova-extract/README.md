@@ -2,7 +2,7 @@
 
 Fetches the published Supernova documentation sitemap, filters out pages that already live in this repository, and writes Canonical Pages into established repository locations:
 
-- Component tabs: `packages/web-react/src/components/<Component>/docs/`
+- Component tabs: `docs/components/<slug>/`, next to the component spec. A tab is written only when that folder exists.
 - General documentation: `docs/{introduction,design,development}/`
 - Migrations Folder Landing: `docs/migrations/index.md`
 
@@ -31,7 +31,7 @@ yarn supernova:extract -c 4 -d 100
 
 ## Outputs
 
-- **Canonical Pages** — one Markdown file per page, with `{ title }` frontmatter only, colocated under `docs/` or the matching web-react component.
+- **Canonical Pages** — one Markdown file per page, with `{ title }` frontmatter only, under `docs/`, component tabs in the folder of the component spec.
 - **`owned-paths.json`** — sidecar list of repository-relative, allowlisted files this script may overwrite or delete.
 - **`REPORT.md`** — human-readable summary and failure list.
 
@@ -39,7 +39,7 @@ yarn supernova:extract -c 4 -d 100
 
 - **Slug cleaning** removes Supernova id suffixes from the URL path, without stripping short lowercase words (e.g. `spirit` in `what-is-spirit`).
 - **Folder Landings** are written as `index.md` (`overview`, `intro`, `spirit-design-system`, and same-named hubs).
-- **Component Tab Pages** stay `overview.md` / `design.md` / `accessibility.md` and are colocated next to the matching React component. The component folder must already exist.
+- **Component Tab Pages** stay `overview.md` / `design.md` / `accessibility.md` and live in the component folder under `docs/components/<slug>/`. The component folder must already exist.
 - **Filtered URLs** are listed in the report (component `*/web-*`, `*/html-*`, `*/react-*`, `all-components`, nested migrations, and releases).
 
 ## Development
