@@ -158,7 +158,7 @@ export const firstProseSentence = (raw: string): string => {
   }
 
   // The unstable warning is component status, not a description. The component
-  // header already shows it, and getComponentDescription drops the same paragraphs.
+  // header already shows it.
   const sentence = proseParagraphs(body)
     .filter((paragraph) => !isLinkOnly(paragraph))
     .map(stripMarkdown)

@@ -290,6 +290,46 @@ describe('componentSpecsRepository', () => {
     );
   });
 
+  it('should read a placeholder tab and keep it in the tab list', async () => {
+    const root = await createRepo({
+      'docs/spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec('[{id: guidelines, placeholder: true, source: {kind: markdown, path: ./overview.md}}]'),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(getComponentSpec('button', root)?.tabs).toEqual([
+      {
+        id: 'guidelines',
+        placeholder: true,
+        source: { kind: 'markdown', path: path.join(root, BUTTON_OVERVIEW) },
+      },
+    ]);
+  });
+
+  it('should not mark a tab as a placeholder unless the spec says so', async () => {
+    const root = await createRepo({
+      'docs/spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}]`),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(getComponentSpec('button', root)?.tabs[0]).not.toHaveProperty('placeholder');
+  });
+
+  it('should reject a placeholder that is not a boolean', async () => {
+    const root = await createRepo({
+      'docs/spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(
+        '[{id: guidelines, placeholder: "yes", source: {kind: markdown, path: ./overview.md}}]',
+      ),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow(
+      'component "button", tab "guidelines": "placeholder" must be true or false.',
+    );
+  });
+
   it('should reject an absolute source path', async () => {
     const root = await createRepo({
       'docs/spirit.dsds.yaml': INDEX,

@@ -10,19 +10,25 @@ export interface PageLink {
 export interface ComponentPageLinkSource {
   storybookUrl?: string;
   figmaUrl?: string;
+  /** The component has no React implementation, so its source lives only in the web package. */
+  webOnly?: boolean;
 }
 
-export const componentGithubUrl = (slug: string): string => {
+const WEB_COMPONENTS_DIRECTORY = 'packages/web/src/scss/components';
+
+export const componentGithubUrl = (slug: string, { webOnly = false }: { webOnly?: boolean } = {}): string => {
   if (!isValidComponentSlug(slug)) {
     return GITHUB_URL;
   }
 
-  return `${REPOSITORY_URL}/tree/main/${componentDocsDirectory}/${slugToComponentName(slug)}`;
+  const directory = webOnly ? WEB_COMPONENTS_DIRECTORY : componentDocsDirectory;
+
+  return `${REPOSITORY_URL}/tree/main/${directory}/${slugToComponentName(slug)}`;
 };
 
 export const getComponentPageLinks = (slug: string, source?: ComponentPageLinkSource | null): PageLink[] => [
   { label: 'Open in Storybook', href: source?.storybookUrl || STORYBOOK_URL },
-  { label: 'Open on GitHub', href: componentGithubUrl(slug) },
+  { label: 'Open on GitHub', href: componentGithubUrl(slug, { webOnly: source?.webOnly }) },
   { label: 'Open in Figma', href: source?.figmaUrl || FIGMA_URL },
 ];
 
