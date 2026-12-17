@@ -1,0 +1,38 @@
+kind: component
+id: container
+name: Container
+description: Container centers your content horizontally and sets its max-width with horizontal paddings.
+
+metadata:
+  status:
+    status: stable
+
+# Spirit docsite presentation, see ../../README.md. Other DSDS tools skip this namespace.
+$extensions:
+  spirit.docsite:
+    context: Tabs of the component page on the Spirit docsite, in the order they are shown.
+    tabs:
+      - id: guidelines
+        source:
+          kind: markdown
+          path: ./overview.md
+      - id: accessibility
+        source:
+          kind: markdown
+          path: ./accessibility.md
+      - id: web
+        source:
+          kind: markdown
+          path: ../../../packages/web/src/scss/components/Container/README.md
+      - id: react
+        source:
+          kind: markdown
+          path: ../../../packages/web-react/src/components/Container/README.md
+      - id: web-preview
+        source:
+          kind: web-preview
+          path: ../../../packages/web/src/scss/components/Container/preview.html
+      - id: react-preview
+        source:
+          kind: react-preview
+          component: Container

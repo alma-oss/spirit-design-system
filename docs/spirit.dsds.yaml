@@ -20,12 +20,240 @@ entries:
 # Every component is its own document in components/<id>/<Name>.dsds.yaml. `rel: file` is the DSDS way to point at them.
 # Keep the list sorted by id.
 refs:
+  - href: ./components/accordion/Accordion.dsds.yaml
+    rel: file
+    role: Accordion component
+  - href: ./components/action-group/ActionGroup.dsds.yaml
+    rel: file
+    role: ActionGroup component
+  - href: ./components/action-text/ActionText.dsds.yaml
+    rel: file
+    role: ActionText component
+  - href: ./components/alert/Alert.dsds.yaml
+    rel: file
+    role: Alert component
+  - href: ./components/avatar/Avatar.dsds.yaml
+    rel: file
+    role: Avatar component
+  - href: ./components/box/Box.dsds.yaml
+    rel: file
+    role: Box component
+  - href: ./components/breadcrumbs/Breadcrumbs.dsds.yaml
+    rel: file
+    role: Breadcrumbs component
   - href: ./components/button/Button.dsds.yaml
     rel: file
     role: Button component
+  - href: ./components/button-link/ButtonLink.dsds.yaml
+    rel: file
+    role: ButtonLink component
+  - href: ./components/caption-text/CaptionText.dsds.yaml
+    rel: file
+    role: CaptionText component
   - href: ./components/card/Card.dsds.yaml
     rel: file
     role: Card component
+  - href: ./components/character-counter/CharacterCounter.dsds.yaml
+    rel: file
+    role: CharacterCounter component
+  - href: ./components/checkbox/Checkbox.dsds.yaml
+    rel: file
+    role: Checkbox component
+  - href: ./components/close-button/CloseButton.dsds.yaml
+    rel: file
+    role: CloseButton component
+  - href: ./components/collapse/Collapse.dsds.yaml
+    rel: file
+    role: Collapse component
+  - href: ./components/combobox/Combobox.dsds.yaml
+    rel: file
+    role: Combobox component
+  - href: ./components/container/Container.dsds.yaml
+    rel: file
+    role: Container component
+  - href: ./components/control-button/ControlButton.dsds.yaml
+    rel: file
+    role: ControlButton component
+  - href: ./components/dialog/Dialog.dsds.yaml
+    rel: file
+    role: Dialog component
+  - href: ./components/display-heading/DisplayHeading.dsds.yaml
+    rel: file
+    role: DisplayHeading component
+  - href: ./components/divider/Divider.dsds.yaml
+    rel: file
+    role: Divider component
+  - href: ./components/drawer/Drawer.dsds.yaml
+    rel: file
+    role: Drawer component
+  - href: ./components/dropdown/Dropdown.dsds.yaml
+    rel: file
+    role: Dropdown component
+  - href: ./components/empty-state/EmptyState.dsds.yaml
+    rel: file
+    role: EmptyState component
+  - href: ./components/eyebrow-text/EyebrowText.dsds.yaml
+    rel: file
+    role: EyebrowText component
+  - href: ./components/field-group/FieldGroup.dsds.yaml
+    rel: file
+    role: FieldGroup component
+  - href: ./components/file/File.dsds.yaml
+    rel: file
+    role: File component
+  - href: ./components/file-upload/FileUpload.dsds.yaml
+    rel: file
+    role: FileUpload component
+  - href: ./components/flex/Flex.dsds.yaml
+    rel: file
+    role: Flex component
+  - href: ./components/footer/Footer.dsds.yaml
+    rel: file
+    role: Footer component
+  - href: ./components/grid/Grid.dsds.yaml
+    rel: file
+    role: Grid component
+  - href: ./components/header/Header.dsds.yaml
+    rel: file
+    role: Header component
+  - href: ./components/heading/Heading.dsds.yaml
+    rel: file
+    role: Heading component
+  - href: ./components/helper-text/HelperText.dsds.yaml
+    rel: file
+    role: HelperText component
+  - href: ./components/icon/Icon.dsds.yaml
+    rel: file
+    role: Icon component
+  - href: ./components/icon-box/IconBox.dsds.yaml
+    rel: file
+    role: IconBox component
+  - href: ./components/input-addon/InputAddon.dsds.yaml
+    rel: file
+    role: InputAddon component
+  - href: ./components/input-container/InputContainer.dsds.yaml
+    rel: file
+    role: InputContainer component
+  - href: ./components/input-details/InputDetails.dsds.yaml
+    rel: file
+    role: InputDetails component
+  - href: ./components/item/Item.dsds.yaml
+    rel: file
+    role: Item component
+  - href: ./components/label/Label.dsds.yaml
+    rel: file
+    role: Label component
+  - href: ./components/link/Link.dsds.yaml
+    rel: file
+    role: Link component
+  - href: ./components/matrix/Matrix.dsds.yaml
+    rel: file
+    role: Matrix component
+  - href: ./components/modal/Modal.dsds.yaml
+    rel: file
+    role: Modal component
+  - href: ./components/navigation/Navigation.dsds.yaml
+    rel: file
+    role: Navigation component
+  - href: ./components/pagination/Pagination.dsds.yaml
+    rel: file
+    role: Pagination component
+  - href: ./components/partner-logo/PartnerLogo.dsds.yaml
+    rel: file
+    role: PartnerLogo component
+  - href: ./components/picker/Picker.dsds.yaml
+    rel: file
+    role: Picker component
+  - href: ./components/pill/Pill.dsds.yaml
+    rel: file
+    role: Pill component
+  - href: ./components/pricing-plan/PricingPlan.dsds.yaml
+    rel: file
+    role: PricingPlan component
+  - href: ./components/product-logo/ProductLogo.dsds.yaml
+    rel: file
+    role: ProductLogo component
+  - href: ./components/progress-bar/ProgressBar.dsds.yaml
+    rel: file
+    role: ProgressBar component
+  - href: ./components/radio/Radio.dsds.yaml
+    rel: file
+    role: Radio component
+  - href: ./components/scroll-view/ScrollView.dsds.yaml
+    rel: file
+    role: ScrollView component
+  - href: ./components/section/Section.dsds.yaml
+    rel: file
+    role: Section component
+  - href: ./components/segmented-control/SegmentedControl.dsds.yaml
+    rel: file
+    role: SegmentedControl component
+  - href: ./components/select/Select.dsds.yaml
+    rel: file
+    role: Select component
+  - href: ./components/skeleton/Skeleton.dsds.yaml
+    rel: file
+    role: Skeleton component
+  - href: ./components/skip-link/SkipLink.dsds.yaml
+    rel: file
+    role: SkipLink component
+  - href: ./components/slider/Slider.dsds.yaml
+    rel: file
+    role: Slider component
+  - href: ./components/spinner/Spinner.dsds.yaml
+    rel: file
+    role: Spinner component
+  - href: ./components/split-button/SplitButton.dsds.yaml
+    rel: file
+    role: SplitButton component
+  - href: ./components/split-tag/SplitTag.dsds.yaml
+    rel: file
+    role: SplitTag component
+  - href: ./components/stack/Stack.dsds.yaml
+    rel: file
+    role: Stack component
+  - href: ./components/table/Table.dsds.yaml
+    rel: file
+    role: Table component
+  - href: ./components/tabs/Tabs.dsds.yaml
+    rel: file
+    role: Tabs component
+  - href: ./components/tag/Tag.dsds.yaml
+    rel: file
+    role: Tag component
   - href: ./components/text/Text.dsds.yaml
     rel: file
     role: Text component
+  - href: ./components/text-area/TextArea.dsds.yaml
+    rel: file
+    role: TextArea component
+  - href: ./components/text-field/TextField.dsds.yaml
+    rel: file
+    role: TextField component
+  - href: ./components/tile/Tile.dsds.yaml
+    rel: file
+    role: Tile component
+  - href: ./components/timeline/Timeline.dsds.yaml
+    rel: file
+    role: Timeline component
+  - href: ./components/toast/Toast.dsds.yaml
+    rel: file
+    role: Toast component
+  - href: ./components/toggle/Toggle.dsds.yaml
+    rel: file
+    role: Toggle component
+  - href: ./components/toolbar/Toolbar.dsds.yaml
+    rel: file
+    role: Toolbar component
+  - href: ./components/tooltip/Tooltip.dsds.yaml
+    rel: file
+    role: Tooltip component
+  - href: ./components/truncate/Truncate.dsds.yaml
+    rel: file
+    role: Truncate component
+  - href: ./components/validation-text/ValidationText.dsds.yaml
+    rel: file
+    role: ValidationText component
+  - href: ./components/visually-hidden/VisuallyHidden.dsds.yaml
+    rel: file
+    role: VisuallyHidden component
