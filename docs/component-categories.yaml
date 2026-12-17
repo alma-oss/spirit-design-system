@@ -142,6 +142,7 @@ Overlays:
     - Drawer
     - Dropdown
     - Modal
+    - Offcanvas
     - Tooltip
 Structure:
   description: >-

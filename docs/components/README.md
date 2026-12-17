@@ -52,6 +52,7 @@ $extensions:
 - `description` is the one-sentence description of the detail header and the Markdown exports. The catalog cards keep their own copy.
 - `refs` with `rel: design` is the Figma link of the component. The loader exposes it as `figmaUrl`. A component has at most one design ref, and its `href` must be an absolute `https` URL.
 - `$extensions.spirit.docsite.tabs` lists the tabs in display order. The first tab must be `guidelines`, which is the component URL.
+- A tab can set `placeholder: true` when its page is not written yet. The page stays on the docsite, and the LLM exports (`llms.txt`, `llms-full.txt`, and `?format=md`) skip it.
 - A source `path` is relative to the folder of the spec, the way DSDS resolves relative paths.
 
 ## Tabs

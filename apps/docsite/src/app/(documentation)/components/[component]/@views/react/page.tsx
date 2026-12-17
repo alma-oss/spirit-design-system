@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
 import { COMPONENTS_BAND_VARIANTS, ComponentsBand } from '@local/domains/components';
-import { isValidComponentSlug, slugToComponentName } from '@local/domains/components/utils/componentSlug';
+import { getComponentSpecTabPath } from '@local/domains/components/repositories/componentSpecsRepository';
+import { isValidComponentSlug } from '@local/domains/components/utils/componentSlug';
 import { guardMissingModule } from '@local/domains/components/utils/guardMissingModule';
 import { compileCanonicalSource } from '@local/domains/content/compileCanonicalMdx';
 import MarkdownContent from '@local/domains/content/ui/MarkdownContent';
@@ -21,11 +21,14 @@ const ReactTabPage = async ({ params }: ReactTabProps) => {
     notFound();
   }
 
+  const readmePath = getComponentSpecTabPath(component, 'react');
+
+  if (!readmePath) {
+    notFound();
+  }
+
   try {
-    const source = await readFile(
-      join(process.cwd(), '../../packages/web-react/src/components', slugToComponentName(component), 'README.md'),
-      'utf8',
-    );
+    const source = await readFile(readmePath, 'utf8');
     const { content } = await compileCanonicalSource(source, false, componentBlockHeadingComponents);
 
     return (
