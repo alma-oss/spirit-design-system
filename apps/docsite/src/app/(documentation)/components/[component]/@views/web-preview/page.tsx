@@ -1,13 +1,10 @@
 import { readFile } from 'fs/promises';
-import { join } from 'path';
 import { COMPONENTS_BAND_VARIANTS, ComponentsBand } from '@local/domains/components';
-import { isComponentTabHidden } from '@local/domains/components/repositories/componentDocsRepository';
-import { getComponentViewsAvailability } from '@local/domains/components/repositories/componentsRepository';
+import { getComponentSpecTabPath } from '@local/domains/components/repositories/componentSpecsRepository';
 import { WebPreview } from '@local/domains/components/ui/WebPreview';
 import { compilePreview } from '@local/domains/components/utils/compilePreview';
-import { isValidComponentSlug, slugToComponentName } from '@local/domains/components/utils/componentSlug';
+import { isValidComponentSlug } from '@local/domains/components/utils/componentSlug';
 import { guardMissingModule } from '@local/domains/components/utils/guardMissingModule';
-import { componentSegments } from '@local/domains/routing/routes';
 import { notFound } from 'next/navigation';
 import React from 'react';
 
@@ -20,21 +17,17 @@ const { error: logError } = console;
 const WebPreviewTabPage = async ({ params }: WebPreviewTabProps) => {
   const { component } = await params;
 
-  if (
-    !isValidComponentSlug(component) ||
-    !getComponentViewsAvailability(component).webPreview ||
-    (await isComponentTabHidden(component, componentSegments.webPreview))
-  ) {
+  if (!isValidComponentSlug(component)) {
+    notFound();
+  }
+
+  const previewPath = getComponentSpecTabPath(component, 'web-preview');
+
+  if (!previewPath) {
     notFound();
   }
 
   try {
-    const previewPath = join(
-      process.cwd(),
-      '../../packages/web/src/scss/components',
-      slugToComponentName(component),
-      'preview.html',
-    );
     const source = await readFile(previewPath, 'utf-8');
     const html = compilePreview(source);
 

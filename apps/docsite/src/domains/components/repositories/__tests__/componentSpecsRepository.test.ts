@@ -1,6 +1,9 @@
+import { readdirSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { getRepoRoot } from '@local/config/paths';
+import { componentDocsDirectory } from '@local/domains/routing/routes';
 import { componentNameToSlug } from '../../utils/componentSlug';
 import {
   getComponentSpec,
@@ -58,17 +61,22 @@ describe('componentSpecsRepository', () => {
     );
   });
 
-  it('should load every listed spec and start it with guidelines', () => {
+  it('should give every web-react component a spec that starts with guidelines', () => {
+    const components = readdirSync(path.join(getRepoRoot(), componentDocsDirectory), { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name);
     const specs = loadComponentSpecs();
 
-    expect(specs.length).toBeGreaterThan(0);
+    expect(components.filter((component) => !specs.some(({ id }) => id === componentNameToSlug(component)))).toEqual(
+      [],
+    );
     expect(specs.every(({ tabs }) => tabs[0]?.id === 'guidelines')).toBe(true);
   });
 
   it('should list the component names in the order of the global spec', () => {
     const names = listSpecComponentNames();
 
-    expect(names).toEqual(expect.arrayContaining(['Button', 'Card', 'Text']));
+    expect(names).toEqual(expect.arrayContaining(['Button', 'Offcanvas', 'UNSTABLE_Combobox']));
     expect(names.map(componentNameToSlug)).toEqual([...names.map(componentNameToSlug)].sort());
   });
 
@@ -251,6 +259,46 @@ describe('componentSpecsRepository', () => {
 
     expect(() => loadComponentSpecs(root)).toThrow(
       'component "button", tab "guidelines": tab is listed more than once.',
+    );
+  });
+
+  it('should read a placeholder tab and keep it in the tab list', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec('[{id: guidelines, placeholder: true, source: {kind: markdown, path: ./overview.md}}]'),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(getComponentSpec('button', root)?.tabs).toEqual([
+      {
+        id: 'guidelines',
+        placeholder: true,
+        source: { kind: 'markdown', path: path.join(root, BUTTON_OVERVIEW) },
+      },
+    ]);
+  });
+
+  it('should not mark a tab as a placeholder unless the spec says so', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}]`),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(getComponentSpec('button', root)?.tabs[0]).not.toHaveProperty('placeholder');
+  });
+
+  it('should reject a placeholder that is not a boolean', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(
+        '[{id: guidelines, placeholder: "yes", source: {kind: markdown, path: ./overview.md}}]',
+      ),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow(
+      'component "button", tab "guidelines": "placeholder" must be true or false.',
     );
   });
 

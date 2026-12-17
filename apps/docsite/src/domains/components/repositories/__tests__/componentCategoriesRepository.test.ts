@@ -1,8 +1,8 @@
 import { fetchComponentCategories, parseComponentCategories } from '../componentCategoriesRepository';
-import { fetchAllComponents } from '../componentsRepository';
+import { listSpecComponentNames } from '../componentSpecsRepository';
 
 describe('fetchComponentCategories', () => {
-  const fetchCategories = () => fetchComponentCategories(fetchAllComponents());
+  const fetchCategories = () => fetchComponentCategories(listSpecComponentNames());
 
   it('should place every existing component in exactly one category', () => {
     expect(fetchCategories).not.toThrow();

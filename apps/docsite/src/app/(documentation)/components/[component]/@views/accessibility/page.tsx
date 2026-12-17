@@ -1,4 +1,4 @@
-import { resolveComponentTabFile } from '@local/domains/components/repositories/componentDocsRepository';
+import { getComponentSpecTabPath } from '@local/domains/components/repositories/componentSpecsRepository';
 import { isValidComponentSlug } from '@local/domains/components/utils/componentSlug';
 import CanonicalMarkdown from '@local/domains/content/CanonicalMarkdown';
 import { notFound } from 'next/navigation';
@@ -14,7 +14,7 @@ const AccessibilityTabPage = async ({ params }: AccessibilityTabPageProps) => {
     notFound();
   }
 
-  const filePath = resolveComponentTabFile(component, 'accessibility');
+  const filePath = getComponentSpecTabPath(component, 'accessibility');
 
   if (!filePath) {
     notFound();

@@ -40,6 +40,8 @@ export type ComponentSpecTabSource =
 export interface ComponentSpecTab {
   id: ComponentSpecTabId;
   source: ComponentSpecTabSource;
+  /** The page is shown on the docsite, but its content is not written yet, so the LLM exports skip it. */
+  placeholder?: boolean;
 }
 
 export interface ComponentSpec {
@@ -195,9 +197,16 @@ const parseTabs = (specId: string, tabs: unknown, documentFolder: string, repoRo
 
     seen.add(tabId);
 
+    const { source, placeholder } = tab as Record<string, unknown>;
+
+    if (placeholder !== undefined && typeof placeholder !== 'boolean') {
+      throw new ComponentSpecError(`${tabLabel(specId, tabId)}: "placeholder" must be true or false.`);
+    }
+
     return {
       id: tabId,
-      source: parseTabSource(specId, tabId, (tab as Record<string, unknown>).source, documentFolder, repoRoot),
+      source: parseTabSource(specId, tabId, source, documentFolder, repoRoot),
+      ...(placeholder ? { placeholder } : {}),
     };
   });
 

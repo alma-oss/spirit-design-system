@@ -1,6 +1,6 @@
 import { readdirSync } from 'fs';
 import { join } from 'path';
-import { fetchAllComponents } from '../../../../repositories/componentsRepository';
+import { listSpecComponentNames } from '../../../../repositories/componentSpecsRepository';
 import { componentNameToSlug } from '../../../../utils/componentSlug';
 import { COMPONENT_DESCRIPTIONS, getComponentDescription } from '../../constants/componentDescriptions';
 import { fetchComponentsCatalog } from '../componentsCatalogRepository';
@@ -34,7 +34,7 @@ describe('componentsCatalogRepository', () => {
   });
 
   it('should name every illustration file after an existing component', () => {
-    const slugs = fetchAllComponents().map(componentNameToSlug);
+    const slugs = listSpecComponentNames().map(componentNameToSlug);
     const files = readdirSync(join(process.cwd(), 'public', 'component-illustrations')).filter((file) =>
       file.endsWith('.svg'),
     );

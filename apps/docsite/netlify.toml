@@ -44,4 +44,5 @@ ignore = """\
     ./packages/icons/ \
     ./packages/web/ \
     ./packages/web-react/ \
+    ./spirit.dsds.yaml \
     """

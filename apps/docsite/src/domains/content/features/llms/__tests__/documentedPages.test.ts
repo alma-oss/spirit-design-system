@@ -55,10 +55,52 @@ const createFixture = async (): Promise<DocumentedPageOptions> => {
       Link styling sentence.
     `),
   );
-  const buttonDocs = path.join(repoRoot, 'packages/web-react/src/components/Button');
+  const specs = path.join(repoRoot, 'docs/components');
+  const reactReadme = (component: string) => `../../../packages/web-react/src/components/${component}/README.md`;
 
   await writeFile(
-    path.join(buttonDocs, 'README.md'),
+    path.join(repoRoot, 'spirit.dsds.yaml'),
+    dedent(`
+      schemaVersion: '0.25.0'
+      name: Fixture
+      refs:
+        - href: ./docs/components/button/component.dsds.yaml
+          rel: file
+        - href: ./docs/components/tag/component.dsds.yaml
+          rel: file
+    `),
+  );
+  await writeFile(
+    path.join(specs, 'button', 'component.dsds.yaml'),
+    dedent(`
+      kind: component
+      id: button
+      name: Button
+      description: Triggers an action.
+      $extensions:
+        spirit.docsite:
+          tabs:
+            - { id: guidelines, source: { kind: markdown, path: ./overview.md } }
+            - { id: design, source: { kind: markdown, path: ./design.md } }
+            - { id: react, source: { kind: markdown, path: ${reactReadme('Button')} } }
+    `),
+  );
+  await writeFile(
+    path.join(specs, 'tag', 'component.dsds.yaml'),
+    dedent(`
+      kind: component
+      id: tag
+      name: Tag
+      description: Tags label a value.
+      $extensions:
+        spirit.docsite:
+          tabs:
+            - { id: guidelines, placeholder: true, source: { kind: markdown, path: ./overview.md } }
+            - { id: react, source: { kind: markdown, path: ${reactReadme('Tag')} } }
+    `),
+  );
+  await writeFile(
+    path.join(repoRoot, 'packages/web-react/src/components/Button/README.md'),
     dedent(`
       # Button
 
@@ -66,7 +108,7 @@ const createFixture = async (): Promise<DocumentedPageOptions> => {
     `),
   );
   await writeFile(
-    path.join(repoRoot, 'docs/components/button/overview.md'),
+    path.join(specs, 'button', 'overview.md'),
     dedent(`
       ---
       title: Ignored Heading
@@ -78,7 +120,7 @@ const createFixture = async (): Promise<DocumentedPageOptions> => {
     `),
   );
   await writeFile(
-    path.join(repoRoot, 'docs/components/button/design.md'),
+    path.join(specs, 'button', 'design.md'),
     dedent(`
       # Button
 
@@ -88,20 +130,19 @@ const createFixture = async (): Promise<DocumentedPageOptions> => {
     `),
   );
   await writeFile(
-    path.join(buttonDocs, 'docs', 'playground.json'),
-    JSON.stringify({
-      component: 'Button',
-      controls: [],
-      figmaUrl: 'https://www.figma.com/design/abc',
-      hiddenTabs: ['web'],
-    }),
-  );
-  await writeFile(
     path.join(repoRoot, 'packages/web/src/scss/components/Button/README.md'),
     dedent(`
       # Button
 
       Web markup for the button.
+    `),
+  );
+  await writeFile(
+    path.join(specs, 'tag', 'overview.md'),
+    dedent(`
+      # Tag
+
+      Tag guidelines.
     `),
   );
   await writeFile(
@@ -133,7 +174,7 @@ describe('fetchDocumentedPage', () => {
     expect(overview).not.toContain('Quiet surface for the design tab.');
   });
 
-  it('should return one tab and nothing for hidden, missing, preview, Figma, or helper urls', async () => {
+  it('should return one declared tab, and nothing for an undeclared tab, a preview, or a helper url', async () => {
     const options = await createFixture();
 
     await expect(fetchDocumentedPage(['components', 'button', 'design'], options)).resolves.toContain(
@@ -141,8 +182,8 @@ describe('fetchDocumentedPage', () => {
     );
     await expect(fetchDocumentedPage(['components', 'button', 'web'], options)).resolves.toBeNull();
     await expect(fetchDocumentedPage(['components', 'button', 'web-preview'], options)).resolves.toBeNull();
-    await expect(fetchDocumentedPage(['components', 'button', 'figma'], options)).resolves.toBeNull();
     await expect(fetchDocumentedPage(['components', 'button', 'accessibility'], options)).resolves.toBeNull();
+    await expect(fetchDocumentedPage(['components', 'tag', 'design'], options)).resolves.toBeNull();
     await expect(fetchDocumentedPage(['components', 'tag'], options)).resolves.toBeNull();
     await expect(fetchDocumentedPage(['components', 'missing'], options)).resolves.toBeNull();
     await expect(fetchDocumentedPage(['helpers', 'clearfix'], options)).resolves.toBeNull();
@@ -160,7 +201,7 @@ describe('fetchDocumentedPage', () => {
 });
 
 describe('llms.txt and llms-full.txt', () => {
-  it('lists every documented fixture page once, with markdown urls', async () => {
+  it('should list every documented fixture page once, with markdown urls, in spec order', async () => {
     const options = await createFixture();
     const pages = await fetchAllDocumentedPages(options);
     const llms = renderLlmsTxt(pages);
@@ -188,16 +229,13 @@ describe('llms.txt and llms-full.txt', () => {
     );
     expect(urls).not.toContain(pageUrl('/'));
     expect(urls).not.toContain(pageUrl('/components/button/web'));
-    expect(urls).not.toContain(pageUrl('/components/button/figma'));
     expect(urls).not.toContain(pageUrl('/components/tag'));
     expect(urls).not.toContain(pageUrl('/helpers/clearfix'));
 
     expect(llms).toContain(`[Introduction](${pageUrl('/introduction')}): Introduction`);
     expect(llms).toContain(`[Links](${pageUrl('/development/helpers/links')}): Link styling sentence.`);
     expect(llms).toContain(`[Button](${pageUrl('/components/button')}): Triggers an action.`);
-    expect(llms).toContain(
-      `[Button — Design](${pageUrl('/components/button/design')}): Quiet surface for the design tab.`,
-    );
+    expect(llms).toContain(`[Button — Design](${pageUrl('/components/button/design')}): Triggers an action.`);
     expect(llms).toContain(`[Button — React](${pageUrl('/components/button/react')}): Triggers an action.`);
     expect(llms.indexOf('## Introduction')).toBeLessThan(llms.indexOf('## Components'));
     expect(llms.indexOf('## Components')).toBeLessThan(llms.indexOf('## Icons'));
@@ -218,8 +256,7 @@ describe('llms.txt and llms-full.txt', () => {
     const icons = pages.find((page) => page.path === '/icons');
     const helpers = pages.find((page) => page.path === '/helpers');
 
-    expect(catalog?.body).toContain('[Tag](/components/tag/react)');
-    expect(catalog?.body).not.toMatch(/\[Tag\]\(\/components\/tag\)/);
+    expect(catalog?.body).toContain('[Tag](/components/tag): Tags label a value.');
     expect(icons?.body).toContain('- calendar');
     expect(helpers?.body).toContain('- Clearfix');
 
@@ -227,6 +264,7 @@ describe('llms.txt and llms-full.txt', () => {
       `### Button — Design\n\n${pageUrl('/components/button/design')}\n\n# Button\n\nQuiet surface for the design tab.`,
     );
     expect(full.split('Quiet surface for the design tab.')).toHaveLength(2);
+    expect(full).not.toContain('Tag guidelines.');
   });
 
   it('rethrows when the icon path is not a directory', async () => {

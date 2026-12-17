@@ -19,7 +19,8 @@
         "{workspaceRoot}/packages/codemods/README.md",
         "{workspaceRoot}/packages/web/CHANGELOG.md",
         "{workspaceRoot}/packages/web-react/CHANGELOG.md",
-        "{workspaceRoot}/docs/components/**/*.md"
+        "{workspaceRoot}/spirit.dsds.yaml",
+        "{workspaceRoot}/docs/components/**/*"
       ],
       "cache": true
     },

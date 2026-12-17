@@ -11,8 +11,11 @@ A component lives in `src/components/<Component>/`. Use `Button` as the referenc
 - `stories/<Component>.stories.tsx` holds the Storybook stories
 - `__tests__/` holds the unit tests (`<Component>.test.tsx`, hook tests) and `<Component>.accessibility.test.tsx`
 - `index.html` (Handlebars `web-react/demo` partial) and `preview/index.ts` (re-exports `demo/preview`) register the component in the dev demo
-- `docs/` holds the docsite pages
+- `docs/playground.json` configures the docsite playground, if the component has one
 - `figma/<Component>.figma.ts` holds the Figma Code Connect mapping
+
+The docsite pages live outside the package, in `docs/components/<slug>/` with the component spec.
+A new component needs a spec there and a ref in `spirit.dsds.yaml`, see [`docs/components/README.md`][component-specs].
 
 ## Rules
 
@@ -21,3 +24,5 @@ A component lives in `src/components/<Component>/`. Use `Button` as the referenc
 - Every demo has a matching example in `packages/web` with the same content and markup.
 - After editing Code Connect files, run `yarn figma connect publish --dry-run` in this package. Never publish.
 - Before finishing, run `yarn workspace @alma-oss/spirit-web-react test`. It runs lint, types, and unit tests.
+
+[component-specs]: ../../docs/components/README.md
