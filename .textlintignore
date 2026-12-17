@@ -17,3 +17,7 @@ packages/icons/**
 packages/web/**
 packages/web-react/**
 packages/web-twig/**
+# Canonical Pages overwritten by supernova-extract until Cutover
+docs/components/*/overview.md
+docs/components/*/design.md
+docs/components/*/accessibility.md

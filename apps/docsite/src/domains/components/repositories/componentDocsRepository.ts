@@ -16,12 +16,15 @@ export type ComponentTab = ComponentDocTab;
 
 const isComponentDocTab = (tab: string): tab is ComponentTab => (componentDocTabs as readonly string[]).includes(tab);
 
+// The Markdown of the Component Tab Pages: `docs/components/<slug>/<tab>.md`.
+const COMPONENT_TABS_DIRECTORY = 'docs/components';
+
 export const resolveComponentTabFile = (slug: string, tab: ComponentTab, repoRoot = getRepoRoot()): string | null => {
   if (!isValidComponentSlug(slug) || !isComponentDocTab(tab)) {
     return null;
   }
 
-  return path.join(repoRoot, componentDocsDirectory, slugToComponentName(slug), 'docs', `${tab}.md`);
+  return path.join(repoRoot, COMPONENT_TABS_DIRECTORY, slug, `${tab}.md`);
 };
 
 const componentDirectory = (slug: string, repoRoot: string) =>
