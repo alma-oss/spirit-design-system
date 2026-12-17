@@ -142,6 +142,46 @@ Responsive full-width buttons with [Grid][readme-grid]:
 </Grid>
 ```
 
+## Using a Third-Party Router
+
+When using a third-party component, the Button will inherit all of its attributes.
+
+```tsx
+import { RouterLink } from 'react-router-dom';
+import { Button } from '@alma-oss/spirit-web-react';
+
+export const Example = () => {
+  return (
+    <Button elementType={RouterLink} to="/">
+      Link to home
+    </Button>
+  );
+};
+```
+
+## Custom Spacing
+
+You can use the `spacing` prop to apply custom spacing between button content items (icons and text). The prop
+accepts either a spacing token (e.g. `space-600`) or an object with breakpoint keys and spacing token values.
+
+Custom spacing:
+
+```jsx
+<Button spacing="space-600">
+  <Icon name="hamburger" />
+  Menu
+</Button>
+```
+
+Custom responsive spacing:
+
+```jsx
+<Button spacing={{ mobile: 'space-400', tablet: 'space-600', desktop: 'space-800' }}>
+  <Icon name="hamburger" />
+  Menu
+</Button>
+```
+
 ## Accessibility
 
 ⚠️ **Accessibility note:** Always use `VisuallyHidden` for the accessible label and add `aria-hidden="true"` to the
@@ -199,70 +239,30 @@ export const Example = () => {
 
 👉 See the [Tooltip][readme-tooltip] documentation for more examples.
 
-## Using a Third-Party Router
-
-When using a third-party component, the Button will inherit all of its attributes.
-
-```tsx
-import { RouterLink } from 'react-router-dom';
-import { Button } from '@alma-oss/spirit-web-react';
-
-export const Example = () => {
-  return (
-    <Button elementType={RouterLink} to="/">
-      Link to home
-    </Button>
-  );
-};
-```
-
-## Custom Spacing
-
-You can use the `spacing` prop to apply custom spacing between button content items (icons and text). The prop
-accepts either a spacing token (e.g. `space-600`) or an object with breakpoint keys and spacing token values.
-
-Custom spacing:
-
-```jsx
-<Button spacing="space-600">
-  <Icon name="hamburger" />
-  Menu
-</Button>
-```
-
-Custom responsive spacing:
-
-```jsx
-<Button spacing={{ mobile: 'space-400', tablet: 'space-600', desktop: 'space-800' }}>
-  <Icon name="hamburger" />
-  Menu
-</Button>
-```
-
 ## API
 
-| Name            | Type                                                                                           | Default     | Required | Description                                                                                                             |
-| --------------- | ---------------------------------------------------------------------------------------------- | ----------- | -------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `children`      | `ReactNode`                                                                                    | `null`      | ✕        | Content of the Button                                                                                                   |
-| `color`         | [ComponentButtonColorType][readme-generated-types], [EmotionColorType][readme-generated-types] | `primary`   | ✕        | Color variant                                                                                                           |
-| `elementType`   | `ElementType`                                                                                  | `button`    | ✕        | Type of element                                                                                                         |
-| `isDisabled`    | `bool`                                                                                         | `false`     | ✕        | If true, Button is disabled                                                                                             |
-| `isLoading`     | `bool`                                                                                         | `false`     | ✕        | If true, Button is in a loading state, disabled and the Spinner is visible                                              |
-| `isSymmetrical` | `bool` \| `Responsive<bool>`                                                                   | `false`     | ✕        | If true, Button has symmetrical dimensions, use object to set responsive values, e.g. `{ mobile: true, tablet: false }` |
-| `name`          | `string`                                                                                       | —           | ✕        | For use a button as a form data reference                                                                               |
-| `onClick`       | `(event: ClickEvent) => void`                                                                  | —           | ✕        | JS function to call on click                                                                                            |
-| `ref`           | `ForwardedRef<HTMLButtonElement>`                                                              | —           | ✕        | Button element reference                                                                                                |
-| `size`          | [Size dictionary][dictionary-size]                                                             | `medium`    | ✕        | Size variant                                                                                                            |
-| `spacing`       | `SpaceToken` \| `Responsive<SpaceToken>`                                                       | `space-400` | ✕        | Apply [custom spacing](#custom-spacing) between button content items                                                    |
-| `type`          | `string`                                                                                       | `button`    | ✕        | Type of the Button                                                                                                      |
-
-For more information see the [Button][button] component. Button can also bear any appropriate
-attributes according to the type of element. The default element type for Button is `<button>`.
+| Name            | Type                                                                                                       | Default     | Required | Description                                                                                                                                                       |
+| --------------- | ---------------------------------------------------------------------------------------------------------- | ----------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `children`      | `ReactNode`                                                                                                | —           | ✕        | The content to display in the component.                                                                                                                          |
+| `color`         | [ComponentButtonColorNamesType][readme-generated-types] \| [EmotionColorNamesType][readme-generated-types] | `primary`   | ✕        | The color variant of the button, either a component color or an emotion color.                                                                                    |
+| `elementType`   | `ElementType`                                                                                              | `button`    | ✕        | The HTML element or React component to render. When changed, the component will render as the specified element while preserving all component-specific behavior. |
+| `isDisabled`    | `boolean`                                                                                                  | `false`     | ✕        | Whether the button is disabled.                                                                                                                                   |
+| `isLoading`     | `boolean`                                                                                                  | `false`     | ✕        | Whether the button should be in a loading state. A loading button is disabled and shows a Spinner.                                                                |
+| `isSymmetrical` | `SingleOrResponsive<boolean>`                                                                              | `false`     | ✕        | Whether the button should be symmetrical. Use an object to set responsive values, for example `{ mobile: true, tablet: false }`.                                  |
+| `onClick`       | `(event: ClickEvent) => void`                                                                              | —           | ✕        | Handler that is called when the click is released over the target.                                                                                                |
+| `size`          | [Size dictionary][dictionary-size]                                                                         | `medium`    | ✕        | The size variant of the button.                                                                                                                                   |
+| `spacing`       | ``SingleOrResponsive<`space-${number}`>``                                                                  | `space-400` | ✕        | Applies custom spacing between button content items. Use an object to set responsive values, for example `{ mobile: 'space-300', tablet: 'space-400' }`.          |
+| `type`          | `button` \| `submit` \| `reset`                                                                            | `button`    | ✕        | The type of the button, which sets its behavior when used in an HTML form.                                                                                        |
 
 On top of the API options, the components accept [additional attributes][readme-additional-attributes].
 If you need more control over the styling of a component, you can use [style props][readme-style-props]
 and [escape hatches][readme-escape-hatches]. For controlling inherited and shared props from ancestors, use
-[context props][readme-props-context] mechanisms.
+[context props][readme-props-context] mechanisms. The `ref` is forwarded to the root element of the component.
+
+For more information see the [Button][button] component. Button can also bear any appropriate
+attributes according to the type of element, for example `name` to use a button as a form data reference.
+The default element type for Button is `<button>`. Use `spacing` to apply [custom spacing](#custom-spacing)
+between button content items.
 
 [button]: https://github.com/alma-oss/spirit-design-system/tree/main/packages/web/src/scss/components/Button
 [dictionary-size]: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#size
@@ -274,6 +274,6 @@ and [escape hatches][readme-escape-hatches]. For controlling inherited and share
 [readme-icon]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/src/components/Icon/README.md
 [readme-icon-api]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/src/components/Icon/README.md#api
 [readme-props-context]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#shared-and-inherited-props
+[readme-style-props]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#style-props
 [readme-tooltip]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/src/components/Tooltip/README.md
 [readme-visually-hidden]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/src/components/VisuallyHidden/README.md
-[readme-style-props]: https://github.com/alma-oss/spirit-design-system/blob/main/packages/web-react/README.md#style-props
