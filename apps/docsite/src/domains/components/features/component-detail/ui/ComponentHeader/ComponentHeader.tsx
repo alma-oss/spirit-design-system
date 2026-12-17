@@ -1,9 +1,8 @@
 'use client';
 
-import { Breadcrumbs, BreadcrumbsItem, Flex, Heading, Tag, Text } from '@alma-oss/spirit-web-react';
+import { Flex, Heading, Tag, Text } from '@alma-oss/spirit-web-react';
 import { COMPONENTS_BAND_VARIANTS, ComponentsBand } from '@local/domains/components/ui/ComponentsBand';
 import { PageActions, type PageLink } from '@local/domains/components/ui/PageActions';
-import { routes } from '@local/domains/routing/routes';
 import useBreadcrumbs from '@local/hooks/useBreadcrumbs';
 import useIsComponentUnstable from '@local/hooks/useIsComponentUnstable';
 import { type ReactNode } from 'react';
@@ -17,24 +16,13 @@ interface ComponentHeaderProps {
 }
 
 const ComponentHeader = ({ description = '', links, children = null }: ComponentHeaderProps) => {
-  const { breadcrumbs, currentPage } = useBreadcrumbs();
+  const { currentPage } = useBreadcrumbs();
   const isComponentUnstable = useIsComponentUnstable(currentPage.slug);
 
   return (
     <ComponentsBand variant={COMPONENTS_BAND_VARIANTS.DETAIL_HEADER}>
       <div className="ComponentHeader">
         <div className="ComponentHeader__text">
-          <Breadcrumbs>
-            <BreadcrumbsItem key="homepage" href={routes.homepage}>
-              Spirit
-            </BreadcrumbsItem>
-            {breadcrumbs.map((breadcrumb) => (
-              <BreadcrumbsItem key={breadcrumb.slug} href={breadcrumb.url} isCurrent={breadcrumb.isCurrent}>
-                {breadcrumb.name}
-              </BreadcrumbsItem>
-            ))}
-          </Breadcrumbs>
-
           <div className="ComponentHeader__title">
             <Heading
               elementType="h1"
@@ -44,7 +32,7 @@ const ComponentHeader = ({ description = '', links, children = null }: Component
               UNSAFE_className="docs-display-small"
             >
               <Flex elementType="span" alignmentX="stretch" alignmentY="center" spacing="space-1000">
-                {currentPage.name}
+                {isComponentUnstable ? currentPage.name.replace(/^Unstable /, '') : currentPage.name}
                 {isComponentUnstable && (
                   <Tag size="large" color="warning">
                     Unstable
@@ -54,7 +42,7 @@ const ComponentHeader = ({ description = '', links, children = null }: Component
             </Heading>
 
             {description && (
-              <Text elementType="p" size="medium" marginBottom="space-0">
+              <Text elementType="p" size="xlarge" textColor="secondary" marginBottom="space-0">
                 {description}
               </Text>
             )}

@@ -1,0 +1,61 @@
+@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@alma-oss/spirit-web/src/scss/tools/units';
+@use '@tokens' as tokens;
+
+// The same width as the sidebar of the other documentation pages.
+$_sidebar-width: units.px-to-rem(256px);
+
+// The detail of a component: the list of all components on the left, the page on the right. The line under them
+// closes the vertical lines of the page before the footer.
+.ComponentDetail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-bottom: tokens.$border-width-100 solid tokens.$border-basic;
+    background-color: tokens.$background-primary;
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        grid-template-columns: $_sidebar-width minmax(0, 1fr);
+    }
+}
+
+.ComponentDetail__main {
+    min-width: 0;
+}
+
+// Between two components only the content under the tabs is new, so the router scrolls to its first block and the
+// page opened in its middle. With this margin the same scroll ends at the very top, at the title of the component.
+// The sidebar sets the attribute while its links are used, so switching the tabs keeps the place on the page.
+:root[data-component-switch] .ComponentDetail__views > :first-child {
+    scroll-margin-top: 100000px;
+}
+
+.ComponentsSidebar {
+    padding: tokens.$space-900 tokens.$space-700;
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        padding: 0 0 0 tokens.$space-700;
+    }
+}
+
+.ComponentsSidebar__sticky {
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        position: sticky;
+
+        // `--docs-header-offset` is the height of the fixed header on the pages that have one.
+        top: var(--docs-header-offset, 0);
+        max-height: calc(100vh - var(--docs-header-offset, 0px));
+        padding-block: tokens.$space-1400 tokens.$space-900;
+        overflow-y: auto;
+    }
+}
+
+// The title of the list, in line with the texts of its items.
+.ComponentsSidebar .PageShell__sidebarTitle {
+    display: none;
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        display: block;
+        padding-inline: 2 * tokens.$space-700;
+        margin-bottom: tokens.$space-700 - tokens.$space-600;
+    }
+}
