@@ -14,7 +14,7 @@ describe('getComponentTabAvailability', () => {
   it('hides Component Tab Pages that are not on disk', async () => {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), 'component-tabs-'));
 
-    const docsDir = path.join(root, 'packages/web-react/src/components/Button/docs');
+    const docsDir = path.join(root, 'docs/components/button');
 
     await fs.mkdir(docsDir, { recursive: true });
     await fs.writeFile(path.join(docsDir, 'overview.md'), '---\ntitle: Button\n---\n', 'utf8');
@@ -29,7 +29,7 @@ describe('getComponentTabAvailability', () => {
 
   it('should not offer a Figma tab even when a figma.md file is on disk', async () => {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), 'component-tabs-'));
-    const docsDir = path.join(root, 'packages/web-react/src/components/Button/docs');
+    const docsDir = path.join(root, 'docs/components/button');
 
     await fs.mkdir(docsDir, { recursive: true });
     await fs.writeFile(path.join(docsDir, 'figma.md'), '---\ntitle: Button\n---\n', 'utf8');
@@ -41,14 +41,14 @@ describe('getComponentTabAvailability', () => {
     });
   });
 
-  it('resolves stable and unstable component tabs from colocated docs', () => {
+  it('resolves stable and unstable component tabs from the component docs folders', () => {
     const root = path.join(os.tmpdir(), 'component-tabs');
 
     expect(resolveComponentTabFile('file-upload', 'overview', root)).toBe(
-      path.join(root, 'packages/web-react/src/components/FileUpload/docs/overview.md'),
+      path.join(root, 'docs/components/file-upload/overview.md'),
     );
     expect(resolveComponentTabFile('unstable-combobox', 'accessibility', root)).toBe(
-      path.join(root, 'packages/web-react/src/components/UNSTABLE_Combobox/docs/accessibility.md'),
+      path.join(root, 'docs/components/unstable-combobox/accessibility.md'),
     );
     expect(resolveComponentTabFile('../button', 'overview', root)).toBeNull();
   });

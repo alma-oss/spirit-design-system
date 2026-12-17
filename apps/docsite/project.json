@@ -10,16 +10,16 @@
       "inputs": [
         "default",
         "^default",
-        "{workspaceRoot}/docs/introduction/**/*.md",
+        "{workspaceRoot}/docs/components/**/*.md",
+        "{workspaceRoot}/docs/contribution/**/*.md",
+        "{workspaceRoot}/docs/decisions/**/*.md",
         "{workspaceRoot}/docs/design/**/*.md",
         "{workspaceRoot}/docs/development/**/*.md",
+        "{workspaceRoot}/docs/introduction/**/*.md",
         "{workspaceRoot}/docs/migrations/**/*.md",
-        "{workspaceRoot}/docs/decisions/**/*.md",
-        "{workspaceRoot}/docs/contribution/**/*.md",
         "{workspaceRoot}/packages/codemods/README.md",
         "{workspaceRoot}/packages/web/CHANGELOG.md",
-        "{workspaceRoot}/packages/web-react/CHANGELOG.md",
-        "{workspaceRoot}/packages/web-react/src/components/**/docs/*.md"
+        "{workspaceRoot}/packages/web-react/CHANGELOG.md"
       ],
       "cache": true
     },

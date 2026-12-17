@@ -22,11 +22,13 @@ migration-*
 design-reviews
 
 # Canonical Pages overwritten by supernova-extract until Cutover
+docs/components/*/accessibility.md
+docs/components/*/design.md
+docs/components/*/overview.md
 docs/design
 docs/development
 docs/introduction
 docs/migrations/index.md
-packages/web-react/src/components/*/docs
 
 # Generated extract sidecar
 scripts/supernova-extract/REPORT.md

@@ -32,6 +32,7 @@ ignore = """\
     git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF \
     ./.github/workflows/ \
     ./apps/docsite/ \
+    ./docs/components/ \
     ./docs/contribution/ \
     ./docs/decisions/ \
     ./docs/design/ \

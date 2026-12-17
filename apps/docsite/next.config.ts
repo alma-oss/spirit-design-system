@@ -25,21 +25,21 @@ const mdxPluginOptions: { remarkPlugins: StringPluginTuple[]; rehypePlugins: Str
 };
 
 const documentedMarkdownTracing = [
-  '../../docs/introduction/**/*.md',
+  '../../docs/components/**/*.md',
+  '../../docs/contribution/**/*.md',
+  '../../docs/decisions/**/*.md',
   '../../docs/design/**/*.md',
   '../../docs/development/**/*.md',
+  '../../docs/introduction/**/*.md',
   '../../docs/migrations/**/*.md',
-  '../../docs/decisions/**/*.md',
-  '../../docs/contribution/**/*.md',
   '../../packages/codemods/README.md',
-  '../../packages/web/CHANGELOG.md',
-  '../../packages/web-react/CHANGELOG.md',
-  '../../packages/web-react/src/components/**/docs/*.md',
-  '../../packages/web-react/src/components/**/docs/*.json',
-  '../../packages/web-react/src/components/*/README.md',
-  '../../packages/web/src/scss/components/**/README.md',
   '../../packages/icons/src/svg/*.svg',
+  '../../packages/web/CHANGELOG.md',
+  '../../packages/web/src/scss/components/**/README.md',
   '../../packages/web/src/scss/helpers/**/preview.html',
+  '../../packages/web-react/CHANGELOG.md',
+  '../../packages/web-react/src/components/*/README.md',
+  '../../packages/web-react/src/components/**/docs/*.json',
 ];
 
 const nextConfig: NextConfig = {
@@ -74,20 +74,20 @@ const nextConfig: NextConfig = {
     ],
     '/helpers/[helper]': ['../../packages/web/src/scss/helpers/**/preview.html'],
     '/*': [
-      '../../docs/introduction/**/*.md',
+      '../../docs/components/**/*.md',
+      '../../docs/contribution/**/*.md',
+      '../../docs/decisions/**/*.md',
       '../../docs/design/**/*.md',
       '../../docs/development/**/*.md',
+      '../../docs/introduction/**/*.md',
       '../../docs/migrations/**/*.md',
-      '../../docs/decisions/**/*.md',
-      '../../docs/contribution/**/*.md',
       '../../packages/codemods/README.md',
       '../../packages/web/CHANGELOG.md',
       '../../packages/web-react/CHANGELOG.md',
-      '../../packages/web-react/src/components/**/docs/*.md',
       // The component header and playground read these at runtime: the README for the description and
       // docs/playground.json for the playground, so they must ship with the built app.
-      '../../packages/web-react/src/components/**/docs/*.json',
       '../../packages/web-react/src/components/*/README.md',
+      '../../packages/web-react/src/components/**/docs/*.json',
     ],
     '/md': documentedMarkdownTracing,
     '/md/**': documentedMarkdownTracing,
