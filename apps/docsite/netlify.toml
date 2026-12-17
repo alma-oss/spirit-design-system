@@ -39,6 +39,7 @@ ignore = """\
     ./docs/development/ \
     ./docs/introduction/ \
     ./docs/migrations/ \
+    ./docs/spirit.dsds.yaml \
     ./packages/codemods/README.md \
     ./packages/design-tokens/ \
     ./packages/icons/ \
