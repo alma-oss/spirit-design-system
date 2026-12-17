@@ -163,6 +163,14 @@ export const cta = {
   action: { label: 'Explore Documentation', href: '#' },
 };
 
+// The closing block of the components list: a call to ask for a component that is missing.
+export const componentsCta = {
+  title: 'Missing a component?',
+  description: 'Tell us what you need on Slack. The best parts of Spirit started as someone’s request.',
+  // TODO: the link of the Slack support channel.
+  action: { label: 'Ask on Slack', href: '#' },
+};
+
 const link = { label: 'Link', href: '#' };
 
 export const footer = {
