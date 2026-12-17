@@ -8,7 +8,7 @@
 $_gutter: units.px-to-rem(32px);
 $_title-width: units.px-to-rem(800px);
 $_header-space: units.px-to-rem(48px);
-$_header-space-desktop: units.px-to-rem(72px);
+$_header-space-tablet: units.px-to-rem(56px);
 $_image-height: units.px-to-rem(146px);
 $_hover-transition: 0.25s ease-out;
 
@@ -101,8 +101,8 @@ $_hover-transition: 0.25s ease-out;
     margin: $_header-space 0 0;
     list-style: none;
 
-    @include breakpoint.up(tokens.$breakpoint-desktop) {
-        margin-top: $_header-space-desktop;
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        margin-top: $_header-space-tablet;
     }
 }
 
@@ -174,8 +174,11 @@ $_hover-transition: 0.25s ease-out;
 .DesignOverviewFeatures__image {
     height: units.px-to-rem(280px);
 
+    // 600px tall, and taller where the text beside it needs more, so the text never runs past the picture.
     @include breakpoint.up(tokens.$breakpoint-tablet) {
-        height: units.px-to-rem(468px);
+        align-self: stretch;
+        height: auto;
+        min-height: units.px-to-rem(600px);
     }
 }
 

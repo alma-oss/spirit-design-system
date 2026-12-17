@@ -18,7 +18,7 @@ const Hero = () => (
           <h1 className="HomepageHero__title">{hero.title}</h1>
         </div>
         <div className="HomepageHero__description">
-          <Text size="large" textColor="secondary" marginBottom="space-0">
+          <Text size="xlarge" textColor="secondary" marginBottom="space-0">
             {hero.description}
           </Text>
         </div>
@@ -35,7 +35,7 @@ const Hero = () => (
             <Heading elementType="dt" size="medium" fontWeight="semibold" marginBottom="space-0">
               {value}
             </Heading>
-            <Text elementType="dd" size="medium" textColor="secondary" marginBottom="space-0">
+            <Text elementType="dd" size="large" textColor="secondary" marginBottom="space-0">
               {label}
             </Text>
           </div>
@@ -50,10 +50,8 @@ const Foundations = () => (
   <section className="Homepage__section">
     <div className="Homepage__wrap">
       <div className="DesignOverview__title DesignOverview__header">
-        <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-          {foundations.title}
-        </Heading>
-        <Text size="large" textColor="secondary" marginBottom="space-0">
+        <h2 className="Homepage__title">{foundations.title}</h2>
+        <Text size="xlarge" textColor="secondary" marginBottom="space-0">
           {foundations.description}
         </Text>
       </div>
@@ -64,10 +62,10 @@ const Foundations = () => (
             <NextLink href={href} className="DesignOverview__link DesignOverviewFoundations__item">
               <span className="Homepage__placeholder DesignOverviewFoundations__image" aria-hidden="true" />
               <span className="Homepage__text">
-                <Heading elementType="h3" size="xsmall" fontWeight="semibold" marginBottom="space-0">
+                <Heading elementType="h3" size="small" fontWeight="semibold" marginBottom="space-0">
                   {title}
                 </Heading>
-                <Text textColor="secondary" marginBottom="space-0">
+                <Text size="large" textColor="secondary" marginBottom="space-0">
                   {description}
                 </Text>
               </span>
@@ -84,10 +82,8 @@ const GlobalTokens = () => (
   <section className="Homepage__section">
     <div className="Homepage__wrap">
       <div className="DesignOverview__title DesignOverview__header">
-        <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-          {globalTokens.title}
-        </Heading>
-        <Text size="large" textColor="secondary" marginBottom="space-0">
+        <h2 className="Homepage__title">{globalTokens.title}</h2>
+        <Text size="xlarge" textColor="secondary" marginBottom="space-0">
           {globalTokens.description}
         </Text>
       </div>
@@ -99,7 +95,7 @@ const GlobalTokens = () => (
               <span className="Homepage__placeholder DesignOverviewTokens__image" aria-hidden="true">
                 <Image src={`/design-overview/${picture}.svg`} alt="" width={120} height={96} />
               </span>
-              <Heading elementType="h3" size="xsmall" fontWeight="semibold" marginBottom="space-0">
+              <Heading elementType="h3" size="small" fontWeight="semibold" marginBottom="space-0">
                 {title}
               </Heading>
             </NextLink>
@@ -128,11 +124,9 @@ const Features = () =>
                 <Text fontWeight="semibold" marginBottom="space-0" UNSAFE_className="DesignOverviewFeatures__eyebrow">
                   {eyebrow}
                 </Text>
-                <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-                  {title}
-                </Heading>
+                <h2 className="Homepage__title">{title}</h2>
               </div>
-              <Text size="large" textColor="secondary" marginBottom="space-0">
+              <Text size="xlarge" textColor="secondary" marginBottom="space-0">
                 {description}
               </Text>
             </div>
@@ -141,7 +135,7 @@ const Features = () =>
                 // eslint-disable-next-line react/no-array-index-key -- the placeholder points share one text
                 <li key={pointIndex} className="DesignOverviewFeatures__point">
                   <span className="Homepage__square" aria-hidden="true" />
-                  <Text elementType="span" marginBottom="space-0">
+                  <Text elementType="span" size="large" marginBottom="space-0">
                     {point}
                   </Text>
                 </li>
