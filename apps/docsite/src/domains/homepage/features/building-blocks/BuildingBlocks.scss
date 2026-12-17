@@ -1,3 +1,7 @@
+@use '@tokens' as tokens;
+@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@alma-oss/spirit-web/src/scss/tools/units';
+
 // Vertical Flex is a grid and has no track-size prop. A zero minimum keeps an input
 // from widening the page column.
 .BuildingBlocks__item {
@@ -9,4 +13,31 @@
 .BuildingBlocks__frame,
 .BuildingBlocks__caption {
     min-width: 0;
+}
+
+// The tiles look like the tiles of the bento sections above: no border and the same round corners.
+// Tile has no prop for the border or for this radius. The item in front makes the rule stronger than the one of Tile.
+.BuildingBlocks__item .BuildingBlocks__frame {
+    grid-template-columns: minmax(0, 1fr);
+    border: 0;
+    border-radius: units.px-to-rem(16px);
+}
+
+// A card inside a tile never grows wider than the tile. Grid has no track-size prop.
+.BuildingBlocks__card {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+}
+
+// Two fields next to each other share the width of the card evenly, however long their content is.
+.BuildingBlocks__card .BuildingBlocks__fields {
+    grid-template-columns: minmax(0, 1fr);
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.BuildingBlocks__card .BuildingBlocks__fields--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
