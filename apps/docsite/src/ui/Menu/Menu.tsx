@@ -12,7 +12,6 @@ const MENU_ITEMS = [
   { label: 'Introduction', href: routes.introduction },
   { label: 'Design', href: routes.design },
   { label: 'Components', href: routes.components },
-  { label: 'Icons', href: routes.icons },
   { label: 'Helpers', href: routes.helpers },
   { label: 'Development', href: routes.development },
   { label: 'Migrations', href: routes.migrations },

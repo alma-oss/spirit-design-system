@@ -68,8 +68,10 @@ body:has(.PageShell) .Container {
 .PageShell__sticky {
     @include breakpoint.up(tokens.$breakpoint-desktop) {
         position: sticky;
-        top: tokens.$space-900;
-        max-height: calc(100vh - #{2 * tokens.$space-900});
+
+        // `--docs-header-offset` is the height of the fixed header on the pages that have one.
+        top: calc(var(--docs-header-offset, 0px) + #{tokens.$space-900});
+        max-height: calc(100vh - var(--docs-header-offset, 0px) - #{2 * tokens.$space-900});
         overflow-y: auto;
     }
 }

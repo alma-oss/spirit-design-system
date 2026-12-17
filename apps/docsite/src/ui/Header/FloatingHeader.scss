@@ -1,0 +1,111 @@
+// stylelint-disable selector-class-pattern, selector-nested-pattern, selector-max-class -- a draft of the header, not production code
+@use '@tokens' as tokens;
+@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@alma-oss/spirit-web/src/scss/tools/units';
+
+// A concept of the new header, used on a few pages only.
+
+// 72px high, as the header was before. The bar is as wide as the screen on every page, with the side
+// padding of the Container of Spirit, so the logo stands over the side menu of the documentation.
+$_bar-height: units.px-to-rem(72px);
+$_line-transition: 0.25s ease;
+$_drop-duration: 0.8s;
+$_drop-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+// The side menu and the table of contents of the documentation stick below the fixed bar.
+:root:has(.FloatingHeader) {
+    --docs-header-offset: #{$_bar-height};
+}
+
+// The header itself only keeps the place at the start of the page, the bar is fixed over it.
+.FloatingHeader {
+    height: $_bar-height;
+    background-color: tokens.$background-primary;
+}
+
+.FloatingHeader__bar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 100;
+    color: tokens.$text-primary;
+    border-bottom: tokens.$border-width-100 solid transparent;
+
+    // At the start of the page the bar has no background of its own, so the page shows through it.
+    background-color: transparent;
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition:
+            border-color $_line-transition,
+            background-color $_line-transition;
+
+        // The bar drops in from above when the page loads.
+        animation: floating-header-drop $_drop-duration $_drop-easing both;
+    }
+}
+
+.FloatingHeader--scrolled .FloatingHeader__bar {
+    border-bottom-color: tokens.$border-basic;
+    background-color: tokens.$background-primary;
+}
+
+// Over the dark hero the bar keeps the color of the hero, with a faint line under it.
+// The color is the same try-out value the hero has.
+.FloatingHeader--scrolled .FloatingHeader__bar--inverted {
+    border-bottom-color: rgb(255 255 255 / 15%);
+    background-color: #202020;
+}
+
+.FloatingHeader__inner {
+    display: flex;
+    gap: tokens.$space-700;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(#{$_bar-height} - #{tokens.$border-width-100});
+    padding-inline: tokens.$container-padding-mobile;
+    margin-inline: auto;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        padding-inline: tokens.$container-padding-tablet;
+    }
+
+    // The logo and the menu on the left, the buttons on the right.
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        gap: tokens.$space-1100;
+        justify-content: flex-start;
+        padding-inline: tokens.$container-padding-desktop;
+    }
+}
+
+.FloatingHeader__logo {
+    display: flex;
+    flex: none;
+    color: inherit;
+}
+
+.FloatingHeader__actions {
+    display: flex;
+    flex: none;
+    gap: tokens.$space-600;
+    align-items: center;
+    margin-left: auto;
+}
+
+// The menu of the header is smaller than the Navigation component makes it.
+.FloatingHeader .NavigationAction {
+    font-size: units.px-to-rem(14px);
+    line-height: units.px-to-rem(16px);
+}
+
+@keyframes floating-header-drop {
+    from {
+        opacity: 0;
+        translate: 0 -100%;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
