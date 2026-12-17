@@ -20,7 +20,6 @@ $_inner-space: units.px-to-rem(72px);
 $_inner-space-mobile: units.px-to-rem(48px);
 
 $_transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-$_cta-background: #3c2480;
 $_default-square: #2e8172;
 $_blog-overlay: rgb(32 32 32 / 24%);
 
@@ -649,12 +648,7 @@ html:has(.Homepage) {
     }
 
     border-radius: units.px-to-rem(32px);
-    background-color: $_cta-background;
-}
-
-.HomepageCta__gradient {
-    position: absolute;
-    inset: 0;
+    background-color: tokens.$background-primary;
 }
 
 // The title and the description belong together, the button stands further below them.

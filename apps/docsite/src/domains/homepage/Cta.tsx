@@ -1,26 +1,14 @@
 'use client';
 
 import { ButtonLink, Text } from '@alma-oss/spirit-web-react';
-import { MeshGradient } from '@paper-design/shaders-react';
 import NextLink from 'next/link';
 import { cta } from './content';
 
-// A temporary background. The final gradient will be chosen later.
-const GRADIENT_COLORS = ['#3c2480', '#2a1763', '#6a42d9', '#8f66ff'];
-
-// The content uses the on-brand theme of Spirit, so the texts and the button take their colors from its tokens.
+// The box uses the on-brand theme of Spirit, so the background, the texts and the button take their colors from its tokens.
 const Cta = () => (
   <section className="HomepageCta">
-    <div className="HomepageCta__box">
-      <MeshGradient
-        colors={GRADIENT_COLORS}
-        distortion={0.8}
-        swirl={0.2}
-        speed={0.3}
-        className="HomepageCta__gradient"
-        aria-hidden="true"
-      />
-      <div className="HomepageCta__content theme-light-on-brand">
+    <div className="HomepageCta__box theme-light-on-brand">
+      <div className="HomepageCta__content">
         <div className="HomepageCta__text">
           <h2 className="Homepage__title">{cta.title}</h2>
           <Text size="xlarge" textColor="secondary" marginBottom="space-0" UNSAFE_className="HomepageCta__description">
