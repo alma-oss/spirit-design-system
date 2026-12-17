@@ -30,7 +30,7 @@ $_drop-easing: cubic-bezier(0.22, 1, 0.36, 1);
     left: 0;
     z-index: 100;
     color: tokens.$text-primary;
-    border-bottom: tokens.$border-width-100 solid transparent;
+    border-bottom: tokens.$border-width-100 solid tokens.$border-basic; // the line is there from the start
 
     // At the start of the page the bar has no background of its own, so the page shows through it.
     background-color: transparent;
@@ -46,7 +46,6 @@ $_drop-easing: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .FloatingHeader--scrolled .FloatingHeader__bar {
-    border-bottom-color: tokens.$border-basic;
     background-color: tokens.$background-primary;
 }
 

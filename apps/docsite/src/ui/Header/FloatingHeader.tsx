@@ -10,7 +10,7 @@ import { useHeaderState } from './useHeaderState';
 import './FloatingHeader.scss';
 
 // A concept of the new header: the logo, the menu and two buttons. It drops in from above when the page
-// loads and stays at the top of the screen. A line appears under it once the page has scrolled.
+// loads and stays at the top of the screen. A line is under it from the start; the bar gets its background once the page has scrolled.
 const FloatingHeader = () => {
   // Over a dark part of the page (the hero of the homepage) the header takes the on-brand theme too.
   const { state, isInverted } = useHeaderState();
