@@ -27,7 +27,5 @@
       "name": "isLoading",
       "type": "boolean"
     }
-  ],
-  "figmaUrl": "https://www.figma.com/design/w9Ca4hvkuYLshsrHu1bYwT/Spirit-UI-KIT?node-id=13994-7255",
-  "hiddenTabs": ["web-preview", "react-preview"]
+  ]
 }

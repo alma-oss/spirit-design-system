@@ -27,7 +27,7 @@ export const readComponentDocsConfig = async (slug: string, repoRoot = getRepoRo
 };
 
 /**
- * Links and hidden tabs of a component. The single place that knows where component metadata comes from:
+ * Links of a component that come from `docs/playground.json` (the Storybook link). The single place that knows where component metadata comes from:
  * `docs/playground.json` for now, so a future source only replaces this function.
  *
  * @param slug

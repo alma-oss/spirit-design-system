@@ -28,7 +28,7 @@ const loadDocumentedPages = async (roots: Roots): Promise<DocumentedPage[]> => {
 
 /**
  * Every page `llms.txt` indexes, in menu order.
- * Component tabs that have no file, preview routes, and hidden tabs are absent.
+ * Component tabs that the spec does not list, placeholder tabs, and preview routes are absent.
  * The result is cached for the content and repository roots.
  *
  * @param options Content and repository roots. Defaults to the docsite checkout.
