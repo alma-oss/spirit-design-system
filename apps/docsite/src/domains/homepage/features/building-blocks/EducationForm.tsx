@@ -24,11 +24,12 @@ const EducationForm = () => (
     borderWidth="100"
     borderRadius="500"
     padding={{ mobile: 'space-700', tablet: 'space-1000' }}
+    UNSAFE_className="BuildingBlocks__card"
   >
-    <Flex direction="vertical" spacing="space-700">
-      <Stack spacing="space-900">
-        <Stack spacing="space-500">
-          <Heading elementType="h3" size="xsmall" marginBottom="space-0">
+    <Flex direction="vertical" spacing="space-700" UNSAFE_className="BuildingBlocks__card">
+      <Stack spacing="space-900" UNSAFE_className="BuildingBlocks__card">
+        <Stack spacing="space-500" UNSAFE_className="BuildingBlocks__card">
+          <Heading elementType="h3" fontWeight="semibold" size="xsmall" marginBottom="space-0">
             Education
           </Heading>
           <Text textColor="secondary" marginBottom="space-0">
@@ -36,8 +37,8 @@ const EducationForm = () => (
           </Text>
         </Stack>
 
-        <Stack spacing="space-800">
-          <Grid cols={{ mobile: 1, tablet: 2 }} spacing="space-700">
+        <Stack spacing="space-800" UNSAFE_className="BuildingBlocks__card">
+          <Grid cols={{ mobile: 1, tablet: 2 }} spacing="space-700" UNSAFE_className="BuildingBlocks__fields">
             <TextField
               id="building-blocks-school"
               name="buildingBlocksSchool"
@@ -56,7 +57,12 @@ const EducationForm = () => (
             />
           </Grid>
 
-          <Grid cols={2} spacing="space-700" alignmentY="bottom">
+          <Grid
+            cols={2}
+            spacing="space-700"
+            alignmentY="bottom"
+            UNSAFE_className="BuildingBlocks__fields BuildingBlocks__fields--pair"
+          >
             <Select
               id="building-blocks-from"
               name="buildingBlocksFrom"

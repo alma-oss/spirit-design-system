@@ -9,9 +9,6 @@ import NotificationToasts from './NotificationToasts';
 const NotificationsCard = () => (
   <Box
     backgroundColor="secondary"
-    borderColor="basic"
-    borderWidth="100"
-    borderRadius="500"
     paddingTop="space-1000"
     paddingX={{ mobile: 'space-700', tablet: 'space-1000' }}
     paddingBottom="space-0"

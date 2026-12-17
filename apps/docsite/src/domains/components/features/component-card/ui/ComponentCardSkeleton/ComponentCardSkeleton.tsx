@@ -3,7 +3,12 @@ import React from 'react';
 
 const ComponentCardSkeleton = () => (
   <li>
-    <SkeletonShape width={0} height={262} borderRadius="0" UNSAFE_style={{ width: '100%' }} />
+    <SkeletonShape
+      width={0}
+      height={0}
+      borderRadius={16}
+      UNSAFE_style={{ width: '100%', height: 'auto', aspectRatio: '4 / 3' }}
+    />
   </li>
 );
 

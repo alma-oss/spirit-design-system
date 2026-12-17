@@ -1,0 +1,228 @@
+// stylelint-disable selector-class-pattern, selector-nested-pattern -- a draft of the page, not production code
+@use '@tokens' as tokens;
+@use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@alma-oss/spirit-web/src/scss/tools/units';
+
+// The Design page from Figma. The layout, the lines between sections and the shared parts come from
+// the homepage styles; only the sections of this page are here. The sizes below come from the design.
+$_gutter: units.px-to-rem(32px);
+$_title-width: units.px-to-rem(800px);
+$_header-space: units.px-to-rem(48px);
+$_header-space-desktop: units.px-to-rem(72px);
+$_image-height: units.px-to-rem(146px);
+$_hover-transition: 0.25s ease-out;
+
+// A heading of a section is at most 800px wide.
+.DesignOverview__title {
+    max-width: $_title-width;
+}
+
+// The same space between a heading and its text as in the sections of the homepage.
+.DesignOverview__header {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-700;
+}
+
+// A whole item is a link. The picture lights up a little when the item is pointed at.
+.DesignOverview__link {
+    display: flex;
+    text-decoration: none;
+    color: inherit;
+    border-radius: units.px-to-rem(16px);
+
+    &:hover {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    &:focus-visible {
+        outline: units.px-to-rem(2px) solid tokens.$component-navigation-item-state-selected;
+        outline-offset: units.px-to-rem(4px);
+    }
+
+    .Homepage__placeholder {
+        @media (prefers-reduced-motion: no-preference) {
+            transition: background-color $_hover-transition;
+        }
+    }
+
+    &:hover .Homepage__placeholder {
+        background-color: tokens.$background-tertiary;
+    }
+}
+
+// Hero: two pictures and four numbers below the title
+.DesignOverviewHero__images {
+    display: grid;
+    gap: $_gutter;
+    margin-top: units.px-to-rem(56px);
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.DesignOverviewHero__image {
+    height: units.px-to-rem(240px);
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        height: units.px-to-rem(400px);
+    }
+}
+
+.DesignOverviewHero__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $_gutter;
+    margin: units.px-to-rem(56px) 0 0;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.DesignOverviewHero__stat {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-500;
+
+    > dd {
+        margin: 0;
+    }
+}
+
+// The lists of foundations and of global tokens sit under their headers.
+.DesignOverviewFoundations__list,
+.DesignOverviewTokens__list {
+    display: grid;
+    gap: $_gutter;
+    padding: 0;
+    margin: $_header-space 0 0;
+    list-style: none;
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        margin-top: $_header-space-desktop;
+    }
+}
+
+.DesignOverviewFoundations__list {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.DesignOverviewFoundations__item {
+    gap: tokens.$space-800;
+    align-items: center;
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        gap: $_gutter;
+    }
+}
+
+.DesignOverviewFoundations__image {
+    flex: none;
+    width: units.px-to-rem(120px);
+    height: $_image-height;
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        width: units.px-to-rem(176px);
+    }
+}
+
+// Global tokens: seven small tiles in one row on desktop
+.DesignOverviewTokens__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    // From tablet up, the eight tiles sit in two rows of four.
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.DesignOverviewTokens__item {
+    flex-direction: column;
+    gap: tokens.$space-700;
+    text-align: center;
+}
+
+.DesignOverviewTokens__image {
+    display: grid;
+    place-items: center;
+    height: $_image-height;
+    overflow: hidden;
+
+    // The picture keeps its size and gets smaller only when the tile is narrower than it.
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+// Features: a picture and a text side by side, the sides turn around in every next row
+.DesignOverviewFeatures__row {
+    display: grid;
+    gap: $_gutter;
+    align-items: center;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.DesignOverviewFeatures__image {
+    height: units.px-to-rem(280px);
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        height: units.px-to-rem(468px);
+    }
+}
+
+.DesignOverviewFeatures__row--reversed .DesignOverviewFeatures__image {
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        order: 1;
+    }
+}
+
+.DesignOverviewFeatures__body {
+    display: flex;
+    flex-direction: column;
+    gap: units.px-to-rem(40px);
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        padding-inline: $_gutter;
+    }
+}
+
+.DesignOverviewFeatures__text {
+    display: flex;
+    flex-direction: column;
+    gap: units.px-to-rem(24px);
+}
+
+.DesignOverviewFeatures__title {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-500;
+}
+
+.DesignOverviewFeatures__eyebrow {
+    color: var(--design-overview-feature);
+}
+
+.DesignOverviewFeatures__points {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-700;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.DesignOverviewFeatures__point {
+    display: flex;
+    gap: tokens.$space-700;
+    align-items: flex-start;
+    color: var(--design-overview-feature);
+}

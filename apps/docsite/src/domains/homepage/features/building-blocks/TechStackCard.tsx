@@ -66,7 +66,7 @@ const TechStackCard = () => {
     >
       <Stack spacing="space-900">
         <Stack spacing="space-500">
-          <Heading elementType="h3" size="small">
+          <Heading elementType="h3" fontWeight="semibold" size="small">
             Tech stack
           </Heading>
           <Text textColor="secondary">Search for the tools &amp; services you have experience with.</Text>
