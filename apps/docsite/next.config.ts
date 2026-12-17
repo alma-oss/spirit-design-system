@@ -34,12 +34,13 @@ const documentedMarkdownTracing = [
   '../../packages/codemods/README.md',
   '../../packages/web/CHANGELOG.md',
   '../../packages/web-react/CHANGELOG.md',
-  '../../docs/components/**/*.md',
   '../../packages/web-react/src/components/**/docs/*.json',
   '../../packages/web-react/src/components/*/README.md',
   '../../packages/web/src/scss/components/**/README.md',
   '../../packages/icons/src/svg/*.svg',
   '../../packages/web/src/scss/helpers/**/preview.html',
+  '../../spirit.dsds.yaml',
+  '../../docs/components/**/*.{md,yaml}',
 ];
 
 const nextConfig: NextConfig = {
@@ -66,6 +67,9 @@ const nextConfig: NextConfig = {
       '../../packages/web-react/src/components/**/README.md',
       '../../packages/web-react/src/components/**/preview/index.ts',
       '../../docs/component-categories.yaml',
+      // Component specs list the components, their tabs, and the tab sources, and are read at runtime.
+      '../../spirit.dsds.yaml',
+      '../../docs/components/**/*.{md,yaml}',
     ],
     '/components/[component]/web-preview': [
       '../../packages/web/src/scss/components/**/preview.html',
@@ -83,11 +87,12 @@ const nextConfig: NextConfig = {
       '../../packages/codemods/README.md',
       '../../packages/web/CHANGELOG.md',
       '../../packages/web-react/CHANGELOG.md',
-      '../../docs/components/**/*.md',
-      // The component header and playground read these at runtime: the README for the description and
+      // The component header and playground read these at runtime: the spec for the description and
       // docs/playground.json for the playground, so they must ship with the built app.
       '../../packages/web-react/src/components/**/docs/*.json',
       '../../packages/web-react/src/components/*/README.md',
+      '../../spirit.dsds.yaml',
+      '../../docs/components/**/*.{md,yaml}',
     ],
     '/md': documentedMarkdownTracing,
     '/md/**': documentedMarkdownTracing,
