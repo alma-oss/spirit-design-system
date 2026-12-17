@@ -22,17 +22,43 @@ export interface ButtonBaseProps extends ChildrenProps, StyleProps, ClickEvents,
 
 /** ===== STYLE API ===== */
 export interface ButtonStyleProps<C = void, S = void> extends ButtonBaseProps {
-  /** The color of the button. */
+  /**
+   * The color variant of the button, either a component color or an emotion color.
+   *
+   * @default 'primary'
+   */
   color?: ButtonColor<C>;
-  /** Whether the button is disabled. */
+  /**
+   * Whether the button is disabled.
+   *
+   * @default false
+   */
   isDisabled?: boolean;
-  /** Whether the button should be in a loading state. */
+  /**
+   * Whether the button should be in a loading state. A loading button is disabled and shows a Spinner.
+   *
+   * @default false
+   */
   isLoading?: boolean;
-  /** Whether the button should be symmetrical. */
+  /**
+   * Whether the button should be symmetrical. Use an object to set responsive values,
+   * for example `{ mobile: true, tablet: false }`.
+   *
+   * @default false
+   */
   isSymmetrical?: SingleOrResponsive<boolean>;
-  /** The size of the button. */
+  /**
+   * The size variant of the button.
+   *
+   * @default 'medium'
+   */
   size?: ButtonSize<S>;
-  /** Custom spacing between button content items. */
+  /**
+   * Applies custom spacing between button content items.
+   * Use an object to set responsive values, for example `{ mobile: 'space-300', tablet: 'space-400' }`.
+   *
+   * @default 'space-400'
+   */
   spacing?: SingleOrResponsive<SpaceToken>;
 }
 
@@ -42,7 +68,7 @@ export type ButtonLinkStyleProps<C = void, S = void> = ButtonStyleProps<C, S> & 
 /** ===== INTERNAL API ===== */
 export interface ButtonProps<C = void, S = void> extends ButtonStyleProps<C, S> {
   /**
-   * The behavior of the button when used in an HTML form.
+   * The type of the button, which sets its behavior when used in an HTML form.
    *
    * @default 'button'
    */
