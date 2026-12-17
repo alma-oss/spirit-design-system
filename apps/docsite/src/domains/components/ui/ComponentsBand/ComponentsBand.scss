@@ -1,11 +1,46 @@
+@use '@alma-oss/spirit-web/src/scss/tools/units';
 @use '@tokens' as tokens;
+
+// The listing keeps to the width of the widest Spirit container inside the 1600px frame of the docsite, so the header and
+// the footer stay where they are on the other pages.
+$_listing-max-width: units.px-to-rem(1280);
+
+$_grid-cell: units.px-to-rem(16);
+$_grid-height: units.px-to-rem(620);
+$_grid-line: tokens.$background-secondary;
 
 .ComponentsBand {
     background-color: var(--spirit-color-background-primary);
 }
 
 .ComponentsBand__container {
+    position: relative; // keeps the content above the grid pattern of the listing header
     box-sizing: border-box;
+}
+
+// A faint grid behind the top of the listing. It fades in under the page header and out again over the first cards,
+// and reaches under the blocks that follow, which is why it has a height of its own.
+.ComponentsBand--header {
+    position: relative;
+}
+
+.ComponentsBand--header::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: $_grid-height;
+    background-image:
+        linear-gradient(to right, $_grid-line 1px, transparent 1px),
+        linear-gradient(to bottom, $_grid-line 1px, transparent 1px);
+    background-size: $_grid-cell $_grid-cell;
+    mask-image: linear-gradient(to bottom, transparent 5%, #000 45%, #000 72%, transparent 92%);
+    pointer-events: none;
+}
+
+// The listing has no lines. The detail keeps the vertical lines of the page on the whole height of its blocks.
+.ComponentsBand__container--detailHeader,
+.ComponentsBand__container--tabs,
+.ComponentsBand__container--content {
     border-inline: 1px solid var(--spirit-color-border-basic);
 }
 
@@ -17,9 +52,6 @@
 .ComponentsBand__container--heading {
     padding-top: var(--spirit-space-1400);
     padding-bottom: var(--spirit-space-1100);
-
-    // Closes the heading of a category. Without headings (alphabetical sort) the line of the page header is used.
-    border-bottom: 1px solid var(--spirit-color-border-basic);
 }
 
 // The page footer draws its own line over the whole width, so the last listing block lets it overlap its bottom line.
@@ -51,11 +83,14 @@
     border-bottom: tokens.$border-width-100 solid tokens.$border-basic;
 }
 
-.ComponentsBand--header {
-    border-bottom: 1px solid var(--spirit-color-border-basic);
+// Room under the cards, before the next category or the footer.
+.ComponentsBand__container--grid {
+    padding-bottom: var(--spirit-space-1200);
 }
 
-// The grid fills the whole container, so its lines meet the vertical lines of the page. The cells have their own padding.
+// The Spirit container reads its width from this property, so the listing blocks narrow while the page frame stays.
+.ComponentsBand__container.ComponentsBand__container--header,
+.ComponentsBand__container.ComponentsBand__container--heading,
 .ComponentsBand__container.ComponentsBand__container--grid {
-    padding-inline: 0;
+    --spirit-container-max-width: #{$_listing-max-width};
 }

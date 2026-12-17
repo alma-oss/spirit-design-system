@@ -8,9 +8,9 @@ interface ComponentsBandProps extends ChildrenProps {
   variant?: ComponentsBandVariant;
 }
 
-// A full-width block of a components page. The container inside carries the vertical lines on the whole height of
-// the block. Listing variants (`header`, `heading`, `grid`) keep their lines. Detail variants add the header that
-// flows into the tabs, the tab strip, and content blocks divided inside the container.
+// A full-width block of a components page. Listing variants (`header`, `heading`, `grid`) have no lines. Detail
+// variants carry the vertical lines of the page in their container, and add the header that flows into the tabs, the
+// tab strip, and content blocks divided inside the container.
 const ComponentsBand = ({ variant = COMPONENTS_BAND_VARIANTS.GRID, children }: ComponentsBandProps) => (
   <div
     className={classNames('ComponentsBand', {
