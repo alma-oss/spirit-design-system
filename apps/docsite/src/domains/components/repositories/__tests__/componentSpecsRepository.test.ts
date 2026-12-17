@@ -1,0 +1,318 @@
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { componentNameToSlug } from '../../utils/componentSlug';
+import {
+  getComponentSpec,
+  getComponentSpecTab,
+  getComponentSpecTabPath,
+  listSpecComponentNames,
+  loadComponentSpecs,
+} from '../componentSpecsRepository';
+
+const roots: string[] = [];
+
+afterEach(async () => {
+  await Promise.all(roots.splice(0).map((root) => fs.rm(root, { recursive: true, force: true })));
+});
+
+const createRepo = async (files: Record<string, string>): Promise<string> => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'component-specs-'));
+
+  roots.push(root);
+
+  await Promise.all(
+    Object.entries(files).map(async ([file, contents]) => {
+      await fs.mkdir(path.dirname(path.join(root, file)), { recursive: true });
+      await fs.writeFile(path.join(root, file), contents, 'utf8');
+    }),
+  );
+
+  return root;
+};
+
+const indexListing = (...hrefs: string[]) => `schemaVersion: '0.25.0'
+name: Test
+refs:
+${hrefs.map((href) => `  - href: ${href}\n    rel: file\n`).join('')}`;
+
+const INDEX = indexListing('./docs/components/button/component.dsds.yaml');
+const BUTTON_SPEC = 'docs/components/button/component.dsds.yaml';
+const BUTTON_OVERVIEW = 'docs/components/button/overview.md';
+
+const buttonSpec = (tabs: string, id = 'button', refs = '') => `kind: component
+id: ${id}
+name: Button
+description: Button allows users to take actions.
+${refs}$extensions:
+  spirit.docsite:
+    tabs: ${tabs}
+`;
+
+const GUIDELINES = '{id: guidelines, source: {kind: markdown, path: ./overview.md}}';
+
+describe('componentSpecsRepository', () => {
+  it('should fail when the global spec does not exist', () => {
+    expect(() => loadComponentSpecs(path.join(os.tmpdir(), 'no-specs-here'))).toThrow(
+      'spirit.dsds.yaml does not exist',
+    );
+  });
+
+  it('should load every listed spec and start it with guidelines', () => {
+    const specs = loadComponentSpecs();
+
+    expect(specs.length).toBeGreaterThan(0);
+    expect(specs.every(({ tabs }) => tabs[0]?.id === 'guidelines')).toBe(true);
+  });
+
+  it('should list the component names in the order of the global spec', () => {
+    const names = listSpecComponentNames();
+
+    expect(names).toEqual(expect.arrayContaining(['Button', 'Card', 'Text']));
+    expect(names.map(componentNameToSlug)).toEqual([...names.map(componentNameToSlug)].sort());
+  });
+
+  it('should resolve a tab source from the folder of its spec', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(
+        `[${GUIDELINES}, {id: web, source: {kind: markdown, path: ../../../packages/web/Button/README.md}}]`,
+      ),
+      [BUTTON_OVERVIEW]: '# Button\n',
+      'packages/web/Button/README.md': '# Button\n',
+    });
+
+    expect(getComponentSpecTab('button', 'guidelines', root)).toEqual({
+      kind: 'markdown',
+      path: path.join(root, BUTTON_OVERVIEW),
+    });
+    expect(getComponentSpecTabPath('button', 'web', root)).toBe(path.join(root, 'packages/web/Button/README.md'));
+  });
+
+  it('should read the Figma link of a component from its design ref', () => {
+    expect(getComponentSpec('button')?.figmaUrl).toMatch(/^https:\/\/www\.figma\.com\/design\/.+node-id=\d+-\d+$/);
+  });
+
+  it('should have no Figma link when the spec has no design ref', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}]`),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(getComponentSpec('button', root)).not.toHaveProperty('figmaUrl');
+  });
+
+  it('should reject a spec with more than one design ref', async () => {
+    const refs = `refs:
+  - {href: 'https://www.figma.com/design/a', rel: design}
+  - {href: 'https://www.figma.com/design/b', rel: design}
+`;
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}]`, 'button', refs),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow('only one "rel: design" ref is allowed');
+  });
+
+  it('should reject a design ref that is not an absolute https link', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}]`, 'button', 'refs:\n  - {href: ./button.fig, rel: design}\n'),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow('the "rel: design" ref must have an absolute https "href"');
+  });
+
+  it('should return no tab when the spec does not declare it', () => {
+    expect(getComponentSpecTab('button', 'web-preview')).toBeNull();
+  });
+
+  it('should return no spec for a component the global spec does not list', () => {
+    expect(getComponentSpec('missing-component')).toBeNull();
+    expect(getComponentSpecTab('missing-component', 'guidelines')).toBeNull();
+  });
+
+  it('should reject a ref that does not follow the folder layout', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': indexListing('./docs/components/button.dsds.yaml'),
+      'docs/components/button.dsds.yaml': buttonSpec(`[${GUIDELINES}]`),
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow('must point at docs/components/<id>/component.dsds.yaml');
+  });
+
+  it('should reject a spec whose id does not match its folder', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}]`, 'card'),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow('"id" must be "button", the name of its folder');
+  });
+
+  it.each(['videos', 'figma'])('should reject the tab id "%s" that the docsite does not know', async (tab) => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}, {id: ${tab}, source: {kind: markdown, path: ./overview.md}}]`),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow(`unknown tab "${tab}"`);
+  });
+
+  it('should reject a spec whose first tab is not guidelines', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec('[{id: design, source: {kind: markdown, path: ./design.md}}]'),
+      'docs/components/button/design.md': '# Design\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow('the first tab must be "guidelines"');
+  });
+
+  it('should name the component, tab, and source when a declared file is missing', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}]`),
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow(
+      'component "button", tab "guidelines": source file "./overview.md" does not exist.',
+    );
+  });
+
+  it('should reject a source path that leaves the repository', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec('[{id: guidelines, source: {kind: markdown, path: ../../../../etc/overview.md}}]'),
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow('leaves the repository');
+  });
+
+  it('should reject a Markdown tab whose source kind is a preview', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec('[{id: guidelines, source: {kind: web-preview, path: ./overview.html}}]'),
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow('source kind must be "markdown"');
+  });
+
+  it('should reject a react preview that names another component', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}, {id: react-preview, source: {kind: react-preview, component: Card}}]`),
+      [BUTTON_OVERVIEW]: '# Button\n',
+      'packages/web-react/src/components/Button/preview/index.ts': 'export {};\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow('source component must be "Button", got "Card"');
+  });
+
+  it('should reject a react preview without a preview module', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(
+        `[${GUIDELINES}, {id: react-preview, source: {kind: react-preview, component: Button}}]`,
+      ),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow(
+      'preview module "packages/web-react/src/components/Button/preview/index.ts" does not exist',
+    );
+  });
+
+  it('should reject a component listed in the global spec twice', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': indexListing(
+        './docs/components/button/component.dsds.yaml',
+        'docs/components/button/component.dsds.yaml',
+      ),
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}]`),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow('component "button" is listed more than once');
+  });
+
+  it('should reject a tab that is listed twice', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}, ${GUIDELINES}]`),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow(
+      'component "button", tab "guidelines": tab is listed more than once.',
+    );
+  });
+
+  it('should reject an absolute source path', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec('[{id: guidelines, source: {kind: markdown, path: /etc/overview.md}}]'),
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow(
+      'source path must be relative to the spec file, got "/etc/overview.md"',
+    );
+  });
+
+  it.each([
+    ['a Markdown tab', '{id: design, source: {kind: markdown, path: ./design.txt}}', '".md"'],
+    ['a web preview tab', '{id: web-preview, source: {kind: web-preview, path: ./preview.md}}', '".html"'],
+  ])('should reject %s whose source file has the wrong extension', async (_, tab, extension) => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}, ${tab}]`),
+      [BUTTON_OVERVIEW]: '# Button\n',
+      'docs/components/button/design.txt': 'Button\n',
+      'docs/components/button/preview.md': '# Button\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow(`must end with ${extension}`);
+  });
+
+  it('should reject a global spec with another schema version', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX.replace('0.25.0', '0.24.0'),
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}]`),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow('must be a DSDS base document with schemaVersion "0.25.0"');
+  });
+
+  it('should reject a spec without the docsite extension', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: 'kind: component\nid: button\nname: Button\ndescription: Button allows users to take actions.\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow('"$extensions.spirit.docsite" is required');
+  });
+
+  it('should reject a spec that lists no tabs', async () => {
+    const root = await createRepo({
+      'spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec('[]'),
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow('"$extensions.spirit.docsite.tabs" must list tabs');
+  });
+
+  it('should reject a global spec ref whose file does not exist', async () => {
+    const root = await createRepo({ 'spirit.dsds.yaml': INDEX });
+
+    expect(() => loadComponentSpecs(root)).toThrow(
+      'spirit.dsds.yaml: "./docs/components/button/component.dsds.yaml" does not exist.',
+    );
+  });
+});
