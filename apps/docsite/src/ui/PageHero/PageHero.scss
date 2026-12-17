@@ -1,0 +1,6 @@
+// `Breadcrumbs` always fill the width of their parent, so a shrink-to-fit wrapper centers them.
+.PageHero__breadcrumbs {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+}
