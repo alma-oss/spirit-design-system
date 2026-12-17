@@ -34,6 +34,14 @@ export const componentNameToSlug = (name: string): string =>
     : pascalToKebab(name);
 
 /**
+ * The name a component is listed under. An unstable component is marked with a tag, so its prefix is left out.
+ *
+ * @param name - Component directory name (e.g. "FileUploader", "UNSTABLE_FileUpload")
+ */
+export const componentDisplayName = (name: string): string =>
+  name.startsWith(UNSTABLE_PREFIX) ? name.slice(UNSTABLE_PREFIX.length) : name;
+
+/**
  * kebab-case URL slug → PascalCase directory name
  *
  * @param slug - URL slug (e.g. "file-uploader", "unstable-file-upload")

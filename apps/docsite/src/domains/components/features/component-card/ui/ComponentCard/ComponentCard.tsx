@@ -1,6 +1,7 @@
 'use client';
 
 import { EmotionColors, Link, Tag } from '@alma-oss/spirit-web-react';
+import { componentDisplayName } from '@local/domains/components/utils/componentSlug';
 import { routes } from '@local/domains/routing/routes';
 import useIsComponentUnstable from '@local/hooks/useIsComponentUnstable';
 import Image from 'next/image';
@@ -35,7 +36,7 @@ const ComponentCard = ({ entry }: ComponentCardProps) => {
           isStretched
           UNSAFE_className="typography-heading-small-semibold ComponentCard__name"
         >
-          {component}
+          {componentDisplayName(component)}
         </Link>
         <p className="typography-body-medium-regular text-secondary ComponentCard__description">{description}</p>
       </div>
