@@ -7,11 +7,11 @@ import {
 } from '@local/domains/components';
 import { fetchComponentsCatalog } from '@local/domains/components/features/component-catalog/repositories/componentsCatalogRepository';
 import { fetchComponentCategories } from '@local/domains/components/repositories/componentCategoriesRepository';
-import { fetchAllComponents } from '@local/domains/components/repositories/componentsRepository';
+import { listSpecComponentNames } from '@local/domains/components/repositories/componentSpecsRepository';
 import React, { Suspense } from 'react';
 
 const ComponentsPage = () => {
-  const components: string[] = fetchAllComponents();
+  const components = listSpecComponentNames();
   const catalog = fetchComponentsCatalog(components);
   const categories = fetchComponentCategories(components);
 
