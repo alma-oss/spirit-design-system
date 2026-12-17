@@ -14,29 +14,27 @@ describe('getComponentMetadata', () => {
     return root;
   };
 
-  it('should return the Figma link of a registered component without controls', async () => {
+  it('should return the Storybook link of a registered component without controls', async () => {
     const root = await writeDocsConfig(
-      JSON.stringify({ component: 'Button', figmaUrl: 'https://www.figma.com/design/abc/Kit?node-id=1-2' }),
+      JSON.stringify({ component: 'Button', storybookUrl: 'https://example.com/storybook' }),
     );
 
     await expect(getComponentMetadata('button', root)).resolves.toEqual({
-      figmaUrl: 'https://www.figma.com/design/abc/Kit?node-id=1-2',
+      storybookUrl: 'https://example.com/storybook',
     });
   });
 
-  it('should keep the links and hidden tabs of a registered component with broken controls', async () => {
+  it('should keep the Storybook link of a registered component with broken controls', async () => {
     const root = await writeDocsConfig(
       JSON.stringify({
         component: 'Button',
         controls: [{ name: 'color' }],
-        figmaUrl: 'https://example.com/figma',
-        hiddenTabs: ['web-preview'],
+        storybookUrl: 'https://example.com/storybook',
       }),
     );
 
     await expect(getComponentMetadata('button', root)).resolves.toEqual({
-      figmaUrl: 'https://example.com/figma',
-      hiddenTabs: ['web-preview'],
+      storybookUrl: 'https://example.com/storybook',
     });
   });
 
@@ -46,11 +44,5 @@ describe('getComponentMetadata', () => {
     await expect(getComponentMetadata('button', root)).resolves.toBeNull();
     await expect(getComponentMetadata('tabs', root)).resolves.toBeNull();
     await expect(getComponentMetadata('../button', root)).resolves.toBeNull();
-  });
-
-  it('should read the Figma link of a component without a playground from the repository', async () => {
-    await expect(getComponentMetadata('tabs')).resolves.toEqual({
-      figmaUrl: expect.stringMatching(/^https:\/\/www\.figma\.com\/design\/.+node-id=\d+-\d+$/),
-    });
   });
 });
