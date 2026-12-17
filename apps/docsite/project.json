@@ -19,7 +19,7 @@
         "{workspaceRoot}/packages/codemods/README.md",
         "{workspaceRoot}/packages/web/CHANGELOG.md",
         "{workspaceRoot}/packages/web-react/CHANGELOG.md",
-        "{workspaceRoot}/packages/web-react/src/components/**/docs/*.md"
+        "{workspaceRoot}/docs/components/**/*.md"
       ],
       "cache": true
     },

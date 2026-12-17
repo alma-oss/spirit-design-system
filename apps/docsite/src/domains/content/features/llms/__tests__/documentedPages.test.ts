@@ -66,7 +66,7 @@ const createFixture = async (): Promise<DocumentedPageOptions> => {
     `),
   );
   await writeFile(
-    path.join(buttonDocs, 'docs', 'overview.md'),
+    path.join(repoRoot, 'docs/components/button/overview.md'),
     dedent(`
       ---
       title: Ignored Heading
@@ -78,7 +78,7 @@ const createFixture = async (): Promise<DocumentedPageOptions> => {
     `),
   );
   await writeFile(
-    path.join(buttonDocs, 'docs', 'design.md'),
+    path.join(repoRoot, 'docs/components/button/design.md'),
     dedent(`
       # Button
 
