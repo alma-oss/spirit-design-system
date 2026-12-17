@@ -50,3 +50,10 @@ export const slugToComponentName = (slug: string): string =>
  */
 export const slugToDocsFolder = (slug: string): string =>
   slug.startsWith(UNSTABLE_SLUG_PREFIX) ? slug.slice(UNSTABLE_SLUG_PREFIX.length) : slug;
+
+/**
+ * URL slug of an experimental component.
+ *
+ * @param folder - Folder under `docs/components` (e.g. "file-upload")
+ */
+export const toUnstableSlug = (folder: string): string => `${UNSTABLE_SLUG_PREFIX}${folder}`;
