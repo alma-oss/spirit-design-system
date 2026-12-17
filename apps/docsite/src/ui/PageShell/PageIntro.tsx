@@ -24,7 +24,7 @@ const PageIntro = ({ title, description = '', breadcrumbs }: PageIntroProps) => 
         </BreadcrumbsItem>
       ))}
     </Breadcrumbs>
-    <Heading elementType="h1" size="large" emphasis="bold">
+    <Heading elementType="h1" size="large" emphasis="bold" UNSAFE_className="docs-display-small">
       {title}
     </Heading>
     {description && (

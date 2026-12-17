@@ -24,7 +24,13 @@ const ComponentsPageHeader = () => (
         </Breadcrumbs>
 
         <div className="ComponentsPageHeader__title">
-          <Heading elementType="h1" size="large" fontWeight="semibold" marginBottom="space-0">
+          <Heading
+            elementType="h1"
+            size="large"
+            fontWeight="semibold"
+            marginBottom="space-0"
+            UNSAFE_className="docs-display-small"
+          >
             {PAGE_TITLE}
           </Heading>
           <Text elementType="p" size="medium" marginBottom="space-0">

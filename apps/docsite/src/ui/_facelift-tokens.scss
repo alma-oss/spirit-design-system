@@ -14,6 +14,9 @@
 @use '@alma-oss/spirit-web/src/scss/tools/themes' as themes-tools;
 
 $_colors: (
+    // The soft gradient at the top of the new homepage, from the top of the page down.
+    gradient-secondary-color-01: #f8f6ff,
+    gradient-secondary-color-02: #fdfdfc,
     accent-01-background-basic: #7847ff,
     accent-01-background-subtle: #f1edff,
     accent-01-border-basic: #7847ff,
