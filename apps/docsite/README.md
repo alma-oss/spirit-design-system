@@ -4,8 +4,7 @@
 
 Until Cutover, `yarn supernova:extract` (from the monorepo root) overwrites repository-relative Owned Paths. See [scripts/supernova-extract/README.md](../../scripts/supernova-extract/README.md).
 
-- Component Tab Pages (`docs/components/<folder>/{overview,design,accessibility}.md`, where the folder is the URL slug without `unstable-`) feed the component app shell.
-  The Figma link of a component lives in its `docs/playground.json`.
+- Component pages come from the component specs: [`docs/spirit.dsds.yaml`](../../docs/spirit.dsds.yaml) lists every component, and each [`docs/components/<folder>/`](../../docs/components) folder holds its spec and its Component Tab Pages (`{overview,design,accessibility}.md`). The Figma link of a component lives in its `docs/playground.json`. See [docs/README.md](../../docs/README.md).
 - Introduction, design, development, and the migrations landing are read from the repository [`docs/`](../../docs) tree.
 - Other sections are filesystem routes with a section sidebar (`/introduction`, `/design`, `/development`, `/migrations`, `/releases`).
 - Nested `/migrations` routes and `/releases` render existing repository Markdown (`docs/migrations`, package CHANGELOGs) instead of extracted copies. The `/migrations` landing remains extracted.
