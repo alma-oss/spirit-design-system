@@ -3,18 +3,9 @@ import path from 'node:path';
 import { cleanPathSegment } from './cleanSlug.js';
 
 const LATEST = '/latest/';
-const UNSTABLE_SLUG_PREFIX = 'unstable-';
 
-const kebabToPascal = (value: string): string =>
-  value
-    .split('-')
-    .map((segment) => `${segment.charAt(0).toUpperCase()}${segment.slice(1)}`)
-    .join('');
-
-export const componentSlugToDirectoryName = (slug: string): string =>
-  slug.startsWith(UNSTABLE_SLUG_PREFIX)
-    ? `UNSTABLE_${kebabToPascal(slug.slice(UNSTABLE_SLUG_PREFIX.length))}`
-    : kebabToPascal(slug);
+/** Folder of the component specs. Each component folder holds its spec and its tab pages. */
+export const COMPONENT_DOCS_DIRECTORY = 'docs/components';
 
 /**
  * Map cleaned path segments (after `/latest/`, ids stripped) to a repo-relative
@@ -34,12 +25,7 @@ export function mapToCanonicalRelativePath(cleaned: string[]): string {
       throw new Error(`Expected component and tab segments: ${cleaned.join('/')}`);
     }
 
-    return path.posix.join(
-      'packages/web-react/src/components',
-      componentSlugToDirectoryName(componentSlug),
-      'docs',
-      `${tab}.md`,
-    );
+    return path.posix.join(COMPONENT_DOCS_DIRECTORY, componentSlug, `${tab}.md`);
   }
 
   const last = cleaned.at(-1);
