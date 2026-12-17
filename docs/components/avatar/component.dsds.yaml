@@ -1,0 +1,47 @@
+kind: component
+id: avatar
+name: Avatar
+description: "The Avatar component is used to display a user's profile picture or initials."
+
+metadata:
+  status:
+    status: stable
+
+refs:
+  - href: https://www.figma.com/design/w9Ca4hvkuYLshsrHu1bYwT/Spirit-UI-KIT?node-id=18802-223
+    rel: design
+    role: Figma component
+
+# Spirit docsite presentation, see ../README.md. Other DSDS tools skip this namespace.
+$extensions:
+  spirit.docsite:
+    context: Tabs of the component page on the Spirit docsite, in the order they are shown.
+    tabs:
+      - id: guidelines
+        source:
+          kind: markdown
+          path: ./overview.md
+      - id: design
+        source:
+          kind: markdown
+          path: ./design.md
+      - id: accessibility
+        source:
+          kind: markdown
+          path: ./accessibility.md
+      - id: web
+        source:
+          kind: markdown
+          path: ../../../packages/web/src/scss/components/Avatar/README.md
+      - id: react
+        source:
+          kind: markdown
+          path: ../../../packages/web-react/src/components/Avatar/README.md
+      - id: web-preview
+        source:
+          kind: web-preview
+          path: ../../../packages/web/src/scss/components/Avatar/preview.html
+      - id: react-preview
+        source:
+          kind: react-preview
+          component: Avatar

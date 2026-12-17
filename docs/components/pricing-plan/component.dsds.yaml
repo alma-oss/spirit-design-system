@@ -1,0 +1,47 @@
+kind: component
+id: pricing-plan
+name: PricingPlan
+description: The PricingPlan component provides a flexible and structured way to display pricing information and feature comparisons.
+
+metadata:
+  status:
+    status: stable
+
+refs:
+  - href: https://www.figma.com/design/w9Ca4hvkuYLshsrHu1bYwT/Spirit-UI-KIT?node-id=31677-3208
+    rel: design
+    role: Figma component
+
+# Spirit docsite presentation, see ../README.md. Other DSDS tools skip this namespace.
+$extensions:
+  spirit.docsite:
+    context: Tabs of the component page on the Spirit docsite, in the order they are shown.
+    tabs:
+      - id: guidelines
+        source:
+          kind: markdown
+          path: ./overview.md
+      - id: design
+        source:
+          kind: markdown
+          path: ./design.md
+      - id: accessibility
+        source:
+          kind: markdown
+          path: ./accessibility.md
+      - id: web
+        source:
+          kind: markdown
+          path: ../../../packages/web/src/scss/components/PricingPlan/README.md
+      - id: react
+        source:
+          kind: markdown
+          path: ../../../packages/web-react/src/components/PricingPlan/README.md
+      - id: web-preview
+        source:
+          kind: web-preview
+          path: ../../../packages/web/src/scss/components/PricingPlan/preview.html
+      - id: react-preview
+        source:
+          kind: react-preview
+          component: PricingPlan

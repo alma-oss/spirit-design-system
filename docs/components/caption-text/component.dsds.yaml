@@ -1,0 +1,35 @@
+kind: component
+id: caption-text
+name: CaptionText
+description: The CaptionText component provides helper classes to render caption text.
+
+metadata:
+  status:
+    status: stable
+
+refs:
+  - href: https://www.figma.com/design/w9Ca4hvkuYLshsrHu1bYwT/SPIRIT-DESIGN-SYSTEM--UI-Kit-?node-id=48583-26579
+    rel: design
+    role: Figma component
+
+# Spirit docsite presentation, see ../README.md. Other DSDS tools skip this namespace.
+$extensions:
+  spirit.docsite:
+    context: Tabs of the component page on the Spirit docsite, in the order they are shown.
+    tabs:
+      - id: guidelines
+        source:
+          kind: markdown
+          path: ./overview.md
+      - id: accessibility
+        source:
+          kind: markdown
+          path: ./accessibility.md
+      - id: react
+        source:
+          kind: markdown
+          path: ../../../packages/web-react/src/components/CaptionText/README.md
+      - id: react-preview
+        source:
+          kind: react-preview
+          component: CaptionText

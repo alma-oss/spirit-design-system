@@ -1,0 +1,30 @@
+kind: component
+id: truncate
+name: Truncate
+description: 'Truncate is a component that truncates text based on various criteria: lines, words, or characters.'
+
+metadata:
+  status:
+    status: stable
+
+# Spirit docsite presentation, see ../README.md. Other DSDS tools skip this namespace.
+$extensions:
+  spirit.docsite:
+    context: Tabs of the component page on the Spirit docsite, in the order they are shown.
+    tabs:
+      - id: guidelines
+        source:
+          kind: markdown
+          path: ./overview.md
+      - id: accessibility
+        source:
+          kind: markdown
+          path: ./accessibility.md
+      - id: react
+        source:
+          kind: markdown
+          path: ../../../packages/web-react/src/components/Truncate/README.md
+      - id: react-preview
+        source:
+          kind: react-preview
+          component: Truncate

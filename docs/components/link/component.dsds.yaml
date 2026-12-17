@@ -1,0 +1,39 @@
+kind: component
+id: link
+name: Link
+description: Link allows users to follow navigation.
+
+metadata:
+  status:
+    status: stable
+
+refs:
+  - href: https://www.figma.com/design/w9Ca4hvkuYLshsrHu1bYwT/Spirit-UI-KIT?node-id=13994-7242
+    rel: design
+    role: Figma component
+
+# Spirit docsite presentation, see ../README.md. Other DSDS tools skip this namespace.
+$extensions:
+  spirit.docsite:
+    context: Tabs of the component page on the Spirit docsite, in the order they are shown.
+    tabs:
+      - id: guidelines
+        source:
+          kind: markdown
+          path: ./overview.md
+      - id: design
+        source:
+          kind: markdown
+          path: ./design.md
+      - id: accessibility
+        source:
+          kind: markdown
+          path: ./accessibility.md
+      - id: react
+        source:
+          kind: markdown
+          path: ../../../packages/web-react/src/components/Link/README.md
+      - id: react-preview
+        source:
+          kind: react-preview
+          component: Link
