@@ -32,7 +32,7 @@ const ComponentViewsLayout = async ({ views, params }: ComponentViewsLayoutProps
   ]);
 
   const webOnly = !spec.tabs.some(({ id }) => id === 'react');
-  const links = getComponentPageLinks(component, { ...metadata, webOnly });
+  const links = getComponentPageLinks(component, { ...metadata, figmaUrl: spec.figmaUrl, webOnly });
 
   return (
     <>

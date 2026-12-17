@@ -7,7 +7,6 @@ describe('parsePlaygroundConfig', () => {
         component: 'Button',
         controls: [],
         storybookUrl: 'https://example.com/storybook',
-        figmaUrl: 'https://example.com/figma',
       }),
     ).toEqual({ component: 'Button', controls: [], storybookUrl: 'https://example.com/storybook' });
   });
@@ -17,7 +16,7 @@ describe('parsePlaygroundConfig', () => {
   });
 
   it('should return null for a registered component without controls', () => {
-    expect(parsePlaygroundConfig({ component: 'Button', figmaUrl: 'https://example.com/figma' })).toBeNull();
+    expect(parsePlaygroundConfig({ component: 'Button' })).toBeNull();
   });
 
   it('should return null for a registered component with a broken control', () => {
