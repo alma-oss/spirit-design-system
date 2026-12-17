@@ -23,12 +23,12 @@ copy those skills here.
 
 The detail layout is `ComponentHeader`, then `ComponentTabNavigation`, then the view.
 
-- The layout reads the component spec with `getComponentSpec` (description and tabs), the component links with
-  `getComponentMetadata`, and the interactive playground with `getComponentPlayground`. A missing or broken
-  playground never drops the links.
-- `getComponentMetadata` is the only place that knows where metadata comes from. It reads
-  `docs/playground.json` for now; a future source (for example a design system spec) replaces only this
-  function. Do not read component links from `playground.json` anywhere else.
+- The layout reads the component spec with `getComponentSpec` (description, tabs, Figma link), the Storybook
+  link with `getComponentMetadata`, and the interactive playground with `getComponentPlayground`. A missing
+  or broken playground never drops the links.
+- The Figma link is the `rel: design` ref of the component spec. Do not read it from anywhere else.
+  `getComponentMetadata` reads the Storybook link from `docs/playground.json` for now; a future source (for
+  example a `rel: demo` ref of the spec) replaces only this function.
 - Render `ComponentPlayground` inside the header only when `getComponentPlayground` returns a playground.
   `parsePlaygroundConfig` produces one only for a name in `PLAYGROUND_COMPONENTS` with valid controls.
 - There is no Figma tab and no Figma embed. Do not add a `figma.md` or a `figma` tab to a spec.
@@ -67,11 +67,12 @@ Listing and detail share `PageActions`. Detail links come from `getComponentPage
 
 - Copy writes the page title, the description, and the URL. Show the toast only after the clipboard write
   succeeds.
-- Storybook and Figma use the URLs from `playground.json`. When one is missing, use the same fallback as
-  the listing.
-- Every component has its own `figmaUrl` in `docs/playground.json`, the Figma page (canvas) link
-  `https://www.figma.com/design/<file>/<name>?node-id=<id>`. A component that is not in
-  `PLAYGROUND_COMPONENTS` gets a minimal file: `{ "component": "Name", "figmaUrl": "..." }`.
+- Storybook uses the URL from `playground.json`, Figma the `rel: design` ref of the component spec. When one
+  is missing, use the same fallback as the listing.
+- Every component has its own Figma link in its spec, the Figma page (canvas) link
+  `https://www.figma.com/design/<file>/<name>?node-id=<id>`:
+  `refs: [{ href: "...", rel: design, role: Figma component }]`. Do not add `figmaUrl` to `playground.json`;
+  a component that has no playground has no `playground.json`.
 - The header has no separate icon links. Storybook, GitHub, and Figma live only in the `PageActions` dropdown,
   because Spirit has no icons for them yet.
 - GitHub opens the component folder in `packages/web-react/src/components`.
