@@ -6,7 +6,6 @@ import {
   Flex,
   Grid,
   GridItem,
-  Heading,
   type SpiritGridItemProps,
   type SpiritTileProps,
   Stack,
@@ -97,16 +96,14 @@ const BuildingBlocks = () => (
     <div className="Homepage__wrap">
       <Stack spacing="space-1300">
         <div className="Homepage__grid">
-          <div className="HomepageTiles__header">
-            <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-              Turn components into experiences.
-            </Heading>
-            <Text size="large" textColor="secondary" marginBottom="space-0">
+          <div className="HomepageTiles__header HomepageTiles__header--center">
+            <h2 className="Homepage__title">Turn components into experiences.</h2>
+            <Text size="xlarge" textColor="secondary" marginBottom="space-0">
               Open, adjust, select, and interact. Every example works like the real thing.
             </Text>
           </div>
           <div className="HomepageTiles__action">
-            <ButtonLink elementType={NextLink} href={routes.components} color="secondary" size="medium">
+            <ButtonLink elementType={NextLink} href={routes.components} color="primary" size="large">
               View components
             </ButtonLink>
           </div>

@@ -16,11 +16,9 @@ const Products = () => {
     <section className="Homepage__section HomepageProducts">
       <div className="Homepage__wrap">
         <div className="Homepage__grid">
-          <div className="HomepageTiles__header">
-            <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-              {products.title}
-            </Heading>
-            <Text size="large" textColor="secondary" marginBottom="space-0">
+          <div className="HomepageTiles__header HomepageTiles__header--center">
+            <h2 className="Homepage__title">{products.title}</h2>
+            <Text size="xlarge" textColor="secondary" marginBottom="space-0">
               {products.description}
             </Text>
           </div>
@@ -52,10 +50,10 @@ const Products = () => {
         <div className="HomepageProducts__views">
           {products.views.map((view) => (
             <div key={view.title} className="HomepageProducts__view">
-              <Heading elementType="h3" size="xsmall" fontWeight="semibold" marginBottom="space-0">
+              <Heading elementType="h3" size="small" fontWeight="semibold" marginBottom="space-0">
                 {view.title}
               </Heading>
-              <Text textColor="secondary" marginBottom="space-0">
+              <Text size="large" textColor="secondary" marginBottom="space-0">
                 {view.description}
               </Text>
             </div>

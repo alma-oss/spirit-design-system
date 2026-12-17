@@ -12,10 +12,8 @@ export const Details = () => (
       <div className="Homepage__grid">
         <div className="HomepageSplit__aside">
           <div className="HomepageSplit__sticky HomepageDetails__header">
-            <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-              {details.title}
-            </Heading>
-            <Text size="large" textColor="secondary" marginBottom="space-0">
+            <h2 className="Homepage__title">{details.title}</h2>
+            <Text size="xlarge" textColor="secondary" marginBottom="space-0">
               {details.description}
             </Text>
           </div>
@@ -26,10 +24,10 @@ export const Details = () => (
             <li key={title} className="HomepageDetails__item">
               <div className="Homepage__placeholder HomepageDetails__image" aria-hidden="true" />
               <div className="Homepage__text">
-                <Heading elementType="h3" size="xsmall" fontWeight="semibold" marginBottom="space-0">
+                <Heading elementType="h3" size="small" fontWeight="semibold" marginBottom="space-0">
                   {title}
                 </Heading>
-                <Text textColor="secondary" marginBottom="space-0">
+                <Text size="large" textColor="secondary" marginBottom="space-0">
                   {description}
                 </Text>
               </div>
@@ -45,9 +43,7 @@ export const Details = () => (
 export const Blog = () => (
   <section className="Homepage__section">
     <div className="Homepage__wrap">
-      <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-        {blog.title}
-      </Heading>
+      <h2 className="Homepage__title">{blog.title}</h2>
 
       <ul className="HomepageBlog__posts">
         {blog.posts.map(({ category, color, href, title, description }) => (
@@ -61,10 +57,10 @@ export const Blog = () => (
                   {category}
                 </span>
                 <div className="Homepage__text">
-                  <Heading elementType="h3" size="xsmall" fontWeight="semibold" marginBottom="space-0">
+                  <Heading elementType="h3" size="small" fontWeight="semibold" marginBottom="space-0">
                     {title}
                   </Heading>
-                  <Text textColor="secondary" marginBottom="space-0">
+                  <Text size="large" textColor="secondary" marginBottom="space-0">
                     {description}
                   </Text>
                 </div>
@@ -86,15 +82,13 @@ export const Faq = ({ items = faq.items }: { items?: FaqItem[] }) => (
     <div className="Homepage__wrap">
       <div className="Homepage__grid">
         <div className="HomepageTiles__header">
-          <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-            {faq.title}
-          </Heading>
-          <Text size="large" textColor="secondary" marginBottom="space-0">
+          <h2 className="Homepage__title">{faq.title}</h2>
+          <Text size="xlarge" textColor="secondary" marginBottom="space-0">
             {faq.description}
           </Text>
         </div>
         <div className="HomepageTiles__action">
-          <ButtonLink elementType={NextLink} href={faq.action.href} color="secondary" size="medium">
+          <ButtonLink elementType={NextLink} href={faq.action.href} color="primary" size="large">
             {faq.action.label}
           </ButtonLink>
         </div>
@@ -104,10 +98,10 @@ export const Faq = ({ items = faq.items }: { items?: FaqItem[] }) => (
         {items.map(({ question, answer }) => (
           <li key={question} className="HomepageFaq__item">
             <div className="Homepage__text">
-              <Heading elementType="h3" size="xsmall" fontWeight="semibold" marginBottom="space-0">
+              <Heading elementType="h3" size="small" fontWeight="semibold" marginBottom="space-0">
                 {question}
               </Heading>
-              <Text textColor="secondary" marginBottom="space-0">
+              <Text size="large" textColor="secondary" marginBottom="space-0">
                 {answer}
               </Text>
             </div>

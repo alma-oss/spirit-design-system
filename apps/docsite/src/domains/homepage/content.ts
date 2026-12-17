@@ -2,16 +2,9 @@
 // Rewrite them here, the layout stays as it is.
 
 export const hero = {
-  // The title has two lines. The first one stays, the last word of the second one is retyped again and again.
-  title: {
-    start: 'Built with purpose,',
-    lead: 'designed for',
-    words: ['impact', 'people', 'simplicity', 'scale'],
-  },
+  title: 'One system for all needs',
   description:
     'One design system. Five products. Endless possibilities. Spirit unites Alma Career products through shared components, tokens and rules.',
-  primaryAction: { label: 'Button', href: '#' },
-  secondaryAction: { label: 'Button', href: '#' },
 };
 
 export const products = {
@@ -60,8 +53,21 @@ export const design = {
 export const develop = {
   title: 'Ship faster',
   description: sectionDescription,
-  action: { label: 'View Design', href: '/components' },
+  action: { label: 'View Development', href: '/development' },
   tiles: [tile, tile, tile, tile, tile],
+};
+
+// The quotes under the two sections. The texts and the people are placeholders.
+export const designQuote = {
+  text: 'With Spirit we design a new screen in an afternoon instead of a week.',
+  name: 'Name Surname',
+  role: 'Product Designer, Product name',
+};
+
+export const developQuote = {
+  text: 'We shipped the whole redesign twice as fast and never argued about a button again.',
+  name: 'Name Surname',
+  role: 'Frontend Developer, Product name',
 };
 
 export const details = {
@@ -93,7 +99,7 @@ export const details = {
 };
 
 export const blog = {
-  title: 'Community events and news from Spirit',
+  title: 'News and articles',
   // The category is a future section of the blog. The posts lead nowhere for now.
   posts: [
     {

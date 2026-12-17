@@ -1,6 +1,6 @@
 'use client';
 
-import { ButtonLink, Heading, Text } from '@alma-oss/spirit-web-react';
+import { ButtonLink, Text } from '@alma-oss/spirit-web-react';
 import { MeshGradient } from '@paper-design/shaders-react';
 import NextLink from 'next/link';
 import { cta } from './content';
@@ -22,14 +22,12 @@ const Cta = () => (
       />
       <div className="HomepageCta__content theme-light-on-brand">
         <div className="HomepageCta__text">
-          <Heading elementType="h2" size="xlarge" fontWeight="semibold" marginBottom="space-0" textColor="primary">
-            {cta.title}
-          </Heading>
-          <Text size="large" textColor="secondary" marginBottom="space-0" UNSAFE_className="HomepageCta__description">
+          <h2 className="Homepage__title">{cta.title}</h2>
+          <Text size="xlarge" textColor="secondary" marginBottom="space-0" UNSAFE_className="HomepageCta__description">
             {cta.description}
           </Text>
         </div>
-        <ButtonLink elementType={NextLink} href={cta.action.href} color="primary" size="medium">
+        <ButtonLink elementType={NextLink} href={cta.action.href} color="primary" size="large">
           {cta.action.label}
         </ButtonLink>
       </div>

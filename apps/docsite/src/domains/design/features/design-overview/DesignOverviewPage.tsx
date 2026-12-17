@@ -1,9 +1,8 @@
 'use client';
 
-import { ButtonLink, Heading, Text } from '@alma-oss/spirit-web-react';
+import { Heading, Text } from '@alma-oss/spirit-web-react';
 import Cta from '@local/domains/homepage/Cta';
 import { Faq, Footer } from '@local/domains/homepage/Sections';
-import TypedTitle from '@local/domains/homepage/TypedTitle';
 import Image from 'next/image';
 import NextLink from 'next/link';
 import { type CSSProperties } from 'react';
@@ -16,15 +15,7 @@ const Hero = () => (
     <div className="Homepage__wrap">
       <div className="Homepage__grid">
         <div className="HomepageHero__main">
-          <TypedTitle {...hero.title} section="design" />
-          <div className="HomepageHero__actions">
-            <ButtonLink elementType={NextLink} href={hero.primaryAction.href} color="primary" size="medium">
-              {hero.primaryAction.label}
-            </ButtonLink>
-            <ButtonLink elementType={NextLink} href={hero.secondaryAction.href} color="secondary" size="medium">
-              {hero.secondaryAction.label}
-            </ButtonLink>
-          </div>
+          <h1 className="HomepageHero__title">{hero.title}</h1>
         </div>
         <div className="HomepageHero__description">
           <Text size="large" textColor="secondary" marginBottom="space-0">

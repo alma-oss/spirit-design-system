@@ -21,15 +21,13 @@ const Tiles = ({ title, description, action, tiles }: TilesProps) => (
     <div className="Homepage__wrap">
       <div className="Homepage__grid">
         <div className="HomepageTiles__header">
-          <Heading elementType="h2" size="medium" fontWeight="semibold" marginBottom="space-0">
-            {title}
-          </Heading>
-          <Text size="large" textColor="secondary" marginBottom="space-0">
+          <h2 className="Homepage__title">{title}</h2>
+          <Text size="xlarge" textColor="secondary" marginBottom="space-0">
             {description}
           </Text>
         </div>
         <div className="HomepageTiles__action">
-          <ButtonLink elementType={NextLink} href={action.href} color="secondary" size="medium">
+          <ButtonLink elementType={NextLink} href={action.href} color="primary" size="large">
             {action.label}
           </ButtonLink>
         </div>
@@ -41,10 +39,10 @@ const Tiles = ({ title, description, action, tiles }: TilesProps) => (
           <li key={index} className={`HomepageTiles__tile${index === 0 ? ' HomepageTiles__tile--tall' : ''}`}>
             <div className="HomepageTiles__slot" aria-hidden="true" />
             <div className="HomepageTiles__text">
-              <Heading elementType="h3" size="xsmall" fontWeight="semibold" marginBottom="space-0">
+              <Heading elementType="h3" size="small" fontWeight="semibold" marginBottom="space-0">
                 {tile.title}
               </Heading>
-              <Text textColor="secondary" marginBottom="space-0">
+              <Text size="large" textColor="secondary" marginBottom="space-0">
                 {tile.description}
               </Text>
             </div>

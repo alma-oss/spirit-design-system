@@ -2,6 +2,7 @@
 @use 'sass:math';
 @use '@tokens' as tokens;
 @use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
+@use '@alma-oss/spirit-web/src/scss/tools/typography';
 @use '@alma-oss/spirit-web/src/scss/tools/units';
 
 // The homepage from Figma. The sizes below come from the design.
@@ -11,17 +12,17 @@ $_radius: units.px-to-rem(16px);
 $_square-size: units.px-to-rem(24px);
 
 // Every section has the same space above and below its content.
-$_section-space: units.px-to-rem(72px);
-$_section-space-mobile: units.px-to-rem(48px);
+$_section-space: units.px-to-rem(100px);
+$_section-space-mobile: units.px-to-rem(64px);
 
-$_sticky-top: units.px-to-rem(32px);
+// The space around a line inside a section, and above the closing block.
+$_inner-space: units.px-to-rem(72px);
+$_inner-space-mobile: units.px-to-rem(48px);
+
 $_transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 $_cta-background: #3c2480;
 $_default-square: #2e8172;
 $_blog-overlay: rgb(32 32 32 / 24%);
-
-// The line between sections, the same gray as on the current homepage.
-$_section-line: #e9e9e9;
 
 // A preview is seven columns wide. At the back it is fully visible for four of them and gone after the fifth.
 $_frame-fade-start: math.percentage(math.div(3, 7));
@@ -65,26 +66,6 @@ html:has(.Homepage) {
     }
 }
 
-// Every section is divided from the one above it by a line as wide as the content.
-.Homepage__section + .Homepage__section {
-    position: relative;
-
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 50%;
-        width: calc(100% - #{2 * tokens.$space-700});
-        max-width: $_content-width - 2 * $_gutter;
-        border-top: tokens.$border-width-100 solid $_section-line;
-        transform: translateX(-50%);
-
-        @include breakpoint.up(tokens.$breakpoint-tablet) {
-            width: calc(100% - #{2 * $_gutter});
-        }
-    }
-}
-
 // Twelve columns with a 32px gap, the same grid the design uses.
 .Homepage__grid {
     display: grid;
@@ -116,6 +97,14 @@ html:has(.Homepage) {
     gap: tokens.$space-500;
 }
 
+// The title of a section in the Display Small style.
+.Homepage__title {
+    @include typography.generate(tokens.$display-small);
+
+    margin: 0;
+    color: tokens.$text-primary;
+}
+
 // Hero
 
 .HomepageHero__main {
@@ -124,54 +113,11 @@ html:has(.Homepage) {
     }
 }
 
-.HomepageHero__line {
-    @include breakpoint.up(tokens.$breakpoint-tablet) {
-        display: block;
-    }
-}
+// The title of the homepage and of the Design page in the Display Large style.
+.HomepageHero__title {
+    @include typography.generate(tokens.$display-large);
 
-// Invisible copies of all the words lie under the typed one, so the line keeps the width of the longest word
-// and the title never changes its height while the word is retyped.
-.HomepageHero__slot {
-    display: inline-grid;
-}
-
-.HomepageHero__sizer {
-    grid-area: 1 / 1;
-    visibility: hidden;
-}
-
-.HomepageHero__typed {
-    grid-area: 1 / 1;
-    white-space: nowrap;
-    color: var(--homepage-typed, inherit);
-}
-
-// The cursor shows only when the word is typed, so it is hidden for people who turned the motion off.
-.HomepageHero__cursor {
-    display: none;
-    margin-left: units.px-to-rem(4px);
-
-    @media (prefers-reduced-motion: no-preference) {
-        display: inline-block;
-
-        &.is-blinking {
-            animation: homepage-cursor-blink 1s steps(1) infinite;
-        }
-    }
-}
-
-@keyframes homepage-cursor-blink {
-    50% {
-        opacity: 0;
-    }
-}
-
-.HomepageHero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: tokens.$space-700;
-    margin-top: $_gutter;
+    margin: 0;
 }
 
 .HomepageHero__description {
@@ -222,21 +168,21 @@ html:has(.Homepage) {
     }
 }
 
+// The previews stand right on the page, as wide as the content, both at the same height.
 .HomepageProducts__stage {
     display: grid;
     gap: tokens.$space-700;
-    padding: tokens.$space-700 tokens.$space-700 0;
     margin-top: units.px-to-rem(48px);
-    overflow: hidden;
-    border-radius: $_radius;
-    background-color: tokens.$background-secondary;
 
     @include breakpoint.up(tokens.$breakpoint-tablet) {
         grid-template-columns: repeat(12, minmax(0, 1fr));
         gap: 0;
-        height: units.px-to-rem(440px);
-        padding: $_gutter $_gutter 0;
+        height: units.px-to-rem(400px);
         margin-top: units.px-to-rem(56px);
+    }
+
+    @include breakpoint.up(tokens.$breakpoint-desktop) {
+        height: units.px-to-rem(560px);
     }
 }
 
@@ -249,8 +195,7 @@ html:has(.Homepage) {
     font: inherit;
     color: inherit;
     border: tokens.$border-width-100 solid tokens.$border-basic;
-    border-bottom: 0;
-    border-radius: units.px-to-rem(12px) units.px-to-rem(12px) 0 0;
+    border-radius: units.px-to-rem(12px);
     background-color: tokens.$background-primary;
     cursor: pointer;
 
@@ -265,13 +210,10 @@ html:has(.Homepage) {
         height: auto;
         mask-repeat: no-repeat;
         mask-size: 200% 100%;
-        transform: translateY(#{units.px-to-rem(12px)});
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        transition:
-            transform $_transition,
-            mask-position $_transition;
+        transition: mask-position $_transition;
     }
 }
 
@@ -296,7 +238,6 @@ html:has(.Homepage) {
 .HomepageProducts__frame.is-active {
     @include breakpoint.up(tokens.$breakpoint-tablet) {
         z-index: 1;
-        transform: none;
     }
 }
 
@@ -343,27 +284,38 @@ html:has(.Homepage) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: $_gutter;
-    padding: $_section-space-mobile 0 0;
-    margin: $_section-space-mobile 0 0;
+    padding: $_inner-space-mobile 0;
+    margin: $_inner-space-mobile 0 0;
     list-style: none;
-    border-top: tokens.$border-width-100 solid $_section-line;
+    border-block: tokens.$border-width-100 solid tokens.$border-basic;
 
-    // The line above the logos has the same space around it as the lines between sections.
+    // The logos sit in a band between two lines, with the same space above and below them.
     @include breakpoint.up(tokens.$breakpoint-tablet) {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        padding-top: $_section-space;
-        margin-top: $_section-space;
+        display: flex;
+        justify-content: space-between;
+        padding-block: $_inner-space;
+        margin-top: $_inner-space;
     }
 }
 
 .HomepageProducts__logo {
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     height: units.px-to-rem(50px);
 
+    // In a row the first logo starts at the left edge and the last one ends at the right edge,
+    // with the same space between all of them.
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    // The logos keep their own shades, only without color, so their details stay readable.
     > img {
         max-width: 100%;
         max-height: 100%;
+        filter: grayscale(1);
     }
 }
 
@@ -383,11 +335,30 @@ html:has(.Homepage) {
     }
 }
 
+// A header in the middle of the page, for the sections that open a new part of the page.
+.HomepageTiles__header--center {
+    align-items: center;
+    text-align: center;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-column: 3 / 11;
+    }
+}
+
 .HomepageTiles__action {
     @include breakpoint.up(tokens.$breakpoint-tablet) {
         grid-column: 9 / 13;
         justify-self: end;
         white-space: nowrap;
+    }
+}
+
+// Under a header in the middle the button is in the middle too, below the text.
+.HomepageTiles__header--center + .HomepageTiles__action {
+    justify-self: center;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        grid-column: 1 / -1;
     }
 }
 
@@ -446,7 +417,10 @@ html:has(.Homepage) {
 .HomepageSplit__sticky {
     @include breakpoint.up(tokens.$breakpoint-tablet) {
         position: sticky;
-        top: $_sticky-top;
+
+        // The heading stops at the moment the line above the section meets the line under the fixed
+        // header, so it keeps the space it has above it in the section.
+        top: calc(var(--docs-header-offset, 0px) + #{$_section-space});
     }
 }
 
@@ -492,6 +466,54 @@ html:has(.Homepage) {
     @include breakpoint.up(tokens.$breakpoint-desktop) {
         width: units.px-to-rem(176px);
     }
+}
+
+// A quote: a large sentence in the middle of the page and a small card with its author
+.HomepageQuote__figure {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$space-1100;
+    align-items: center;
+    margin: 0;
+
+    @include breakpoint.up(tokens.$breakpoint-tablet) {
+        gap: tokens.$space-1400;
+    }
+}
+
+.HomepageQuote__text {
+    @include typography.generate(tokens.$display-medium);
+
+    max-width: units.px-to-rem(1040px);
+    padding: 0;
+    margin: 0;
+    text-align: center;
+    text-wrap: balance;
+    color: tokens.$text-primary;
+    border: 0;
+}
+
+.HomepageQuote__author {
+    display: flex;
+    gap: tokens.$space-700;
+    align-items: center;
+    padding: tokens.$space-800 tokens.$space-1000 tokens.$space-800 tokens.$space-800;
+    border: tokens.$border-width-100 solid tokens.$border-basic;
+    border-radius: tokens.$radius-300;
+    background-color: tokens.$background-primary;
+}
+
+.HomepageQuote__photo {
+    flex: none;
+    width: units.px-to-rem(48px);
+    height: units.px-to-rem(48px);
+    border-radius: 50%;
+    background-color: tokens.$background-secondary;
+}
+
+.HomepageQuote__person {
+    display: flex;
+    flex-direction: column;
 }
 
 // Blog
@@ -602,10 +624,8 @@ html:has(.Homepage) {
 }
 
 // The box with the call to action
-// A line across the whole page divides the box from the sections above it.
 .HomepageCta {
     padding: $_section-space-mobile tokens.$space-700 0;
-    border-top: tokens.$border-width-100 solid $_section-line;
 
     @include breakpoint.up(tokens.$breakpoint-tablet) {
         padding-top: $_section-space;
