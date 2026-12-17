@@ -1,8 +1,7 @@
 'use client';
 
-import { Breadcrumbs, BreadcrumbsItem, Heading, Text } from '@alma-oss/spirit-web-react';
+import { Text } from '@alma-oss/spirit-web-react';
 import { listingPageLinks, PageActions } from '@local/domains/components/ui/PageActions';
-import { routes } from '@local/domains/routing/routes';
 import { ComponentSearch } from '../../../component-list-search';
 import { ComponentSortToggle } from '../../../component-list-sort';
 import './ComponentsPageHeader.scss';
@@ -10,41 +9,24 @@ import './ComponentsPageHeader.scss';
 const PAGE_TITLE = 'Components';
 const PAGE_DESCRIPTION = 'Explore the Spirit components, see how they look, and find the one you need.';
 
+// The same header as the sections of the homepage: the title with its description on the left, the action on the right.
 const ComponentsPageHeader = () => (
   <div className="ComponentsPageHeader">
-    <div className="ComponentsPageHeader__top">
+    <div className="ComponentsPageHeader__intro">
       <div className="ComponentsPageHeader__text">
-        <Breadcrumbs>
-          <BreadcrumbsItem key="homepage" href={routes.homepage}>
-            Spirit
-          </BreadcrumbsItem>
-          <BreadcrumbsItem key="components" href={routes.components} isCurrent>
-            Components
-          </BreadcrumbsItem>
-        </Breadcrumbs>
-
-        <div className="ComponentsPageHeader__title">
-          <Heading
-            elementType="h1"
-            size="large"
-            fontWeight="semibold"
-            marginBottom="space-0"
-            UNSAFE_className="docs-display-small"
-          >
-            {PAGE_TITLE}
-          </Heading>
-          <Text elementType="p" size="medium" marginBottom="space-0">
-            {PAGE_DESCRIPTION}
-          </Text>
-        </div>
+        <h1 className="ComponentsPageHeader__title">{PAGE_TITLE}</h1>
+        <Text elementType="p" size="xlarge" textColor="secondary" marginBottom="space-0">
+          {PAGE_DESCRIPTION}
+        </Text>
       </div>
-
-      <PageActions title={PAGE_TITLE} description={PAGE_DESCRIPTION} links={listingPageLinks} />
+      <div className="ComponentsPageHeader__action">
+        <PageActions title={PAGE_TITLE} description={PAGE_DESCRIPTION} links={listingPageLinks} />
+      </div>
     </div>
 
     <div className="ComponentsPageHeader__toolbar">
-      <ComponentSortToggle />
       <ComponentSearch />
+      <ComponentSortToggle />
     </div>
   </div>
 );

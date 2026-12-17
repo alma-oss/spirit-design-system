@@ -9,7 +9,6 @@ $_header-width: units.px-to-rem(592);
     display: flex;
     flex-direction: column;
     gap: $_category-gap;
-    padding-top: $_category-gap;
 }
 
 .CategoricalComponentList__category {

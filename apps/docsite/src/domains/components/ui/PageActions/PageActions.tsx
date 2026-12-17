@@ -65,11 +65,8 @@ const PageActions = ({ title, description = '', links }: PageActionsProps) => {
 
   return (
     <>
-      <SplitButton color="tertiary" size="small">
-        <Button onClick={copyPage}>
-          <Icon name="placeholder" />
-          Copy page
-        </Button>
+      <SplitButton color="secondary" size="small">
+        <Button onClick={copyPage}>Copy page</Button>
         <Dropdown
           id={`${id}-page-actions`}
           isOpen={isDropdownOpen}

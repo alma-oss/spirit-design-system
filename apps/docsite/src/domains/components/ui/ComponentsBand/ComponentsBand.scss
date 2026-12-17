@@ -5,36 +5,12 @@
 // the footer stay where they are on the other pages.
 $_listing-max-width: units.px-to-rem(1280);
 
-$_grid-cell: units.px-to-rem(16);
-$_grid-height: units.px-to-rem(620);
-$_grid-line: tokens.$background-secondary;
-
 .ComponentsBand {
     background-color: var(--spirit-color-background-primary);
 }
 
 .ComponentsBand__container {
-    position: relative; // keeps the content above the grid pattern of the listing header
     box-sizing: border-box;
-}
-
-// A faint grid behind the top of the listing. It fades in under the page header and out again over the first cards,
-// and reaches under the blocks that follow, which is why it has a height of its own.
-.ComponentsBand--header {
-    position: relative;
-}
-
-.ComponentsBand--header::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: $_grid-height;
-    background-image:
-        linear-gradient(to right, $_grid-line 1px, transparent 1px),
-        linear-gradient(to bottom, $_grid-line 1px, transparent 1px);
-    background-size: $_grid-cell $_grid-cell;
-    mask-image: linear-gradient(to bottom, transparent 5%, #000 45%, #000 72%, transparent 92%);
-    pointer-events: none;
 }
 
 // The listing has no lines. The detail keeps the vertical lines of the page on the whole height of its blocks.
@@ -44,9 +20,10 @@ $_grid-line: tokens.$background-secondary;
     border-inline: 1px solid var(--spirit-color-border-basic);
 }
 
+// The same space above the title as on the detail of a component.
 .ComponentsBand__container--header {
     padding-top: var(--spirit-space-1400);
-    padding-bottom: var(--spirit-space-1100);
+    padding-bottom: var(--spirit-space-1400); // the same space under the line as between the categories
 }
 
 .ComponentsBand__container--heading {

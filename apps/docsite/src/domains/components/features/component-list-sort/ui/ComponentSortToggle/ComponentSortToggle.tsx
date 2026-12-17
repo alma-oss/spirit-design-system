@@ -1,10 +1,11 @@
 'use client';
 
-import { SegmentedControl, SegmentedControlItem } from '@alma-oss/spirit-web-react';
+import { Icon, SegmentedControl, SegmentedControlItem, VisuallyHidden } from '@alma-oss/spirit-web-react';
 import React from 'react';
 import { SORT_OPTIONS, type SortOption } from '../../constants';
 import { useComponentsSortQueryState } from '../../hooks/useComponentsSortQueryState';
 
+// Icons only. The icons are placeholders until the final ones are drawn; the names stay for screen readers.
 const ComponentSortToggle = () => {
   const [sort, setSort] = useComponentsSortQueryState();
 
@@ -25,10 +26,12 @@ const ComponentSortToggle = () => {
       variant="fill"
     >
       <SegmentedControlItem id="sort-alphabetical" value={SORT_OPTIONS.ALPHABETICAL}>
-        Alphabetical
+        <Icon name="placeholder" boxSize={20} />
+        <VisuallyHidden>Alphabetical</VisuallyHidden>
       </SegmentedControlItem>
       <SegmentedControlItem id="sort-categorical" value={SORT_OPTIONS.CATEGORICAL}>
-        Categorical
+        <Icon name="placeholder" boxSize={20} />
+        <VisuallyHidden>Categorical</VisuallyHidden>
       </SegmentedControlItem>
     </SegmentedControl>
   );

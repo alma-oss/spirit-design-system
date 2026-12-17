@@ -33,11 +33,11 @@ const ComponentCard = ({ entry }: ComponentCardProps) => {
           color="primary"
           underlined="never"
           isStretched
-          UNSAFE_className="typography-body-large-semibold ComponentCard__name"
+          UNSAFE_className="typography-heading-small-semibold ComponentCard__name"
         >
           {component}
         </Link>
-        <p className="typography-body-small-regular text-secondary ComponentCard__description">{description}</p>
+        <p className="typography-body-medium-regular text-secondary ComponentCard__description">{description}</p>
       </div>
     </li>
   );

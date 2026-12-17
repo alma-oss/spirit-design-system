@@ -22,10 +22,10 @@ const CategoricalComponentList = ({ catalog, categories }: CategoricalComponentL
         {groups.map(({ category, description, components }) => (
           <section key={category} className="CategoricalComponentList__category" aria-label={category}>
             <div className="CategoricalComponentList__header">
-              <Heading elementType="h2" size="small" fontWeight="semibold" marginBottom="space-700">
+              <Heading elementType="h2" size="large" fontWeight="semibold" marginBottom="space-700">
                 {category}
               </Heading>
-              <Text elementType="p" size="large" textColor="secondary" marginBottom="space-0">
+              <Text elementType="p" size="xlarge" textColor="secondary" marginBottom="space-0">
                 {description}
               </Text>
             </div>
