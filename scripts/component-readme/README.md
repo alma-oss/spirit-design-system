@@ -11,7 +11,7 @@ yarn readme:build
 # Write the READMEs of one component
 yarn readme:build button
 
-# Fail when a README differs from the build (part of `yarn workspace @alma-oss/spirit-component-readme test`)
+# Fail when a README differs from the build (part of `yarn workspace @alma-oss/spirit-component-readme test`, and run in CI)
 yarn readme:check
 ```
 
