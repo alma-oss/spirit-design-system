@@ -46,6 +46,12 @@ describe('Section', () => {
     expect(screen.getByText('Content')).toBeInTheDocument();
   });
 
+  it('should not render an empty class attribute by default', () => {
+    const { container } = render(<Section>Content</Section>);
+
+    expect(container.querySelector('section')).not.toHaveAttribute('class');
+  });
+
   it('should render with background color', () => {
     render(
       <Section backgroundColor="primary" data-testid="section">

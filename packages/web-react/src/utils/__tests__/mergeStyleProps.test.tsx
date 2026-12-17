@@ -36,14 +36,14 @@ describe('mergeStyleProps', () => {
     it(`should handle missing class names and styles for ${label}`, () => {
       const result = mergeStyleProps(component, {
         testUnsafeClass: '',
-        testClass: '',
+        testClass: undefined,
         testUnsafeStyle: {},
         testStyle: {},
         testCustomVar: {},
       });
 
       expect(result).toEqual({
-        [classNameKey]: '',
+        [classNameKey]: undefined,
         [styleKey]: {},
       });
     });
@@ -68,7 +68,7 @@ describe('mergeStyleProps', () => {
       });
 
       expect(result).toEqual({
-        [classNameKey]: '',
+        [classNameKey]: undefined,
         [styleKey]: { color: 'red', backgroundColor: 'blue', '--custom-var': '10px' },
       });
     });
