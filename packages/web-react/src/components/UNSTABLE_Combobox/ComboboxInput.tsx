@@ -28,6 +28,7 @@ export interface ComboboxInputProps {
   inputRef: RefObject<HTMLInputElement | null>;
   inputValue: string;
   isDisabled: boolean;
+  isFocusWithin: boolean;
   isOpen: boolean;
   isRequired: boolean;
   label: string;
@@ -72,6 +73,7 @@ const ComboboxInput = (props: ComboboxInputProps) => {
     inputRef,
     inputValue,
     isDisabled,
+    isFocusWithin,
     isOpen,
     isRequired,
     label,
@@ -137,7 +139,7 @@ const ComboboxInput = (props: ComboboxInputProps) => {
           id={selectionId}
           className={displayContentsClass}
           aria-label={selectionAriaLabel}
-          aria-live="off"
+          aria-live={isFocusWithin ? 'polite' : 'off'}
           aria-atomic={false}
           aria-relevant="additions"
         >

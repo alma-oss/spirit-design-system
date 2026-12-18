@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
-import { fireEvent, render, screen, within } from '@testing-library/react';
-import React, { type ComponentProps } from 'react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import React, { type ComponentProps, useState } from 'react';
 import {
   accessibilityAriaDescribedByTest,
   accessibilityDisabledTest,
@@ -66,6 +66,58 @@ describe('UNSTABLE_Picker accessibility', () => {
       expect(selection).toHaveAttribute('aria-live', 'off');
       expect(selection).toHaveAttribute('aria-atomic', 'false');
       expect(selection).toHaveAttribute('aria-relevant', 'additions');
+    });
+
+    it('should arm the selection live region only while focus is inside the tag area', () => {
+      render(
+        <>
+          <PickerTest selectedKeys={['cs']} />
+          <button type="button">Outside</button>
+        </>,
+      );
+      const selection = document.getElementById(selectionDomId);
+      const row = within(selection as HTMLElement).getAllByRole('row')[0]!;
+
+      expect(selection).toHaveAttribute('aria-live', 'off');
+
+      act(() => row.focus());
+
+      expect(selection).toHaveAttribute('aria-live', 'polite');
+
+      act(() => screen.getByRole('button', { name: 'Outside' }).focus());
+
+      expect(selection).toHaveAttribute('aria-live', 'off');
+    });
+
+    it('should keep the selection live region off while the popover owns focus', () => {
+      render(<PickerTest selectedKeys={['cs']} />);
+
+      fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+
+      expect(document.getElementById(selectionDomId)).toHaveAttribute('aria-live', 'off');
+    });
+
+    it('should move focus to the selection element when the last tag is removed', () => {
+      const StatefulPicker = () => {
+        const [selectedKeys, setSelectedKeys] = useState(['cs']);
+
+        return <PickerTest selectedKeys={selectedKeys} onSelectionChange={setSelectedKeys} />;
+      };
+
+      render(<StatefulPicker />);
+      const selection = document.getElementById(selectionDomId);
+
+      act(() =>
+        within(selection as HTMLElement)
+          .getAllByRole('row')[0]!
+          .focus(),
+      );
+      fireEvent.keyDown(document.activeElement as HTMLElement, { key: 'Delete' });
+
+      expect(selection).toHaveAttribute('role', 'group');
+      expect(selection).toHaveAttribute('tabindex', '-1');
+      expect(selection).toHaveFocus();
+      expect(selection).toHaveAttribute('aria-live', 'off');
     });
 
     it('uses role grid when selection has tags', () => {
