@@ -51,6 +51,9 @@
             <span class="accessibility-hidden">Menu</span>
           </button>
          </li>
+         <li class="NavigationItem NavigationItem--alignmentYCenter d-none d-desktop-flex hide-from-visual-tests">
+           {{> focusRingToggle id="focus-ring-toggle"}}
+         </li>
          <li class="NavigationItem NavigationItem--alignmentYCenter d-none d-desktop-flex">
            {{> themeSwitcher isLabelHidden=true id="select-theme"}}
          </li>
@@ -100,6 +103,9 @@
           <ul>
             <li class="NavigationItem NavigationItem--alignmentYCenter">
               {{> themeSwitcher isLabelHidden=false id="theme-select-drawer"}}
+            </li>
+            <li class="NavigationItem NavigationItem--alignmentYCenter hide-from-visual-tests">
+              {{> focusRingToggle id="focus-ring-toggle-drawer"}}
             </li>
           </ul>
         </nav>

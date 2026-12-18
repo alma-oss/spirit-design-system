@@ -98,6 +98,38 @@
         document.addEventListener('readystatechange', () => syncSelects(storedTheme));
       }
 
+      // Adaptive focus ring feature flag toggle, persisted like the theme.
+      const FOCUS_RING_STORAGE_KEY = 'spirit-demo-adaptive-focus-ring';
+      const FOCUS_RING_CLASS = 'spirit-feature-enable-v6-adaptive-focus-ring';
+
+      const applyFocusRing = (isEnabled) => {
+        document.documentElement.classList.toggle(FOCUS_RING_CLASS, isEnabled);
+        document.querySelectorAll('[data-focus-ring-toggle]').forEach((toggle) => {
+          toggle.checked = isEnabled;
+        });
+      };
+
+      const toggleFocusRing = (event) => {
+        const isEnabled = event.currentTarget.checked;
+        applyFocusRing(isEnabled);
+        try {
+          localStorage.setItem(FOCUS_RING_STORAGE_KEY, String(isEnabled));
+        } catch (error) {
+          console.error('Failed to store the focus ring flag in localStorage', error);
+        }
+      };
+
+      let isFocusRingStored = false;
+      try {
+        isFocusRingStored = localStorage.getItem(FOCUS_RING_STORAGE_KEY) === 'true';
+      } catch (error) {
+        console.error('Failed to read the focus ring flag from localStorage', error);
+      }
+      if (isFocusRingStored) {
+        applyFocusRing(true);
+        document.addEventListener('readystatechange', () => applyFocusRing(true));
+      }
+
       const allowedOriginPattern = /^https:\/\/([a-zA-Z0-9-]+\.)*supernova-docs\.io$/;
 
       // Hide elements with hide-from-visual-tests class in Supernova component preview via postMessage

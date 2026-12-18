@@ -571,6 +571,25 @@ If you need the text content of your CardBody remains [selectable and copyable][
 <CardBody>
 ```
 
+#### Feature Flag: Adaptive Focus Ring
+
+By default, the focus outline wraps only the CardLink text, although the whole Card is clickable. With the
+`spirit-feature-enable-v6-adaptive-focus-ring` CSS class on a parent element or the `$enable-v6-adaptive-focus-ring`
+Sass flag, the focused CardLink hands its focus ring to the whole Card. The ring color follows the background around
+the Card. Other focusable elements inside the Card keep their own ring.
+
+```tsx
+<div className="spirit-feature-enable-v6-adaptive-focus-ring">
+  <Card isBoxed>
+    <CardBody>
+      <CardTitle>
+        <CardLink href="#">Card title</CardLink>
+      </CardTitle>
+    </CardBody>
+  </Card>
+</div>
+```
+
 ### API
 
 | Name          | Type          | Default | Required | Description     |
