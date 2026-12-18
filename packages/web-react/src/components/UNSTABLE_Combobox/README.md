@@ -89,9 +89,12 @@ Empty, loading, and tip content belong next to the options list — use `hasEmpt
 (defaults to i18n `combobox.emptyState` and `combobox.loading`). `emptyStateLabel` and `loadingLabel` stay
 top-level `ReactNode` slots and win when set.
 
-The filter input min-width follows the visible placeholder (`strings.selection.empty` / `label`, or `strings.addMore.label`) via
-`--spirit-combobox-input-min-width`. Override with
-`UNSAFE_style={{ '--spirit-combobox-input-min-width': '18ch' }}` when you need a fixed width.
+The filter input is as wide as the visible placeholder (`strings.selection.empty` / `label`, or `strings.addMore.label`),
+measured from the rendered text, so it follows the font and the actual characters.
+`--spirit-combobox-input-min-width` sets the input's minimum width, which applies when the placeholder is shorter or empty,
+for example after all options are selected. Set it with
+`UNSAFE_style={{ '--spirit-combobox-input-min-width': '18ch' }}` to keep room for typing or to keep the field from changing width
+when the placeholder changes.
 
 ### Options Popup: Listbox or Grid
 
