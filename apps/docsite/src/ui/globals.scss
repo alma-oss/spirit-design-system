@@ -1,8 +1,8 @@
 // 0. The docsite has its own maximum width of the page.
 //    The token must be configured before anything else loads the tokens.
-@use '../domains/homepage/ui/docsite-tokens' as docsite;
+@use 'layout';
 @use '@tokens' as tokens with (
-    $container-xlarge-max-width: docsite.$container-max-width // 0.
+    $container-xlarge-max-width: layout.$container-max-width // 0.
 );
 @use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
 @use '@almacareer/cookie-consent-manager/CookieConsentManager';

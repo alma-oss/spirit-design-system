@@ -1,7 +1,7 @@
 @use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
 @use '@alma-oss/spirit-web/src/scss/tools/units';
 @use '@tokens' as tokens;
-@use '../../ui/docsite-tokens' as docsite;
+@use '../../ui/theme';
 
 .Hero {
     // The decorative line is as wide as the viewport, so it must not make the page scroll horizontally.
@@ -42,7 +42,7 @@
             left: 50%;
             width: 100vw;
             height: tokens.$border-width-100;
-            background-color: docsite.$section-line;
+            background-color: theme.$section-line;
             transform: translateX(-50%);
         }
     }

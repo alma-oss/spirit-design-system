@@ -1,5 +1,5 @@
 @use '@alma-oss/spirit-web/src/scss/tools/units';
-@use '../../ui/docsite-tokens' as docsite;
+@use 'theme';
 
 .DesignTeaser__cell {
     min-width: 0;
@@ -14,7 +14,7 @@
 
 .DesignTeaser__assets {
     height: 100%;
-    background-color: docsite.$design-assets-background;
+    background-color: theme.$assets-background;
 }
 
 // Grid has no row-track size. An empty placeholder is shorter than the design, so the titles would not line up.

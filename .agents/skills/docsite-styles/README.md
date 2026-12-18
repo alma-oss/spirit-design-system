@@ -17,8 +17,8 @@ Use when you need to:
 ## What It Covers
 
 1. Converting legacy CSS modules to plain SCSS (the always-on stylesheet rules are in `apps/docsite/AGENTS.md`)
-2. `@use` imports for Spirit tools, Spirit tokens, and docsite tokens
-3. Values: `tokens.$...`, docsite hex values in `_docsite-tokens.scss`, and `units.px-to-rem()`
+2. `@use` imports for Spirit tools, Spirit tokens, and the docsite `theme` partials
+3. Values: `tokens.$...`, docsite hex values in the component folder's `_theme.scss`, and `units.px-to-rem()`
 4. Hover and reduced-motion media query patterns from `packages/web`
 5. Own-block selectors and positioning a child through a wrapper class
 6. The required homepage section rails and top rule in `PageSection.scss`
