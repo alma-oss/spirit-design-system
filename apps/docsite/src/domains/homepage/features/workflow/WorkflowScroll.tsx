@@ -59,7 +59,7 @@ const steps: WorkflowStep[] = [
     imageAlt: 'Preview of switching brand tokens',
     imageColor: 'accent-02-subtle',
     links: [
-      { label: 'Theme tokens', href: `${routes.design}/theme-tokens` },
+      { label: 'Theme tokens', href: `${routes.design}/colors/theme-tokens` },
       { label: 'Customization guide', href: `${routes.introduction}/how-to-customize-spirit` },
     ],
   },
