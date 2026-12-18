@@ -3,6 +3,7 @@ import React, { type ComponentProps, useState } from 'react';
 import '@testing-library/jest-dom';
 import { ClassNamePrefixProvider } from '../../../context';
 import { type SelectionGridRowProps, useDisclosureState } from '../../../hooks';
+import { type StyleProps } from '../../../types';
 import { UNSTABLE_Combobox, UNSTABLE_ComboboxOption, UNSTABLE_ComboboxSplitTag } from '..';
 
 const DISTANCES = ['+5 km', '+10 km'];
@@ -12,16 +13,25 @@ interface TestSplitTagRowProps {
   item: { value: string; label: string };
   onDistanceChange: (next: string) => void;
   onRemove: () => void;
+  popoverProps?: StyleProps;
   tagKeyboardProps?: SelectionGridRowProps;
 }
 
-const TestSplitTagRow = ({ distance, item, onDistanceChange, onRemove, tagKeyboardProps }: TestSplitTagRowProps) => {
+const TestSplitTagRow = ({
+  distance,
+  item,
+  onDistanceChange,
+  onRemove,
+  popoverProps,
+  tagKeyboardProps,
+}: TestSplitTagRowProps) => {
   const { isExpanded: isSelectOpen, toggle: onSelectToggle } = useDisclosureState({ defaultExpanded: false });
 
   return (
     <UNSTABLE_ComboboxSplitTag
       label={item.label}
       onRemove={onRemove}
+      popoverProps={popoverProps}
       tagKeyboardProps={tagKeyboardProps}
       select={{
         value: distance,
@@ -37,16 +47,20 @@ const TestSplitTagRow = ({ distance, item, onDistanceChange, onRemove, tagKeyboa
 };
 
 interface TestComboboxWithSplitTagsProps {
+  comboboxPopoverProps?: StyleProps;
   isDisabled?: boolean;
   onSelectionChange?: (keys: string[]) => void;
+  popoverProps?: StyleProps;
   selectedKeys?: string[];
   size?: ComponentProps<typeof UNSTABLE_Combobox>['size'];
   withKeyboardGrid?: boolean;
 }
 
 const TestComboboxWithSplitTags = ({
+  comboboxPopoverProps,
   isDisabled = false,
   onSelectionChange,
+  popoverProps,
   selectedKeys: selectedKeysProp = ['prague'],
   size,
   withKeyboardGrid = true,
@@ -69,6 +83,7 @@ const TestComboboxWithSplitTags = ({
       label="Locations"
       isDisabled={isDisabled}
       isOpen={isOpen}
+      popoverProps={comboboxPopoverProps}
       onToggle={() => setIsOpen((current) => !current)}
       selectedKeys={selectedKeys}
       onSelectionChange={handleSelectionChange}
@@ -83,6 +98,7 @@ const TestComboboxWithSplitTags = ({
             item={{ value: item.value, label: String(item.label) }}
             onDistanceChange={(next) => setDistances((current) => ({ ...current, [item.value]: next }))}
             onRemove={() => removeTagAtIndex(index)}
+            popoverProps={popoverProps}
             tagKeyboardProps={withKeyboardGrid ? getKeyboardGridRowProps(index) : undefined}
           />
         ))
@@ -99,6 +115,41 @@ const TestComboboxWithSplitTags = ({
 };
 
 describe('UNSTABLE_ComboboxSplitTag', () => {
+  it('should apply the default theme to the nested select popover', () => {
+    render(<TestComboboxWithSplitTags />);
+
+    expect(screen.getByRole('dialog', { name: 'Distance', hidden: true })).toHaveClass('theme-light-default');
+  });
+
+  it('should inherit popoverProps of the Combobox in the nested select popover', () => {
+    render(<TestComboboxWithSplitTags comboboxPopoverProps={{ theme: 'theme-light-on-brand' }} />);
+
+    expect(screen.getByRole('dialog', { name: 'Distance', hidden: true })).toHaveClass('theme-light-on-brand');
+  });
+
+  it('should prefer popoverProps of the split tag over popoverProps of the Combobox', () => {
+    render(
+      <TestComboboxWithSplitTags
+        comboboxPopoverProps={{ theme: 'theme-light-on-brand' }}
+        popoverProps={{ theme: 'theme-light-default' }}
+      />,
+    );
+
+    const popover = screen.getByRole('dialog', { name: 'Distance', hidden: true });
+
+    expect(popover).toHaveClass('theme-light-default');
+    expect(popover).not.toHaveClass('theme-light-on-brand');
+  });
+
+  it('should apply popoverProps to the nested select popover', () => {
+    render(<TestComboboxWithSplitTags popoverProps={{ theme: 'theme-light-on-brand' }} />);
+
+    const popover = screen.getByRole('dialog', { name: 'Distance', hidden: true });
+
+    expect(popover).toHaveClass('theme-light-on-brand');
+    expect(popover).not.toHaveClass('theme-light-default');
+  });
+
   it('should prefix display utility classes of the selection grid and tags', () => {
     const { container } = render(
       <ClassNamePrefixProvider value="test-prefix">

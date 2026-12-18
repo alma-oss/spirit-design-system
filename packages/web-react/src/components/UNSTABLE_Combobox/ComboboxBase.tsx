@@ -378,7 +378,15 @@ const ComboboxBase = (props: ComboboxBaseProps) => {
           [FormFieldsContext, { size }],
           [
             ComboboxContext,
-            { size, tagDescriptionId, isOpen, onToggle: handleDropdownToggle, isDisabled, splitTag: strings?.splitTag },
+            {
+              size,
+              tagDescriptionId,
+              isOpen,
+              onToggle: handleDropdownToggle,
+              isDisabled,
+              popoverProps,
+              splitTag: strings?.splitTag,
+            },
           ],
         ]}
       >

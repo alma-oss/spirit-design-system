@@ -28,7 +28,11 @@ const INPUT_IDS = {
     searchResults: 'combobox-search-results-input',
     lastSearches: 'combobox-last-searches-input',
     tip: 'combobox-tip-input',
-    locations: 'combobox-locations-input',
+    locations: [
+      'combobox-locations-default-input',
+      'combobox-locations-on-brand-input',
+      'combobox-locations-tertiary-input',
+    ],
   },
   'web-react': {
     default: 'combobox-demo-combobox-default-input',
@@ -36,9 +40,15 @@ const INPUT_IDS = {
     searchResults: 'combobox-demo-combobox-search-results-input',
     lastSearches: 'combobox-demo-combobox-last-searches-grid-input',
     tip: 'combobox-demo-combobox-custom-content-input',
-    locations: 'combobox-demo-combobox-locations-input',
+    locations: [
+      'combobox-demo-combobox-locations-default-input',
+      'combobox-demo-combobox-locations-on-brand-input',
+      'combobox-demo-combobox-locations-tertiary-input',
+    ],
   },
 } as const;
+
+const LOCATIONS_TEST_NAMES = ['locations', 'locations-on-brand', 'locations-tertiary-on-brand-popover'] as const;
 
 const getComboboxOpenTestConfigs = (packageName: string): ComboboxOpenTestConfig[] => {
   const ids = packageName === 'web' ? INPUT_IDS.web : INPUT_IDS['web-react'];
@@ -52,7 +62,7 @@ const getComboboxOpenTestConfigs = (packageName: string): ComboboxOpenTestConfig
   ];
 };
 
-const getLocationsInputId = (packageName: string): string => {
+const getLocationsInputIds = (packageName: string): readonly string[] => {
   return packageName === 'web' ? INPUT_IDS.web.locations : INPUT_IDS['web-react'].locations;
 };
 
@@ -106,8 +116,8 @@ const runComboboxOpenTests = async (page: Page, componentName: string, packageNa
 };
 
 /**
- * Locations: select a city, then open the nested SplitTag distance select
- * (Combobox popover closes when the distance menu opens).
+ * Locations: every demo has Praha preselected, so open the nested SplitTag distance select
+ * (Combobox popover closes when the distance menu opens) and check its popover theme.
  *
  * @param page
  * @param componentName
@@ -118,34 +128,53 @@ const runLocationsSplitTagOpenTest = async (
   componentName: string,
   packageName: string,
 ): Promise<void> => {
-  const inputId = getLocationsInputId(packageName);
-  const restoreSections = await isolateComboboxSection(page, inputId);
-  const input = page.locator(`[id="${inputId}"]`);
+  const inputIds = getLocationsInputIds(packageName);
 
-  await input.click();
+  // Creating a SplitTag from an option click: deselect the preselected city and select it again.
+  const [firstInputId] = inputIds;
+  const restoreFirstSection = await isolateComboboxSection(page, firstInputId);
+  const firstInput = page.locator(`[id="${firstInputId}"]`);
+  const pragueRows = page.getByRole('row', { name: 'Praha, +5 km' });
+  // All three demos have Praha preselected, so the other two rows stay on the page.
+  const otherDemosRowCount = inputIds.length - 1;
 
-  await expect(input).toHaveAttribute('aria-expanded', 'true');
+  for (const expectedRowCount of [otherDemosRowCount, inputIds.length]) {
+    const isExpanded = await firstInput.getAttribute('aria-expanded');
 
-  await page.getByRole('option', { name: 'Praha' }).click();
+    if (isExpanded !== 'true') {
+      await firstInput.click();
+    }
 
-  await expect(page.getByRole('row', { name: 'Praha, +5 km' })).toBeVisible();
+    await page.getByRole('option', { name: 'Praha' }).first().click();
 
-  const distanceTrigger = page.getByRole('button', { name: 'Select distance, selected +5 km' });
+    await expect(pragueRows).toHaveCount(expectedRowCount);
+  }
 
-  await distanceTrigger.click();
-
-  await expect(input).toHaveAttribute('aria-expanded', 'false');
-  await expect(distanceTrigger).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.getByRole('listbox', { name: 'Distance' })).toBeVisible();
-  await expect(page.getByRole('listbox', { name: 'Locations' })).toBeHidden();
-
-  await takeScreenshot(page, `${componentName}-locations`);
   await page.keyboard.press('Escape');
+  await restoreFirstSection();
 
-  await expect(distanceTrigger).toHaveAttribute('aria-expanded', 'false');
+  for (const [index, inputId] of inputIds.entries()) {
+    const restoreSections = await isolateComboboxSection(page, inputId);
+    const input = page.locator(`[id="${inputId}"]`);
+    const distanceTrigger = page.getByRole('button', { name: 'Select distance, selected +5 km' }).nth(index);
 
-  await restoreSections();
-  await page.waitForTimeout(300);
+    await expect(page.getByRole('row', { name: 'Praha, +5 km' }).nth(index)).toBeVisible();
+
+    await distanceTrigger.click();
+
+    await expect(input).toHaveAttribute('aria-expanded', 'false');
+    await expect(distanceTrigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('listbox', { name: 'Distance' })).toBeVisible();
+    await expect(page.getByRole('listbox', { name: 'Locations' })).toBeHidden();
+
+    await takeScreenshot(page, `${componentName}-${LOCATIONS_TEST_NAMES[index]}`);
+    await page.keyboard.press('Escape');
+
+    await expect(distanceTrigger).toHaveAttribute('aria-expanded', 'false');
+
+    await restoreSections();
+    await page.waitForTimeout(300);
+  }
 };
 
 const runComponentCompareTests = ({ componentsDir, packageName, componentName }: TestConfig): void => {
