@@ -183,7 +183,7 @@ on a themed surface (for example `theme-light-on-brand`).
       <div
         role="dialog"
         aria-label="Distance options"
-        class="DropdownPopover placement-bottom-start theme-light-on-brand"
+        class="DropdownPopover placement-bottom-start theme-light-default"
         data-spirit-placement="bottom-start"
         id="split-tag-radius-themed"
       >

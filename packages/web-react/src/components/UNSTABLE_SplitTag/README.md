@@ -173,7 +173,7 @@ popover on a themed surface (for example `theme-light-on-brand`).
     <Tag>Prague</Tag>
     <Dropdown id="split-tag-radius-themed" isOpen={isOpen} onToggle={onToggle} placement="bottom-start">
       <DropdownTrigger elementType={Tag}>+5 km</DropdownTrigger>
-      <DropdownPopover aria-label="Distance options" theme="theme-light-on-brand">
+      <DropdownPopover aria-label="Distance options" theme="theme-light-default">
         {/* Listbox options */}
       </DropdownPopover>
     </Dropdown>
