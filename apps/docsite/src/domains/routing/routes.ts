@@ -22,7 +22,7 @@ export const componentSegments = {
 const designRoute = `${ROUTE_DELIMITER}design`;
 
 const designSegments = {
-  colorPalette: 'color-palette',
+  primitives: 'colors/primitives',
 };
 
 const designPageRoute = (segment: string) => `${designRoute}${ROUTE_DELIMITER}${segment}`;
@@ -39,7 +39,7 @@ export const routes = {
   introduction: `${ROUTE_DELIMITER}introduction`,
   design: designRoute,
   designPages: {
-    colorPalette: designPageRoute(designSegments.colorPalette),
+    primitives: designPageRoute(designSegments.primitives),
   },
   components: componentsRoute,
   icons: `${ROUTE_DELIMITER}icons`,
