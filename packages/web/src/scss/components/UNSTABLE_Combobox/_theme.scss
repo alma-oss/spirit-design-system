@@ -7,7 +7,7 @@ $padding-y: calc(#{tokens.$space-400} - #{tokens.$border-width-100});
 $empty-state-color: tokens.$text-secondary;
 $empty-state-padding: tokens.$space-600 tokens.$space-700;
 
-$input-min-width: 11ch;
+$input-min-width: 3ch;
 
 $option-cell-gap: tokens.$space-500;
 
