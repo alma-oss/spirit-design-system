@@ -331,6 +331,12 @@ The demo script reads `data-spirit-combobox-tag-template` on `.UNSTABLE_Combobox
 </div>
 ```
 
+The distance `DropdownPopover` lives inside the SplitTag template, which sets `theme-light-default` on it. When the
+Combobox popover has a `theme-*` utility class (for example `theme-light-on-brand`), the demo script copies it to the
+distance popover, like `popoverProps` in React. To give the distance popover a different theme, set
+`data-spirit-combobox-split-tag-popover-theme="theme-light-on-brand"` on `.UNSTABLE_Combobox`, like `popoverProps` on
+`UNSTABLE_ComboboxSplitTag` in React. The template class is only the fallback.
+
 ## Contextual Help
 
 Place [ContextualHelp][contextual-help] next to a visible Label in a horizontal Flex. Use an accessible name that

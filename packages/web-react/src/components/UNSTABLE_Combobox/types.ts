@@ -197,6 +197,8 @@ export interface UnstableComboboxSplitTagProps {
   /** Primary label segment (e.g. city name). */
   label: ReactNode;
   onRemove: () => void;
+  /** Props for the `DropdownPopover` of the nested select. */
+  popoverProps?: StyleProps;
   removeLabel?: TranslatableString;
   tagKeyboardProps?: SelectionGridRowProps;
   isDisabled?: boolean;
@@ -227,6 +229,8 @@ export interface UnstableComboboxContextType {
   /** Toggle the Combobox options popover. */
   onToggle?: () => void;
   isDisabled?: boolean;
+  /** Props of the Combobox `DropdownPopover`, inherited by the nested split-tag select popover. */
+  popoverProps?: StyleProps;
   /** Default accessible names for nested split-tag selects. */
   splitTag?: UnstableComboboxStrings['splitTag'];
 }

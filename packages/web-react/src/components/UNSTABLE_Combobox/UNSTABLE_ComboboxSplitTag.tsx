@@ -12,6 +12,8 @@ import { Stack } from '../Stack';
 import { Tag } from '../Tag';
 import UNSTABLE_SplitTag from '../UNSTABLE_SplitTag/UNSTABLE_SplitTag';
 import { VisuallyHidden } from '../VisuallyHidden';
+import { useComboboxContext } from './ComboboxContext';
+import { DEFAULT_POPOVER_PROPS } from './constants';
 import type { SpiritUnstableComboboxSplitTagProps } from './types';
 import { useComboboxSplitTag } from './useComboboxSplitTag';
 
@@ -26,6 +28,8 @@ import { useComboboxSplitTag } from './useComboboxSplitTag';
  * @param props Combobox split-tag props
  */
 const UNSTABLE_ComboboxSplitTag = (props: SpiritUnstableComboboxSplitTagProps) => {
+  const { popoverProps: comboboxPopoverProps } = useComboboxContext();
+  const { popoverProps = comboboxPopoverProps ?? DEFAULT_POPOVER_PROPS } = props;
   const {
     closeButtonRef,
     dropdownId,
@@ -88,7 +92,7 @@ const UNSTABLE_ComboboxSplitTag = (props: SpiritUnstableComboboxSplitTagProps) =
                 <Icon name="chevron-down" />
               </ControlButton>
             </DropdownTrigger>
-            <DropdownPopover aria-label={listboxLabel}>
+            <DropdownPopover {...popoverProps} aria-label={listboxLabel}>
               <Stack ref={listboxRef} role="listbox" aria-label={listboxLabel} spacing="space-300">
                 {selectOptions.map((option) => {
                   const isSelected = select.value === option.value;

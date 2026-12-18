@@ -89,7 +89,7 @@
             </span>
           </button>
           <div
-            class="DropdownPopover placement-bottom-start"
+            class="DropdownPopover placement-bottom-start theme-light-default"
             role="dialog"
             aria-label="Distance options"
             data-spirit-placement="bottom-start"
@@ -582,124 +582,381 @@
 
     <h2 class="docs-Heading">Locations (with SplitTag)</h2>
 
-    <div class="docs-Stack docs-Stack--start">
+    <div class="docs-Stack docs-Stack--stretch">
 
-      <div
-        class="UNSTABLE_Combobox"
-        data-spirit-element="combobox"
-        data-spirit-combobox-tag-template="combobox-split-tag-template"
-      >
+      <div class="Grid Grid--cols-1 Grid--desktop--cols-3 Grid--alignmentYTop">
 
-        <div class="Stack Stack--spacing" style="--stack-spacing: var(--spirit-space-400);">
-          <label
-            class="Label Label--medium"
-            id="combobox-locations-label"
-            for="combobox-locations-input"
-          >Locations</label>
+        <div class="rounded-300 py-800 px-0 px-desktop-800">
 
-          <div class="Dropdown">
+          <div
+            class="UNSTABLE_Combobox"
+            data-spirit-element="combobox"
+            data-spirit-combobox-tag-template="combobox-split-tag-template"
+          >
 
-            <div
-              class="InputContainer InputContainer--fill InputContainer--medium"
-              role="group"
-              aria-label="Locations"
-            >
+            <div class="Stack Stack--spacing" style="--stack-spacing: var(--spirit-space-400);">
+              <label
+                class="Label Label--medium"
+                id="combobox-locations-default-label"
+                for="combobox-locations-default-input"
+              >Locations</label>
 
-              <div class="UNSTABLE_ComboboxSelection">
+              <div class="Dropdown">
+
                 <div
+                  class="InputContainer InputContainer--fill InputContainer--medium"
                   role="group"
-                  id="combobox-locations-selection"
-                  class="d-contents"
-                  aria-label="Selected Locations"
-                  aria-live="off"
-                  aria-atomic="false"
-                  aria-relevant="additions"
-                  data-spirit-combobox-selection
-                ></div>
-                <input
-                  type="text"
-                  id="combobox-locations-input"
-                  role="combobox"
-                  aria-haspopup="listbox"
-                  aria-expanded="false"
-                  aria-controls="combobox-locations-listbox"
-                  aria-autocomplete="list"
-                  autocomplete="off"
-                  placeholder="Locations"
-                  class="UNSTABLE_Combobox__input"
-                  data-spirit-combobox-input
-                />
-              </div>
+                  aria-label="Locations"
+                >
 
+                  <div class="UNSTABLE_ComboboxSelection">
+                    <div
+                      role="group"
+                      id="combobox-locations-default-selection"
+                      class="d-contents"
+                      aria-label="Selected Locations"
+                      aria-live="off"
+                      aria-atomic="false"
+                      aria-relevant="additions"
+                      data-spirit-combobox-selection
+                    ></div>
+                    <input
+                      type="text"
+                      id="combobox-locations-default-input"
+                      role="combobox"
+                      aria-haspopup="listbox"
+                      aria-expanded="false"
+                      aria-controls="combobox-locations-default-listbox"
+                      aria-autocomplete="list"
+                      autocomplete="off"
+                      placeholder="Locations"
+                      class="UNSTABLE_Combobox__input"
+                      data-spirit-combobox-input
+                    />
+                  </div>
+
+                </div>
+
+                <div
+                  class="DropdownPopover placement-bottom-start"
+                  role="dialog"
+                  aria-labelledby="combobox-locations-default-label"
+                  data-spirit-combobox-listbox
+                >
+                  <div
+                    class="Stack Stack--spacing"
+                    style="--stack-spacing: var(--spirit-space-300);"
+                    role="listbox"
+                    id="combobox-locations-default-listbox"
+                    aria-labelledby="combobox-locations-default-label"
+                    aria-multiselectable="true"
+                  >
+                    <div
+                      role="option"
+                      id="combobox-locations-default-prague"
+                      aria-selected="true"
+                      class="Item Item--medium color-scheme-on-selected-subtle bg-color-scheme"
+                    >
+                      <span class="Label Label--medium element-stretched cursor-pointer">Praha</span>
+                    </div>
+                    <div
+                      role="option"
+                      id="combobox-locations-default-brno"
+                      aria-selected="false"
+                      class="Item Item--medium"
+                    >
+                      <span class="Label Label--medium element-stretched cursor-pointer">Brno</span>
+                    </div>
+                    <div
+                      role="option"
+                      id="combobox-locations-default-ostrava"
+                      aria-selected="false"
+                      class="Item Item--medium"
+                    >
+                      <span class="Label Label--medium element-stretched cursor-pointer">Ostrava</span>
+                    </div>
+                    <div
+                      role="option"
+                      id="combobox-locations-default-plzen"
+                      aria-selected="false"
+                      class="Item Item--medium"
+                    >
+                      <span class="Label Label--medium element-stretched cursor-pointer">Plzeň</span>
+                    </div>
+                    <div
+                      role="option"
+                      id="combobox-locations-default-liberec"
+                      aria-selected="false"
+                      class="Item Item--medium"
+                    >
+                      <span class="Label Label--medium element-stretched cursor-pointer">Liberec</span>
+                    </div>
+                  </div>
+
+                  <div
+                    data-spirit-combobox-empty-state
+                    role="status"
+                    aria-live="polite"
+                    class="UNSTABLE_Combobox__emptyState"
+                    hidden
+                  >Nothing found</div>
+                </div>
+
+              </div>
             </div>
+          </div>
+
+        </div>
+
+        <div class="theme-light-on-brand bg-primary rounded-300 p-800">
+
+          <div class="theme-light-default">
 
             <div
-              class="DropdownPopover placement-bottom-start"
-              role="dialog"
-              aria-labelledby="combobox-locations-label"
-              data-spirit-combobox-listbox
+              class="UNSTABLE_Combobox"
+              data-spirit-element="combobox"
+              data-spirit-combobox-tag-template="combobox-split-tag-template"
             >
-              <div
-                class="Stack Stack--spacing"
-                style="--stack-spacing: var(--spirit-space-300);"
-                role="listbox"
-                id="combobox-locations-listbox"
-                aria-labelledby="combobox-locations-label"
-                aria-multiselectable="true"
-              >
-                <div
-                  role="option"
-                  id="combobox-locations-prague"
-                  aria-selected="false"
-                  class="Item Item--medium"
-                >
-                  <span class="Label Label--medium element-stretched cursor-pointer">Praha</span>
-                </div>
-                <div
-                  role="option"
-                  id="combobox-locations-brno"
-                  aria-selected="false"
-                  class="Item Item--medium"
-                >
-                  <span class="Label Label--medium element-stretched cursor-pointer">Brno</span>
-                </div>
-                <div
-                  role="option"
-                  id="combobox-locations-ostrava"
-                  aria-selected="false"
-                  class="Item Item--medium"
-                >
-                  <span class="Label Label--medium element-stretched cursor-pointer">Ostrava</span>
-                </div>
-                <div
-                  role="option"
-                  id="combobox-locations-plzen"
-                  aria-selected="false"
-                  class="Item Item--medium"
-                >
-                  <span class="Label Label--medium element-stretched cursor-pointer">Plzeň</span>
-                </div>
-                <div
-                  role="option"
-                  id="combobox-locations-liberec"
-                  aria-selected="false"
-                  class="Item Item--medium"
-                >
-                  <span class="Label Label--medium element-stretched cursor-pointer">Liberec</span>
+
+              <div class="Stack Stack--spacing" style="--stack-spacing: var(--spirit-space-400);">
+                <label
+                  class="Label Label--medium theme-light-on-brand"
+                  id="combobox-locations-on-brand-label"
+                  for="combobox-locations-on-brand-input"
+                >Locations</label>
+
+                <div class="Dropdown">
+
+                  <div
+                    class="InputContainer InputContainer--fill InputContainer--medium"
+                    role="group"
+                    aria-label="Locations"
+                  >
+
+                    <div class="UNSTABLE_ComboboxSelection">
+                      <div
+                        role="group"
+                        id="combobox-locations-on-brand-selection"
+                        class="d-contents"
+                        aria-label="Selected Locations"
+                        aria-live="off"
+                        aria-atomic="false"
+                        aria-relevant="additions"
+                        data-spirit-combobox-selection
+                      ></div>
+                      <input
+                        type="text"
+                        id="combobox-locations-on-brand-input"
+                        role="combobox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-controls="combobox-locations-on-brand-listbox"
+                        aria-autocomplete="list"
+                        autocomplete="off"
+                        placeholder="Locations"
+                        class="UNSTABLE_Combobox__input"
+                        data-spirit-combobox-input
+                      />
+                    </div>
+
+                  </div>
+
+                  <div
+                    class="DropdownPopover placement-bottom-start theme-light-default"
+                    role="dialog"
+                    aria-labelledby="combobox-locations-on-brand-label"
+                    data-spirit-combobox-listbox
+                  >
+                    <div
+                      class="Stack Stack--spacing"
+                      style="--stack-spacing: var(--spirit-space-300);"
+                      role="listbox"
+                      id="combobox-locations-on-brand-listbox"
+                      aria-labelledby="combobox-locations-on-brand-label"
+                      aria-multiselectable="true"
+                    >
+                      <div
+                        role="option"
+                        id="combobox-locations-on-brand-prague"
+                        aria-selected="true"
+                        class="Item Item--medium color-scheme-on-selected-subtle bg-color-scheme"
+                      >
+                        <span class="Label Label--medium element-stretched cursor-pointer">Praha</span>
+                      </div>
+                      <div
+                        role="option"
+                        id="combobox-locations-on-brand-brno"
+                        aria-selected="false"
+                        class="Item Item--medium"
+                      >
+                        <span class="Label Label--medium element-stretched cursor-pointer">Brno</span>
+                      </div>
+                      <div
+                        role="option"
+                        id="combobox-locations-on-brand-ostrava"
+                        aria-selected="false"
+                        class="Item Item--medium"
+                      >
+                        <span class="Label Label--medium element-stretched cursor-pointer">Ostrava</span>
+                      </div>
+                      <div
+                        role="option"
+                        id="combobox-locations-on-brand-plzen"
+                        aria-selected="false"
+                        class="Item Item--medium"
+                      >
+                        <span class="Label Label--medium element-stretched cursor-pointer">Plzeň</span>
+                      </div>
+                      <div
+                        role="option"
+                        id="combobox-locations-on-brand-liberec"
+                        aria-selected="false"
+                        class="Item Item--medium"
+                      >
+                        <span class="Label Label--medium element-stretched cursor-pointer">Liberec</span>
+                      </div>
+                    </div>
+
+                    <div
+                      data-spirit-combobox-empty-state
+                      role="status"
+                      aria-live="polite"
+                      class="UNSTABLE_Combobox__emptyState"
+                      hidden
+                    >Nothing found</div>
+                  </div>
+
                 </div>
               </div>
-
-              <div
-                data-spirit-combobox-empty-state
-                role="status"
-                aria-live="polite"
-                class="UNSTABLE_Combobox__emptyState"
-                hidden
-              >Nothing found</div>
             </div>
 
           </div>
+
         </div>
+
+        <div class="bg-tertiary rounded-300 p-800">
+
+          <div
+            class="UNSTABLE_Combobox"
+            data-spirit-element="combobox"
+            data-spirit-combobox-tag-template="combobox-split-tag-template"
+            data-spirit-combobox-split-tag-popover-theme="theme-light-on-brand"
+          >
+
+            <div class="Stack Stack--spacing" style="--stack-spacing: var(--spirit-space-400);">
+              <label
+                class="Label Label--medium"
+                id="combobox-locations-tertiary-label"
+                for="combobox-locations-tertiary-input"
+              >Locations</label>
+
+              <div class="Dropdown">
+
+                <div
+                  class="InputContainer InputContainer--fill InputContainer--medium"
+                  role="group"
+                  aria-label="Locations"
+                >
+
+                  <div class="UNSTABLE_ComboboxSelection">
+                    <div
+                      role="group"
+                      id="combobox-locations-tertiary-selection"
+                      class="d-contents"
+                      aria-label="Selected Locations"
+                      aria-live="off"
+                      aria-atomic="false"
+                      aria-relevant="additions"
+                      data-spirit-combobox-selection
+                    ></div>
+                    <input
+                      type="text"
+                      id="combobox-locations-tertiary-input"
+                      role="combobox"
+                      aria-haspopup="listbox"
+                      aria-expanded="false"
+                      aria-controls="combobox-locations-tertiary-listbox"
+                      aria-autocomplete="list"
+                      autocomplete="off"
+                      placeholder="Locations"
+                      class="UNSTABLE_Combobox__input"
+                      data-spirit-combobox-input
+                    />
+                  </div>
+
+                </div>
+
+                <div
+                  class="DropdownPopover placement-bottom-start theme-light-default"
+                  role="dialog"
+                  aria-labelledby="combobox-locations-tertiary-label"
+                  data-spirit-combobox-listbox
+                >
+                  <div
+                    class="Stack Stack--spacing"
+                    style="--stack-spacing: var(--spirit-space-300);"
+                    role="listbox"
+                    id="combobox-locations-tertiary-listbox"
+                    aria-labelledby="combobox-locations-tertiary-label"
+                    aria-multiselectable="true"
+                  >
+                    <div
+                      role="option"
+                      id="combobox-locations-tertiary-prague"
+                      aria-selected="true"
+                      class="Item Item--medium color-scheme-on-selected-subtle bg-color-scheme"
+                    >
+                      <span class="Label Label--medium element-stretched cursor-pointer">Praha</span>
+                    </div>
+                    <div
+                      role="option"
+                      id="combobox-locations-tertiary-brno"
+                      aria-selected="false"
+                      class="Item Item--medium"
+                    >
+                      <span class="Label Label--medium element-stretched cursor-pointer">Brno</span>
+                    </div>
+                    <div
+                      role="option"
+                      id="combobox-locations-tertiary-ostrava"
+                      aria-selected="false"
+                      class="Item Item--medium"
+                    >
+                      <span class="Label Label--medium element-stretched cursor-pointer">Ostrava</span>
+                    </div>
+                    <div
+                      role="option"
+                      id="combobox-locations-tertiary-plzen"
+                      aria-selected="false"
+                      class="Item Item--medium"
+                    >
+                      <span class="Label Label--medium element-stretched cursor-pointer">Plzeň</span>
+                    </div>
+                    <div
+                      role="option"
+                      id="combobox-locations-tertiary-liberec"
+                      aria-selected="false"
+                      class="Item Item--medium"
+                    >
+                      <span class="Label Label--medium element-stretched cursor-pointer">Liberec</span>
+                    </div>
+                  </div>
+
+                  <div
+                    data-spirit-combobox-empty-state
+                    role="status"
+                    aria-live="polite"
+                    class="UNSTABLE_Combobox__emptyState"
+                    hidden
+                  >Nothing found</div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
       </div>
 
     </div>
