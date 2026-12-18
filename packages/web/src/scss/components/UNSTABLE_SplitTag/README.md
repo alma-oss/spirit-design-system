@@ -156,6 +156,44 @@ Use `Tag` as the one interactive remove control and render the nested `ControlBu
 | large    | small              |
 | xlarge   | small              |
 
+## Themes
+
+Add a theme utility class to `.DropdownPopover` to match the surface the SplitTag sits on. Without a theme class,
+the popover inherits the theme of its surroundings, so add `theme-light-default` explicitly to keep a light popover
+on a themed surface (for example `theme-light-on-brand`).
+
+```html
+<div class="theme-light-on-brand bg-primary rounded-300 p-800">
+  <div class="UNSTABLE_SplitTag" role="group" aria-label="Prague distance filter, radius +5 km">
+    <span class="Tag Tag--neutral Tag--medium color-scheme-on-neutral-basic">Prague</span>
+    <div class="Dropdown">
+      <button
+        type="button"
+        class="Tag Tag--neutral Tag--medium color-scheme-on-neutral-basic"
+        data-spirit-toggle="dropdown"
+        data-spirit-target="#split-tag-radius-themed"
+        aria-expanded="false"
+        aria-controls="split-tag-radius-themed"
+        aria-haspopup="dialog"
+        data-spirit-autoclose="true"
+        aria-label="Select distance, selected +5 km"
+      >
+        +5 km
+      </button>
+      <div
+        role="dialog"
+        aria-label="Distance options"
+        class="DropdownPopover placement-bottom-start theme-light-default"
+        data-spirit-placement="bottom-start"
+        id="split-tag-radius-themed"
+      >
+        <!-- Listbox options -->
+      </div>
+    </div>
+  </div>
+</div>
+```
+
 ## Accessibility
 
 Grouping semantics are not set on `UNSTABLE_SplitTag` segments by default. When the segments represent one
