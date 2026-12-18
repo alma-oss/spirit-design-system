@@ -10,6 +10,7 @@ import {
   filterComboboxLanguageOptions,
   renderComboboxLanguageItems,
 } from '../demo/ComboboxLanguageItems';
+import ComboboxLocations from '../demo/ComboboxLocations';
 import ReadMe from '../README.md?raw';
 import { UNSTABLE_Combobox } from '..';
 
@@ -17,6 +18,7 @@ const PLAYGROUND_COMBOBOX_ID = 'story-combobox-playground';
 
 type ComboboxStoryArgs = React.ComponentProps<typeof UNSTABLE_Combobox> & {
   showContextualHelp?: boolean;
+  showSplitTag?: boolean;
 };
 
 const meta = {
@@ -32,6 +34,11 @@ const meta = {
     showContextualHelp: {
       control: 'boolean',
       description: 'Shows `ContextualHelp` next to the label.',
+      table: { defaultValue: { summary: 'false' } },
+    },
+    showSplitTag: {
+      control: 'boolean',
+      description: 'Renders the Locations composition with `UNSTABLE_ComboboxSplitTag`.',
       table: { defaultValue: { summary: 'false' } },
     },
     hasValidationIcon: {
@@ -57,6 +64,10 @@ const meta = {
       table: { defaultValue: { summary: 'false' } },
     },
     label: { control: 'text' },
+    popoverProps: {
+      control: 'object',
+      description: 'Props for the `DropdownPopover`. Split-tag select popovers inherit them.',
+    },
     size: {
       control: 'select',
       options: [...Object.values(Sizes), undefined],
@@ -81,6 +92,7 @@ const meta = {
   },
   args: {
     showContextualHelp: false,
+    showSplitTag: false,
     id: PLAYGROUND_COMBOBOX_ID,
     label: 'Languages',
     helperText: 'You can select multiple languages.',
@@ -98,7 +110,7 @@ export default meta;
 type Story = StoryObj<ComboboxStoryArgs>;
 
 const PlaygroundRender = (args: ComboboxStoryArgs) => {
-  const { showContextualHelp, ...comboboxArgs } = args;
+  const { showContextualHelp, showSplitTag, ...comboboxArgs } = args;
   const [isOpen, onToggle] = useToggle(false);
   const [selectedKeys, setSelectedKeys] = useState<string[]>(['cs']);
   const [inputValue, setInputValue] = useState('');
@@ -107,6 +119,16 @@ const PlaygroundRender = (args: ComboboxStoryArgs) => {
     () => filterComboboxLanguageOptions(inputValue, COMBOBOX_LANGUAGE_OPTIONS),
     [inputValue],
   );
+
+  if (showSplitTag) {
+    return (
+      <ComboboxLocations
+        defaultSelectedKeys={['prague']}
+        id={comboboxArgs.id}
+        popoverProps={comboboxArgs.popoverProps}
+      />
+    );
+  }
 
   return (
     <UNSTABLE_Combobox

@@ -2,13 +2,12 @@
 
 import React, { type FocusEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { ContextPropsProvider } from '../../context';
-import type { StyleProps } from '../../types';
 import { DropdownPopover } from '../Dropdown';
 import { Stack } from '../Stack';
 import { ComboboxPopoverContextProvider } from './ComboboxPopoverContext';
-import type { ComboboxOptionsRole, UnstableComboboxPopoverContextValue } from './types';
+import type { ComboboxOptionsRole, UnstableComboboxPopoverContextValue, UnstableComboboxPopoverProps } from './types';
 
-export interface ComboboxPopoverContentProps {
+export interface ComboboxPopoverContentProps extends UnstableComboboxPopoverProps {
   auxiliaryContent?: ReactNode;
   children?: ReactNode;
   emptyStateClassName: string;
@@ -24,7 +23,6 @@ export interface ComboboxPopoverContentProps {
   loadingLabel: ReactNode;
   optionsRole: ComboboxOptionsRole | null;
   popoverContextValue: UnstableComboboxPopoverContextValue;
-  popoverProps?: StyleProps;
   shouldRenderOptions: boolean;
   showEmptyState: boolean;
 }
