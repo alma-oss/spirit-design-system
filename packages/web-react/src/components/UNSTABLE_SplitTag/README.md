@@ -161,6 +161,26 @@ nested components can override this default when a specific segment or dropdown 
 </UNSTABLE_SplitTag>
 ```
 
+## Themes
+
+Pass `theme` directly to `DropdownPopover` to match the surface the SplitTag sits on. Without a `theme` prop,
+the popover inherits the theme of its surroundings, so set `theme="theme-light-default"` explicitly to keep a light
+popover on a themed surface (for example `theme-light-on-brand`).
+
+```tsx
+<Box theme="theme-light-on-brand" backgroundColor="primary" padding="space-800" borderRadius="300">
+  <UNSTABLE_SplitTag>
+    <Tag>Prague</Tag>
+    <Dropdown id="split-tag-radius-themed" isOpen={isOpen} onToggle={onToggle} placement="bottom-start">
+      <DropdownTrigger elementType={Tag}>+5 km</DropdownTrigger>
+      <DropdownPopover aria-label="Distance options" theme="theme-light-on-brand">
+        {/* Listbox options */}
+      </DropdownPopover>
+    </Dropdown>
+  </UNSTABLE_SplitTag>
+</Box>
+```
+
 ## API
 
 | Name            | Type                                                                     | Default   | Required | Description                                                       |

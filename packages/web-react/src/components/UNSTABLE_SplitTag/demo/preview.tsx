@@ -8,6 +8,7 @@ import SplitTagColorsAndSizes from './SplitTagColorsAndSizes';
 import SplitTagDisabled from './SplitTagDisabled';
 import SplitTagLocationRadius from './SplitTagLocationRadius';
 import SplitTagLongText from './SplitTagLongText';
+import SplitTagThemes from './SplitTagThemes';
 
 export const Preview = () => (
   <StrictMode>
@@ -23,6 +24,9 @@ export const Preview = () => (
       </DocsSection>
       <DocsSection title="Disabled">
         <SplitTagDisabled />
+      </DocsSection>
+      <DocsSection title="Themes">
+        <SplitTagThemes />
       </DocsSection>
     </IconsProvider>
   </StrictMode>
