@@ -1,6 +1,6 @@
 @use '@alma-oss/spirit-web/src/scss/tools/units';
 @use '@tokens' as tokens;
-@use './docsite-tokens' as docsite;
+@use 'theme';
 
 $_point-size: units.px-to-rem(11px);
 
@@ -27,7 +27,7 @@ $_point-size: units.px-to-rem(11px);
     white-space: nowrap;
 
     // The note border is white. Box borderColor has no white token.
-    border: tokens.$border-width-100 solid docsite.$stamp-border;
+    border: tokens.$border-width-100 solid theme.$stamp-border;
 }
 
 .Stamp__line {
@@ -39,7 +39,7 @@ $_point-size: units.px-to-rem(11px);
     flex-shrink: 0;
     width: $_point-size;
     height: $_point-size;
-    border: tokens.$border-width-100 solid docsite.$stamp-border;
+    border: tokens.$border-width-100 solid theme.$stamp-border;
     border-radius: 50%;
     background-color: var(--stamp-color);
 }

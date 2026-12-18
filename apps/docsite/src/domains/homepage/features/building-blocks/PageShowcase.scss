@@ -1,10 +1,10 @@
 @use '@alma-oss/spirit-web/src/scss/tools/units';
 @use '@tokens' as tokens;
-@use '../../ui/docsite-tokens' as docsite;
+@use 'theme';
 
 .PageShowcase {
     overflow: hidden;
-    background-color: docsite.$page-showcase-background;
+    background-color: theme.$page-showcase-background;
 }
 
 .PageShowcase__stage {

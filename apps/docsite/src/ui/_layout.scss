@@ -1,0 +1,7 @@
+// Maximum width of the page. The docsite is wider than the Spirit default (80rem), so wide screens are used
+// up to 1600px. `globals.scss` passes it to the Spirit Container. Styles that follow the container edges use it
+// too, because every stylesheet loads its own copy of the Spirit tokens with the default width.
+//
+// It is 1600px written in rem on purpose. `units.px-to-rem()` loads the Spirit tokens, and they must not be
+// loaded before `globals.scss` configures them, or Sass refuses the configuration.
+$container-max-width: 100rem;

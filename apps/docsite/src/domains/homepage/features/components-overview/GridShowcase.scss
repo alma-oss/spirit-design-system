@@ -1,14 +1,14 @@
 @use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
 @use '@alma-oss/spirit-web/src/scss/tools/units';
 @use '@tokens' as tokens;
-@use '../../ui/docsite-tokens' as docsite;
+@use 'theme';
 
 // Gradient fills composed from the temporary homepage colors.
-$_column-gradient: linear-gradient(to bottom, docsite.$grid-column-gradient-start, docsite.$grid-column-gradient-end);
+$_column-gradient: linear-gradient(to bottom, theme.$column-gradient-start, theme.$column-gradient-end);
 $_column-active-gradient: linear-gradient(
     to bottom,
-    docsite.$grid-column-active-gradient-start,
-    docsite.$grid-column-active-gradient-end
+    theme.$column-active-gradient-start,
+    theme.$column-active-gradient-end
 );
 
 // Translucent section band. Not a solid hex, so it stays here.
@@ -16,14 +16,14 @@ $_section-band: rgb(35 204 223 / 14%);
 
 .GridShowcase {
     overflow: hidden;
-    background-color: docsite.$showcase-background;
+    background-color: theme.$showcase-background;
 }
 
 // The same inset as the section container. The intro is centered inside it, not nested in another Container.
 .GridShowcase__band {
     // Width is required. Auto margins would otherwise shrink this grid item to the intro.
     width: 100%;
-    max-width: docsite.$container-max-width;
+    max-width: theme.$container-max-width;
     padding-inline: tokens.$container-padding-mobile;
     margin-inline: auto;
 
@@ -97,7 +97,7 @@ $_section-band: rgb(35 204 223 / 14%);
         position: absolute;
         inset: 0 0 auto;
         height: tokens.$space-1400;
-        border-bottom: tokens.$border-width-100 solid docsite.$grid-section-band-border;
+        border-bottom: tokens.$border-width-100 solid theme.$section-band-border;
         background-color: $_section-band;
     }
 }
@@ -122,7 +122,7 @@ $_section-band: rgb(35 204 223 / 14%);
     bottom: 0;
     z-index: 1;
     width: tokens.$space-700;
-    border: 0 solid docsite.$grid-container-edge;
+    border: 0 solid theme.$container-edge;
 }
 
 .GridShowcase__containerEdge--start {
@@ -146,9 +146,9 @@ $_section-band: rgb(35 204 223 / 14%);
 }
 
 .GridShowcase__block {
-    border: tokens.$border-width-100 solid docsite.$grid-block-border;
+    border: tokens.$border-width-100 solid theme.$block-border;
     border-radius: tokens.$radius-300;
-    background-color: docsite.$grid-block-background;
+    background-color: theme.$block-background;
 }
 
 .GridShowcase__column {
@@ -157,7 +157,7 @@ $_section-band: rgb(35 204 223 / 14%);
     // The columns are painted over the page and have to reach the bottom of the browser frame.
     // Grid stretch cannot see that frame, so this height stays.
     height: units.px-to-rem(536px);
-    border: 0 dashed docsite.$grid-column-border;
+    border: 0 dashed theme.$column-border;
     border-inline-width: tokens.$border-width-100;
     background-image: $_column-gradient;
     opacity: 0.8;
@@ -168,7 +168,7 @@ $_section-band: rgb(35 204 223 / 14%);
 }
 
 .GridShowcase__column--active {
-    border-color: docsite.$grid-column-active-border;
+    border-color: theme.$column-active-border;
     background-image: $_column-active-gradient;
 }
 

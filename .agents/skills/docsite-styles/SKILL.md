@@ -25,21 +25,22 @@ Use these `@use` lines as needed:
 @use '@alma-oss/spirit-web/src/scss/tools/breakpoint';
 @use '@alma-oss/spirit-web/src/scss/tools/units';
 @use '@tokens' as tokens;
-@use '../../ui/docsite-tokens' as docsite;
+@use './theme'; // values of the folder, only when needed
 ```
 
-The docsite tokens path is relative to the file. The partial lives in `src/domains/homepage/ui/` today,
-so homepage `ui/` files use `./docsite-tokens`, homepage `features/<name>/` files use `../../ui/docsite-tokens`,
-and files in another domain's `ui/` use `../../homepage/ui/docsite-tokens`.
+The `theme` partial is relative to the file. Only a `_theme.scss` imports `src/ui/_layout.scss`, never a component stylesheet. Never import values of another feature's `_theme.scss`.
 
 ## Values
 
 - Spirit colors use `tokens.$...` from `@use '@tokens' as tokens`, not `var(--spirit-color-...)`.
-- Hardcoded hex colors live in `src/domains/homepage/ui/_docsite-tokens.scss` today and are used as `docsite.$...`, never inline.
-  Styles on other pages `@use` that partial instead of inlining hex.
-  These are temporary docsite values, not Spirit tokens. Do not add them to `@alma-oss/spirit-design-tokens`.
+- Hardcoded hex colors are temporary docsite values, not Spirit tokens. Do not add them to `@alma-oss/spirit-design-tokens`.
+  Keep them in the `_theme.scss` of the folder of the component that uses them, as `theme.$name` with a comment,
+  never inline in a rule. This is the same pattern as `_theme.scss` in `packages/web` components.
+  Examples: `features/components-overview/_theme.scss`, `ui/_theme.scss` (shared homepage components).
+  Never import the `_theme.scss` of another feature. A value used by several features goes in `domains/homepage/ui/_theme.scss`.
 - Lengths use `units.px-to-rem()`, not hardcoded rem. See the [Units guide][units].
-- Styles that follow the container edges (rails, bands) use `docsite.$container-max-width`, not `tokens.$container-xlarge-max-width`.
+- Styles that follow the container edges (rails, bands) use `theme.$container-max-width`, which the `_theme.scss` takes from `layout.$container-max-width` in `src/ui/_layout.scss`.
+  Never use `tokens.$container-xlarge-max-width` for it.
   Every stylesheet loads its own copy of the Spirit tokens with the 80rem default, so the token would silently give the Spirit width.
 
 ## Interaction and Motion
@@ -84,7 +85,7 @@ Example from the homepage `LogoStrip.scss`:
 
 This applies to the homepage only. Homepage sections draw decorative rails and a top rule.
 
-- The line color is `docsite.$section-line`, not a Spirit border (see [Known Spirit Limits](#known-spirit-limits)).
+- The line color is `theme.$section-line`, not a Spirit border (see [Known Spirit Limits](#known-spirit-limits)).
 - The lines are drawn in `domains/homepage/ui/PageSection.scss` (`PageSection--rails`, `PageSection--topLine`),
   set through the `hasRails` (default `true`) and `hasTopLine` props of `PageSection`.
 - Rails follow the docsite container edges and run the full section height, including section padding, so they meet the top rule.
@@ -94,9 +95,9 @@ This applies to the homepage only. Homepage sections draw decorative rails and a
 
 Do not "fix" these with the wrong token.
 
-- The homepage section line color is `docsite.$section-line` (`#e9e9e9`), the same gray as the footer top border.
+- The homepage section line color is `theme.$section-line` (`#e9e9e9`), the same gray as the footer top border.
   Spirit `border` and `Divider` use `border-basic` (`#d9d9d9`), which is darker, so those props do not match.
-- `Box` `borderColor` has no white. The stamp white edge is docsite token `docsite.$stamp-border` (`#fff`).
+- `Box` `borderColor` has no white. The stamp white edge is the local `$_border-color` (`#fff`) in `Stamp.scss`.
 
 ## Lint
 

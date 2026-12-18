@@ -1,0 +1,22 @@
+@use '../../../../ui/layout';
+
+// Temporary values of the grid showcase. They are not Spirit design tokens.
+// Do not add them to @alma-oss/spirit-design-tokens.
+
+// Cool wash behind the grid showcase.
+$showcase-background: #eef2f8;
+
+// Grid diagram: column overlay, container edge, section band, and placeholder blocks.
+$column-gradient-start: #7e9cff;
+$column-gradient-end: #f4f4f4;
+$column-active-gradient-start: #7c6cb8;
+$column-active-gradient-end: #c77ad3;
+$column-border: #8061ac;
+$column-active-border: #6e2fc5;
+$container-edge: #e887e1;
+$section-band-border: #1c8598;
+$block-border: #dadada;
+$block-background: #eaeaea;
+
+// The diagram follows the width of the page.
+$container-max-width: layout.$container-max-width;
