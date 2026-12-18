@@ -232,6 +232,7 @@ const ComboboxBase = (props: ComboboxBaseProps) => {
       }
     },
     selectionRef: selectionGridRef,
+    containerRef: rootRef,
     tagCount: selectedItems.length,
   });
 

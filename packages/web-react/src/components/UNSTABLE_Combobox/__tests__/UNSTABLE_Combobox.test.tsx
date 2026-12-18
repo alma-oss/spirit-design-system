@@ -1172,4 +1172,13 @@ describe('UNSTABLE_Combobox', () => {
 
     expect(onSelectionChange).not.toHaveBeenCalled();
   });
+
+  it('should not move focus to a tag when the selection is restored from outside after mount', () => {
+    const { rerender } = render(<TestCombobox selectedKeys={[]} />);
+
+    rerender(<TestCombobox selectedKeys={['cs']} />);
+
+    expect(screen.getByRole('row', { name: 'Czech' })).not.toHaveFocus();
+    expect(document.body).toHaveFocus();
+  });
 });
