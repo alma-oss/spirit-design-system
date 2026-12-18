@@ -4,6 +4,7 @@ export * from './errors';
 export * from './formatPackageName';
 export * from './getServerUrl';
 export * from './hideFromVisualTests';
+export * from './isolateSection';
 export * from './retryPageGoto';
 export * from './takeScreenshot';
 export * from './waitForPageLoad';

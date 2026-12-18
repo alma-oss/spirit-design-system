@@ -1,5 +1,6 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { useToggle } from '../../../hooks';
+import { type StyleProps } from '../../../types';
 import { ControlButton } from '../../ControlButton';
 import { Dropdown, DropdownPopover, DropdownTrigger } from '../../Dropdown';
 import { Icon } from '../../Icon';
@@ -20,11 +21,13 @@ export interface SplitTagLocationRadiusProps extends Pick<
 > {
   id?: string;
   label?: string;
+  popoverTheme?: StyleProps['theme'];
 }
 
 const SplitTagLocationRadius = ({
   id = 'split-tag-location-radius',
   label = 'Prague',
+  popoverTheme,
   size = 'medium',
   ...splitTagProps
 }: SplitTagLocationRadiusProps) => {
@@ -76,7 +79,7 @@ const SplitTagLocationRadius = ({
             <Icon name="chevron-down" />
           </ControlButton>
         </DropdownTrigger>
-        <DropdownPopover aria-label="Distance options">
+        <DropdownPopover aria-label="Distance options" theme={popoverTheme}>
           <Stack ref={listboxRef} role="listbox" aria-label="Distance" spacing="space-300">
             {radiusOptions.map((radiusOption) => {
               const isSelected = selectedRadius === radiusOption;

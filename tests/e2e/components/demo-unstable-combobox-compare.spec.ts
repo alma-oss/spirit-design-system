@@ -4,6 +4,7 @@ import {
   formatPackageName,
   getServerUrl,
   hideFromVisualTests,
+  isolateSection,
   waitForPageLoad,
   takeScreenshot,
   retryPageGoto,
@@ -56,38 +57,9 @@ const getLocationsInputId = (packageName: string): string => {
   return packageName === 'web' ? INPUT_IDS.web.locations : INPUT_IDS['web-react'].locations;
 };
 
-const isolateComboboxSection = async (page: Page, inputId: string): Promise<() => Promise<void>> => {
-  await page.evaluate((id) => {
-    const input = document.getElementById(id);
-    const section = input?.closest('section');
-
-    if (!section) {
-      return;
-    }
-
-    document.querySelectorAll('main section, #root > section, body section').forEach((candidate) => {
-      if (candidate !== section) {
-        (candidate as HTMLElement).dataset.spiritE2eHidden = 'true';
-        (candidate as HTMLElement).style.display = 'none';
-      }
-    });
-
-    window.scrollTo(0, 0);
-  }, inputId);
-
-  return async () => {
-    await page.evaluate(() => {
-      document.querySelectorAll<HTMLElement>('[data-spirit-e2e-hidden="true"]').forEach((el) => {
-        el.style.display = '';
-        delete el.dataset.spiritE2eHidden;
-      });
-    });
-  };
-};
-
 const runComboboxOpenTests = async (page: Page, componentName: string, packageName: string): Promise<void> => {
   for (const config of getComboboxOpenTestConfigs(packageName)) {
-    const restoreSections = await isolateComboboxSection(page, config.inputId);
+    const restoreSections = await isolateSection(page, config.inputId);
     const input = page.locator(`[id="${config.inputId}"]`);
 
     await input.click();
@@ -119,7 +91,7 @@ const runLocationsSplitTagOpenTest = async (
   packageName: string,
 ): Promise<void> => {
   const inputId = getLocationsInputId(packageName);
-  const restoreSections = await isolateComboboxSection(page, inputId);
+  const restoreSections = await isolateSection(page, inputId);
   const input = page.locator(`[id="${inputId}"]`);
 
   await input.click();
