@@ -4,7 +4,6 @@ import classNames from 'classnames';
 import React, { useRef } from 'react';
 import { useAutoFocus, useStyleProps } from '../../hooks';
 import { type SpiritDivElementProps } from '../../types';
-import { filterDOMProps } from '../../utils';
 import { useDropdownContext } from './DropdownContext';
 import { useDropdownAriaProps } from './useDropdownAriaProps';
 import { useDropdownPopoverDialogKeyboard } from './useDropdownPopoverDialogKeyboard';
@@ -44,7 +43,7 @@ const DropdownPopover = (props: DropdownPopoverProps) => {
       style={styleProps.style}
       onKeyDownCapture={onPopoverKeyDownCapture}
       {...contentProps}
-      {...filterDOMProps(otherProps)}
+      {...otherProps}
     >
       {children}
     </div>

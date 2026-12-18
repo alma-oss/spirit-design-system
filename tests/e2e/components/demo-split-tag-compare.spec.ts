@@ -58,7 +58,10 @@ const runComponentCompareTests = ({ componentsDir, packageName, componentName }:
   const formattedPackageName = formatPackageName(packageName);
 
   test.describe('Test opened UNSTABLE_SplitTag', () => {
-    test(`Test ${componentName} component in ${formattedPackageName} package`, async ({ page, pageRetries }) => {
+    test(`should open and close themed ${componentName} popovers in the ${formattedPackageName} package`, async ({
+      page,
+      pageRetries,
+    }) => {
       try {
         const url = getServerUrl(packageName);
         await retryPageGoto(page, normalizeUrl(url, componentsDir, componentName), { retries: pageRetries });
