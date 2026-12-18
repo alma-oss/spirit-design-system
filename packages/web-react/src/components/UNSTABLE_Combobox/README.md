@@ -551,6 +551,10 @@ renderTags={({ getKeyboardGridRowProps, removeTagAtIndex, selectedItems }) =>
 }
 ```
 
+The popover of the nested select inherits `popoverProps` of the Combobox (`theme-light-default` by default), so it
+matches the Combobox popover. All style props are inherited, not only `theme`. Pass `popoverProps` to the split tag
+(for example `popoverProps={{ theme: 'theme-light-on-brand' }}`) to override them.
+
 See the **Locations (with SplitTag)** demo for a full example.
 
 ### API
@@ -560,6 +564,7 @@ See the **Locations (with SplitTag)** demo for a full example.
 | `isDisabled`       | `bool`                                | Combobox `isDisabled`          | ✕        | Disables the row                                                                 |
 | `label`            | `ReactNode`                           | —                              | ✓        | Primary label segment                                                            |
 | `onRemove`         | `() => void`                          | —                              | ✓        | Remove button handler                                                            |
+| `popoverProps`     | `StyleProps`                          | Combobox `popoverProps`        | ✕        | [Style props][readme-style-props] for the `DropdownPopover` of the nested select |
 | `removeLabel`      | `string`                              | i18n `combobox.tag.removeAria` | ✕        | Accessible name for remove; supports `{itemLabel}`                               |
 | `select`           | `UnstableComboboxSplitTagSelectProps` | —                              | ✓        | Controlled select segment (`value`, `options`, `onChange`, `isOpen`, `onToggle`) |
 | `tagKeyboardProps` | `SelectionGridRowProps`               | —                              | ✕        | Row props from `getKeyboardGridRowProps` in `renderTags`                         |

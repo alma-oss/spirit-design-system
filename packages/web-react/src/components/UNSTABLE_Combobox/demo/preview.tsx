@@ -13,7 +13,7 @@ import ComboboxFullWidth from './ComboboxFullWidth';
 import ComboboxHelperText from './ComboboxHelperText';
 import ComboboxLastSearchesGrid from './ComboboxLastSearchesGrid';
 import ComboboxLoading from './ComboboxLoading';
-import ComboboxLocations from './ComboboxLocations';
+import ComboboxLocationsThemes from './ComboboxLocationsThemes';
 import ComboboxLongText from './ComboboxLongText';
 import ComboboxRequired from './ComboboxRequired';
 import ComboboxSearchResults from './ComboboxSearchResults';
@@ -32,8 +32,8 @@ export const Preview = () => (
       <DocsSection title="Long Tag Text">
         <ComboboxLongText />
       </DocsSection>
-      <DocsSection title="Locations (with SplitTag)">
-        <ComboboxLocations />
+      <DocsSection title="Locations (with SplitTag)" stackAlignment="stretch">
+        <ComboboxLocationsThemes />
       </DocsSection>
       <DocsSection title="Themes">
         <ComboboxThemes />
