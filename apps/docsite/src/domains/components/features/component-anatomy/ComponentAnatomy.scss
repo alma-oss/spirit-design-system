@@ -1,0 +1,160 @@
+@use '@alma-oss/spirit-web/src/scss/tools/units';
+@use '@tokens' as tokens;
+
+$marker-size: units.px-to-rem(24);
+
+.ComponentAnatomy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spirit-space-800);
+    min-width: 0;
+}
+
+// The padding leaves room for the marker columns and rows around the component.
+.ComponentAnatomy__stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: var(--spirit-space-1400);
+    border: tokens.$border-width-100 solid tokens.$border-basic;
+    border-radius: tokens.$radius-500;
+    background-color: tokens.$background-secondary;
+}
+
+.ComponentAnatomy--compact .ComponentAnatomy__stage {
+    padding: var(--spirit-space-1200);
+}
+
+.ComponentAnatomy__preview {
+    position: relative;
+    width: 100%;
+    max-width: units.px-to-rem(512);
+}
+
+.ComponentAnatomy__leaders {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.ComponentAnatomy__line {
+    stroke: tokens.$text-tertiary;
+    stroke-width: 1;
+}
+
+.ComponentAnatomy__dot {
+    fill: tokens.$text-tertiary;
+}
+
+.ComponentAnatomy__leader--active .ComponentAnatomy__line {
+    stroke: tokens.$border-interactive-state-selected;
+    stroke-width: 2;
+}
+
+.ComponentAnatomy__leader--active .ComponentAnatomy__dot {
+    fill: tokens.$border-interactive-state-selected;
+}
+
+// Drawn over the preview, so it must stay translucent: an opaque fill hides the part it is meant to point at.
+.ComponentAnatomy__highlight {
+    stroke: tokens.$border-interactive-state-selected;
+    fill: tokens.$border-interactive-state-selected;
+    fill-opacity: 0.08;
+    stroke-dasharray: 4 3;
+    stroke-width: 1.5;
+}
+
+.ComponentAnatomy__markers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.ComponentAnatomy__marker {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: $marker-size;
+    height: $marker-size;
+    color: tokens.$background-primary;
+    border-radius: 50%;
+    background-color: tokens.$text-primary;
+    box-shadow: 0 0 0 tokens.$border-width-200 tokens.$background-secondary;
+    transform: translate(-50%, -50%);
+}
+
+.ComponentAnatomy__marker--active {
+    background-color: tokens.$border-interactive-state-selected;
+}
+
+.ComponentAnatomy__marker--crowded {
+    box-shadow:
+        0 0 0 tokens.$border-width-200 tokens.$background-secondary,
+        0 0 0 units.px-to-rem(4) tokens.$border-interactive-state-default;
+}
+
+.ComponentAnatomy__legend {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.ComponentAnatomy__legendItem--nested {
+    margin-inline-start: var(--spirit-space-900);
+    border-inline-start: tokens.$border-width-100 solid tokens.$border-basic;
+}
+
+.ComponentAnatomy__legendButton {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--spirit-space-600);
+    align-items: start;
+    width: 100%;
+    padding: var(--spirit-space-500) var(--spirit-space-600);
+    font: inherit;
+    text-align: start;
+    color: tokens.$text-primary;
+    border: 0;
+    border-radius: tokens.$radius-300;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.ComponentAnatomy__legendButton--active {
+    background-color: tokens.$background-interactive-state-hover;
+}
+
+.ComponentAnatomy__legendButton[aria-pressed='true'] {
+    background-color: tokens.$background-interactive-state-active;
+}
+
+.ComponentAnatomy__legendButton:focus-visible {
+    outline: tokens.$border-width-200 solid tokens.$border-focus;
+    outline-offset: 2px;
+}
+
+.ComponentAnatomy__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: $marker-size;
+    height: $marker-size;
+    color: tokens.$background-primary;
+    border-radius: 50%;
+    background-color: tokens.$text-primary;
+}
+
+.ComponentAnatomy__legendButton--active .ComponentAnatomy__number,
+.ComponentAnatomy__legendButton[aria-pressed='true'] .ComponentAnatomy__number {
+    background-color: tokens.$border-interactive-state-selected;
+}
+
+.ComponentAnatomy__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spirit-space-200);
+}
