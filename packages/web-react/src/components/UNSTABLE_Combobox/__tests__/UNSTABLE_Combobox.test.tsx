@@ -906,8 +906,8 @@ describe('UNSTABLE_Combobox', () => {
     expect(unselected).not.toHaveClass('color-scheme-on-selected-subtle', 'bg-color-scheme');
   });
 
-  it('should set input min-width from the empty-selection placeholder length', () => {
-    const { container } = render(
+  it('should copy the empty-selection placeholder into the input sizer', () => {
+    render(
       <TestCombobox
         strings={{
           selection: {
@@ -917,11 +917,14 @@ describe('UNSTABLE_Combobox', () => {
       />,
     );
 
-    expect(container.firstChild).toHaveStyle({ [COMBOBOX_INPUT_MIN_WIDTH_CSS_VAR]: '9ch' });
+    const input = screen.getByRole('combobox');
+
+    expect(input.parentElement).toHaveClass('UNSTABLE_Combobox__inputSizer');
+    expect(input.parentElement).toHaveAttribute('data-placeholder', 'Languages');
   });
 
-  it('should set input min-width from the add-more placeholder when items are selected', () => {
-    const { container } = render(
+  it('should copy the add-more placeholder into the input sizer when items are selected', () => {
+    render(
       <TestCombobox
         selectedKeys={['cs']}
         strings={{
@@ -932,11 +935,17 @@ describe('UNSTABLE_Combobox', () => {
       />,
     );
 
-    expect(container.firstChild).toHaveStyle({ [COMBOBOX_INPUT_MIN_WIDTH_CSS_VAR]: '11ch' });
+    expect(screen.getByRole('combobox').parentElement).toHaveAttribute('data-placeholder', '+ Add more…');
   });
 
-  it('should not set input min-width when every option is selected', () => {
-    const { container } = render(<TestCombobox selectedKeys={['cs', 'en']} />);
+  it('should leave the input sizer empty when every option is selected', () => {
+    render(<TestCombobox selectedKeys={['cs', 'en']} />);
+
+    expect(screen.getByRole('combobox').parentElement).toHaveAttribute('data-placeholder', '');
+  });
+
+  it('should not set the input min-width CSS variable by default', () => {
+    const { container } = render(<TestCombobox />);
 
     expect((container.firstChild as HTMLElement).style.getPropertyValue(COMBOBOX_INPUT_MIN_WIDTH_CSS_VAR)).toBe('');
   });

@@ -11,6 +11,7 @@ export interface UnstableComboboxStyle {
     root: string;
     selection: string;
     input: string;
+    inputSizer: string;
     emptyState: string;
     loading: string;
   };
@@ -21,6 +22,7 @@ export const useComboboxStyleProps = ({ isDisabled }: UnstableComboboxStyleProps
   const comboboxDisabledClass = `${comboboxClass}--disabled`;
   const comboboxSelectionClass = `${comboboxClass}Selection`;
   const comboboxInputClass = `${comboboxClass}__input`;
+  const comboboxInputSizerClass = `${comboboxClass}__inputSizer`;
   const comboboxEmptyStateClass = `${comboboxClass}__emptyState`;
   const comboboxLoadingClass = `${comboboxClass}__loading`;
 
@@ -29,6 +31,7 @@ export const useComboboxStyleProps = ({ isDisabled }: UnstableComboboxStyleProps
       root: classNames(comboboxClass, { [comboboxDisabledClass]: isDisabled }),
       selection: comboboxSelectionClass,
       input: comboboxInputClass,
+      inputSizer: comboboxInputSizerClass,
       emptyState: comboboxEmptyStateClass,
       loading: comboboxLoadingClass,
     },

@@ -26,6 +26,7 @@ export interface ComboboxInputProps {
   inputId: string;
   inputPlaceholder: string;
   inputRef: RefObject<HTMLInputElement | null>;
+  inputSizerClassName: string;
   inputValue: string;
   isDisabled: boolean;
   isOpen: boolean;
@@ -70,6 +71,7 @@ const ComboboxInput = (props: ComboboxInputProps) => {
     inputId,
     inputPlaceholder,
     inputRef,
+    inputSizerClassName,
     inputValue,
     isDisabled,
     isOpen,
@@ -147,29 +149,31 @@ const ComboboxInput = (props: ComboboxInputProps) => {
             </ContextPropsProvider>
           )}
         </div>
-        <input
-          ref={inputRef}
-          id={inputId}
-          type="text"
-          role="combobox"
-          className={inputClassName}
-          disabled={isDisabled}
-          value={inputValue}
-          placeholder={inputPlaceholder}
-          autoComplete="off"
-          aria-autocomplete="list"
-          aria-controls={shouldRenderOptions ? listboxId : undefined}
-          aria-expanded={isOpen}
-          aria-haspopup={optionsRole ?? undefined}
-          aria-labelledby={labelId}
-          aria-required={isRequired || undefined}
-          {...(inputAriaLabel ? { 'aria-label': inputAriaLabel } : {})}
-          {...(describedByIds ? { 'aria-describedby': describedByIds } : {})}
-          {...(activeDescendantId ? { 'aria-activedescendant': activeDescendantId } : {})}
-          onClick={open}
-          onChange={handleInputChange}
-          onKeyDown={onInputKeyDown}
-        />
+        <span className={inputSizerClassName} data-placeholder={inputPlaceholder}>
+          <input
+            ref={inputRef}
+            id={inputId}
+            type="text"
+            role="combobox"
+            className={inputClassName}
+            disabled={isDisabled}
+            value={inputValue}
+            placeholder={inputPlaceholder}
+            autoComplete="off"
+            aria-autocomplete="list"
+            aria-controls={shouldRenderOptions ? listboxId : undefined}
+            aria-expanded={isOpen}
+            aria-haspopup={optionsRole ?? undefined}
+            aria-labelledby={labelId}
+            aria-required={isRequired || undefined}
+            {...(inputAriaLabel ? { 'aria-label': inputAriaLabel } : {})}
+            {...(describedByIds ? { 'aria-describedby': describedByIds } : {})}
+            {...(activeDescendantId ? { 'aria-activedescendant': activeDescendantId } : {})}
+            onClick={open}
+            onChange={handleInputChange}
+            onKeyDown={onInputKeyDown}
+          />
+        </span>
         <VisuallyHidden id={addMoreHelperId} {...(!showAddMore ? { hidden: true } : {})}>
           {addMoreDescriptionText}
         </VisuallyHidden>

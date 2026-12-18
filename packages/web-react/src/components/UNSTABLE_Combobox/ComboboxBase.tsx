@@ -29,13 +29,7 @@ import { ValidationText, useValidationTextRole } from '../ValidationText';
 import { ComboboxContext } from './ComboboxContext';
 import ComboboxInput from './ComboboxInput';
 import ComboboxPopoverContent from './ComboboxPopoverContent';
-import {
-  COMBOBOX_INPUT_MIN_WIDTH_CSS_VAR,
-  COMBOBOX_NESTED_SIZE_MAP,
-  DEFAULT_OPTIONS_ROLE,
-  DEFAULT_POPOVER_PROPS,
-  DEFAULT_SIZE,
-} from './constants';
+import { COMBOBOX_NESTED_SIZE_MAP, DEFAULT_OPTIONS_ROLE, DEFAULT_POPOVER_PROPS, DEFAULT_SIZE } from './constants';
 import type { SpiritUnstableComboboxRef, UnstableComboboxBaseProps } from './types';
 import { useComboboxId } from './useComboboxId';
 import { useComboboxInteractions } from './useComboboxInteractions';
@@ -318,14 +312,6 @@ const ComboboxBase = (props: ComboboxBaseProps) => {
     return resolvedAddMoreLabel;
   })();
 
-  const hasConsumerInputMinWidth =
-    styleProps.style != null &&
-    Object.prototype.hasOwnProperty.call(styleProps.style, COMBOBOX_INPUT_MIN_WIDTH_CSS_VAR);
-  const inputMinWidthStyle =
-    !hasConsumerInputMinWidth && inputPlaceholder.length > 0
-      ? { [COMBOBOX_INPUT_MIN_WIDTH_CSS_VAR]: `${inputPlaceholder.length}ch` }
-      : undefined;
-
   const inputAriaLabel =
     selectedKeys.length === 0
       ? undefined
@@ -386,7 +372,7 @@ const ComboboxBase = (props: ComboboxBaseProps) => {
           ref={rootRef}
           {...styleProps}
           className={classNames(classProps.root, styleProps.className)}
-          style={{ ...styleProps.style, ...inputMinWidthStyle }}
+          style={styleProps.style}
           {...transferProps}
         >
           <Stack spacing="space-400">
@@ -417,6 +403,7 @@ const ComboboxBase = (props: ComboboxBaseProps) => {
                 handleInputChange={handleInputChange}
                 inputAriaLabel={inputAriaLabel}
                 inputClassName={classProps.input}
+                inputSizerClassName={classProps.inputSizer}
                 inputId={inputId}
                 inputPlaceholder={inputPlaceholder}
                 inputRef={inputRef}
