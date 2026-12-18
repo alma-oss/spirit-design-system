@@ -9,7 +9,7 @@ import {
   toColorScales,
 } from '../utils/parseColorPalette';
 
-export const COLOR_PALETTE_FILE = 'design/color-palette.md';
+export const COLOR_PALETTE_FILE = 'design/colors/primitives.md';
 
 export const fetchColorPalette = async (contentRoot = getContentRoot()): Promise<ColorPaletteData> => {
   const source = parseColorPalette(await readFile(path.join(contentRoot, COLOR_PALETTE_FILE), 'utf8'));

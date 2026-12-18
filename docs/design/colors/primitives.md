@@ -1,5 +1,5 @@
 ---
-title: Color Palette
+title: Primitives
 cover: [Orange, Red, Yellow, Blue, Green, Cloudy, Purple]
 descriptions:
   Cloudy: Neutral color for backgrounds, borders, and text.
@@ -23,4 +23,4 @@ Our palette includes a range of black and white colors with opacity levels from 
 
 <ColorPalette group="alpha" />
 
-[Theme Tokens](/design/theme-tokens/themes) — See how Theme Tokens work
+[Theme Tokens](/design/colors/themes) — See how Theme Tokens work

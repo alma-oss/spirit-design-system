@@ -3,13 +3,14 @@ import { fetchColorPalette } from '@local/domains/design/features/color-palette/
 import ColorCard from '@local/domains/design/features/color-palette/ui/ColorCard';
 import ColorCardList from '@local/domains/design/features/color-palette/ui/ColorCardList';
 import ColorPaletteCover from '@local/domains/design/features/color-palette/ui/ColorPaletteCover';
+import DesignSidebar from '@local/domains/design/ui/DesignSidebar';
 import { routes } from '@local/domains/routing/routes';
 import { PageHero } from '@local/ui/PageHero';
 import { PageShell, TableOfContents } from '@local/ui/PageShell';
 import { type Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Color Palette',
+  title: 'Primitives',
 };
 
 const ColorPalettePage = async () => {
@@ -23,12 +24,15 @@ const ColorPalettePage = async () => {
           description={description}
           breadcrumbs={[
             { name: 'Design', href: routes.design },
-            { name: title, href: routes.designPages.colorPalette },
+            { name: title, href: routes.designPages.primitives },
           ]}
           cover={<ColorPaletteCover colors={coverColors} />}
         />
       </Section>
-      <PageShell aside={<TableOfContents contentSelector=".PageShell__content" />}>
+      <PageShell
+        sidebar={<DesignSidebar currentPath={routes.designPages.primitives} />}
+        aside={<TableOfContents contentSelector=".PageShell__content" />}
+      >
         <ColorCardList>
           {cards.map((card) => (
             <ColorCard key={card.id ?? card.title} {...card} />

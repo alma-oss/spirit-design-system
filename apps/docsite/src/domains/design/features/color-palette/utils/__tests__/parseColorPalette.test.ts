@@ -26,7 +26,7 @@ Theme Tokens
 
 See how Theme Tokens work
 
-](/design/theme-tokens/themes)
+](/design/colors/themes)
 `;
 
 const section = (title: string, steps: [number, string][]): TokenSection => ({
