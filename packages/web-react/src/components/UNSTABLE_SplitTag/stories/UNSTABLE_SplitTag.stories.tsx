@@ -37,6 +37,12 @@ const meta: Meta<typeof UNSTABLE_SplitTag> = {
         defaultValue: { summary: 'false' },
       },
     },
+    popoverProps: {
+      control: 'object',
+      table: {
+        defaultValue: { summary: "{ theme: 'theme-light-default' }" },
+      },
+    },
     size: {
       control: 'select',
       options: [...Object.values(SizesExtended), undefined],
@@ -64,6 +70,7 @@ export const Playground: Story = {
       id="storybook-split-tag-location-radius"
       isDisabled={args.isDisabled}
       isSubtle={args.isSubtle}
+      popoverProps={args.popoverProps}
       size={args.size as SizeExtendedDictionaryType}
     />
   ),

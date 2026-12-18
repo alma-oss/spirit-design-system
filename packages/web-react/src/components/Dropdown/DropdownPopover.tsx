@@ -2,8 +2,10 @@
 
 import classNames from 'classnames';
 import React, { useRef } from 'react';
+import { useContextProps } from '../../context';
 import { useAutoFocus, useStyleProps } from '../../hooks';
 import { type SpiritDivElementProps } from '../../types';
+import { filterDOMProps } from '../../utils';
 import { useDropdownContext } from './DropdownContext';
 import { useDropdownAriaProps } from './useDropdownAriaProps';
 import { useDropdownPopoverDialogKeyboard } from './useDropdownPopoverDialogKeyboard';
@@ -20,7 +22,11 @@ interface DropdownPopoverProps extends SpiritDivElementProps {
 }
 
 const DropdownPopover = (props: DropdownPopoverProps) => {
-  const { children, enableAutoFocus = true, ...rest } = props;
+  const mergedProps = useContextProps(
+    props as DropdownPopoverProps & Record<string, unknown>,
+    'dropdownPopover',
+  ) as DropdownPopoverProps;
+  const { children, enableAutoFocus = true, ...rest } = mergedProps;
   const { id, isOpen, onToggle, fullWidthMode, placement, triggerRef } = useDropdownContext();
   const { classProps, props: modifiedProps } = useDropdownStyleProps({ isOpen, placement, ...rest });
   const { styleProps, props: otherProps } = useStyleProps(modifiedProps);
@@ -43,7 +49,7 @@ const DropdownPopover = (props: DropdownPopoverProps) => {
       style={styleProps.style}
       onKeyDownCapture={onPopoverKeyDownCapture}
       {...contentProps}
-      {...otherProps}
+      {...filterDOMProps(otherProps)}
     >
       {children}
     </div>

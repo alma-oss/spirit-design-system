@@ -6,7 +6,7 @@
 
 The component works with Spirit `Tag` segments and `Dropdown` whose `DropdownTrigger` renders as `Tag`.
 Wrapper-level `color`, `size`, `isSubtle`, `isDisabled`, `textHyphens`, and `textWordBreak` props are provided to nested Tags as context defaults.
-The `size` default also reaches nested Items and ControlButtons, and `isDisabled` reaches both. Direct props override context defaults.
+The `size` default also reaches nested Items and ControlButtons, `isDisabled` reaches both, and `popoverProps` forwards style props (such as `theme`) to a nested `DropdownPopover`. Direct props override context defaults.
 Keep nested Tags at the uniform wrapper `size`; use the ControlButton size mapping below for nested visual controls.
 
 ```tsx
@@ -161,17 +161,35 @@ nested components can override this default when a specific segment or dropdown 
 </UNSTABLE_SplitTag>
 ```
 
+## Themes
+
+Use `popoverProps` to pass style props such as `theme` to a nested `DropdownPopover`. Without `popoverProps`,
+the popover defaults to `theme-light-default`. A direct prop on `DropdownPopover` overrides `popoverProps`.
+
+```tsx
+<Box theme="theme-light-on-brand" backgroundColor="primary" padding="space-800" borderRadius="300">
+  <UNSTABLE_SplitTag popoverProps={{ theme: 'theme-light-on-brand' }}>
+    <Tag>Prague</Tag>
+    <Dropdown id="split-tag-radius-themed" isOpen={isOpen} onToggle={onToggle} placement="bottom-start">
+      <DropdownTrigger elementType={Tag}>+5 km</DropdownTrigger>
+      <DropdownPopover aria-label="Distance options">{/* Listbox options */}</DropdownPopover>
+    </Dropdown>
+  </UNSTABLE_SplitTag>
+</Box>
+```
+
 ## API
 
-| Name            | Type                                                                     | Default   | Required | Description                                                       |
-| --------------- | ------------------------------------------------------------------------ | --------- | -------- | ----------------------------------------------------------------- |
-| `children`      | `ReactNode`                                                              | —         | ✓        | SplitTag segments                                                 |
-| `color`         | \[[EmotionColorType][readme-generated-types] \| `neutral` \| `selected`] | `neutral` | ✕        | Default color for nested Tag segments                             |
-| `isDisabled`    | `bool`                                                                   | `false`   | ✕        | Default disabled state for nested Tags, Items, and ControlButtons |
-| `isSubtle`      | `bool`                                                                   | `false`   | ✕        | Default subtle variant for nested Tags                            |
-| `size`          | [Size Extended dictionary][dictionary-size]                              | `medium`  | ✕        | Context size for nested Tags, Items, and ControlButtons           |
-| `textHyphens`   | \[`none` \| `auto` \| `manual`]                                          | —         | ✕        | Default hyphens strategy for nested Tag segments                  |
-| `textWordBreak` | \[`normal` \| `anywhere` \| `long-words`]                                | —         | ✕        | Default word break strategy for nested Tag segments               |
+| Name            | Type                                                                     | Default                            | Required | Description                                                       |
+| --------------- | ------------------------------------------------------------------------ | ---------------------------------- | -------- | ----------------------------------------------------------------- |
+| `children`      | `ReactNode`                                                              | —                                  | ✓        | SplitTag segments                                                 |
+| `color`         | \[[EmotionColorType][readme-generated-types] \| `neutral` \| `selected`] | `neutral`                          | ✕        | Default color for nested Tag segments                             |
+| `isDisabled`    | `bool`                                                                   | `false`                            | ✕        | Default disabled state for nested Tags, Items, and ControlButtons |
+| `isSubtle`      | `bool`                                                                   | `false`                            | ✕        | Default subtle variant for nested Tags                            |
+| `popoverProps`  | `StyleProps`                                                             | `{ theme: 'theme-light-default' }` | ✕        | Default style props for nested `DropdownPopover`                  |
+| `size`          | [Size Extended dictionary][dictionary-size]                              | `medium`                           | ✕        | Context size for nested Tags, Items, and ControlButtons           |
+| `textHyphens`   | \[`none` \| `auto` \| `manual`]                                          | —                                  | ✕        | Default hyphens strategy for nested Tag segments                  |
+| `textWordBreak` | \[`normal` \| `anywhere` \| `long-words`]                                | —                                  | ✕        | Default word break strategy for nested Tag segments               |
 
 On top of the API options, the component accepts [additional attributes][readme-additional-attributes].
 If you need more control over the styling of a component, you can use [style props][readme-style-props]

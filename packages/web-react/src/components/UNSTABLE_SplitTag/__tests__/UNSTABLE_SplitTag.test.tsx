@@ -188,4 +188,68 @@ describe('UNSTABLE_SplitTag', () => {
 
     expect(screen.getByRole('button', { name: '+5 km' })).toHaveClass('Tag');
   });
+
+  it('should apply default theme-light-default to nested DropdownPopover when popoverProps is not provided', () => {
+    const { container } = render(
+      <UNSTABLE_SplitTag>
+        <Tag>Prague</Tag>
+        <Dropdown id="radius-dropdown" isOpen onToggle={jest.fn()}>
+          <DropdownTrigger elementType={Tag}>+5 km</DropdownTrigger>
+          <DropdownPopover>Radius options</DropdownPopover>
+        </Dropdown>
+      </UNSTABLE_SplitTag>,
+    );
+
+    expect(container.querySelector('.DropdownPopover')).toHaveClass('theme-light-default');
+  });
+
+  it('should forward popoverProps theme to nested DropdownPopover', () => {
+    const { container } = render(
+      <UNSTABLE_SplitTag popoverProps={{ theme: 'theme-light-on-brand' }}>
+        <Tag>Prague</Tag>
+        <Dropdown id="radius-dropdown" isOpen onToggle={jest.fn()}>
+          <DropdownTrigger elementType={Tag}>+5 km</DropdownTrigger>
+          <DropdownPopover>Radius options</DropdownPopover>
+        </Dropdown>
+      </UNSTABLE_SplitTag>,
+    );
+
+    const popover = container.querySelector('.DropdownPopover');
+
+    expect(popover).toHaveClass('theme-light-on-brand');
+    expect(popover).not.toHaveClass('theme-light-default');
+  });
+
+  it('should allow direct props on nested DropdownPopover to override popoverProps', () => {
+    const { container } = render(
+      <UNSTABLE_SplitTag popoverProps={{ theme: 'theme-light-on-brand' }}>
+        <Tag>Prague</Tag>
+        <Dropdown id="radius-dropdown" isOpen onToggle={jest.fn()}>
+          <DropdownTrigger elementType={Tag}>+5 km</DropdownTrigger>
+          <DropdownPopover theme="theme-light-default">Radius options</DropdownPopover>
+        </Dropdown>
+      </UNSTABLE_SplitTag>,
+    );
+
+    const popover = container.querySelector('.DropdownPopover');
+
+    expect(popover).toHaveClass('theme-light-default');
+    expect(popover).not.toHaveClass('theme-light-on-brand');
+  });
+
+  it('should inherit popoverProps from splitTag ContextProps', () => {
+    const { container } = render(
+      <ContextPropsProvider value={{ splitTag: { popoverProps: { theme: 'theme-light-on-brand' } } }}>
+        <UNSTABLE_SplitTag>
+          <Tag>Prague</Tag>
+          <Dropdown id="radius-dropdown" isOpen onToggle={jest.fn()}>
+            <DropdownTrigger elementType={Tag}>+5 km</DropdownTrigger>
+            <DropdownPopover>Radius options</DropdownPopover>
+          </Dropdown>
+        </UNSTABLE_SplitTag>
+      </ContextPropsProvider>,
+    );
+
+    expect(container.querySelector('.DropdownPopover')).toHaveClass('theme-light-on-brand');
+  });
 });

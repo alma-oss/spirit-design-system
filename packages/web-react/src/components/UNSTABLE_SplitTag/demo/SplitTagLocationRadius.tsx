@@ -16,7 +16,7 @@ import { radiusOptions } from './constants';
 
 export interface SplitTagLocationRadiusProps extends Pick<
   SpiritUnstableSplitTagProps,
-  'color' | 'isDisabled' | 'isSubtle' | 'size' | 'textHyphens' | 'textWordBreak'
+  'color' | 'isDisabled' | 'isSubtle' | 'popoverProps' | 'size' | 'textHyphens' | 'textWordBreak'
 > {
   id?: string;
   label?: string;

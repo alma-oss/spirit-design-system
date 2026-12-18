@@ -9,6 +9,7 @@ import {
   stylePropsTest,
   validHtmlAttributesTest,
 } from '@local/tests';
+import { ContextPropsProvider } from '../../../context';
 import Dropdown from '../Dropdown';
 import DropdownPopover from '../DropdownPopover';
 
@@ -92,5 +93,43 @@ describe('DropdownPopover', () => {
     await user.tab();
 
     expect(onToggle).toHaveBeenCalledTimes(calls);
+  });
+
+  it('should inherit props from dropdownPopover ContextProps', () => {
+    const dom = render(
+      <ContextPropsProvider value={{ dropdownPopover: { theme: 'theme-light-on-brand' } }}>
+        <DropdownPopover aria-label="Options">Popover</DropdownPopover>
+      </ContextPropsProvider>,
+    );
+    const popover = dom.container.querySelector('.DropdownPopover') as HTMLElement;
+
+    expect(popover).toHaveClass('theme-light-on-brand');
+  });
+
+  it('should prefer direct props over dropdownPopover ContextProps', () => {
+    const dom = render(
+      <ContextPropsProvider value={{ dropdownPopover: { theme: 'theme-light-on-brand' } }}>
+        <DropdownPopover aria-label="Options" theme="theme-light-default">
+          Popover
+        </DropdownPopover>
+      </ContextPropsProvider>,
+    );
+    const popover = dom.container.querySelector('.DropdownPopover') as HTMLElement;
+
+    expect(popover).toHaveClass('theme-light-default');
+    expect(popover).not.toHaveClass('theme-light-on-brand');
+  });
+
+  it('should not forward global context props to the DOM element', () => {
+    const dom = render(
+      <ContextPropsProvider value={{ isDisabled: true, isRequired: true, validationState: 'danger' }}>
+        <DropdownPopover aria-label="Options">Popover</DropdownPopover>
+      </ContextPropsProvider>,
+    );
+    const popover = dom.container.querySelector('.DropdownPopover') as HTMLElement;
+
+    expect(popover).not.toHaveAttribute('isDisabled');
+    expect(popover).not.toHaveAttribute('isRequired');
+    expect(popover).not.toHaveAttribute('validationState');
   });
 });
