@@ -1,10 +1,25 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { DOCSITE_GENERATED_INDEX_PATHS, DOCSITE_OWNED_PATHS, isDocsiteOwnedPath } from '../docsiteOwnedPaths';
+import {
+  DOCSITE_GENERATED_INDEX_PATHS,
+  DOCSITE_OWNED_PATHS,
+  isDocsiteOwnedPath,
+  toRepositoryPath,
+} from '../docsiteOwnedPaths';
 import type { OwnedPathsFile } from '../ownedPaths';
 
 const repoRoot = path.resolve(__dirname, '../../../..');
+
+describe('toRepositoryPath', () => {
+  it.each([
+    ['docs/design/color-palette/palette.md', 'docs/design/colors/primitives.md'],
+    ['docs/design/theme-tokens/text.md', 'docs/design/colors/theme-tokens/text.md'],
+    ['docs/design/global-tokens/spacing/spirit-tokens.md', 'docs/design/global-tokens/spacing/spirit-tokens.md'],
+  ])('should map %s to %s', (extractPath, repositoryPath) => {
+    expect(toRepositoryPath(extractPath)).toBe(repositoryPath);
+  });
+});
 
 describe('isDocsiteOwnedPath', () => {
   it('should skip docsite-owned token pages', () => {
@@ -33,7 +48,7 @@ describe('isDocsiteOwnedPath', () => {
 
   it('should point every docsite-owned path at an existing file', async () => {
     await Promise.all(
-      [...DOCSITE_OWNED_PATHS].map((ownedPath) => expect(fs.access(path.join(repoRoot, ownedPath))).resolves.toBe(undefined)),
+      [...DOCSITE_OWNED_PATHS].map((ownedPath) => expect(fs.access(path.join(repoRoot, toRepositoryPath(ownedPath)))).resolves.toBe(undefined)),
     );
   });
 
