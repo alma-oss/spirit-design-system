@@ -1,6 +1,8 @@
 /**
  * Canonical Pages that the docsite renders from `@alma-oss/spirit-design-tokens`.
  * The extract skips them, so a re-run never overwrites their MDX token tags.
+ * The paths are the ones the extract derives from the Supernova URLs, see `DOCSITE_OWNED_PATH_MOVES`
+ * for the pages that live elsewhere in the repository.
  */
 export const DOCSITE_OWNED_PATHS: ReadonlySet<string> = new Set([
   'docs/design/color-palette/palette.md',
@@ -42,6 +44,23 @@ export const DOCSITE_GENERATED_INDEX_PATHS: ReadonlySet<string> = new Set([
   'docs/design/global-tokens/border/index.md',
   'docs/design/global-tokens/breakpoint/index.md',
 ]);
+
+/**
+ * Docsite-owned pages that moved in the repository after the extract's path scheme was set,
+ * as `[extract path prefix, repository path prefix]`. The prefixes cover only the pages in `DOCSITE_OWNED_PATHS`:
+ * the prose pages next to them (`theme-tokens/themes/`) moved elsewhere and are not mapped.
+ */
+export const DOCSITE_OWNED_PATH_MOVES: ReadonlyArray<readonly [string, string]> = [
+  ['docs/design/color-palette/palette.md', 'docs/design/colors/primitives.md'],
+  ['docs/design/theme-tokens/', 'docs/design/colors/theme-tokens/'],
+];
+
+/** Resolves the repository location of a `DOCSITE_OWNED_PATHS` entry. Other extract paths are not mapped. */
+export const toRepositoryPath = (extractPath: string): string => {
+  const move = DOCSITE_OWNED_PATH_MOVES.find(([from]) => extractPath.startsWith(from));
+
+  return move ? `${move[1]}${extractPath.slice(move[0].length)}` : extractPath;
+};
 
 export const isDocsiteOwnedPath = (relativePath: string): boolean =>
   DOCSITE_OWNED_PATHS.has(relativePath) || DOCSITE_GENERATED_INDEX_PATHS.has(relativePath);
