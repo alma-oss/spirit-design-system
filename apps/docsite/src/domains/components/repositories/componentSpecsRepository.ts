@@ -49,12 +49,16 @@ export interface ComponentSpec {
   id: string;
   name: string;
   description: string;
+  /** DSDS category group, for example `component.actions`. */
+  group: string;
   /** Figma link from the `rel: design` ref, shown in the page header. */
   figmaUrl?: string;
   tabs: ComponentSpecTab[];
 }
 
 const MARKDOWN_TAB_IDS: readonly ComponentSpecTabId[] = ['guidelines', 'design', 'accessibility', 'web', 'react'];
+
+const COMPONENT_GROUP_PATTERN = /^component\.[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 // `docs/components/<id>/<Name>.dsds.yaml`, where the id is kebab-case and the name is the id in PascalCase.
 const SPEC_FILE_PATTERN = new RegExp(
@@ -278,6 +282,14 @@ export const parseComponentSpec = (raw: string, expectedId: string, repoRoot: st
 
   const documentFolder = dirname(resolve(repoRoot, file));
   const metadata = isRecord(parsed.metadata) ? parsed.metadata : {};
+  const { group } = metadata;
+
+  if (!isNonEmptyString(group) || !COMPONENT_GROUP_PATTERN.test(group)) {
+    throw new ComponentSpecError(
+      `component "${id}": "metadata.group" must match "component.<kebab-case>", got "${String(group)}".`,
+    );
+  }
+
   const isExperimental = isRecord(metadata.status) && metadata.status.status === 'experimental';
   // Folders, files, and ids carry no `unstable-` prefix, only the status says that a component is experimental.
   const slug = isExperimental ? toUnstableSlug(expectedId) : expectedId;
@@ -288,6 +300,7 @@ export const parseComponentSpec = (raw: string, expectedId: string, repoRoot: st
     id: slug,
     name,
     description,
+    group,
     ...(figmaUrl && { figmaUrl }),
     tabs: parseTabs(slug, docsite.tabs, documentFolder, repoRoot),
   };

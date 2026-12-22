@@ -1,15 +1,12 @@
 import { fetchComponentCategories, parseComponentCategories } from '../componentCategoriesRepository';
-import { listSpecComponentNames } from '../componentSpecsRepository';
 
 describe('fetchComponentCategories', () => {
-  const fetchCategories = () => fetchComponentCategories(listSpecComponentNames());
-
   it('should place every existing component in exactly one category', () => {
-    expect(fetchCategories).not.toThrow();
+    expect(() => fetchComponentCategories()).not.toThrow();
   });
 
   it('should have components sorted alphabetically within each category', () => {
-    for (const { components } of Object.values(fetchCategories())) {
+    for (const { components } of Object.values(fetchComponentCategories())) {
       const sorted = [...components].sort();
 
       expect(components).toEqual(sorted);
@@ -17,7 +14,7 @@ describe('fetchComponentCategories', () => {
   });
 
   it('should have categories sorted alphabetically', () => {
-    const categoryNames = Object.keys(fetchCategories());
+    const categoryNames = Object.keys(fetchComponentCategories());
     const sorted = [...categoryNames].sort();
 
     expect(categoryNames).toEqual(sorted);
@@ -25,86 +22,102 @@ describe('fetchComponentCategories', () => {
 });
 
 describe('parseComponentCategories', () => {
-  const category = (name: string, components: string[]) => [
-    `${name}:`,
-    '  description: Single controls.',
-    '  components:',
-    ...components.map((component) => `    - ${component}`),
-  ];
+  const indexWithCategories = (categoriesYaml: string) => `$extensions:
+  spirit.docsite:
+    categories:
+${categoriesYaml}`;
 
-  it('should parse categories', () => {
-    expect(parseComponentCategories(category('Actions', ['Button']).join('\n'), ['Button'])).toEqual({
-      Actions: { description: 'Single controls.', components: ['Button'] },
+  const category = (group: string, name: string, description = 'Single controls.') =>
+    `      ${group}:\n        name: ${name}\n        description: ${description}\n`;
+
+  it('should parse categories and group components alphabetically', () => {
+    const raw = indexWithCategories(category('component.actions', 'Actions'));
+
+    expect(
+      parseComponentCategories(raw, [
+        { id: 'link', group: 'component.actions' },
+        { id: 'button', group: 'component.actions' },
+      ]),
+    ).toEqual({
+      Actions: { description: 'Single controls.', components: ['Button', 'Link'] },
     });
   });
 
   it('should join a folded description into one line', () => {
-    const raw = ['Actions:', '  description: >-', '    Single', '    controls.', '  components:', '    - Button'];
+    const raw = `$extensions:
+  spirit.docsite:
+    categories:
+      component.actions:
+        name: Actions
+        description: >-
+          Single
+          controls.
+`;
 
-    expect(parseComponentCategories(raw.join('\n'), ['Button']).Actions.description).toBe('Single controls.');
-  });
-
-  it('should reject a misspelled component', () => {
-    expect(() => parseComponentCategories(category('Actions', ['Button', 'Buton']).join('\n'), ['Button'])).toThrow(
-      'component-categories.yaml has unknown components: Buton.',
+    expect(parseComponentCategories(raw, [{ id: 'button', group: 'component.actions' }]).Actions.description).toBe(
+      'Single controls.',
     );
   });
 
-  it('should report a misspelled component in more than one category only once, as unknown', () => {
-    const raw = [...category('Actions', ['Button', 'Buton']), ...category('Forms', ['Buton'])];
+  it('should reject a component whose group is not declared in spirit.dsds.yaml', () => {
+    const raw = indexWithCategories(category('component.actions', 'Actions'));
 
-    expect(() => parseComponentCategories(raw.join('\n'), ['Button'])).toThrow(
-      'component-categories.yaml has unknown components: Buton.',
+    expect(() =>
+      parseComponentCategories(raw, [
+        { id: 'button', group: 'component.actions' },
+        { id: 'card', group: 'component.unknown' },
+      ]),
+    ).toThrow('docs/spirit.dsds.yaml is missing categories for groups: component.unknown.');
+  });
+
+  it('should reject an empty category with no components', () => {
+    const raw = indexWithCategories(
+      `${category('component.actions', 'Actions')}${category('component.forms', 'Forms')}`,
+    );
+
+    expect(() => parseComponentCategories(raw, [{ id: 'button', group: 'component.actions' }])).toThrow(
+      'docs/spirit.dsds.yaml has empty categories: component.forms.',
     );
   });
 
-  it('should reject a component in more than one category, naming it once', () => {
-    const raw = [...category('Actions', ['Button']), ...category('Forms', ['Button']), ...category('Text', ['Button'])];
+  it('should reject categories that share the same name', () => {
+    const raw = indexWithCategories(`${category('component.actions', 'Forms')}${category('component.forms', 'Forms')}`);
 
-    expect(() => parseComponentCategories(raw.join('\n'), ['Button'])).toThrow(
-      'component-categories.yaml has components in more than one category: Button.',
-    );
+    expect(() =>
+      parseComponentCategories(raw, [
+        { id: 'button', group: 'component.actions' },
+        { id: 'select', group: 'component.forms' },
+      ]),
+    ).toThrow('docs/spirit.dsds.yaml has categories with the same name: Forms.');
   });
 
-  it('should reject a component without a category', () => {
-    expect(() => parseComponentCategories(category('Actions', ['Button']).join('\n'), ['Button', 'Link'])).toThrow(
-      'component-categories.yaml has components without a category: Link.',
-    );
-  });
-
-  it('should reject a file that is not a map of categories', () => {
-    expect(() => parseComponentCategories('- Button', ['Button'])).toThrow(
-      'component-categories.yaml must be a map of categories.',
+  it('should reject an index without $extensions.spirit.docsite.categories', () => {
+    expect(() => parseComponentCategories('name: Spirit\n', [])).toThrow(
+      'docs/spirit.dsds.yaml must define "$extensions.spirit.docsite.categories" as a map of categories.',
     );
   });
 
   it('should reject a category that is not a map', () => {
-    expect(() => parseComponentCategories('Actions: [Button]', ['Button'])).toThrow(
-      'Category "Actions" in component-categories.yaml must be a map with a description and components.',
+    const raw = indexWithCategories('      component.actions: Actions\n');
+
+    expect(() => parseComponentCategories(raw, [{ id: 'button', group: 'component.actions' }])).toThrow(
+      'Category "component.actions" in docs/spirit.dsds.yaml must be a map with a name and description.',
+    );
+  });
+
+  it('should reject a category without a name', () => {
+    const raw = indexWithCategories('      component.actions:\n        description: Single controls.\n');
+
+    expect(() => parseComponentCategories(raw, [{ id: 'button', group: 'component.actions' }])).toThrow(
+      'Category "component.actions" in docs/spirit.dsds.yaml must have a name.',
     );
   });
 
   it('should reject a category without a description', () => {
-    const raw = ['Actions:', '  components:', '    - Button'];
+    const raw = indexWithCategories('      component.actions:\n        name: Actions\n');
 
-    expect(() => parseComponentCategories(raw.join('\n'), ['Button'])).toThrow(
-      'Category "Actions" in component-categories.yaml must have a description.',
-    );
-  });
-
-  it('should reject a category without a list of components', () => {
-    const raw = ['Actions:', '  description: Single controls.', '  components: Button'];
-
-    expect(() => parseComponentCategories(raw.join('\n'), ['Button'])).toThrow(
-      'Category "Actions" in component-categories.yaml must list its components.',
-    );
-  });
-
-  it('should reject a category with an empty list of components', () => {
-    const raw = ['Actions:', '  description: Single controls.', '  components: []'];
-
-    expect(() => parseComponentCategories(raw.join('\n'), [])).toThrow(
-      'Category "Actions" in component-categories.yaml must list its components.',
+    expect(() => parseComponentCategories(raw, [{ id: 'button', group: 'component.actions' }])).toThrow(
+      'Category "component.actions" in docs/spirit.dsds.yaml must have a description.',
     );
   });
 });
