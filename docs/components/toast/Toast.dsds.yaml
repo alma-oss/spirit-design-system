@@ -4,6 +4,7 @@ name: Toast
 description: Toast displays a brief, temporary notification that appears at a prescribed location of an application window.
 
 metadata:
+  group: component.feedback
   status:
     status: stable
 

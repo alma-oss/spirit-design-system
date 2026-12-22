@@ -4,6 +4,7 @@ name: ProductLogo
 description: The ProductLogo component is used to display the logo of the product.
 
 metadata:
+  group: component.media-and-icons
   status:
     status: stable
 

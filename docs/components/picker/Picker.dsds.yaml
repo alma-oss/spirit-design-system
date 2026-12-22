@@ -4,6 +4,7 @@ name: Picker
 description: Picker is a form control that allows users to select one or more options from a dropdown and displays the selected values as tags.
 
 metadata:
+  group: component.forms
   status:
     status: experimental
 

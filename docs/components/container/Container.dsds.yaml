@@ -4,6 +4,7 @@ name: Container
 description: Container centers your content horizontally and sets its max-width with horizontal paddings.
 
 metadata:
+  group: component.layout
   status:
     status: stable
 

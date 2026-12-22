@@ -4,6 +4,7 @@ name: PricingPlan
 description: The PricingPlan component provides a flexible and structured way to display pricing information and feature comparisons.
 
 metadata:
+  group: component.data-display
   status:
     status: stable
 

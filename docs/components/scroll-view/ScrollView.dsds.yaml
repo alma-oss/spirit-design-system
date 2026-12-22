@@ -4,6 +4,7 @@ name: ScrollView
 description: ScrollView makes long content scrollable.
 
 metadata:
+  group: component.structure
   status:
     status: stable
 

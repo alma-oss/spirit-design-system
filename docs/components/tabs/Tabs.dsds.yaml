@@ -4,6 +4,7 @@ name: Tabs
 description: The Tab component is used to organize related content.
 
 metadata:
+  group: component.structure
   status:
     status: stable
 

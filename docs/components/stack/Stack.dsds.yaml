@@ -4,6 +4,7 @@ name: Stack
 description: Stack is a component that allows you to compose elements vertically.
 
 metadata:
+  group: component.layout
   status:
     status: stable
 

@@ -4,6 +4,7 @@ name: Navigation
 description: The Navigation component is a container for the navigation actions of the application.
 
 metadata:
+  group: component.navigation
   status:
     status: stable
 

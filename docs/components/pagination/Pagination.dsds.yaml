@@ -4,6 +4,7 @@ name: Pagination
 description: Pagination lets users move between pages of content.
 
 metadata:
+  group: component.navigation
   status:
     status: stable
 

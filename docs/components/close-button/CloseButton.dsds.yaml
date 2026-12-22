@@ -4,6 +4,7 @@ name: CloseButton
 description: CloseButton is a ready-made close control built on top of ControlButton.
 
 metadata:
+  group: component.actions
   status:
     status: stable
 

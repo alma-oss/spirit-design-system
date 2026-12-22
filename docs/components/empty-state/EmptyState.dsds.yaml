@@ -4,6 +4,7 @@ name: EmptyState
 description: EmptyState component should be included in the error pages or empty state pages as the carrier of information and links to elsewhere.
 
 metadata:
+  group: component.feedback
   status:
     status: stable
 

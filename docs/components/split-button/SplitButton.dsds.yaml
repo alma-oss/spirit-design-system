@@ -4,6 +4,7 @@ name: SplitButton
 description: 'The Split Button component groups multiple related actions a user can take, combining a button with additional options like a dropdown menu or tooltips for better usability.'
 
 metadata:
+  group: component.actions
   status:
     status: stable
 

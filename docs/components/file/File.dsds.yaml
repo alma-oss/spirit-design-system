@@ -4,6 +4,7 @@ name: File
 description: File is a visual row for a single uploaded file.
 
 metadata:
+  group: component.data-display
   status:
     status: stable
 

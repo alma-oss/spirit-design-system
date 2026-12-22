@@ -4,6 +4,7 @@ name: ActionText
 description: The ActionText component provides helper classes to render action text.
 
 metadata:
+  group: component.text
   status:
     status: stable
 

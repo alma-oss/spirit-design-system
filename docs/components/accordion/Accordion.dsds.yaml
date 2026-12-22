@@ -4,6 +4,7 @@ name: Accordion
 description: Accordion is a composition of multiple Collapse items.
 
 metadata:
+  group: component.structure
   status:
     status: stable
 

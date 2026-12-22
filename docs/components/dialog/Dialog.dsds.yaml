@@ -4,6 +4,7 @@ name: Dialog
 description: Dialog is built on the native HTML dialog element, opens modally, and makes the rest of the page inert until it closes.
 
 metadata:
+  group: component.overlays
   status:
     status: stable
 

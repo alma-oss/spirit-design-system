@@ -4,6 +4,7 @@ name: Box
 description: The Box component is a simple container around content or other components.
 
 metadata:
+  group: component.structure
   status:
     status: stable
 

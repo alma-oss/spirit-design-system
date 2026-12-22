@@ -4,6 +4,7 @@ name: Checkbox
 description: Checkbox enables the user to check/uncheck choice.
 
 metadata:
+  group: component.forms
   status:
     status: stable
 

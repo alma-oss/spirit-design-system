@@ -4,6 +4,7 @@ name: Modal
 description: Modal displays important information to a user without requiring them to navigate to a new page.
 
 metadata:
+  group: component.overlays
   status:
     status: stable
 

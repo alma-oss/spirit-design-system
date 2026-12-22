@@ -4,6 +4,7 @@ name: SkipLink
 description: The SkipLink component lets users skip directly to the main content of a page.
 
 metadata:
+  group: component.navigation
   status:
     status: stable
 

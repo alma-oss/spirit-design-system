@@ -4,6 +4,7 @@ name: Item
 description: The Item component is used to display a single item in a list.
 
 metadata:
+  group: component.data-display
   status:
     status: stable
 

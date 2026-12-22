@@ -4,6 +4,7 @@ name: Pill
 description: Pills can be used to show count or label.
 
 metadata:
+  group: component.indicators
   status:
     status: stable
 
