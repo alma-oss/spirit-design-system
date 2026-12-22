@@ -3,7 +3,7 @@ import path from 'node:path';
 import { getRepoRoot } from '@local/config/paths';
 import { componentDocsDirectory, componentDocTabs, type ComponentDocTab } from '@local/domains/routing/routes';
 import { fileExists } from '@local/utils/fileExists';
-import { isValidComponentSlug, slugToComponentName } from '../utils/componentSlug';
+import { isValidComponentSlug, slugToComponentName, slugToDocsFolder } from '../utils/componentSlug';
 import { getComponentMetadata } from './componentMetadataRepository';
 
 export interface ComponentTabAvailability {
@@ -16,7 +16,8 @@ export type ComponentTab = ComponentDocTab;
 
 const isComponentDocTab = (tab: string): tab is ComponentTab => (componentDocTabs as readonly string[]).includes(tab);
 
-// The Markdown of the Component Tab Pages: `docs/components/<slug>/<tab>.md`.
+// The Markdown of the Component Tab Pages: `docs/components/<folder>/<tab>.md`, where the folder is the URL slug
+// without its `unstable-` prefix.
 const COMPONENT_TABS_DIRECTORY = 'docs/components';
 
 export const resolveComponentTabFile = (slug: string, tab: ComponentTab, repoRoot = getRepoRoot()): string | null => {
@@ -24,7 +25,7 @@ export const resolveComponentTabFile = (slug: string, tab: ComponentTab, repoRoo
     return null;
   }
 
-  return path.join(repoRoot, COMPONENT_TABS_DIRECTORY, slug, `${tab}.md`);
+  return path.join(repoRoot, COMPONENT_TABS_DIRECTORY, slugToDocsFolder(slug), `${tab}.md`);
 };
 
 const componentDirectory = (slug: string, repoRoot: string) =>

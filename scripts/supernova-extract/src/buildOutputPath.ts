@@ -25,7 +25,10 @@ export function mapToCanonicalRelativePath(cleaned: string[]): string {
       throw new Error(`Expected component and tab segments: ${cleaned.join('/')}`);
     }
 
-    return path.posix.join(COMPONENT_DOCS_DIRECTORY, componentSlug, `${tab}.md`);
+    // Folders carry no `unstable-` prefix, only the component spec says that a component is experimental.
+    const folder = componentSlug.replace(/^unstable-/, '');
+
+    return path.posix.join(COMPONENT_DOCS_DIRECTORY, folder, `${tab}.md`);
   }
 
   const last = cleaned.at(-1);
