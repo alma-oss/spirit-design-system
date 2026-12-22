@@ -1,6 +1,5 @@
 import { ComponentHeader } from '@local/domains/components/features/component-detail';
 import { ComponentPlayground, getComponentPlayground } from '@local/domains/components/features/component-playground';
-import { getComponentMetadata } from '@local/domains/components/repositories/componentMetadataRepository';
 import { getComponentSpec } from '@local/domains/components/repositories/componentSpecsRepository';
 import { ComponentTabNavigation } from '@local/domains/components/ui/ComponentTabNavigation';
 import { getComponentPageLinks } from '@local/domains/components/ui/PageActions';
@@ -26,18 +25,19 @@ const ComponentViewsLayout = async ({ views, params }: ComponentViewsLayoutProps
     notFound();
   }
 
-  const [metadata, playground] = await Promise.all([
-    getComponentMetadata(component),
-    getComponentPlayground(component),
-  ]);
+  const playground = await getComponentPlayground(component);
 
   const webOnly = !spec.tabs.some(({ id }) => id === 'react');
-  const links = getComponentPageLinks(component, { ...metadata, figmaUrl: spec.figmaUrl, webOnly });
+  const links = getComponentPageLinks(component, {
+    storybookUrl: spec.storybookUrl,
+    figmaUrl: spec.figmaUrl,
+    webOnly,
+  });
 
   return (
     <>
       <ComponentHeader description={spec.description} links={links}>
-        {playground && <ComponentPlayground {...playground} />}
+        {playground && <ComponentPlayground {...playground} storybookUrl={spec.storybookUrl} />}
       </ComponentHeader>
       <ComponentTabNavigation component={component} tabs={spec.tabs.map(({ id }) => id)} />
       {views}

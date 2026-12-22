@@ -1,4 +1,3 @@
-import { pickString } from '../../utils/componentMetadata';
 import { isRecord } from '../../utils/isRecord';
 
 export const PLAYGROUND_COMPONENTS = ['Button'] as const;
@@ -34,8 +33,6 @@ export type PlaygroundControl = SelectControl | TextControl | BooleanControl;
 export interface PlaygroundConfig {
   component: PlaygroundComponentName;
   controls: PlaygroundControl[];
-  /** Link to the component's Storybook, shown below the controls. */
-  storybookUrl?: string;
 }
 
 const isOptionalBoolean = (value: unknown) => value === undefined || typeof value === 'boolean';
@@ -70,7 +67,7 @@ const isPlaygroundControl = (value: unknown): value is PlaygroundControl =>
 
 /**
  * Returns the interactive playground from `docs/playground.json`, or null when the component is not registered
- * in `PLAYGROUND_COMPONENTS`, the controls are missing or invalid, or the Storybook link is malformed.
+ * in `PLAYGROUND_COMPONENTS` or the controls are missing or invalid.
  *
  * @param value
  */
@@ -83,9 +80,5 @@ export const parsePlaygroundConfig = (value: unknown): PlaygroundConfig | null =
     return null;
   }
 
-  if (value.storybookUrl !== undefined && typeof value.storybookUrl !== 'string') {
-    return null;
-  }
-
-  return { component: value.component, controls: value.controls, ...pickString(value, 'storybookUrl') };
+  return { component: value.component, controls: value.controls };
 };
