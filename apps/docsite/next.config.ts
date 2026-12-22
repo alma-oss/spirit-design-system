@@ -104,6 +104,8 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ['next-mdx-remote'],
   reactStrictMode: true,
   experimental: {
+    // Next.js manages upgrade reminders separately from `agentRules`, so disable them to keep `AGENTS.md` managed by Spirit.
+    agentUpgrade: false,
     globalNotFound: true,
   },
   sassOptions: {
