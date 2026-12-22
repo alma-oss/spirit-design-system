@@ -36,7 +36,12 @@ const ComponentViewsLayout = async ({ views, params }: ComponentViewsLayoutProps
 
   return (
     <>
-      <ComponentHeader description={spec.description} links={links}>
+      <ComponentHeader
+        description={spec.description}
+        isExperimental={spec.isExperimental}
+        platforms={spec.platforms}
+        links={links}
+      >
         {playground && <ComponentPlayground {...playground} />}
       </ComponentHeader>
       <ComponentTabNavigation component={component} tabs={spec.tabs.map(({ id }) => id)} />
