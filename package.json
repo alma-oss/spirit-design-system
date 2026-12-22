@@ -142,7 +142,7 @@
     "qs@npm:~6.5.2": "6.17.1",
     "rollup@npm:^4.34.8": "4.70.0",
     "rollup@npm:^4.43.0": "4.70.0",
-    "tar@npm:^7.4.3": "7.5.23",
+    "tar@npm:^7.4.3": "8.0.2",
     "undici@npm:7.29.0": "7.30.5"
   },
   "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba"
