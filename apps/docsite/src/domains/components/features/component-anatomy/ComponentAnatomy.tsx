@@ -2,21 +2,22 @@
 
 import { Text } from '@alma-oss/spirit-web-react';
 import classNames from 'classnames';
-import { type ReactNode, useRef, useState } from 'react';
-import { type AnatomyDefinition } from './anatomyDefinition';
-import { COMPACT_STAGE_WIDTH } from './anatomyLayout';
+import React, { type SyntheticEvent, useRef, useState } from 'react';
+import { type AnatomyEntry } from './anatomyDefinition';
+import { COMPACT_STAGE_WIDTH, DEFAULT_LAYOUT_CONFIG } from './anatomyLayout';
+import { findPartIdAt } from './resolveAnatomyTargets';
 import { useAnatomyLayout } from './useAnatomyLayout';
 import './ComponentAnatomy.scss';
 
 export interface ComponentAnatomyProps {
-  definition: AnatomyDefinition;
-  /** The real Spirit component preview. It is wrapped, never modified. */
-  children: ReactNode;
-  /** Accessible name for the anatomy section. */
-  label: string;
+  /** The parts to annotate and the real Spirit component they describe. The component is wrapped, never modified. */
+  anatomy: AnatomyEntry;
 }
 
-const ComponentAnatomy = ({ definition, children, label }: ComponentAnatomyProps) => {
+const MARKER_RADIUS = DEFAULT_LAYOUT_CONFIG.markerSize / 2;
+
+const ComponentAnatomy = ({ anatomy }: ComponentAnatomyProps) => {
+  const { definition, example, label } = anatomy;
   const stageRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const { placements, targets, statuses, stageSize } = useAnatomyLayout(definition, stageRef, previewRef);
@@ -24,25 +25,36 @@ const ComponentAnatomy = ({ definition, children, label }: ComponentAnatomyProps
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  // Keyboard focus and pointer hover share one highlight. A selected part stays highlighted until unselected.
-  const activeId = focusedId ?? hoveredId ?? selectedId;
+  // Hover wins over focus, because a clicked legend button keeps focus while the pointer moves on to the preview.
+  // A selected part stays highlighted until unselected.
+  const activeId = hoveredId ?? focusedId ?? selectedId;
   const activeTarget = activeId ? targets[activeId] : undefined;
   const isCompact = stageSize.width > 0 && stageSize.width < COMPACT_STAGE_WIDTH;
-  // The active leader line is drawn last, so it stays on top of the others.
+  // The active part is drawn last, so it stays on top of the others.
   const drawOrder = [
     ...placements.filter(({ id }) => id !== activeId),
     ...placements.filter(({ id }) => id === activeId),
   ];
 
+  const getPartIdFromEvent = ({ target }: SyntheticEvent) =>
+    previewRef.current && target instanceof Element ? findPartIdAt(previewRef.current, definition, target) : null;
+
   return (
     <section aria-label={label} className={classNames('ComponentAnatomy', { 'ComponentAnatomy--compact': isCompact })}>
       <Text elementType="p" size="small" textColor="secondary">
-        Hover or focus a part to highlight it. Numbers match the list below.
+        Hover or focus a part in the preview or in the list to highlight it.
       </Text>
 
       <div className="ComponentAnatomy__stage" ref={stageRef}>
-        <div className="ComponentAnatomy__preview" ref={previewRef}>
-          {children}
+        <div
+          className="ComponentAnatomy__preview"
+          onBlur={() => setFocusedId(null)}
+          onFocus={(event) => setFocusedId(getPartIdFromEvent(event))}
+          onMouseLeave={() => setHoveredId(null)}
+          onMouseOver={(event) => setHoveredId(getPartIdFromEvent(event))}
+          ref={previewRef}
+        >
+          {example}
         </div>
 
         {stageSize.width > 0 && (
@@ -86,30 +98,41 @@ const ComponentAnatomy = ({ definition, children, label }: ComponentAnatomyProps
                 </g>
               );
             })}
+            {drawOrder.map(({ id, centre, number, status }) => (
+              <g
+                className={classNames('ComponentAnatomy__marker', {
+                  'ComponentAnatomy__marker--active': id === activeId,
+                })}
+                key={id}
+              >
+                {status === 'crowded' && (
+                  <circle
+                    className="ComponentAnatomy__markerWarning"
+                    cx={centre.x}
+                    cy={centre.y}
+                    r={MARKER_RADIUS + 4}
+                  />
+                )}
+                <circle className="ComponentAnatomy__markerShape" cx={centre.x} cy={centre.y} r={MARKER_RADIUS + 1} />
+                <text
+                  className={classNames('ComponentAnatomy__markerNumber', 'typography-body-small-semibold')}
+                  x={centre.x}
+                  y={centre.y}
+                >
+                  {number}
+                </text>
+              </g>
+            ))}
           </svg>
         )}
-
-        <div aria-hidden="true" className="ComponentAnatomy__markers">
-          {placements.map((placement) => (
-            <span
-              className={classNames('ComponentAnatomy__marker', 'typography-body-small-semibold', {
-                'ComponentAnatomy__marker--active': placement.id === activeId,
-                'ComponentAnatomy__marker--crowded': placement.status === 'crowded',
-              })}
-              key={placement.id}
-              style={{ left: placement.centre.x, top: placement.centre.y }}
-            >
-              {placement.number}
-            </span>
-          ))}
-        </div>
       </div>
 
       <ol className="ComponentAnatomy__legend">
         {definition.parts.map((part, index) => {
           const isActive = part.id === activeId;
           const isSelected = part.id === selectedId;
-          const isMissing = statuses[part.id] === 'missing' && !part.optional;
+          // Without a status the part is not measured yet, so the note must not flash before the first layout.
+          const isUnmarked = statuses[part.id] !== undefined && targets[part.id] === undefined;
 
           return (
             <li
@@ -141,9 +164,9 @@ const ComponentAnatomy = ({ definition, children, label }: ComponentAnatomyProps
                   {part.description && (
                     <span className="typography-body-small-regular text-secondary">{part.description}</span>
                   )}
-                  {isMissing && (
+                  {isUnmarked && (
                     <span className="typography-body-small-regular text-secondary text-italic">
-                      Not rendered in this example.
+                      Not shown in this example.
                     </span>
                   )}
                 </span>

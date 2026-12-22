@@ -1,5 +1,7 @@
+import { COMPONENTS_BAND_VARIANTS, ComponentsBand } from '@local/domains/components';
+import { ComponentAnatomy, loadAnatomy } from '@local/domains/components/features/component-anatomy';
 import { resolveComponentTabFile } from '@local/domains/components/repositories/componentDocsRepository';
-import { isValidComponentSlug } from '@local/domains/components/utils/componentSlug';
+import { isValidComponentSlug, slugToComponentName } from '@local/domains/components/utils/componentSlug';
 import CanonicalMarkdown from '@local/domains/content/CanonicalMarkdown';
 import { notFound } from 'next/navigation';
 
@@ -20,7 +22,18 @@ const DesignTabPage = async ({ params }: DesignTabPageProps) => {
     notFound();
   }
 
-  return <CanonicalMarkdown asBlocks isCanonical filePath={filePath} missing="not-found" />;
+  const anatomy = await loadAnatomy(slugToComponentName(component));
+
+  return (
+    <>
+      {anatomy && (
+        <ComponentsBand variant={COMPONENTS_BAND_VARIANTS.CONTENT}>
+          <ComponentAnatomy anatomy={anatomy} />
+        </ComponentsBand>
+      )}
+      <CanonicalMarkdown asBlocks isCanonical filePath={filePath} missing="not-found" />
+    </>
+  );
 };
 
 export default DesignTabPage;

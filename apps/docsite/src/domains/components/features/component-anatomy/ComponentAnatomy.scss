@@ -67,34 +67,24 @@ $marker-size: units.px-to-rem(24);
     stroke-width: 1.5;
 }
 
-.ComponentAnatomy__markers {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+.ComponentAnatomy__markerShape {
+    stroke: tokens.$background-secondary;
+    stroke-width: 2;
+    fill: tokens.$text-primary;
 }
 
-.ComponentAnatomy__marker {
-    position: absolute;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: $marker-size;
-    height: $marker-size;
-    color: tokens.$background-primary;
-    border-radius: 50%;
-    background-color: tokens.$text-primary;
-    box-shadow: 0 0 0 tokens.$border-width-200 tokens.$background-secondary;
-    transform: translate(-50%, -50%);
+.ComponentAnatomy__marker--active .ComponentAnatomy__markerShape {
+    fill: tokens.$border-interactive-state-selected;
 }
 
-.ComponentAnatomy__marker--active {
-    background-color: tokens.$border-interactive-state-selected;
+.ComponentAnatomy__markerWarning {
+    fill: tokens.$border-interactive-state-default;
 }
 
-.ComponentAnatomy__marker--crowded {
-    box-shadow:
-        0 0 0 tokens.$border-width-200 tokens.$background-secondary,
-        0 0 0 units.px-to-rem(4) tokens.$border-interactive-state-default;
+.ComponentAnatomy__markerNumber {
+    fill: tokens.$background-primary;
+    text-anchor: middle;
+    dominant-baseline: central;
 }
 
 .ComponentAnatomy__legend {
@@ -134,7 +124,7 @@ $marker-size: units.px-to-rem(24);
 
 .ComponentAnatomy__legendButton:focus-visible {
     outline: tokens.$border-width-200 solid tokens.$border-focus;
-    outline-offset: 2px;
+    outline-offset: units.px-to-rem(2);
 }
 
 .ComponentAnatomy__number {

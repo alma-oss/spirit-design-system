@@ -43,7 +43,8 @@
     "remark-gfm": "catalog:content",
     "sass-embedded": "catalog:build",
     "shiki": "catalog:content",
-    "yaml": "catalog:script"
+    "yaml": "catalog:script",
+    "zod": "catalog:script"
   },
   "devDependencies": {
     "@eslint/compat": "catalog:lint",

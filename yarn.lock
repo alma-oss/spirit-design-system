@@ -233,6 +233,7 @@ __metadata:
     ts-node: "catalog:script"
     typescript: "catalog:types"
     yaml: "catalog:script"
+    zod: "catalog:script"
   languageName: unknown
   linkType: soft
 

@@ -1,70 +1,10 @@
-import { type AnatomyPart, parseAnatomyEntry, validateAnatomy } from '../anatomyDefinition';
+import { type AnatomyPart, parseAnatomyEntry } from '../anatomyDefinition';
 import { selectTarget } from '../resolveAnatomyTargets';
 
 const part = (overrides: Partial<AnatomyPart> & Pick<AnatomyPart, 'id'>): AnatomyPart => ({
   label: 'Label',
   target: { selector: '.Label', cardinality: 'one' },
   ...overrides,
-});
-
-describe('validateAnatomy', () => {
-  it('should accept a valid definition', () => {
-    expect(
-      validateAnatomy({
-        id: 'valid',
-        component: 'Valid',
-        parts: [part({ id: 'a' }), part({ id: 'b', parentId: 'a' })],
-      }),
-    ).toEqual([]);
-  });
-
-  it('should report duplicate part ids', () => {
-    expect(validateAnatomy({ id: 'x', component: 'X', parts: [part({ id: 'a' }), part({ id: 'a' })] })).toEqual([
-      'Duplicate part id "a".',
-    ]);
-  });
-
-  it('should report an empty label and an empty selector', () => {
-    const errors = validateAnatomy({
-      id: 'x',
-      component: 'X',
-      parts: [part({ id: 'a', label: ' ' }), part({ id: 'b', target: { selector: '' } })],
-    });
-
-    expect(errors).toEqual(['Part "a" has an empty label.', 'Part "b" has an empty selector.']);
-  });
-
-  it('should report a missing definition id', () => {
-    expect(validateAnatomy({ id: ' ', component: 'X', parts: [part({ id: 'a' })] })).toContain(
-      'Anatomy definition is missing an id.',
-    );
-  });
-
-  it('should report a parent that does not exist', () => {
-    expect(validateAnatomy({ id: 'x', component: 'X', parts: [part({ id: 'a', parentId: 'ghost' })] })).toEqual([
-      'Part "a" references missing parent "ghost".',
-    ]);
-  });
-
-  it('should report a parent cycle', () => {
-    const errors = validateAnatomy({
-      id: 'x',
-      component: 'X',
-      parts: [part({ id: 'a', parentId: 'b' }), part({ id: 'b', parentId: 'a' })],
-    });
-
-    expect(errors.some((error) => error.includes('parent cycle'))).toBe(true);
-  });
-
-  it('should report an invalid target index', () => {
-    expect(
-      validateAnatomy({
-        id: 'x',
-        component: 'X',
-        parts: [part({ id: 'a', target: { selector: '.a', index: -1 } })],
-      }),
-    ).toEqual(['Part "a" has an invalid target index.']);
-  });
 });
 
 describe('parseAnatomyEntry', () => {
@@ -79,6 +19,23 @@ describe('parseAnatomyEntry', () => {
     const value = entry();
 
     expect(parseAnatomyEntry(value)).toEqual(value);
+  });
+
+  it.each([
+    ['a duplicate part id', [part({ id: 'a' }), part({ id: 'a' })], 'duplicate part id "a"'],
+    ['an empty label', [part({ id: 'a', label: ' ' })], 'must not be empty'],
+    ['an empty selector', [part({ id: 'a', target: { selector: '' } })], 'must not be empty'],
+    ['a parent that does not exist', [part({ id: 'a', parentId: 'ghost' })], 'missing parent "ghost"'],
+    ['a parent cycle', [part({ id: 'a', parentId: 'b' }), part({ id: 'b', parentId: 'a' })], 'parent cycle'],
+    ['a negative target index', [part({ id: 'a', target: { selector: '.a', index: -1 } })], 'parts[0].target.index'],
+  ])('should report %s', (_name, parts, message) => {
+    expect(() => parseAnatomyEntry(entry({ definition: { id: 'x', component: 'X', parts } }))).toThrow(message);
+  });
+
+  it('should report an empty definition id', () => {
+    const definition = { id: ' ', component: 'X', parts: [part({ id: 'a' })] };
+
+    expect(() => parseAnatomyEntry(entry({ definition }))).toThrow('definition.id');
   });
 
   it('should throw in development when the definition is invalid', () => {

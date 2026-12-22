@@ -68,3 +68,21 @@ export const resolveAnatomyTargets = (previewRoot: ParentNode, definition: Anato
 
     return selectTarget(matches, part);
   });
+
+/**
+ * Finds the most specific part that contains a node of the preview, so hovering a title inside a card picks the title.
+ *
+ * @param previewRoot The element that wraps the rendered component preview.
+ * @param definition The anatomy to search.
+ * @param node The hovered or focused element.
+ */
+export const findPartIdAt = (previewRoot: ParentNode, definition: AnatomyDefinition, node: Element): string | null => {
+  const closest = resolveAnatomyTargets(previewRoot, definition)
+    .filter(({ element }) => element?.contains(node))
+    .reduce<ResolvedPart | null>(
+      (current, candidate) => (!current || current.element?.contains(candidate.element) ? candidate : current),
+      null,
+    );
+
+  return closest?.part.id ?? null;
+};

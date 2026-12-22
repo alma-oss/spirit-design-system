@@ -1,7 +1,7 @@
 'use client';
 
 import { type RefObject, useEffect, useState } from 'react';
-import { type AnatomyDefinition } from './anatomyDefinition';
+import { type AnatomyDefinition, type AnatomyPart } from './anatomyDefinition';
 import {
   type LayoutInputPart,
   type MarkerPlacement,
@@ -11,8 +11,6 @@ import {
   layoutAnnotations,
 } from './anatomyLayout';
 import { type ResolveStatus, resolveAnatomyTargets } from './resolveAnatomyTargets';
-
-const { warn: logWarning } = console;
 
 /** Longest time to wait for web fonts before measuring anyway. */
 const FONT_WAIT_LIMIT = 1000;
@@ -73,6 +71,23 @@ export const useAnatomyLayout = (
     let fontTimer: ReturnType<typeof setTimeout> | undefined;
     let observedTargets: Element[] = [];
     let observer: ResizeObserver | null = null;
+    const warnedParts = new Set<string>();
+
+    // Measuring repeats on every resize, so each authoring mistake is reported once.
+    const warnOnce = (part: AnatomyPart, status: ResolveStatus) => {
+      const isExpected = status === 'resolved' || (status === 'missing' && part.optional);
+
+      if (process.env.NODE_ENV === 'production' || isExpected || warnedParts.has(part.id)) {
+        return;
+      }
+
+      const { warn: logWarning } = console;
+
+      warnedParts.add(part.id);
+      logWarning(
+        `[ComponentAnatomy] "${definition.id}": selector "${part.target.selector}" of part "${part.id}" is ${status}.`,
+      );
+    };
 
     const syncObservedTargets = (elements: Element[]) => {
       observedTargets.forEach((element) => {
@@ -97,16 +112,14 @@ export const useAnatomyLayout = (
       const elements: Element[] = [];
 
       resolved.forEach(({ part, element, status }) => {
+        warnOnce(part, status);
+
         if (element) {
           elements.push(element);
         }
 
         if (!element || status === 'missing' || status === 'out-of-range') {
           statuses[part.id] = status;
-
-          if (process.env.NODE_ENV !== 'production' && !part.optional && status === 'missing') {
-            logWarning(`[ComponentAnatomy] "${definition.id}": required part "${part.id}" was not found.`);
-          }
 
           return;
         }
