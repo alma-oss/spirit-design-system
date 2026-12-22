@@ -7,6 +7,11 @@ metadata:
   status:
     status: stable
 
+refs:
+  - href: https://storybook.spirit.design/?path=/story/components-collapse--playground
+    rel: demo
+    role: Storybook
+
 # Spirit docsite presentation, see ../../README.md. Other DSDS tools skip this namespace.
 $extensions:
   spirit.docsite:

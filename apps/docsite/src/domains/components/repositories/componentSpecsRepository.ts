@@ -51,6 +51,8 @@ export interface ComponentSpec {
   description: string;
   /** Figma link from the `rel: design` ref, shown in the page header. */
   figmaUrl?: string;
+  /** Storybook link from the `rel: demo` ref, shown in the page header. */
+  storybookUrl?: string;
   tabs: ComponentSpecTab[];
 }
 
@@ -218,27 +220,29 @@ const parseTabs = (specId: string, tabs: unknown, documentFolder: string, repoRo
 };
 
 /**
- * The Figma link of a component: its `rel: design` ref. A component may have at most one, and it must be
- * an absolute `https` URL, because the page header links to it.
+ * A single external `https` link of a component from its `refs` with the given `rel`
+ * (`design` for Figma, `demo` for Storybook). A component may have at most one per `rel`,
+ * and it must be an absolute `https` URL, because the page header links to it.
  *
  * @param id Component id
  * @param refs `refs` of the component document
+ * @param rel Ref relation to look up
  */
-const parseFigmaUrl = (id: string, refs: unknown): string | undefined => {
-  const designRefs = Array.isArray(refs) ? refs.filter((ref) => isRecord(ref) && ref.rel === 'design') : [];
+const parseHttpsRef = (id: string, refs: unknown, rel: 'design' | 'demo'): string | undefined => {
+  const matchingRefs = Array.isArray(refs) ? refs.filter((ref) => isRecord(ref) && ref.rel === rel) : [];
 
-  if (designRefs.length === 0) {
+  if (matchingRefs.length === 0) {
     return undefined;
   }
 
-  if (designRefs.length > 1) {
-    throw new ComponentSpecError(`component "${id}": only one "rel: design" ref is allowed in "refs".`);
+  if (matchingRefs.length > 1) {
+    throw new ComponentSpecError(`component "${id}": only one "rel: ${rel}" ref is allowed in "refs".`);
   }
 
-  const { href } = designRefs[0] as Record<string, unknown>;
+  const { href } = matchingRefs[0] as Record<string, unknown>;
 
   if (!isNonEmptyString(href) || !URL.canParse(href) || new URL(href).protocol !== 'https:') {
-    throw new ComponentSpecError(`component "${id}": the "rel: design" ref must have an absolute https "href".`);
+    throw new ComponentSpecError(`component "${id}": the "rel: ${rel}" ref must have an absolute https "href".`);
   }
 
   return href;
@@ -282,13 +286,15 @@ export const parseComponentSpec = (raw: string, expectedId: string, repoRoot: st
   // Folders, files, and ids carry no `unstable-` prefix, only the status says that a component is experimental.
   const slug = isExperimental ? toUnstableSlug(expectedId) : expectedId;
 
-  const figmaUrl = parseFigmaUrl(id, parsed.refs);
+  const figmaUrl = parseHttpsRef(id, parsed.refs, 'design');
+  const storybookUrl = parseHttpsRef(id, parsed.refs, 'demo');
 
   return {
     id: slug,
     name,
     description,
     ...(figmaUrl && { figmaUrl }),
+    ...(storybookUrl && { storybookUrl }),
     tabs: parseTabs(slug, docsite.tabs, documentFolder, repoRoot),
   };
 };

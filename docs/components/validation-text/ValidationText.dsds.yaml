@@ -11,6 +11,9 @@ refs:
   - href: https://www.figma.com/design/w9Ca4hvkuYLshsrHu1bYwT/SPIRIT-DESIGN-SYSTEM--UI-Kit-?node-id=26437-2033
     rel: design
     role: Figma component
+  - href: https://storybook.spirit.design/?path=/story/components-validationtext--playground
+    rel: demo
+    role: Storybook
 
 # Spirit docsite presentation, see ../../README.md. Other DSDS tools skip this namespace.
 $extensions:
