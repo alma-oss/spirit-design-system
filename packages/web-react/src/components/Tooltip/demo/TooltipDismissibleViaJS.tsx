@@ -2,13 +2,20 @@ import React, { useEffect, useState } from 'react';
 import { Button } from '../../Button';
 import { Tooltip, TooltipPopover, TooltipTrigger } from '..';
 
-const TooltipDismissibleViaJS = () => {
-  const localStorageValue = localStorage.getItem('my-tooltip-react') === 'true';
-  const [open, setOpen] = useState(localStorageValue);
+const STORAGE_KEY = 'my-tooltip-react';
 
+const TooltipDismissibleViaJS = () => {
+  const [open, setOpen] = useState(false);
+
+  // `localStorage` does not exist during server rendering, so the saved state is read after mounting.
   useEffect(() => {
-    localStorage.setItem('my-tooltip-react', open.toString());
-  }, [open]);
+    setOpen(localStorage.getItem(STORAGE_KEY) === 'true');
+  }, []);
+
+  const handleToggle = (isOpen: boolean) => {
+    localStorage.setItem(STORAGE_KEY, isOpen.toString());
+    setOpen(isOpen);
+  };
 
   return (
     <>
@@ -16,7 +23,7 @@ const TooltipDismissibleViaJS = () => {
       <Tooltip
         id="tooltip-dismissible-via-js"
         isOpen={open}
-        onToggle={setOpen}
+        onToggle={handleToggle}
         placement="right"
         isDismissible
         trigger={['click']}
