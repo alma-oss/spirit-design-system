@@ -34,7 +34,7 @@ describe('urlToRelativeMarkdownPath', () => {
         new URL('https://spirit.supernova-docs.io/latest/components/unstable-combobox/design-iZBfrVzQ'),
       ),
     ).toEqual({
-      relativePath: 'docs/components/unstable-combobox/design.md',
+      relativePath: 'docs/components/combobox/design.md',
       sourceSection: 'components',
     });
   });

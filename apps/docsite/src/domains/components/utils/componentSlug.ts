@@ -42,3 +42,11 @@ export const slugToComponentName = (slug: string): string =>
   slug.startsWith(UNSTABLE_SLUG_PREFIX)
     ? `${UNSTABLE_PREFIX}${kebabToPascal(slug.slice(UNSTABLE_SLUG_PREFIX.length))}`
     : kebabToPascal(slug);
+
+/**
+ * URL slug → folder under `docs/components`. Folder and file names there carry no `unstable-` prefix.
+ *
+ * @param slug - URL slug (e.g. "file-uploader", "unstable-file-upload")
+ */
+export const slugToDocsFolder = (slug: string): string =>
+  slug.startsWith(UNSTABLE_SLUG_PREFIX) ? slug.slice(UNSTABLE_SLUG_PREFIX.length) : slug;

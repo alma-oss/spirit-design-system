@@ -48,7 +48,7 @@ describe('getComponentTabAvailability', () => {
       path.join(root, 'docs/components/file-upload/overview.md'),
     );
     expect(resolveComponentTabFile('unstable-combobox', 'accessibility', root)).toBe(
-      path.join(root, 'docs/components/unstable-combobox/accessibility.md'),
+      path.join(root, 'docs/components/combobox/accessibility.md'),
     );
     expect(resolveComponentTabFile('../button', 'overview', root)).toBeNull();
   });
