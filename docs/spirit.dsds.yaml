@@ -149,6 +149,9 @@ refs:
   - href: ./components/matrix/Matrix.dsds.yaml
     rel: file
     role: Matrix component
+  - href: ./components/menu/Menu.dsds.yaml
+    rel: file
+    role: Menu component
   - href: ./components/modal/Modal.dsds.yaml
     rel: file
     role: Modal component
