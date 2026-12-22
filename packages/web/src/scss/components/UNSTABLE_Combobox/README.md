@@ -87,19 +87,21 @@ The selection wrapper (`.UNSTABLE_ComboboxSelection`) is a container holding two
               </div>
             </div>
           </div>
-          <input
-            type="text"
-            id="combobox-input"
-            role="combobox"
-            aria-haspopup="listbox"
-            aria-expanded="false"
-            aria-controls="combobox-listbox"
-            aria-labelledby="combobox-label"
-            aria-autocomplete="list"
-            autocomplete="off"
-            placeholder="Languages"
-            class="UNSTABLE_Combobox__input"
-          />
+          <span class="UNSTABLE_Combobox__inputSizer" data-placeholder="Languages">
+            <input
+              type="text"
+              id="combobox-input"
+              role="combobox"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="combobox-listbox"
+              aria-labelledby="combobox-label"
+              aria-autocomplete="list"
+              autocomplete="off"
+              placeholder="Languages"
+              class="UNSTABLE_Combobox__input"
+            />
+          </span>
         </div>
       </div>
       <div role="dialog" class="DropdownPopover placement-bottom-start">
@@ -146,10 +148,20 @@ The input's `placeholder` can carry the "add more" hint visually:
 - **No selection**: placeholder shows the field label (e.g. `placeholder="Languages"`).
 - **≥ 1 tag selected**: placeholder reads `+ Add more…`.
 
-The input's minimum width is driven by the `--spirit-combobox-input-min-width` CSS variable
-(default `11ch`, sized for `+ Add more…`). In the React package this variable is set automatically
-from the length of the currently visible placeholder. In HTML, override it on the root element to
-fit a different placeholder string without truncation or unexpected wrapping:
+The input is as wide as its placeholder. Wrap it in `UNSTABLE_Combobox__inputSizer` and copy the placeholder
+into the sizer's `data-placeholder` attribute. The sizer renders a hidden copy of the text next to the input,
+so the width follows the font and the actual characters. Whenever you change the input's `placeholder`,
+update `data-placeholder` too:
+
+```html
+<span class="UNSTABLE_Combobox__inputSizer" data-placeholder="Languages">
+  <input type="text" placeholder="Languages" class="UNSTABLE_Combobox__input" … />
+</span>
+```
+
+The `--spirit-combobox-input-min-width` CSS variable sets the input's minimum width, which applies when
+the placeholder is shorter or empty, for example after all options are selected. Set it on the root element
+to keep room for typing or to keep the field from changing width when the placeholder changes:
 
 ```html
 <div class="UNSTABLE_Combobox" style="--spirit-combobox-input-min-width: 18ch;">
@@ -399,14 +411,16 @@ when the user focuses the field.
       <div class="InputContainer InputContainer--fill InputContainer--medium" role="group" aria-label="Languages">
         <div class="UNSTABLE_ComboboxSelection">
           <div role="group" … class="d-contents"><!-- … --></div>
-          <input
-            type="text"
-            id="combobox-input"
-            role="combobox"
-            aria-describedby="combobox-helper"
-            class="UNSTABLE_Combobox__input"
-            …
-          />
+          <span class="UNSTABLE_Combobox__inputSizer" …>
+            <input
+              type="text"
+              id="combobox-input"
+              role="combobox"
+              aria-describedby="combobox-helper"
+              class="UNSTABLE_Combobox__input"
+              …
+            />
+          </span>
         </div>
       </div>
       <div role="dialog" class="DropdownPopover placement-bottom-start" …><!-- … --></div>
@@ -430,14 +444,16 @@ value, so browser constraint validation would not reflect whether an option is s
       <div class="InputContainer InputContainer--fill InputContainer--medium" role="group" aria-label="Languages">
         <div class="UNSTABLE_ComboboxSelection">
           <div role="group" … class="d-contents"><!-- … --></div>
-          <input
-            type="text"
-            id="combobox-input"
-            role="combobox"
-            class="UNSTABLE_Combobox__input"
-            aria-required="true"
-            …
-          />
+          <span class="UNSTABLE_Combobox__inputSizer" …>
+            <input
+              type="text"
+              id="combobox-input"
+              role="combobox"
+              class="UNSTABLE_Combobox__input"
+              aria-required="true"
+              …
+            />
+          </span>
         </div>
       </div>
       <div role="dialog" class="DropdownPopover placement-bottom-start" …><!-- … --></div>
@@ -467,14 +483,16 @@ Available validation states: `danger`, `warning`, `success`.
       >
         <div class="UNSTABLE_ComboboxSelection">
           <div role="group" … class="d-contents"><!-- … --></div>
-          <input
-            type="text"
-            id="combobox-input"
-            role="combobox"
-            aria-describedby="combobox-validation"
-            class="UNSTABLE_Combobox__input"
-            …
-          />
+          <span class="UNSTABLE_Combobox__inputSizer" …>
+            <input
+              type="text"
+              id="combobox-input"
+              role="combobox"
+              aria-describedby="combobox-validation"
+              class="UNSTABLE_Combobox__input"
+              …
+            />
+          </span>
         </div>
       </div>
       <div role="dialog" class="DropdownPopover placement-bottom-start" …><!-- … --></div>
@@ -503,7 +521,9 @@ and the `disabled` attribute on the input to disable the Combobox. Disable the c
       >
         <div class="UNSTABLE_ComboboxSelection">
           <div role="group" … class="d-contents"><!-- … --></div>
-          <input type="text" id="combobox-input" role="combobox" class="UNSTABLE_Combobox__input" disabled … />
+          <span class="UNSTABLE_Combobox__inputSizer" …>
+            <input type="text" id="combobox-input" role="combobox" class="UNSTABLE_Combobox__input" disabled … />
+          </span>
         </div>
       </div>
       <div role="dialog" class="DropdownPopover placement-bottom-start" …><!-- … --></div>

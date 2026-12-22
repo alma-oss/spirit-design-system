@@ -731,6 +731,7 @@ function initCombobox(comboboxEl) {
   // ── Selection rendering ───────────────────────────────────────────────────
 
   const fieldLabel = inputEl.placeholder;
+  const inputSizerEl = inputEl.closest('.UNSTABLE_Combobox__inputSizer');
 
   // Visually-hidden helper paired with the input via aria-describedby so screen readers
   // get the same hint that sighted users see via the placeholder ("+ Add more…").
@@ -796,6 +797,11 @@ function initCombobox(comboboxEl) {
       inputEl.placeholder = '+ Add more…';
     } else {
       inputEl.placeholder = '';
+    }
+
+    // Keep the sizer's hidden copy in sync, so the input stays as wide as its placeholder.
+    if (inputSizerEl) {
+      inputSizerEl.dataset.placeholder = inputEl.placeholder;
     }
 
     addMoreHelper.hidden = !showAddMore;
