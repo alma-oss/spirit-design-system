@@ -2,24 +2,6 @@
 title: UNSTABLE_SplitTag
 ---
 
-#### Component Status
-
-Figma
-
-\-
-
-Status
-
-Unstable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 **UNSTABLE_SplitTag** visually joins multiple related **Tag** segments into one compact control — for example, a location filter paired with a selectable distance radius dropdown and a remove action ("Prague" | "+5 km ▾" | "×").

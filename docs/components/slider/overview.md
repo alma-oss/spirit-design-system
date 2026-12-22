@@ -2,24 +2,6 @@
 title: Slider
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 A **Slider** allows users to **select a numeric value or range** by moving a handle along a track. It’s useful for inputs where approximate or visual selection is faster and more intuitive than typing a number.  

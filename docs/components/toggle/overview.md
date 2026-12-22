@@ -2,20 +2,6 @@
 title: Toggle
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-React
-
-Up to date
-
 ### Design Usage
 
 **Toggle** lets users switch a **single setting** between two states (e.g., **On/Off**) and applies changes **immediately**. It’s best for preferences and settings where instant feedback is valuable.

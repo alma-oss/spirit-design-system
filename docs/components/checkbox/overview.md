@@ -2,24 +2,6 @@
 title: Checkbox
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 The **Checkbox** component enables users to select **one or more options** from a set by toggling small square checkboxes, each paired with a label. A checkmark appears inside the box when selected. It's typically used in forms, settings, and multi-selection scenarios.

@@ -2,24 +2,6 @@
 title: Grid
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### Design Usage
 
 The **Grid** is the essential layout utility used to arrange content into a **multi-column structure**. It provides consistent alignment, spacing, and responsiveness across breakpoints. Grid is ideal for creating **structured, repeatable layouts** such as product listings, card galleries, or content overviews. It should be placed on every page. On the grid are placed all components and compositions.  

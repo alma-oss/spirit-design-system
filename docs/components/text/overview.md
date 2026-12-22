@@ -2,24 +2,6 @@
 title: Text
 ---
 
-#### Component Status
-
-Figma
-
-Not available
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 **Text** is a utility component that provides a **consistent typographic system** for all body and inline text.  

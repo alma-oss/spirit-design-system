@@ -2,24 +2,6 @@
 title: UNSTABLE_EyebrowText
 ---
 
-#### Component Status
-
-Figma
-
-\-
-
-Status
-
-Unstable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 **UNSTABLE\_EyebrowText** renders a short, distinct label placed above a heading to introduce a category, section topic, or contextual cue. Use it when the eyebrow label stands on its own outside a **Card** (inside a Card, use **CardEyebrow** instead).

@@ -2,36 +2,6 @@
 title: Icon Box
 ---
 
-#### Component checklist
-
-Is documented
-
-Figma Link
-
-[Open in Figma](https://www.figma.com/file/w9Ca4hvkuYLshsrHu1bYwT?node-id=31902:1019)
-
-Figma
-
-Up to date
-
-Status
-
-The component has a health status indicated
-
-Stable
-
-HTML
-
-\-
-
-React
-
-Up to date
-
-Documentation link
-
-[Open page](/components/icon-box)
-
 ### Design Usage
 
 Icon Box enhances an Icon with **visual framing** (background, border, border radius) to improve contrast, balance, and emphasis. It’s useful for feature highlights or when an icon needs a consistent surface across varying backgrounds.

@@ -2,20 +2,6 @@
 title: Skeleton
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 A **Skeleton** is a placeholder that simulates the **layout of content while it’s loading**. Instead of showing empty space or a spinner, Skeleton provides visual shapes (blocks, lines, circles) that mimic the eventual content, helping users understand what’s coming and reducing perceived wait time.

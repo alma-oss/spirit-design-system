@@ -2,34 +2,6 @@
 title: Header
 ---
 
-#### Component checklist
-
-Is documented
-
-Figma Link
-
-Figma
-
-Up to date
-
-Status
-
-The component has a health status indicated
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
-Documentation link
-
-[Open page](/components/header)
-
 ### **Design Usage**
 
 The **Header** serves as a **top-level layout container** that anchors the product or site identity.  

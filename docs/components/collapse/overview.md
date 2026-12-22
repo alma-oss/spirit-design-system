@@ -2,24 +2,6 @@
 title: Collapse
 ---
 
-#### Component Status
-
-Figma
-
-Not available
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 The **Collapse** component shows and hides a **single block of content** with a toggle control. Unlike Accordion, Collapse isn’t meant for structured lists of related sections – it’s best for **progressively revealing one piece of content** inline, such as a long description or advanced settings.

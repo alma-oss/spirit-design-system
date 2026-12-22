@@ -2,36 +2,6 @@
 title: Navigation
 ---
 
-#### Component checklist
-
-Is documented
-
-Figma Link
-
-[Open in Figma](https://www.figma.com/file/w9Ca4hvkuYLshsrHu1bYwT?node-id=23259:6497)
-
-Figma
-
-Up to date
-
-Status
-
-The component has a health status indicated
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
-Documentation link
-
-[Open page](/components/navigation)
-
 ### **Design Usage**
 
 **Navigation** provides the primary means for moving between **pages, sections, or views** in an application or website. Unlike Tabs, which switch content within the same page context, Navigation is used for **site- or app-level structure**, ensuring users can find and move between different areas of the product.

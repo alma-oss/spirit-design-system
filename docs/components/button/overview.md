@@ -2,24 +2,6 @@
 title: Button
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### Design Usage
 
 A Button is a fundamental design system component that enables users to perform actions or trigger events with a single click or tap.  

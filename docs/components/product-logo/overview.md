@@ -2,24 +2,6 @@
 title: Product Logo
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### Design Usage
 
 **ProductLogo** ensures that the company or product logo is always displayed **with correct proportions, alignment, and contrast**, regardless of its placement — such as in the **Header**, **Footer**, or **login screens**.

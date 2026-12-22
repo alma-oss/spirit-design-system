@@ -2,30 +2,6 @@
 title: Drawer
 ---
 
-#### Component checklist
-
-Figma Link
-
-[Open in Figma](https://www.figma.com/file/w9Ca4hvkuYLshsrHu1bYwT?node-id=27293:7890)
-
-Figma
-
-Up to date
-
-Status
-
-The component has a health status indicated
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### Design Usage
 
 A **Drawer** is a sliding panel that overlays the page from the side (left, right, top, or bottom). It is used to present **secondary content** without disrupting the main context – such as filters, settings, or detail views. Drawers provide more space and persistence than a Dropdown, while remaining lighter than a full Modal.

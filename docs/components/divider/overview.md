@@ -2,24 +2,6 @@
 title: Divider
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 A **Divider** is a simple visual element that separates **content, sections, or groups**. It provides structure and improves readability by creating clear boundaries within layouts.
