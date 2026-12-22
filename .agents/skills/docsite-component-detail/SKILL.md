@@ -23,12 +23,11 @@ copy those skills here.
 
 The detail layout is `ComponentHeader`, then `ComponentTabNavigation`, then the view.
 
-- The layout reads the component spec with `getComponentSpec` (description, tabs, Figma link), the Storybook
-  link with `getComponentMetadata`, and the interactive playground with `getComponentPlayground`. A missing
-  or broken playground never drops the links.
-- The Figma link is the `rel: design` ref of the component spec. Do not read it from anywhere else.
-  `getComponentMetadata` reads the Storybook link from `docs/playground.json` for now; a future source (for
-  example a `rel: demo` ref of the spec) replaces only this function.
+- The layout reads the component spec with `getComponentSpec` (description, tabs, Figma link, Storybook link)
+  and the interactive playground with `getComponentPlayground`. A missing or broken playground never drops the
+  links.
+- The Figma link is the `rel: design` ref and the Storybook link is the `rel: demo` ref of the component
+  spec. Do not read them from anywhere else.
 - Render `ComponentPlayground` inside the header only when `getComponentPlayground` returns a playground.
   `parsePlaygroundConfig` produces one only for a name in `PLAYGROUND_COMPONENTS` with valid controls.
 - There is no Figma tab and no Figma embed. Do not add a `figma.md` or a `figma` tab to a spec.
@@ -67,7 +66,7 @@ Listing and detail share `PageActions`. Detail links come from `getComponentPage
 
 - Copy writes the page title, the description, and the URL. Show the toast only after the clipboard write
   succeeds.
-- Storybook uses the URL from `playground.json`, Figma the `rel: design` ref of the component spec. When one
+- Storybook uses the `rel: demo` ref and Figma uses the `rel: design` ref of the component spec. When one
   is missing, use the same fallback as the listing.
 - Every component has its own Figma link in its spec, the Figma page (canvas) link
   `https://www.figma.com/design/<file>/<name>?node-id=<id>`:
