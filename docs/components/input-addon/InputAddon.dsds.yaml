@@ -4,6 +4,7 @@ name: InputAddon
 description: InputAddon is a layout wrapper for controls placed beside an input inside InputContainer (for example a password visibility toggle or trailing icon button).
 
 metadata:
+  group: component.form-parts
   status:
     status: stable
 

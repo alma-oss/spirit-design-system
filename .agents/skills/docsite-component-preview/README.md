@@ -17,7 +17,7 @@ Use when you need to:
 
 1. An SVG in `apps/docsite/public/component-illustrations/<slug>.svg`
 2. No registration: the catalog reads the directory and matches the file name to the component slug
-3. The category of a new component in `docs/component-categories.yaml`
+3. The category of a new component via `metadata.group` in `docs/components/<id>/<Name>.dsds.yaml` (declared in `docs/spirit.dsds.yaml`)
 4. No file for a card that stays a placeholder
 5. Leaving `preview.html` and `compilePreview.ts` for the detail Web Preview
 6. Leaving the illustration `inert`

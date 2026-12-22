@@ -4,6 +4,7 @@ name: Card
 description: Card is a compact container for organizing and displaying content about a single topic.
 
 metadata:
+  group: component.data-display
   status:
     status: stable
 

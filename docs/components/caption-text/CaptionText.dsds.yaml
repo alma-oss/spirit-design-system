@@ -4,6 +4,7 @@ name: CaptionText
 description: The CaptionText component provides helper classes to render caption text.
 
 metadata:
+  group: component.text
   status:
     status: stable
 

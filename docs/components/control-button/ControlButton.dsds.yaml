@@ -4,6 +4,7 @@ name: ControlButton
 description: "ControlButton is ideal for interfaces where buttons aren't meant to draw a lot of attention."
 
 metadata:
+  group: component.actions
   status:
     status: stable
 

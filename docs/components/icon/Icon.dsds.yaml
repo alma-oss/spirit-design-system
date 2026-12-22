@@ -4,6 +4,7 @@ name: Icon
 description: Icons are graphical metaphors or symbols that can be used to complement existing experiences.
 
 metadata:
+  group: component.media-and-icons
   status:
     status: stable
 

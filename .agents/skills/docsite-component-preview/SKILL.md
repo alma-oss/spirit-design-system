@@ -30,9 +30,10 @@ name matches the component slug.
 
 ## Category and Description
 
-Add a new component to its category in `docs/component-categories.yaml` by the placement rule at the top of the
-file. Every component in `packages/web-react/src/components` must be in exactly one category, and categories and
-their components stay sorted alphabetically. A missing, duplicated, or misspelled component fails the docsite build.
+Assign a new component to its category via `metadata.group` in `docs/components/<id>/<Name>.dsds.yaml`, following
+the placement rule above `$extensions.spirit.docsite.categories` in `docs/spirit.dsds.yaml`. Every component spec
+must reference a declared category, and categories in `docs/spirit.dsds.yaml` stay sorted alphabetically. A missing
+or unknown group fails the docsite build.
 
 Do not move existing components or change category descriptions or
 `component-catalog/constants/componentDescriptions.ts` unless someone asks for new categories or public copy.

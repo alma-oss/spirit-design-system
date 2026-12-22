@@ -4,6 +4,7 @@ name: Tooltip
 description: Tooltips are used to provide additional information about an element when the user hovers over it or clicks on it.
 
 metadata:
+  group: component.overlays
   status:
     status: stable
 

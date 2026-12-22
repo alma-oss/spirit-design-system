@@ -4,6 +4,7 @@ name: ValidationText
 description: ValidationText is a standalone component used to display validation messages for form field components.
 
 metadata:
+  group: component.form-parts
   status:
     status: stable
 

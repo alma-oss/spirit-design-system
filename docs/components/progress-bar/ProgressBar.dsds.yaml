@@ -4,6 +4,7 @@ name: ProgressBar
 description: 'ProgressBar shows how far a task has advanced, either on its own or as part of a form field.'
 
 metadata:
+  group: component.feedback
   status:
     status: stable
 

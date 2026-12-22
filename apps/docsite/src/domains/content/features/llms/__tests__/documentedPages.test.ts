@@ -77,6 +77,8 @@ const createFixture = async (): Promise<DocumentedPageOptions> => {
       id: button
       name: Button
       description: Triggers an action.
+      metadata:
+        group: component.actions
       $extensions:
         spirit.docsite:
           tabs:
@@ -92,6 +94,8 @@ const createFixture = async (): Promise<DocumentedPageOptions> => {
       id: tag
       name: Tag
       description: Tags label a value.
+      metadata:
+        group: component.indicators
       $extensions:
         spirit.docsite:
           tabs:

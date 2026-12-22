@@ -4,6 +4,7 @@ name: Breadcrumbs
 description: Breadcrumbs show where the user is within the app hierarchy.
 
 metadata:
+  group: component.navigation
   status:
     status: stable
 

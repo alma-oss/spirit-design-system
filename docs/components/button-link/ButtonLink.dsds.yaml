@@ -4,6 +4,7 @@ name: ButtonLink
 description: ButtonLink is a link styled as a button to make it stand out in a section or on a page.
 
 metadata:
+  group: component.actions
   status:
     status: stable
 

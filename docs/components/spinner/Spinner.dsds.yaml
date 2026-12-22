@@ -4,6 +4,7 @@ name: Spinner
 description: The Spinner indicates something is loading.
 
 metadata:
+  group: component.feedback
   status:
     status: stable
 

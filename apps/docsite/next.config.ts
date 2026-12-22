@@ -62,7 +62,6 @@ const nextConfig: NextConfig = {
     '/assets/icons/svg/sprite.svg': ['../../packages/web/public/icons/svg/sprite.svg'],
     '/assets/images/[name]': ['../../static/assets/images/*.svg'],
     '/components/**': [
-      '../../docs/component-categories.yaml',
       // Component specs (with `docs/spirit.dsds.yaml`) list the components, their tabs, and the tab sources, and are
       // read at runtime.
       '../../docs/components/**/*.{md,yaml}',

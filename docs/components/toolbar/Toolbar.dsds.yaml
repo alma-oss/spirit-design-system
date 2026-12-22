@@ -4,6 +4,7 @@ name: Toolbar
 description: The Toolbar puts a group of actions into one Tab stop.
 
 metadata:
+  group: component.actions
   status:
     status: stable
 

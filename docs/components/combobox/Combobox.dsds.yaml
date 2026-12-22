@@ -4,6 +4,7 @@ name: Combobox
 description: Combobox is a form control built on Dropdown.
 
 metadata:
+  group: component.forms
   status:
     status: experimental
 

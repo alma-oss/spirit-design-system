@@ -4,6 +4,7 @@ name: Flex
 description: Flex is a component that allows you to create a flexible one-dimensional layout.
 
 metadata:
+  group: component.layout
   status:
     status: stable
 

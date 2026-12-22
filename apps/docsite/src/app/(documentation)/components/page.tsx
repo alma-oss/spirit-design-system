@@ -13,7 +13,7 @@ import React, { Suspense } from 'react';
 const ComponentsPage = () => {
   const components = listSpecComponentNames();
   const catalog = fetchComponentsCatalog(components);
-  const categories = fetchComponentCategories(components);
+  const categories = fetchComponentCategories();
 
   // The query-state hooks (nuqs) read search params, so this page needs its own Suspense boundary.
   // It is kept here instead of in AppProvider, so that notFound() in nested layouts can still set the 404 status.

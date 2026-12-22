@@ -4,6 +4,7 @@ name: CharacterCounter
 description: CharacterCounter renders the visible character count for a textarea.
 
 metadata:
+  group: component.form-parts
   status:
     status: stable
 

@@ -43,11 +43,17 @@ const INDEX = indexListing('./components/button/Button.dsds.yaml');
 const BUTTON_SPEC = 'docs/components/button/Button.dsds.yaml';
 const BUTTON_OVERVIEW = 'docs/components/button/overview.md';
 
-const buttonSpec = (tabs: string, id = 'button', refs = '') => `kind: component
+const buttonSpec = (
+  tabs: string,
+  id = 'button',
+  refs = '',
+  metadata = '  group: component.actions\n',
+) => `kind: component
 id: ${id}
 name: Button
 description: Button allows users to take actions.
-${refs}$extensions:
+metadata:
+${metadata}${refs}$extensions:
   spirit.docsite:
     tabs: ${tabs}
 `;
@@ -147,13 +153,49 @@ describe('componentSpecsRepository', () => {
   it('should give an experimental component an `unstable-` URL', async () => {
     const root = await createRepo({
       'docs/spirit.dsds.yaml': INDEX,
-      [BUTTON_SPEC]: `${buttonSpec(`[${GUIDELINES}]`)}metadata:\n  status:\n    status: experimental\n`,
+      [BUTTON_SPEC]: buttonSpec(
+        `[${GUIDELINES}]`,
+        'button',
+        '',
+        '  group: component.actions\n  status:\n    status: experimental\n',
+      ),
       [BUTTON_OVERVIEW]: '# Button\n',
     });
 
     expect(getComponentSpec('unstable-button', root)?.id).toBe('unstable-button');
     expect(getComponentSpec('button', root)).toBeNull();
     expect(listSpecComponentNames(root)).toEqual(['UNSTABLE_Button']);
+  });
+
+  it('should read the group of a component from metadata.group', () => {
+    expect(getComponentSpec('button')?.group).toBe('component.actions');
+  });
+
+  it.each(['', 'actions', 'component.Actions', 'component.actions.primary'])(
+    'should reject an invalid metadata.group "%s"',
+    async (group) => {
+      const root = await createRepo({
+        'docs/spirit.dsds.yaml': INDEX,
+        [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}]`, 'button', '', `  group: ${JSON.stringify(group)}\n`),
+        [BUTTON_OVERVIEW]: '# Button\n',
+      });
+
+      expect(() => loadComponentSpecs(root)).toThrow(
+        `"metadata.group" must match "component.<kebab-case>", got "${group}"`,
+      );
+    },
+  );
+
+  it('should reject a spec without metadata.group', async () => {
+    const root = await createRepo({
+      'docs/spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}]`, 'button', '', '  status:\n    status: stable\n'),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow(
+      '"metadata.group" must match "component.<kebab-case>", got "undefined"',
+    );
   });
 
   it('should reject a spec folder with the `unstable-` prefix', async () => {

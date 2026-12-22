@@ -4,6 +4,7 @@ name: Tag
 description: 'Tag is a visual label used to categorize, organize, or indicate the status of items.'
 
 metadata:
+  group: component.indicators
   status:
     status: stable
 

@@ -4,6 +4,7 @@ name: Button
 description: Button allows users to take actions.
 
 metadata:
+  group: component.actions
   status:
     status: stable
 
