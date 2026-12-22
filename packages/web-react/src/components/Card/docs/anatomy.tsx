@@ -68,9 +68,7 @@ const anatomy = {
         <p>Supporting text that explains the content.</p>
       </CardBody>
       <CardFooter>
-        <Link color="primary" href="#anatomy-card-link">
-          Primary action
-        </Link>
+        <Link href="#anatomy-card-link">Primary action</Link>
       </CardFooter>
     </Card>
   ),
