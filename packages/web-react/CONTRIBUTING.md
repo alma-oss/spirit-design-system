@@ -13,8 +13,8 @@ Do not forget to export and register new component in all necessary places:
 
 In the repository root:
 
-- `docs/component-categories.yaml`: place the component in a category by the placement rule at the top of
-  the file
+- `docs/components/<id>/<Name>.dsds.yaml` and `docs/spirit.dsds.yaml`: set `metadata.group` to a category
+  defined in `docs/spirit.dsds.yaml` by the placement rule above `$extensions.spirit.docsite.categories`
 
 ### File Hierarchy
 
