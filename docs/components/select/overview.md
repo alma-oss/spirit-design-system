@@ -2,24 +2,6 @@
 title: Select
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 The **Select** component allows users to choose **one option** from a list of predefined values presented in a dropdown menu. It’s especially useful when space is limited or when there are many possible options to display.

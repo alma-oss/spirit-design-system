@@ -2,24 +2,6 @@
 title: Section
 ---
 
-#### Component checklist
-
-Figma
-
-Not available
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 The **Section** component is a foundational building block in page design. Each Section can have its own background color or styling, helping users visually distinguish parts of a page while maintaining semantic clarity in the markup.

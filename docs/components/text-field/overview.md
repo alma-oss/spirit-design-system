@@ -2,24 +2,6 @@
 title: Text Field
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 TextField  
 ├── [Label](/components/label)  
 ├── [InputContainer](/components/input-container)  

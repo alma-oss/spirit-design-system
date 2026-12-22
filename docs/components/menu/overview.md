@@ -2,24 +2,6 @@
 title: Menu
 ---
 
-#### Component Status
-
-Figma
-
-\-
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 A **Menu** is a list of **actions** that opens from a trigger (usually a **Button** or an icon button) and closes once an action is chosen. It builds on the **Dropdown**, which handles opening, closing, and positioning, and adds the keyboard interaction and semantics of a menu: arrow keys move between actions, typing jumps to an action, and **Esc** returns focus to the trigger.

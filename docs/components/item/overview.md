@@ -2,24 +2,6 @@
 title: Item
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### Design Usage
 
 **Item** represents a **single selectable or actionable entry** within a parent component — such as a **Select**, **Dropdown**, **Menu**, or **List**. It provides a consistent layout for text and optional icon, and can display **selected** and **disabled** states.  

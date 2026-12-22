@@ -2,24 +2,6 @@
 title: Dropdown
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 A **Dropdown** is a lightweight container that appears **on user action** (usually clicking a **Button** or **Icon**) and overlays other content. It can hold **any type of content** — commonly lists of actions, navigation links, or filters. Dropdowns are anchored to a trigger element (like a button or icon) and dismissed when the user selects an option or clicks away.

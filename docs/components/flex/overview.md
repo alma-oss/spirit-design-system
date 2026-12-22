@@ -2,24 +2,6 @@
 title: Flex
 ---
 
-#### Component Status
-
-Figma
-
-Not available
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 The **Flex** component is a layout utility for arranging elements **along a single axis** (horizontal or vertical). It provides control over alignment, spacing, and distribution of items, making it ideal for **inline groupings and responsive alignment**.

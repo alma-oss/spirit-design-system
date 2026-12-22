@@ -1,0 +1,49 @@
+@use '@alma-oss/spirit-web/src/scss/tools/reset';
+@use '@tokens' as tokens;
+
+.ComponentStatus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: tokens.$space-500;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.ComponentStatus__platform {
+    @include reset.button();
+
+    padding: tokens.$space-400 tokens.$space-500;
+    border-radius: tokens.$radius-full;
+    background-color: tokens.$component-button-tertiary-state-default;
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: background-color 0.2s ease-in-out;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            background-color: tokens.$component-button-tertiary-state-hover;
+        }
+    }
+
+    &:focus-visible {
+        outline: 0;
+        box-shadow: tokens.$focus-ring;
+    }
+}
+
+// The logo covers the edge of the badge, so the badge looks tucked behind it.
+.ComponentStatus__logo {
+    position: relative;
+    z-index: 1;
+    display: flex;
+}
+
+// `Box` has no neutral border color darker than `basic`, so the ring takes the text color of the status here.
+.ComponentStatus__badge {
+    display: flex;
+    padding: tokens.$space-200;
+    margin-left: calc(-1 * #{tokens.$space-300});
+    border: tokens.$border-width-100 solid currentcolor;
+    border-radius: tokens.$radius-full;
+}

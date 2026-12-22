@@ -2,24 +2,6 @@
 title: Empty State
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 An **Empty State** appears when a page or section has **no content to display**. It provides context, reassurance, and guidance, helping users understand why nothing is visible and what they can do next.  

@@ -2,24 +2,6 @@
 title: Action Group
 ---
 
-#### Component Status
-
-Figma
-
-Not available
-
-Status
-
-Stable
-
-HTML
-
-\-
-
-React
-
-Up to date
-
 ### Design Usage
 
 Action Group is a layout utility for grouping two or more action buttons. It ensures consistent alignment and responsive behavior — buttons stack vertically on smaller screens and align horizontally on larger screens by default.

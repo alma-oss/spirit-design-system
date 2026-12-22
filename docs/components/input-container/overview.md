@@ -2,24 +2,6 @@
 title: Input Container
 ---
 
-#### Component checklist
-
-Is documented
-
-Status
-
-The component has a health status indicated
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 Used in: [Text Field](/components/text-field), [Text Area](/components/text-area)  
 **InputContainer is an implementation component.** It is already included in all Spirit box-field inputs, so designers and developers using standard Spirit components do not need to work with it directly.  
 Its primary purpose is to provide a common foundation for existing Spirit inputs and for building new custom box-field components when needed.

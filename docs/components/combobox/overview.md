@@ -2,24 +2,6 @@
 title: UNSTABLE_Combobox
 ---
 
-#### Component Status
-
-Figma
-
-\-
-
-Status
-
-Unstable
-
-HTML
-
-\-
-
-React
-
-\-
-
 UNSTABLE\_Combobox  
 ├── [InputContainer](/components/input-container)  
 ├── [InputAddon](/components/input-addon) (optional)  

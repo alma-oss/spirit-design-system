@@ -2,20 +2,6 @@
 title: Skip Link
 ---
 
-#### Component Status
-
-Figma
-
-Not available
-
-Status
-
-Stable
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 The **SkipLink** component is used to **provide a way for users to skip directly to, e.g. the main content** of a page, **improving accessibility for keyboard and screen reader users**.

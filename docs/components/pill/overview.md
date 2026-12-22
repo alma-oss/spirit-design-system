@@ -2,24 +2,6 @@
 title: Pill
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 A **Pill** is a compact, rounded element used to display a **short label or a count**. Unlike **Tag**, which is more status-oriented, Pill is typically used for **categorization, highlighting attributes, or showing numeric values** (e.g., counts of items, categories).

@@ -2,24 +2,6 @@
 title: Text Area
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 TextArea  
 ├── [Label](/components/label)  
 ├── [InputContainer](/components/input-container)  

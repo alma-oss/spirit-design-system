@@ -2,24 +2,6 @@
 title: UNSTABLE_DisplayHeading
 ---
 
-#### Component Status
-
-Figma
-
-\-
-
-Status
-
-Unstable
-
-HTML
-
-\-
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 **UNSTABLE\_DisplayHeading** renders display-scale headings for high-impact areas such as hero sections, landing page headlines, or prominent feature introductions. Unlike **Heading**, which covers standard content hierarchy across pages and sections, DisplayHeading is reserved for large visual statements.

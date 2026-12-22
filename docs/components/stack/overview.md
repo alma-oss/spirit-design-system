@@ -2,24 +2,6 @@
 title: Stack
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 The **Stack** is a layout utility that arranges items in a **vertical sequence with consistent spacing**. It ensures a clean, structured flow of components without needing to apply custom margins to each item.

@@ -2,24 +2,6 @@
 title: UNSTABLE_Table
 ---
 
-#### Component Status
-
-Figma
-
-\-
-
-Status
-
-Unstable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 **UNSTABLE\_Table** displays structured, two-dimensional data across rows and columns so users can scan, compare, and analyze values efficiently. It wraps a native HTML &lt;table> element with Spirit styling and optional visual modifiers (isStriped, isBordered, isCompact, isHoverable, and isResponsive).
