@@ -43,12 +43,15 @@ const INDEX = indexListing('./components/button/Button.dsds.yaml');
 const BUTTON_SPEC = 'docs/components/button/Button.dsds.yaml';
 const BUTTON_OVERVIEW = 'docs/components/button/overview.md';
 
-const buttonSpec = (tabs: string, id = 'button', refs = '') => `kind: component
+const PLATFORMS = '{figma: {status: up-to-date}, web: {status: outdated}, react: {status: up-to-date}}';
+
+const buttonSpec = (tabs: string, id = 'button', refs = '', platforms = PLATFORMS) => `kind: component
 id: ${id}
 name: Button
 description: Button allows users to take actions.
 ${refs}$extensions:
   spirit.docsite:
+    platforms: ${platforms}
     tabs: ${tabs}
 `;
 
@@ -135,6 +138,74 @@ describe('componentSpecsRepository', () => {
     expect(() => loadComponentSpecs(root)).toThrow('the "rel: design" ref must have an absolute https "href"');
   });
 
+  it('should read the platform statuses and trim a custom tooltip', async () => {
+    const root = await createRepo({
+      'docs/spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(
+        `[${GUIDELINES}]`,
+        'button',
+        '',
+        '{figma: {status: up-to-date}, web: {status: not-available, tooltip: " Use a link. "}, react: {status: outdated}}',
+      ),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(getComponentSpec('button', root)).toMatchObject({
+      isExperimental: false,
+      platforms: {
+        figma: { status: 'up-to-date' },
+        web: { status: 'not-available', tooltip: 'Use a link.' },
+        react: { status: 'outdated' },
+      },
+    });
+  });
+
+  it('should keep the links of a tooltip as Markdown', async () => {
+    const tooltip = 'See [helpers](/helpers) or [docs](https://example.com/docs).';
+    const root = await createRepo({
+      'docs/spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(
+        `[${GUIDELINES}]`,
+        'button',
+        '',
+        PLATFORMS.replace('outdated', `outdated, tooltip: "${tooltip}"`),
+      ),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(getComponentSpec('button', root)?.platforms.web).toEqual({ status: 'outdated', tooltip });
+  });
+
+  it.each([
+    ['no platforms', 'null', '"$extensions.spirit.docsite.platforms" must list figma, web, react'],
+    ['a missing platform', '{figma: {status: outdated}, web: {status: outdated}}', 'platform "react": a map'],
+    ['an unknown platform', `${PLATFORMS.slice(0, -1)}, vue: {status: outdated}}`, 'unknown platform "vue"'],
+    ['an unknown status', PLATFORMS.replace('outdated', 'soon'), 'platform "web": unknown status "soon"'],
+    [
+      'an empty tooltip',
+      PLATFORMS.replace('outdated', 'outdated, tooltip: ""'),
+      'platform "web": "tooltip" must be a non-empty text',
+    ],
+    [
+      'a tooltip link that is not a site path or an https URL',
+      PLATFORMS.replace('outdated', 'outdated, tooltip: "See [helpers](//example.com)."'),
+      'component "button", platform "web": "tooltip" link target must be a site path starting with one "/" or an absolute https URL, got "//example.com"',
+    ],
+    [
+      'a tooltip link without a text',
+      PLATFORMS.replace('outdated', 'outdated, tooltip: "[](/helpers)"'),
+      'platform "web": "tooltip" link to "/helpers" must have a text',
+    ],
+  ])('should reject a spec with %s', async (_, platforms, message) => {
+    const root = await createRepo({
+      'docs/spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}]`, 'button', '', platforms),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow(message);
+  });
+
   it('should return no tab when the spec does not declare it', () => {
     expect(getComponentSpecTab('button', 'web-preview')).toBeNull();
   });
@@ -151,7 +222,7 @@ describe('componentSpecsRepository', () => {
       [BUTTON_OVERVIEW]: '# Button\n',
     });
 
-    expect(getComponentSpec('unstable-button', root)?.id).toBe('unstable-button');
+    expect(getComponentSpec('unstable-button', root)).toMatchObject({ id: 'unstable-button', isExperimental: true });
     expect(getComponentSpec('button', root)).toBeNull();
     expect(listSpecComponentNames(root)).toEqual(['UNSTABLE_Button']);
   });
