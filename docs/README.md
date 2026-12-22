@@ -29,6 +29,9 @@ refs:
   - href: https://www.figma.com/design/w9Ca4hvkuYLshsrHu1bYwT/Spirit-UI-KIT?node-id=22510-7841
     rel: design
     role: Figma component
+  - href: https://storybook.spirit.design/?path=/story/components-card--playground
+    rel: demo
+    role: Storybook
 
 $extensions:
   spirit.docsite:
@@ -52,6 +55,7 @@ $extensions:
 - An experimental component has `status: experimental`, and that is the only place that says so. No folder, file name, `id`, or `name` under `docs` carries an `unstable` or `UNSTABLE_` prefix. The docsite adds it to the URL, `/components/unstable-<id>`, and to the web-react directory name, `UNSTABLE_<Name>`.
 - `description` is the one-sentence description of the detail header and the Markdown exports. The catalog cards keep their own copy.
 - `refs` with `rel: design` is the Figma link of the component. The detail header shows it as "Open in Figma", and the docsite falls back to the Spirit UI Kit when there is none. A component has at most one design ref, and its `href` must be an absolute `https` URL.
+- `refs` with `rel: demo` is the Storybook link of the component. DSDS uses `demo` for a live demo such as a Storybook story, it is not the `demo` folder of the package. The detail header shows it as "Open in Storybook", and the docsite falls back to the Storybook root when there is none. A component has at most one demo ref, and its `href` must be an absolute `https` URL.
 - `$extensions.spirit.docsite.tabs` lists the tabs in display order. The first tab must be `guidelines`, which is the component URL.
 - A tab can set `placeholder: true` when its page is not written yet. The page stays on the docsite, and the LLM exports (`llms.txt`, `llms-full.txt`, and `?format=md`) skip it.
 - A source `path` is relative to the folder of the spec, the way DSDS resolves relative paths.

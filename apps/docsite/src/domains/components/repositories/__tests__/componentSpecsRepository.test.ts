@@ -135,6 +135,46 @@ describe('componentSpecsRepository', () => {
     expect(() => loadComponentSpecs(root)).toThrow('the "rel: design" ref must have an absolute https "href"');
   });
 
+  it('should read the Storybook link of a component from its demo ref', () => {
+    expect(getComponentSpec('button')?.storybookUrl).toBe(
+      'https://storybook.spirit.design/?path=/story/components-button--playground',
+    );
+  });
+
+  it('should have no Storybook link when the spec has no demo ref', async () => {
+    const root = await createRepo({
+      'docs/spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}]`),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(getComponentSpec('button', root)).not.toHaveProperty('storybookUrl');
+  });
+
+  it('should reject a spec with more than one demo ref', async () => {
+    const refs = `refs:
+  - {href: 'https://example.com/a', rel: demo}
+  - {href: 'https://example.com/b', rel: demo}
+`;
+    const root = await createRepo({
+      'docs/spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}]`, 'button', refs),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow('only one "rel: demo" ref is allowed');
+  });
+
+  it('should reject a demo ref that is not an absolute https link', async () => {
+    const root = await createRepo({
+      'docs/spirit.dsds.yaml': INDEX,
+      [BUTTON_SPEC]: buttonSpec(`[${GUIDELINES}]`, 'button', 'refs:\n  - {href: ./button.html, rel: demo}\n'),
+      [BUTTON_OVERVIEW]: '# Button\n',
+    });
+
+    expect(() => loadComponentSpecs(root)).toThrow('the "rel: demo" ref must have an absolute https "href"');
+  });
+
   it('should return no tab when the spec does not declare it', () => {
     expect(getComponentSpecTab('button', 'web-preview')).toBeNull();
   });

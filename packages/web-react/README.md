@@ -619,7 +619,7 @@ See the [LICENSE][license] file for information.
 [deprecations-console-img]: https://github.com/alma-oss/spirit-design-system/blob/main/static/deprecations-browser-console.png?raw=true
 [dictionary-breakpoint]: https://github.com/alma-oss/spirit-design-system/blob/main/docs/DICTIONARIES.md#breakpoint
 [e2e-testing]: https://github.com/alma-oss/spirit-design-system/tree/main/docs/contribution/e2e-testing.md
-[examples]: https://spirit-design-system-storybook.netlify.app
+[examples]: https://storybook.spirit.design/
 [figma-code-connect]: https://developers.figma.com/docs/code-connect/
 [figma-code-connect-image]: https://github.com/alma-oss/spirit-design-system/blob/main/static/figma-code-connect.png?raw=true
 [figma-mcp]: https://developers.figma.com/docs/figma-mcp-server/
