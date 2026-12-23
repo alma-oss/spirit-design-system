@@ -80,12 +80,18 @@ export interface UnstableComboboxRenderTagsOptions {
   selectedItems: ComboboxSelectedItem[];
 }
 
+export interface UnstableComboboxPopoverProps {
+  /** Props for the inner `DropdownPopover`. */
+  popoverProps?: StyleProps;
+}
+
 export interface UnstableComboboxBaseProps<S = void>
   extends
     Omit<SpiritDivElementProps, 'children' | 'ref' | 'id'>,
     HelperTextProps,
     Validation,
     ValidationTextProp,
+    UnstableComboboxPopoverProps,
     UnstableComboboxTranslations,
     StringsProps<UnstableComboboxStrings> {
   /** Option items. Optional for tip-only / custom popover content. */
@@ -127,8 +133,6 @@ export interface UnstableComboboxBaseProps<S = void>
    * - `null` — no options widget (tip-only / `auxiliaryContent` only)
    */
   optionsRole?: ComboboxOptionsRole | null;
-  /** Props for the inner `DropdownPopover`. */
-  popoverProps?: StyleProps;
   /**
    * Props for the inner `Tag` elements (style props plus `textHyphens` / `textWordBreak`).
    * Defaults: `textHyphens: 'none'`, `textWordBreak: 'long-words'`. Ignored when `renderTags` is used.
@@ -193,7 +197,7 @@ export interface UnstableComboboxSplitTagSelectProps {
   id?: string;
 }
 
-export interface UnstableComboboxSplitTagProps {
+export interface UnstableComboboxSplitTagProps extends UnstableComboboxPopoverProps {
   /** Primary label segment (e.g. city name). */
   label: ReactNode;
   onRemove: () => void;
@@ -219,7 +223,7 @@ export interface UnstableComboboxRef {
   selectedKeys: string[];
 }
 
-export interface UnstableComboboxContextType {
+export interface UnstableComboboxContextType extends UnstableComboboxPopoverProps {
   size: SizesDictionaryType;
   tagDescriptionId?: string;
   /** Whether the Combobox options popover is open (for nested overlays in selection tags). */

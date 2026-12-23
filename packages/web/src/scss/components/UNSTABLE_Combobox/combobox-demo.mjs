@@ -46,6 +46,7 @@ const ATTR_FILTER_ONLY = 'data-spirit-combobox-filter-only';
 const ATTR_TAG_TEMPLATE = 'data-spirit-combobox-tag-template';
 
 const ID_TAG_TEMPLATE = 'combobox-tag-template';
+const ATTR_SPLIT_TAG_POPOVER_THEME = 'data-spirit-combobox-split-tag-popover-theme';
 const ID_SPLIT_TAG_TEMPLATE = 'combobox-split-tag-template';
 const ATTR_SPLIT_TAG = 'data-spirit-combobox-split-tag';
 
@@ -299,6 +300,10 @@ function setDistanceOptionSelected(optionEl, selected) {
   optionEl.querySelector('.Icon--selected')?.classList.toggle('d-none', !selected);
 }
 
+function getThemeClasses(el) {
+  return [...el.classList].filter((className) => className.startsWith('theme-'));
+}
+
 function createSplitTag(
   label,
   selectionEl,
@@ -309,6 +314,7 @@ function createSplitTag(
     onDistanceChange = () => {},
     onOpenDistance = () => {},
     optionId = '',
+    popoverThemeClasses = [],
     sizeConfig = NESTED_TAG_SIZES.medium,
   } = {},
 ) {
@@ -330,6 +336,14 @@ function createSplitTag(
   const distanceListbox = fragment.querySelector(SELECTOR_SPLIT_DISTANCE_LISTBOX);
   const closeBtn = fragment.querySelector(SELECTOR_TAG_CLOSE);
   const tagDescriptionId = document.querySelector(SELECTOR_TAG_DESCRIPTION)?.id;
+
+  // The distance popover uses the theme set on the split tag (`data-spirit-combobox-split-tag-popover-theme`),
+  // else the theme of the Combobox popover (like `popoverProps` in React); the template class is the fallback.
+  if (distancePopover && popoverThemeClasses.length > 0) {
+    distancePopover.classList.remove(...getThemeClasses(distancePopover));
+    distancePopover.classList.add(...popoverThemeClasses);
+  }
+
   const popoverId = `combobox-split-distance-${optionId || label}`.replace(/\s+/g, '-').toLowerCase();
 
   row.setAttribute('aria-label', `${label}, ${distance}`);
@@ -711,6 +725,9 @@ function initCombobox(comboboxEl) {
   const tagTemplateId = comboboxEl.getAttribute(ATTR_TAG_TEMPLATE) || ID_TAG_TEMPLATE;
   const usesSplitTag = tagTemplateId === ID_SPLIT_TAG_TEMPLATE;
   const sizeConfig = getNestedTagSizeConfig(comboboxEl);
+  const splitTagPopoverThemeClasses = (comboboxEl.getAttribute(ATTR_SPLIT_TAG_POPOVER_THEME) || '')
+    .split(/\s+/)
+    .filter(Boolean);
   const distanceByOptionId = new Map();
   let asyncTimer = null;
 
@@ -827,6 +844,8 @@ function initCombobox(comboboxEl) {
               close();
             },
             optionId: id,
+            popoverThemeClasses:
+              splitTagPopoverThemeClasses.length > 0 ? splitTagPopoverThemeClasses : getThemeClasses(popupEl),
             sizeConfig,
           })
         : createTag(label, selectionEl, onRemove, { disabled: isDisabled, sizeConfig });

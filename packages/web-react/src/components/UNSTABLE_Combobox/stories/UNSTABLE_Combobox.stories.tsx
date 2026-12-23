@@ -10,6 +10,7 @@ import {
   filterComboboxLanguageOptions,
   renderComboboxLanguageItems,
 } from '../demo/ComboboxLanguageItems';
+import ComboboxLocations from '../demo/ComboboxLocations';
 import ReadMe from '../README.md?raw';
 import { UNSTABLE_Combobox } from '..';
 
@@ -57,6 +58,10 @@ const meta = {
       table: { defaultValue: { summary: 'false' } },
     },
     label: { control: 'text' },
+    popoverProps: {
+      control: 'object',
+      description: 'Props for the `DropdownPopover`. Split-tag select popovers inherit them.',
+    },
     size: {
       control: 'select',
       options: [...Object.values(Sizes), undefined],
@@ -135,4 +140,11 @@ const PlaygroundRender = (args: ComboboxStoryArgs) => {
 export const Playground: Story = {
   name: 'UNSTABLE_Combobox',
   render: (args: ComboboxStoryArgs) => <PlaygroundRender {...args} />,
+};
+
+export const WithSplitTag: Story = {
+  name: 'UNSTABLE_Combobox with SplitTag',
+  render: ({ popoverProps }: ComboboxStoryArgs) => (
+    <ComboboxLocations defaultSelectedKeys={['prague']} popoverProps={popoverProps} />
+  ),
 };
