@@ -1,6 +1,7 @@
 @use 'sass:map';
 @use '@tokens' as tokens;
 @use '../../tools/breakpoint';
+@use '../../tools/focus-ring';
 @use 'theme';
 
 @mixin logo-mobile-position() {
@@ -21,5 +22,21 @@
         .Card--vertical:has(.CardLogo) > .CardMedia {
             --#{tokens.$css-variable-prefix}card-media-margin-bottom: #{theme.$gap};
         }
+    }
+}
+
+// The stretched CardLink makes the whole Card clickable, so the Card carries the focus ring instead of the link. The ring
+// sits outside the Card, so the Card's parent picks its color. Other focusable elements inside the Card keep their own.
+@mixin adaptive-focus-ring-stretched-link($scope: null) {
+    #{focus-ring.scope-selector(':has(> .Card .CardLink:first-of-type:focus-visible)', $scope)} {
+        @include focus-ring.parent-color();
+    }
+
+    #{focus-ring.scope-selector('.Card:has(.CardLink:first-of-type:focus-visible)', $scope)} {
+        @include focus-ring.ring();
+    }
+
+    #{focus-ring.scope-selector('.CardLink:first-of-type:focus-visible', $scope)} {
+        outline: none;
     }
 }

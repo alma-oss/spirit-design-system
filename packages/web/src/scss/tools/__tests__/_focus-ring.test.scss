@@ -1,0 +1,83 @@
+@use 'true' as test;
+@use '../focus-ring';
+
+@include test.describe('focus-ring parent-color mixin') {
+    @include test.it('should store black or white at 80% opacity picked by the local background lightness') {
+        @include test.assert() {
+            @include test.output() {
+                .test-element {
+                    @include focus-ring.parent-color(#bada55);
+                }
+            }
+
+            // prettier-ignore
+            @include test.expect() {
+                @supports (color: oklch(from red l c h)) {
+                    .test-element {
+                        // stylelint-disable-next-line scss/operator-no-unspaced -- compiled output is compared as is
+                        --spirit-local-focus-ring-color: oklch(from #bada55 calc(1 - clamp(0, (l - var(--spirit-focus-ring-lightness-threshold, 0.6)) * 1000, 1)) 0 0/var(--spirit-focus-ring-alpha, 0.8));
+                    }
+                }
+            }
+        }
+    }
+}
+
+@include test.describe('focus-ring ring mixin') {
+    @include test.it('should paint a 2px outline with a 2px offset in the inherited color') {
+        @include test.assert() {
+            @include test.output() {
+                .test-element {
+                    @include focus-ring.ring();
+                }
+            }
+
+            @include test.expect() {
+                .test-element {
+                    outline: 2px solid var(--spirit-local-focus-ring-color, rgb(0 0 0 / 80%));
+                    outline-offset: 2px;
+                }
+            }
+        }
+    }
+}
+
+@include test.describe('focus-ring scope-selector function') {
+    @include test.it('should return the selector unchanged without a scope') {
+        @include test.assert-equal(focus-ring.scope-selector(':focus-visible'), ':focus-visible');
+    }
+
+    @include test.it('should match inside and on the scope without adding its specificity') {
+        @include test.assert-equal(
+            focus-ring.scope-selector(':focus-visible', '.flag'),
+            ':where(.flag) :focus-visible, :where(.flag):focus-visible'
+        );
+    }
+}
+
+@include test.describe('focus-ring global-rules mixin') {
+    @include test.it('should scope the parent color and the ring to the feature flag class') {
+        @include test.assert() {
+            @include test.output() {
+                @include focus-ring.global-rules($scope: '.flag');
+            }
+
+            // prettier-ignore
+            @include test.expect() {
+                @supports (color: oklch(from red l c h)) {
+                    :where(.flag) :has(> :focus-visible),
+                    :where(.flag):has(> :focus-visible) {
+                        // stylelint-disable-next-line scss/operator-no-unspaced -- compiled output is compared as is
+                        --spirit-local-focus-ring-color: oklch(from var(--spirit-local-background-color, var(--spirit-color-scheme-background-color, var(--spirit-color-background-primary))) calc(1 - clamp(0, (l - var(--spirit-focus-ring-lightness-threshold, 0.6)) * 1000, 1)) 0 0/var(--spirit-focus-ring-alpha, 0.8));
+                    }
+                }
+
+                :where(.flag) :focus-visible,
+                :where(.flag):focus-visible {
+                    outline: 2px solid var(--spirit-local-focus-ring-color, rgb(0 0 0 / 80%));
+                    outline-offset: 2px;
+                }
+            }
+        }
+    }
+}
