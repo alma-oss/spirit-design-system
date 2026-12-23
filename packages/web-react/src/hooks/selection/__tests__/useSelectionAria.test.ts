@@ -65,9 +65,14 @@ describe('useSelectionAria', () => {
     expect(result.current.getKeyboardGridRowProps(1).tabIndex).toBe(0);
   });
 
-  it('should move pending focus to last row when tag count increases and popover is closed', () => {
+  it('should move pending focus to last row when tag count increases while focus is inside the container and popover is closed', () => {
     const onRemoveAtIndex = jest.fn();
-    const { container, rows } = createSelectionGrid(2);
+    const { container: selection, rows } = createSelectionGrid(2);
+    const container = document.createElement('div');
+    const input = document.createElement('input');
+    container.append(selection, input);
+    document.body.appendChild(container);
+    input.focus();
     const focusSpy = jest.spyOn(rows[1]!, 'focus');
 
     const { result, rerender } = renderHook(
@@ -75,7 +80,8 @@ describe('useSelectionAria', () => {
         useSelectionAria({
           tagCount,
           onRemoveAtIndex,
-          selectionRef: { current: container },
+          selectionRef: { current: selection },
+          containerRef: { current: container },
           isPopoverOpen: false,
         }),
       { initialProps: { tagCount: 1 } },
@@ -89,6 +95,69 @@ describe('useSelectionAria', () => {
     expect(result.current.getKeyboardGridRowProps(1).tabIndex).toBe(0);
 
     focusSpy.mockRestore();
+    container.remove();
+  });
+
+  it('should fall back to the selection element when no container is given', () => {
+    const onRemoveAtIndex = jest.fn();
+    const { container: selection, rows } = createSelectionGrid(2);
+    rows[0]!.tabIndex = 0;
+    document.body.appendChild(selection);
+    rows[0]!.focus();
+    const focusSpy = jest.spyOn(rows[1]!, 'focus');
+
+    const { rerender } = renderHook(
+      ({ tagCount }) =>
+        useSelectionAria({
+          tagCount,
+          onRemoveAtIndex,
+          selectionRef: { current: selection },
+        }),
+      { initialProps: { tagCount: 1 } },
+    );
+
+    rerender({ tagCount: 2 });
+
+    act(() => {});
+
+    expect(focusSpy).toHaveBeenCalled();
+
+    focusSpy.mockRestore();
+    selection.remove();
+  });
+
+  it('should not move focus when tag count increases while focus is outside the container', () => {
+    const onRemoveAtIndex = jest.fn();
+    const { container: selection, rows } = createSelectionGrid(2);
+    const container = document.createElement('div');
+    const outsideButton = document.createElement('button');
+    container.appendChild(selection);
+    document.body.append(container, outsideButton);
+    outsideButton.focus();
+    const focusSpy = jest.spyOn(rows[1]!, 'focus');
+
+    const { result, rerender } = renderHook(
+      ({ tagCount }) =>
+        useSelectionAria({
+          tagCount,
+          onRemoveAtIndex,
+          selectionRef: { current: selection },
+          containerRef: { current: container },
+        }),
+      { initialProps: { tagCount: 0 } },
+    );
+
+    rerender({ tagCount: 2 });
+
+    act(() => {});
+
+    expect(focusSpy).not.toHaveBeenCalled();
+    expect(outsideButton).toBe(document.activeElement);
+    expect(result.current.getKeyboardGridRowProps(1).tabIndex).toBe(0);
+
+    focusSpy.mockRestore();
+    container.remove();
+    outsideButton.remove();
   });
 
   it('should not schedule focus on last row when tag count increases while popover is open', () => {

@@ -161,6 +161,7 @@ const _UNSTABLE_Picker = (props: SpiritUnstablePickerProps, ref: ForwardedRef<Sp
     selectionMode,
   });
 
+  const rootRef = useRef<HTMLDivElement>(null);
   const selectionGridRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
@@ -195,6 +196,7 @@ const _UNSTABLE_Picker = (props: SpiritUnstablePickerProps, ref: ForwardedRef<Sp
       }
     },
     selectionRef: selectionGridRef,
+    containerRef: rootRef,
     tagCount: selectionGridKeyboardRowCount,
   });
 
@@ -289,7 +291,12 @@ const _UNSTABLE_Picker = (props: SpiritUnstablePickerProps, ref: ForwardedRef<Sp
           [FormFieldsContext, { size }],
         ]}
       >
-        <div {...styleProps} className={classNames(classProps.root, styleProps.className)} {...transferProps}>
+        <div
+          ref={rootRef}
+          {...styleProps}
+          className={classNames(classProps.root, styleProps.className)}
+          {...transferProps}
+        >
           <Stack spacing="space-400">
             {isLabelHidden ? (
               labelElement
