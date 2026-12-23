@@ -562,4 +562,102 @@ describe('useSelectionAria', () => {
 
     expect(result.current.getKeyboardGridRowProps(0).secondaryControlTabIndex).toBe(0);
   });
+
+  it('should report focus within while a tag row has focus and clear it on blur outside', () => {
+    const onRemoveAtIndex = jest.fn();
+    const outside = document.createElement('button');
+    document.body.append(outside);
+
+    const { result } = renderHook(() => useSelectionAria({ tagCount: 2, onRemoveAtIndex }));
+
+    expect(result.current.isFocusWithin).toBe(false);
+
+    act(() => {
+      result.current.getKeyboardGridRowProps(0).onFocusCapture({} as FocusEvent<HTMLElement>);
+    });
+
+    expect(result.current.isFocusWithin).toBe(true);
+
+    act(() => {
+      result.current.getKeyboardGridRowProps(0).onBlurCapture({
+        currentTarget: document.createElement('div'),
+        relatedTarget: outside,
+      } as unknown as FocusEvent<HTMLElement>);
+    });
+
+    expect(result.current.isFocusWithin).toBe(false);
+
+    outside.remove();
+  });
+
+  it('should focus the selection element when the last tag is removed', () => {
+    const onRemoveAtIndex = jest.fn();
+    const { container } = createSelectionGrid(1);
+    const focusSpy = jest.spyOn(container, 'focus');
+
+    const { result, rerender } = renderHook(
+      ({ tagCount }) =>
+        useSelectionAria({ tagCount, onRemoveAtIndex, selectionRef: { current: container }, isPopoverOpen: false }),
+      { initialProps: { tagCount: 1 } },
+    );
+
+    act(() => {
+      result.current.removeTagAtIndex(0);
+    });
+    rerender({ tagCount: 0 });
+
+    expect(focusSpy).toHaveBeenCalledTimes(1);
+
+    focusSpy.mockRestore();
+  });
+
+  it('should not focus the selection element when the last tag is removed while the popover is open', () => {
+    const onRemoveAtIndex = jest.fn();
+    const { container } = createSelectionGrid(1);
+    const focusSpy = jest.spyOn(container, 'focus');
+
+    const { result, rerender } = renderHook(
+      ({ tagCount }) =>
+        useSelectionAria({ tagCount, onRemoveAtIndex, selectionRef: { current: container }, isPopoverOpen: true }),
+      { initialProps: { tagCount: 1 } },
+    );
+
+    act(() => {
+      result.current.removeTagAtIndex(0);
+    });
+    rerender({ tagCount: 0 });
+
+    expect(focusSpy).not.toHaveBeenCalled();
+
+    focusSpy.mockRestore();
+  });
+
+  it('should not focus the selection element when focus goes to the input after removal', () => {
+    const onRemoveAtIndex = jest.fn();
+    const onFocusInput = jest.fn();
+    const { container } = createSelectionGrid(1);
+    const focusSpy = jest.spyOn(container, 'focus');
+
+    const { result, rerender } = renderHook(
+      ({ tagCount }) =>
+        useSelectionAria({
+          tagCount,
+          onRemoveAtIndex,
+          onFocusInput,
+          focusAfterRemove: 'input',
+          selectionRef: { current: container },
+        }),
+      { initialProps: { tagCount: 1 } },
+    );
+
+    act(() => {
+      result.current.removeTagAtIndex(0);
+    });
+    rerender({ tagCount: 0 });
+
+    expect(onFocusInput).toHaveBeenCalledTimes(1);
+    expect(focusSpy).not.toHaveBeenCalled();
+
+    focusSpy.mockRestore();
+  });
 });
