@@ -10554,6 +10554,27 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@supernova-studio/client@npm:1.98.4":
+  version: 1.98.4
+  resolution: "@supernova-studio/client@npm:1.98.4"
+  dependencies:
+    "@sindresorhus/slugify": "npm:1.1.2"
+    "@supernova-studio/model": "npm:1.98.4"
+    ip-address: "npm:10.7.4"
+    p-queue: "npm:8.1.1"
+    prosemirror-model: "npm:1.25.12"
+    queue-promise: "npm:2.2.1"
+    safe-regex: "npm:2.1.1"
+    uuid: "npm:14.0.0"
+    y-prosemirror: "npm:1.3.7"
+    y-protocols: "npm:1.0.7"
+    y-utility: "npm:0.1.4"
+    yjs: "npm:13.6.29"
+    zod: "npm:4.6.6"
+  checksum: 10/9e8bf6d023a6f09cd19a5c97d50c721845fbbcf2e72221ed6812f627c73bbc9794d4c9a4cc74f5fc530c02ad80eac44f30103ab3059cef7845e26c76eab18e20
+  languageName: node
+  linkType: hard
+
 "@supernova-studio/model@npm:1.98.3":
   version: 1.98.3
   resolution: "@supernova-studio/model@npm:1.98.3"
@@ -10563,6 +10584,18 @@ __metadata:
     safe-regex: "npm:2.1.1"
     zod: "npm:4.6.6"
   checksum: 10/cfe309cb9d2d4f116f56d3540b652d97d422119de1b5fc21ad3c35c07506a3105fbc8d3f0acdecd46f550f25380bdb7e374ed29f6caf1827d7a6eb1b5ddfd71d
+  languageName: node
+  linkType: hard
+
+"@supernova-studio/model@npm:1.98.4":
+  version: 1.98.4
+  resolution: "@supernova-studio/model@npm:1.98.4"
+  dependencies:
+    "@sindresorhus/slugify": "npm:1.1.2"
+    ip-address: "npm:10.7.4"
+    safe-regex: "npm:2.1.1"
+    zod: "npm:4.6.6"
+  checksum: 10/ec569782519a4b291b9bf2db7bc719f16f955a2e92dd4b1408f54af509daabf78f69d3e01199195ad8a2b4bc3e1377d11834ac45303eeccda434cc4f5c0b4e01
   languageName: node
   linkType: hard
 
@@ -10590,18 +10623,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@supernovaio/sdk-exporters@npm:2.7.2":
-  version: 2.7.2
-  resolution: "@supernovaio/sdk-exporters@npm:2.7.2"
+"@supernovaio/sdk-exporters@npm:2.7.3":
+  version: 2.7.3
+  resolution: "@supernovaio/sdk-exporters@npm:2.7.3"
   dependencies:
     "@rollup/rollup-darwin-x64": "npm:4.59.0"
-    "@supernova-studio/client": "npm:1.98.3"
-    "@supernova-studio/model": "npm:1.98.3"
+    "@supernova-studio/client": "npm:1.98.4"
+    "@supernova-studio/model": "npm:1.98.4"
     fuse.js: "npm:6.6.2"
   dependenciesMeta:
     "@rollup/rollup-darwin-x64":
       optional: true
-  checksum: 10/2f183e3f5196edcdd8da0489f0dbf8c8767cffdb888ea7a3051ab18d0836a27014f7ffa35d72a670e34375007eb9e4bd51c0ad89bfec9fd16e11e16ba072610c
+  checksum: 10/91d84f7e3f24f6459218b79cdb619d693e32df5813266aaa69cf70d9bc4620e457bfe4cfac8fc068564ccf6b13bf1b8bbb8b56e65ecb667530f458ab671983d2
   languageName: node
   linkType: hard
 
