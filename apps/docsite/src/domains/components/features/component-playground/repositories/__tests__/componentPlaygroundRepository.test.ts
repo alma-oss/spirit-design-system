@@ -26,19 +26,24 @@ describe('getComponentPlayground', () => {
     await expect(getComponentPlayground('button', root)).resolves.toBeNull();
   });
 
+  it('should return null for an invalid slug', async () => {
+    const root = await writePlayground(JSON.stringify({ component: 'Button', controls: [] }));
+
+    // Without the slug check, this path resolves to the existing Button playground.
+    await expect(getComponentPlayground('missing/../Button', root)).resolves.toBeNull();
+  });
+
   it('should return a valid playground', async () => {
     const root = await writePlayground(
       JSON.stringify({
         component: 'Button',
         controls: [{ name: 'isDisabled', type: 'boolean' }],
-        storybookUrl: 'https://example.com/storybook',
       }),
     );
 
     await expect(getComponentPlayground('button', root)).resolves.toEqual({
       component: 'Button',
       controls: [{ name: 'isDisabled', type: 'boolean' }],
-      storybookUrl: 'https://example.com/storybook',
     });
   });
 

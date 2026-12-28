@@ -96,6 +96,9 @@ Promote `packages/web-react/src/components/UNSTABLE_X/` → `packages/web-react/
    `'Experimental/UNSTABLE_X'` or `'Experimental/X'` to `'Components/X'` (for example
    `'Experimental/FileUpload'` → `'Components/FileUpload'`). Stable components use the `Components/`
    prefix; only still-experimental ones stay under `Experimental/`.
+   The title is part of the story URL, so update the `rel: demo` href in the component spec
+   (`docs/components/<id>/<Name>.dsds.yaml`) in the same change, for example
+   `experimental-unstable-x--playground` → `components-x--playground`.
 7. **Demo `index.html`**: remove `isUnstable=true` from the demo layout invocation.
 8. **Tests**: update describe/it names and imports to the stable API; keep coverage for hooks and a11y.
 

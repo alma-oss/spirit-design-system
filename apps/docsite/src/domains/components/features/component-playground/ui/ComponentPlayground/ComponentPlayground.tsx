@@ -29,7 +29,12 @@ const registry: Record<PlaygroundComponentName, ComponentType<PlaygroundComponen
 const getInitialValues = (controls: PlaygroundControl[]) =>
   Object.fromEntries(controls.map((control) => [control.name, control.defaultValue ?? false]));
 
-const ComponentPlayground = ({ component, controls, storybookUrl = '' }: PlaygroundConfig) => {
+interface ComponentPlaygroundProps extends PlaygroundConfig {
+  /** Link to the component's Storybook, from the component DSDS spec. */
+  storybookUrl?: string;
+}
+
+const ComponentPlayground = ({ component, controls, storybookUrl = '' }: ComponentPlaygroundProps) => {
   const id = useId();
   const [values, setValues] = useState<Record<string, PlaygroundValue>>(() => getInitialValues(controls));
   const [device, setDevice] = useState<Device>('desktop');

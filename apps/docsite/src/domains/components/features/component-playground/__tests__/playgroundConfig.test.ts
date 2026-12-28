@@ -6,9 +6,8 @@ describe('parsePlaygroundConfig', () => {
       parsePlaygroundConfig({
         component: 'Button',
         controls: [],
-        storybookUrl: 'https://example.com/storybook',
       }),
-    ).toEqual({ component: 'Button', controls: [], storybookUrl: 'https://example.com/storybook' });
+    ).toEqual({ component: 'Button', controls: [] });
   });
 
   it('should return null for a component that is not registered', () => {
@@ -23,8 +22,7 @@ describe('parsePlaygroundConfig', () => {
     expect(parsePlaygroundConfig({ component: 'Button', controls: [{ name: 'color' }] })).toBeNull();
   });
 
-  it('should return null for a malformed Storybook link or a missing component name', () => {
-    expect(parsePlaygroundConfig({ component: 'Button', controls: [], storybookUrl: 42 })).toBeNull();
+  it('should return null for a missing component name or non-object value', () => {
     expect(parsePlaygroundConfig({ controls: [] })).toBeNull();
     expect(parsePlaygroundConfig(null)).toBeNull();
   });

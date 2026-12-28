@@ -16,7 +16,7 @@ title: Spirit Design System
 
 [Figma](https://www.figma.com/file/w9Ca4hvkuYLshsrHu1bYwT/Spirit-UI-KIT?type=design&node-id=0%3A1&t=vDzqWr5tQ05inYJR-1) — We use Figma to work with the design. Take a look at our library.
 
-[Storybook](https://spirit-design-system-storybook.netlify.app/) — Our design team of developers utilizes Storybook for documentation, enabling seamless collaboration and efficient UI component development.
+[Storybook](https://storybook.spirit.design/) — Our design team of developers utilizes Storybook for documentation, enabling seamless collaboration and efficient UI component development.
 
 ## Development Packages
 
