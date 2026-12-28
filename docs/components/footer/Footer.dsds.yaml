@@ -4,6 +4,7 @@ name: Footer
 description: The Footer is a highly variable composition.
 
 metadata:
+  group: component.structure
   status:
     status: stable
 

@@ -4,6 +4,7 @@ name: Select
 description: Select allows users to choose one option from a list of predefined values presented in a dropdown menu.
 
 metadata:
+  group: component.forms
   status:
     status: stable
 

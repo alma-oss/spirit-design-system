@@ -4,6 +4,7 @@ name: ContextualHelp
 description: ContextualHelp shows extra information about a nearby field or control.
 
 metadata:
+  group: component.overlays
   status:
     status: stable
 

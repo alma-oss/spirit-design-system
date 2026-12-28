@@ -4,6 +4,7 @@ name: HelperText
 description: HelperText is a standalone component used to display helper text for form field components.
 
 metadata:
+  group: component.form-parts
   status:
     status: stable
 

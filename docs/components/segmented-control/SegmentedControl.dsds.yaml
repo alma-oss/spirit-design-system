@@ -4,6 +4,7 @@ name: SegmentedControl
 description: 'A Segmented Control is a linear set of two or more segments, each of which functions as a button.'
 
 metadata:
+  group: component.forms
   status:
     status: stable
 

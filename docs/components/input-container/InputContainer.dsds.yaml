@@ -4,6 +4,7 @@ name: InputContainer
 description: InputContainer is a shared wrapper for box-field inputs.
 
 metadata:
+  group: component.form-parts
   status:
     status: stable
 

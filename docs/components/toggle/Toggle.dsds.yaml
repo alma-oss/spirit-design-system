@@ -4,6 +4,7 @@ name: Toggle
 description: Toggle is a form control that allows users to switch between two states.
 
 metadata:
+  group: component.forms
   status:
     status: stable
 

@@ -4,6 +4,7 @@ name: Section
 description: 'The Section component is a fundamental building block to group related content into semantically meaningful areas, enhancing both the structure and readability of your pages.'
 
 metadata:
+  group: component.structure
   status:
     status: stable
 

@@ -4,6 +4,7 @@ name: Hidden
 description: The Hidden component controls responsive visibility without any visual styling.
 
 metadata:
+  group: component.utilities
   status:
     status: stable
 

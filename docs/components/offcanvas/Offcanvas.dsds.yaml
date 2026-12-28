@@ -4,6 +4,7 @@ name: Offcanvas
 description: Offcanvas is a sidebar component that can be toggled via JavaScript to appear from the right edge of the viewport.
 
 metadata:
+  group: component.overlays
   status:
     status: stable
 

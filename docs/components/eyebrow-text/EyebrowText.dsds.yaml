@@ -4,6 +4,7 @@ name: EyebrowText
 description: The EyebrowText component renders a short label above a heading.
 
 metadata:
+  group: component.text
   status:
     status: experimental
 

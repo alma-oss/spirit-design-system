@@ -4,6 +4,7 @@ name: Drawer
 description: The Drawer component is a container that slides in from side of the screen.
 
 metadata:
+  group: component.overlays
   status:
     status: stable
 

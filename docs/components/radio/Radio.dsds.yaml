@@ -4,6 +4,7 @@ name: Radio
 description: Use Radio when you have a group of mutually exclusive choices and only one selection from the group is allowed.
 
 metadata:
+  group: component.forms
   status:
     status: stable
 

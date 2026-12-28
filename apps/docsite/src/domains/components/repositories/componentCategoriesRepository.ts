@@ -1,83 +1,112 @@
 import { readFileSync } from 'fs';
-import { join } from 'path';
+import { resolve } from 'path';
 import { getRepoRoot } from '@local/config/paths';
 import { parse as parseYaml } from 'yaml';
 import type { ComponentCategories } from '../features/component-catalog';
+import { slugToComponentName } from '../utils/componentSlug';
 import { isRecord } from '../utils/isRecord';
-
-export const COMPONENT_CATEGORIES_FILE = 'component-categories.yaml';
+import {
+  COMPONENT_SPECS_EXTENSION,
+  COMPONENT_SPECS_INDEX_FILE,
+  type ComponentSpec,
+  loadComponentSpecs,
+} from './componentSpecsRepository';
 
 const isNonEmptyString = (value: unknown): value is string => typeof value === 'string' && value.trim() !== '';
 
-const isNonEmptyStringList = (value: unknown): value is string[] =>
-  Array.isArray(value) && value.length > 0 && value.every(isNonEmptyString);
-
-function guardCategories(parsed: unknown): asserts parsed is Record<string, unknown> {
-  if (!isRecord(parsed)) {
-    throw new Error(`${COMPONENT_CATEGORIES_FILE} must be a map of categories.`);
-  }
+interface CategoryDefinition {
+  name: string;
+  description: string;
 }
 
-function guardCategory(
-  category: string,
-  definition: unknown,
-): asserts definition is { description: string; components: string[] } {
+function guardCategoryDefinition(group: string, definition: unknown): asserts definition is CategoryDefinition {
   if (!isRecord(definition)) {
-    throw new Error(
-      `Category "${category}" in ${COMPONENT_CATEGORIES_FILE} must be a map with a description and components.`,
-    );
+    throw new Error(`Category "${group}" in ${COMPONENT_SPECS_INDEX_FILE} must be a map with a name and description.`);
+  }
+
+  if (!isNonEmptyString(definition.name)) {
+    throw new Error(`Category "${group}" in ${COMPONENT_SPECS_INDEX_FILE} must have a name.`);
   }
 
   if (!isNonEmptyString(definition.description)) {
-    throw new Error(`Category "${category}" in ${COMPONENT_CATEGORIES_FILE} must have a description.`);
-  }
-
-  if (!isNonEmptyStringList(definition.components)) {
-    throw new Error(`Category "${category}" in ${COMPONENT_CATEGORIES_FILE} must list its components.`);
+    throw new Error(`Category "${group}" in ${COMPONENT_SPECS_INDEX_FILE} must have a description.`);
   }
 }
 
-function guardPlacement(categories: ComponentCategories, components: string[]) {
-  const existing = new Set(components);
-  const categorized = Object.values(categories).flatMap((definition) => definition.components);
-  const unknown = [...new Set(categorized.filter((component) => !existing.has(component)))];
-  const duplicated = [
-    ...new Set(
-      categorized.filter((component, index) => existing.has(component) && categorized.indexOf(component) !== index),
-    ),
-  ];
-  const categorizedSet = new Set(categorized);
-  const uncategorized = components.filter((component) => !categorizedSet.has(component));
-  const problems = [
-    unknown.length > 0 && `unknown components: ${unknown.join(', ')}`,
-    duplicated.length > 0 && `components in more than one category: ${duplicated.join(', ')}`,
-    uncategorized.length > 0 && `components without a category: ${uncategorized.join(', ')}`,
-  ].filter(Boolean);
+function parseCategoryDefinitions(rawIndex: string): Record<string, CategoryDefinition> {
+  const parsed: unknown = parseYaml(rawIndex);
+  const extensions = isRecord(parsed) && isRecord(parsed.$extensions) ? parsed.$extensions : null;
+  const docsite =
+    extensions && isRecord(extensions[COMPONENT_SPECS_EXTENSION]) ? extensions[COMPONENT_SPECS_EXTENSION] : null;
+  const rawCategories = docsite?.categories;
 
-  if (problems.length > 0) {
-    throw new Error(`${COMPONENT_CATEGORIES_FILE} has ${problems.join('; ')}.`);
+  if (!isRecord(rawCategories)) {
+    throw new Error(
+      `${COMPONENT_SPECS_INDEX_FILE} must define "$extensions.${COMPONENT_SPECS_EXTENSION}.categories" as a map of categories.`,
+    );
   }
-}
 
-// Fail the build on a malformed file instead of rendering a silently broken listing.
-export const parseComponentCategories = (raw: string, components: string[]): ComponentCategories => {
-  const parsed: unknown = parseYaml(raw);
+  return Object.fromEntries(
+    Object.entries(rawCategories).map(([group, definition]) => {
+      guardCategoryDefinition(group, definition);
 
-  guardCategories(parsed);
-
-  const categories = Object.fromEntries(
-    Object.entries(parsed).map(([category, definition]) => {
-      guardCategory(category, definition);
-
-      return [category, { description: definition.description, components: definition.components }];
+      return [group, { name: definition.name, description: definition.description }];
     }),
   );
+}
 
-  guardPlacement(categories, components);
+// Fail the build on a malformed spec instead of rendering a silently broken listing.
+export const parseComponentCategories = (
+  rawIndex: string,
+  specs: Pick<ComponentSpec, 'id' | 'group'>[],
+): ComponentCategories => {
+  const definitions = parseCategoryDefinitions(rawIndex);
+  const componentsByGroup = new Map<string, string[]>(Object.keys(definitions).map((group) => [group, []]));
+  const unknownGroups = new Set<string>();
 
-  return categories;
+  for (const spec of specs) {
+    const bucket = componentsByGroup.get(spec.group);
+
+    if (!bucket) {
+      unknownGroups.add(spec.group);
+    } else {
+      bucket.push(slugToComponentName(spec.id));
+    }
+  }
+
+  if (unknownGroups.size > 0) {
+    throw new Error(
+      `${COMPONENT_SPECS_INDEX_FILE} is missing categories for groups: ${[...unknownGroups].join(', ')}.`,
+    );
+  }
+
+  const emptyGroups = Object.keys(definitions).filter((group) => (componentsByGroup.get(group)?.length ?? 0) === 0);
+
+  if (emptyGroups.length > 0) {
+    throw new Error(`${COMPONENT_SPECS_INDEX_FILE} has empty categories: ${emptyGroups.join(', ')}.`);
+  }
+
+  // The result is keyed by name, so a repeated name would silently drop the components of the first category.
+  const names = Object.values(definitions).map(({ name }) => name);
+  const duplicatedNames = [...new Set(names.filter((name, index) => names.indexOf(name) !== index))];
+
+  if (duplicatedNames.length > 0) {
+    throw new Error(`${COMPONENT_SPECS_INDEX_FILE} has categories with the same name: ${duplicatedNames.join(', ')}.`);
+  }
+
+  return Object.fromEntries(
+    Object.entries(definitions).map(([group, { name, description }]) => [
+      name,
+      {
+        description,
+        components: [...(componentsByGroup.get(group) ?? [])].sort(),
+      },
+    ]),
+  );
 };
 
-// Take the components the caller renders, so the validated list is the rendered list.
-export const fetchComponentCategories = (components: string[]): ComponentCategories =>
-  parseComponentCategories(readFileSync(join(getRepoRoot(), 'docs', COMPONENT_CATEGORIES_FILE), 'utf8'), components);
+export const fetchComponentCategories = (repoRoot = getRepoRoot()): ComponentCategories =>
+  parseComponentCategories(
+    readFileSync(resolve(repoRoot, COMPONENT_SPECS_INDEX_FILE), 'utf8'),
+    loadComponentSpecs(repoRoot),
+  );

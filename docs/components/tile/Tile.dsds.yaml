@@ -4,6 +4,7 @@ name: Tile
 description: Tile is a decorated surface that fences off a region of a page.
 
 metadata:
+  group: component.structure
   status:
     status: experimental
 

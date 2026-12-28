@@ -4,6 +4,7 @@ name: NoSsr
 description: The NoSsr component disables rendering of any wrapped component by server prerender.
 
 metadata:
+  group: component.utilities
   status:
     status: stable
 

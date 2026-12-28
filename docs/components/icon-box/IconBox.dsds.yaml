@@ -4,6 +4,7 @@ name: IconBox
 description: The IconBox component is a composition of the Icon inside the Box component.
 
 metadata:
+  group: component.media-and-icons
   status:
     status: stable
 

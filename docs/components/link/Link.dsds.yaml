@@ -4,6 +4,7 @@ name: Link
 description: Link allows users to follow navigation.
 
 metadata:
+  group: component.actions
   status:
     status: stable
 

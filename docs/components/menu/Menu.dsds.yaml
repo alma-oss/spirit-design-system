@@ -4,6 +4,7 @@ name: Menu
 description: Menu is a list of actions that opens from a trigger and closes once one is chosen.
 
 metadata:
+  group: component.actions
   status:
     status: stable
 

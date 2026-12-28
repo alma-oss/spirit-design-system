@@ -4,6 +4,7 @@ name: Avatar
 description: "The Avatar component is used to display a user's profile picture or initials."
 
 metadata:
+  group: component.media-and-icons
   status:
     status: stable
 

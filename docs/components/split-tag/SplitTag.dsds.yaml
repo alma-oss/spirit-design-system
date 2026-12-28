@@ -4,6 +4,7 @@ name: SplitTag
 description: SplitTag visually joins multiple related Tag segments into one compact control.
 
 metadata:
+  group: component.indicators
   status:
     status: experimental
 

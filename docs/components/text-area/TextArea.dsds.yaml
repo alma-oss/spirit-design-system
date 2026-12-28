@@ -4,6 +4,7 @@ name: TextArea
 description: TextArea enables the user to add longer text to a form.
 
 metadata:
+  group: component.forms
   status:
     status: stable
 

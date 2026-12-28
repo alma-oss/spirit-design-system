@@ -4,6 +4,7 @@ name: Skeleton
 description: Skeleton is a component that can be used to indicate that the content is loading or that the content is not yet available.
 
 metadata:
+  group: component.feedback
   status:
     status: stable
 

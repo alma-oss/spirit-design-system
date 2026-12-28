@@ -4,6 +4,7 @@ name: FieldGroup
 description: FieldGroup is a component that groups form fields together.
 
 metadata:
+  group: component.forms
   status:
     status: stable
 

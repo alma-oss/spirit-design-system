@@ -4,6 +4,7 @@ name: FileUpload
 description: The FileUpload is a visual-only component for selecting files.
 
 metadata:
+  group: component.forms
   status:
     status: stable
 

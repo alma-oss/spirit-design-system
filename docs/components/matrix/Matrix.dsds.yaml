@@ -4,6 +4,7 @@ name: Matrix
 description: The Matrix component distributes nested components in equal columns and allows their content to be aligned.
 
 metadata:
+  group: component.layout
   status:
     status: stable
 

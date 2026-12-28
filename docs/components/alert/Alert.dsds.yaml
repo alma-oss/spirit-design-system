@@ -4,6 +4,7 @@ name: Alert
 description: Alert presents feedback or important information to users.
 
 metadata:
+  group: component.feedback
   status:
     status: stable
 

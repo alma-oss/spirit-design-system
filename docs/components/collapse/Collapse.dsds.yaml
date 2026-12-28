@@ -4,6 +4,7 @@ name: Collapse
 description: Collapse shows and hides a section of content.
 
 metadata:
+  group: component.utilities
   status:
     status: stable
 

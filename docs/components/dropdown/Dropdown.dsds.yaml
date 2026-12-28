@@ -4,6 +4,7 @@ name: Dropdown
 description: Dropdown opens a floating panel of content or actions from a trigger.
 
 metadata:
+  group: component.overlays
   status:
     status: stable
 

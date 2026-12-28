@@ -4,6 +4,7 @@ name: Label
 description: Label is a standalone component used to display labels for form field components.
 
 metadata:
+  group: component.form-parts
   status:
     status: stable
 

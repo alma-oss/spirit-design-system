@@ -4,6 +4,7 @@ name: InputDetails
 description: InputDetails is a shared component for rendering supplementary content below form field labels.
 
 metadata:
+  group: component.form-parts
   status:
     status: stable
 

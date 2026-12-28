@@ -4,6 +4,7 @@ name: Grid
 description: Use Grid to build multiple column layouts.
 
 metadata:
+  group: component.layout
   status:
     status: stable
 

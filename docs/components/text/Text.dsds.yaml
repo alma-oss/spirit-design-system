@@ -4,6 +4,7 @@ name: Text
 description: The Text component provides helper classes to render text.
 
 metadata:
+  group: component.text
   status:
     status: stable
 

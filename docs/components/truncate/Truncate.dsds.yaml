@@ -4,6 +4,7 @@ name: Truncate
 description: 'Truncate is a component that truncates text based on various criteria: lines, words, or characters.'
 
 metadata:
+  group: component.utilities
   status:
     status: stable
 

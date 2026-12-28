@@ -4,6 +4,7 @@ name: Timeline
 description: Timeline displays a series of events in chronological order.
 
 metadata:
+  group: component.data-display
   status:
     status: stable
 

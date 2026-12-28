@@ -4,6 +4,7 @@ name: TextField
 description: TextField enables the user to type in text information.
 
 metadata:
+  group: component.forms
   status:
     status: stable
 

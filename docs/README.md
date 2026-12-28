@@ -22,6 +22,7 @@ name: Card
 description: Card is a compact container for organizing and displaying content about a single topic.
 
 metadata:
+  group: component.data-display
   status:
     status: stable
 
@@ -49,6 +50,7 @@ $extensions:
 ```
 
 - `name` is the display name, and also the name of the spec file.
+- `metadata.group` assigns the component to a category declared under `$extensions.spirit.docsite.categories` in [`spirit.dsds.yaml`][spirit-dsds], using the `component.<kebab-case>` format (for example `component.actions` or `component.data-display`). Follow the placement rule in [`spirit.dsds.yaml`][spirit-dsds].
 - An experimental component has `status: experimental`, and that is the only place that says so. No folder, file name, `id`, or `name` under `docs` carries an `unstable` or `UNSTABLE_` prefix. The docsite adds it to the URL, `/components/unstable-<id>`, and to the web-react directory name, `UNSTABLE_<Name>`.
 - `description` is the one-sentence description of the detail header and the Markdown exports. The catalog cards keep their own copy.
 - `refs` with `rel: design` is the Figma link of the component. The detail header shows it as "Open in Figma", and the docsite falls back to the Spirit UI Kit when there is none. A component has at most one design ref, and its `href` must be an absolute `https` URL.
@@ -77,11 +79,10 @@ Rules the loader enforces:
 
 ## Adding a Component
 
-1. Create `docs/components/<id>/` with `<Name>.dsds.yaml` and `overview.md`, plus any other tab Markdown.
+1. Create `docs/components/<id>/` with `<Name>.dsds.yaml` (including `metadata.group` matching a category in [`spirit.dsds.yaml`][spirit-dsds]) and `overview.md`, plus any other tab Markdown.
 2. Add a `rel: file` ref to [`spirit.dsds.yaml`][spirit-dsds], keeping the refs sorted by id.
-3. Add the component to a category in [`docs/component-categories.yaml`][component-categories].
-4. Run the validator below and `yarn workspace @alma-oss/spirit-docsite test`.
-5. Start the docsite and open `/components/<id>`, or `/components/unstable-<id>` for an experimental component, and each tab.
+3. Run the validator below and `yarn workspace @alma-oss/spirit-docsite test`.
+4. Start the docsite and open `/components/<id>`, or `/components/unstable-<id>` for an experimental component, and each tab.
 
 ## Validating
 
@@ -96,7 +97,6 @@ node scripts/validate/validate.js --strict <repo>/docs/spirit.dsds.yaml <repo>/d
 
 The validator checks the DSDS fields. It skips `$extensions`, so the docsite loader checks the `spirit.docsite` tabs.
 
-[component-categories]: ./component-categories.yaml
 [dsds]: https://designsystemdocspec.org/v0.25.1/
 [dsds-repository]: https://github.com/somerandomdude/design-system-documentation-schema
 [spirit-dsds]: ./spirit.dsds.yaml

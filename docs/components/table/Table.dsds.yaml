@@ -4,6 +4,7 @@ name: Table
 description: Table is a styled table element for displaying tabular data.
 
 metadata:
+  group: component.data-display
   status:
     status: experimental
 

@@ -4,6 +4,7 @@ name: Header
 description: The Header is a composition of several subcomponents.
 
 metadata:
+  group: component.structure
   status:
     status: stable
 
