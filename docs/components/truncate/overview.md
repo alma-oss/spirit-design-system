@@ -2,24 +2,6 @@
 title: Truncate
 ---
 
-#### Component Status
-
-Figma
-
-Not available
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 **Truncate** helps manage long text content in constrained layouts.

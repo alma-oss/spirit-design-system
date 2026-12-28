@@ -2,24 +2,6 @@
 title: Character Counter
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 Used in: [Text Area](/components/text-area)
 
 ### Design Usage

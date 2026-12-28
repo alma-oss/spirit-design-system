@@ -2,24 +2,6 @@
 title: Breadcrumbs
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 **Breadcrumbs** provide a **secondary navigation pattern** that shows the user’s **current location within a hierarchy** and allows them to navigate back to higher levels. They are especially useful in multi-level structures, such as websites with categories and subcategories, or apps with nested sections.

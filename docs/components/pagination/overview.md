@@ -2,24 +2,6 @@
 title: Pagination
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### Design Usage
 
 **Pagination** divides large sets of content into **numbered pages** and provides controls to move between them (previous/next and direct page links). It helps users navigate long lists (e.g., search results, catalog items) without overwhelming the page.

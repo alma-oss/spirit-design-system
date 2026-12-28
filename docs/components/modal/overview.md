@@ -2,24 +2,6 @@
 title: Modal
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### Design Usage
 
 - The modal displays important information to a user without requiring them to navigate to a new page. It can be disruptive and should be used thoughtfully.

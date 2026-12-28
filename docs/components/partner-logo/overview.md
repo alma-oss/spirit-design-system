@@ -2,24 +2,6 @@
 title: Partner Logo
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### Design Usage
 
 **PartnerLogo** ensures consistent presentation of **external or partner brand logos** in Spirit-based applications.

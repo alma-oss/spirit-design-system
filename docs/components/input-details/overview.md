@@ -2,28 +2,6 @@
 title: Input Details
 ---
 
-#### Component checklist
-
-Is documented
-
-Status
-
-The component has a health status indicated
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
-Documentation link
-
-\-
-
 ### Design Usage
 
 Input Details is used to display supplementary content related to a form field or form control.  

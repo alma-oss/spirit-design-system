@@ -2,24 +2,6 @@
 title: Timeline
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 **Timeline** vertically organizes a series of events, steps, or milestones in **chronological order**. It supports multiple marker types and flexible content layouts.

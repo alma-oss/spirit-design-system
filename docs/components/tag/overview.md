@@ -2,24 +2,6 @@
 title: Tag
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 A **Tag** is a compact element used to highlight or classify content with a **keyword, status, or attribute**. Tags help users quickly scan, filter, or understand metadata. They are usually short (one or two words) and can be styled with different **semantic colors** and **intensity levels** (subtle vs. default) to reflect meaning or emphasis.

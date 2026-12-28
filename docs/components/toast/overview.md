@@ -2,24 +2,6 @@
 title: Toast
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 A **Toast** is a **temporary notification** that appears **above page content** (often at the top or bottom of the viewport).

@@ -2,24 +2,6 @@
 title: Heading
 ---
 
-#### Component Status
-
-Figma
-
-Not available
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### Design Usage
 
 **Heading** standardizes typography and spacing for all heading levels across the product.  

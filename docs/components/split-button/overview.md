@@ -2,20 +2,6 @@
 title: Split Button
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 The **Split Button** combines a **primary action button** with an attached dropdown of **secondary actions**. It gives users quick access to the most common action while still allowing them to choose alternatives when needed.

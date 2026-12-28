@@ -2,24 +2,6 @@
 title: Tabs
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 The **Tabs** component organizes content into **multiple sections** that share the same context.

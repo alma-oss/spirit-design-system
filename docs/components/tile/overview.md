@@ -2,24 +2,6 @@
 title: UNSTABLE_Tile
 ---
 
-#### Component Status
-
-Figma
-
-Not available
-
-Status
-
-Unstable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 A **Tile** is the standard surface of a page region: the primary background, the basic border, the same radius as **Card**, and consistent padding. Unlike **Card**, Tile does not structure its content – anything can go inside. Unlike **Box**, its look is already decided, so tiles across a page match each other and boxed Cards.

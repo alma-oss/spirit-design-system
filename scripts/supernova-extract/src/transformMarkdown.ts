@@ -3,6 +3,18 @@ import { rewriteAbsoluteSupernovaUrls, rewriteSupernovaLinks } from './rewriteLi
 const leadingTabItem = /^[-*]\s+\[[^\]]+\]\([^)]+\)\s*$/u;
 const iframePlaceholder = /Embedded content: \\?\[iframe\\?\]\(([^)]+)\)/gu;
 const onThisPageBlock = /\n+On this page\n+(?:[-*]\s+\[[^\]]*\]\(#[^)]+\)\n?)+\s*$/u;
+// The status lives in the component specs (`docs/components/<id>/<Name>.dsds.yaml`), so the published copy is dropped.
+// Supernova publishes it as "Component Status" or as a longer "Component checklist".
+const statusBlockItems = [
+  'Is documented[ \\t]*(?:\\n+|$)',
+  'Figma Link[ \\t]*(?:\\n+|$)(?:\\[Open in Figma\\][^\\n]*(?:\\n+|$))?',
+  'Status[ \\t]*\\n+(?:The component has a health status indicated[ \\t]*\\n+)?[^\\n]+(?:\\n+|$)',
+  '(?:Figma|HTML|React|Documentation link)[ \\t]*\\n+[^\\n]+(?:\\n+|$)',
+];
+const componentStatusBlock = new RegExp(
+  `(^|\\n)#{1,6}[ \\t]+(?:\\*\\*)?Component (?:Status|checklist)(?:\\*\\*)?[ \\t]*\\n+(?:${statusBlockItems.join('|')})+`,
+  'u',
+);
 const emptyAnchorHeading = /^(#{1,6})\s*\[\]\([^)]+\)(?:\s+"[^"]*")?\s*$/gmu;
 
 export function stripLeadingTabList(markdown: string): string {
@@ -36,6 +48,14 @@ export function stripOnThisPage(markdown: string): string {
 
 export function stripEmptyAnchorHeadings(markdown: string): string {
   return markdown.replace(emptyAnchorHeading, '').replace(/\n{3,}/gu, '\n\n').trimEnd();
+}
+
+/**
+ * Remove the "Component Status" or "Component checklist" heading with its label and value pairs. Text that follows the pairs stays,
+ * for example "Used in:" links or a structure tree.
+ */
+export function stripComponentStatus(markdown: string): string {
+  return markdown.replace(componentStatusBlock, '$1');
 }
 
 const unescapeMarkdownUrl = (src: string): string => src.replace(/\\_/gu, '_');
@@ -127,7 +147,9 @@ export function escapeMdxPunctuation(markdown: string): string {
 }
 
 export function transformExtractedMarkdown(markdown: string): string {
-  const withoutChrome = stripEmptyAnchorHeadings(stripOnThisPage(stripLeadingTabList(markdown)));
+  const withoutChrome = stripComponentStatus(
+    stripEmptyAnchorHeadings(stripOnThisPage(stripLeadingTabList(markdown))),
+  );
   const withCards = flattenMultilineMarkdownLinks(withoutChrome);
   const withEmbeds = restoreIframeEmbeds(withCards);
   const withLinks = rewriteAbsoluteSupernovaUrls(rewriteSupernovaLinks(withEmbeds));

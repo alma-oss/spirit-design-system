@@ -23,7 +23,7 @@ copy those skills here.
 
 The detail layout is `ComponentHeader`, then `ComponentTabNavigation`, then the view.
 
-- The layout reads the component spec with `getComponentSpec` (description, tabs, Figma link), the Storybook
+- The layout reads the component spec with `getComponentSpec` (description, status, tabs, Figma link), the Storybook
   link with `getComponentMetadata`, and the interactive playground with `getComponentPlayground`. A missing
   or broken playground never drops the links.
 - The Figma link is the `rel: design` ref of the component spec. Do not read it from anywhere else.
@@ -76,6 +76,23 @@ Listing and detail share `PageActions`. Detail links come from `getComponentPage
 - The header has no separate icon links. Storybook, GitHub, and Figma live only in the `PageActions` dropdown,
   because Spirit has no icons for them yet.
 - GitHub opens the component folder in `packages/web-react/src/components`.
+
+## Component Status
+
+`ComponentStatus` sits below `PageActions` in the header. It shows an Unstable `Tag` for an experimental component,
+then one button per platform: a round logo, a round outlined status badge tucked behind it, and a tooltip.
+
+- Stable is the default, so it has no tag. Only the Markdown exports write "Stable".
+- Stability is `metadata.status` of the component spec, and the platforms are `$extensions.spirit.docsite.platforms`.
+  Do not write a status into `overview.md`, and do not add an Unstable tag beside the title.
+- A custom tooltip text is the `tooltip` of the platform in the spec. Do not hardcode one in the component.
+  It can contain inline Markdown links to a site path or an `https` URL, and no other Markdown. `parsePlatformTooltip`
+  reads them, and the spec loader checks the targets.
+- The circles are `Box`, `Flex`, and `Icon`. `ComponentStatus.scss` holds only the button, the overlap, and the badge ring.
+  Do not use `IconBox`: its smallest size is 32px.
+- Every platform is a button with a full text name, for example "Web Package: Not available". The logo and the icon are decorative.
+- The `web` platform is shown as "Web Package" and `react` as "React Package". The keys in the spec stay `web` and `react`.
+- Platform logos are inline SVGs in `ComponentStatus/PlatformLogo.tsx`.
 
 ## Playground
 

@@ -2,24 +2,6 @@
 title: Icon
 ---
 
-#### Component Status
-
-Figma
-
-Not available
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### Note
 
 This is only an icon component. More information and guides are in the separate Icons section.

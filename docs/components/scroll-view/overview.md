@@ -2,24 +2,6 @@
 title: Scroll View
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### Design Usage
 
 **ScrollView** provides a simple way to make content scrollable within a defined area. It can handle both **horizontal and vertical overflow** and optionally hide native scrollbars to maintain a clean appearance. Overflow decorators (visual gradients or shadows) can be shown at the edges to indicate more content is available off-screen.  

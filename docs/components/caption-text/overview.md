@@ -2,24 +2,6 @@
 title: Caption Text
 ---
 
-#### Component Status
-
-Figma
-
-\-
-
-Status
-
-Stable
-
-HTML
-
-\-
-
-React
-
-Up to date
-
 ### Design Usage
 
 CaptionText is a typography utility intended for short, secondary information that supports surrounding content without becoming the primary focus.  

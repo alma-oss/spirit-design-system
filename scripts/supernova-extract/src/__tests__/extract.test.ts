@@ -136,6 +136,64 @@ On this page
 <iframe src="https://embed.figma.com/design/example?embed_host=supernova" title="Embedded content" />`);
   });
 
+  it('should drop the component status block and keep the text after it', () => {
+    const input = `#### Component Status
+
+Figma
+
+\\-
+
+Status
+
+Stable
+
+HTML
+
+Up to date
+
+React
+
+Up to date
+
+Used in: [Text Area](/latest/components/text-area/overview-abcDEF12)
+
+### Design Usage
+`;
+
+    expect(transformExtractedMarkdown(input)).toBe(`Used in: [Text Area](/components/text-area)
+
+### Design Usage`);
+  });
+
+  it('should drop the longer component checklist and keep the text after it', () => {
+    const input = [
+      '#### Component checklist',
+      'Is documented',
+      'Figma Link',
+      '[Open in Figma](https://www.figma.com/file/abc?node-id=1:2)',
+      'Figma',
+      'Up to date',
+      'Status',
+      'The component has a health status indicated',
+      'Stable',
+      'HTML',
+      '\\-',
+      'React',
+      'Up to date',
+      'Documentation link',
+      '[Open page](/latest/components/icon-box/overview-abcDEF12)',
+      '### Design Usage',
+    ].join('\n\n');
+
+    expect(transformExtractedMarkdown(input)).toBe('### Design Usage');
+  });
+
+  it('should drop a component status block that ends the page', () => {
+    expect(transformExtractedMarkdown('Intro\n\n#### Component Status\n\nStatus\n\nStable\n\nReact\n\nUp to date')).toBe(
+      'Intro',
+    );
+  });
+
   it('strips token Folder Landing tabs', () => {
     const input = `*   [Overview](/latest/design/global-tokens/spacing/overview-bGc59YZU)
 *   [Customisation](/latest/design/global-tokens/spacing/customisation-abcDEF12)

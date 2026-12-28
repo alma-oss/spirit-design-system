@@ -2,24 +2,6 @@
 title: Radio
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 The **Radio** component lets users select **one option from a group** of mutually exclusive choices. Radios are always presented in groups (two or more options). Selecting one option automatically deselects the others.

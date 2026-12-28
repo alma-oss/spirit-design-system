@@ -10,7 +10,14 @@ metadata:
 # Spirit docsite presentation, see ../../README.md. Other DSDS tools skip this namespace.
 $extensions:
   spirit.docsite:
-    context: Tabs of the component page on the Spirit docsite, in the order they are shown.
+    context: Platform status and tabs of the component page on the Spirit docsite, with the tabs in the order they are shown.
+    platforms:
+      figma:
+        status: not-available
+      web:
+        status: up-to-date
+      react:
+        status: up-to-date
     tabs:
       - id: guidelines
         source:

@@ -3,6 +3,11 @@ import {
   type ComponentSpecTabId,
   loadComponentSpecs,
 } from '@local/domains/components/repositories/componentSpecsRepository';
+import {
+  COMPONENT_PLATFORMS,
+  getPlatformStatusLabel,
+  getStabilityLabel,
+} from '@local/domains/components/utils/componentPlatforms';
 import { slugToComponentName } from '@local/domains/components/utils/componentSlug';
 import { readAllowedMarkdown } from '@local/domains/content/contentRepository';
 import { bulletList, pageFromSource, type DocumentedPage, type Roots } from './page';
@@ -12,6 +17,26 @@ const TAB_LABELS: Partial<Record<ComponentSpecTabId, string>> = {
   accessibility: 'Accessibility',
   web: 'Web',
   react: 'React',
+};
+
+const renderStatus = ({ isExperimental, platforms }: ComponentSpec): string => {
+  const items = COMPONENT_PLATFORMS.map((platform) => {
+    const { status, tooltip } = platforms[platform];
+    const label = getPlatformStatusLabel(platform, status);
+
+    return tooltip ? `- ${label} (${tooltip})` : `- ${label}`;
+  });
+
+  return `## Component Status\n\n${bulletList([`- Status: ${getStabilityLabel(isExperimental)}`, ...items])}`;
+};
+
+// The status follows the title, which `renderMarkdownDocument` puts on the first line unless the source has its own.
+const insertStatus = (body: string, spec: ComponentSpec): string => {
+  const [firstLine = '', ...rest] = body.split('\n');
+
+  return firstLine.startsWith('# ')
+    ? `${firstLine}\n\n${renderStatus(spec)}${rest.join('\n')}`
+    : `${renderStatus(spec)}\n${body}`;
 };
 
 /**
@@ -47,7 +72,11 @@ const collectSpecPages = async (spec: ComponentSpec, roots: Roots): Promise<Docu
       );
 
       // The spec owns the description of the component, whatever the Markdown opens with.
-      return { ...page, description: spec.description };
+      return {
+        ...page,
+        description: spec.description,
+        body: id === 'guidelines' ? insertStatus(page.body, spec) : page.body,
+      };
     }),
   );
 

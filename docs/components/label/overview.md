@@ -2,24 +2,6 @@
 title: Label
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 Used in: [TextField](/components/text-field), [TextArea](/components/text-area), [Select](/components/select), [Checkbox](/components/checkbox), [Radio](/components/radio), [Toggle](/components/toggle), [FileUpload](/components/file-upload)
 
 ### Design Usage

@@ -2,24 +2,6 @@
 title: Control Button
 ---
 
-#### Component checklist
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 **ControlButton** is a compact, less prominent version of the Button component, intended for **interface-level controls** rather than primary actions.

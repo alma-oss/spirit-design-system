@@ -2,24 +2,6 @@
 title: UNSTABLE_Picker
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Unstable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ## Design Usage
 
 Picker is used to select and manage a list of items within a single input-like component.  

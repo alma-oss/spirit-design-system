@@ -32,7 +32,15 @@ refs:
 
 $extensions:
   spirit.docsite:
-    context: Tabs of the component page on the Spirit docsite, in the order they are shown.
+    context: Platform status and tabs of the component page on the Spirit docsite, with the tabs in the order they are shown.
+    platforms:
+      figma:
+        status: up-to-date
+      web:
+        status: not-available
+        tooltip: Use the React component instead.
+      react:
+        status: up-to-date
     tabs:
       - id: guidelines
         source:
@@ -52,9 +60,20 @@ $extensions:
 - An experimental component has `status: experimental`, and that is the only place that says so. No folder, file name, `id`, or `name` under `docs` carries an `unstable` or `UNSTABLE_` prefix. The docsite adds it to the URL, `/components/unstable-<id>`, and to the web-react directory name, `UNSTABLE_<Name>`.
 - `description` is the one-sentence description of the detail header and the Markdown exports. The catalog cards keep their own copy.
 - `refs` with `rel: design` is the Figma link of the component. The detail header shows it as "Open in Figma", and the docsite falls back to the Spirit UI Kit when there is none. A component has at most one design ref, and its `href` must be an absolute `https` URL.
+- `$extensions.spirit.docsite.platforms` says where the component is available. See [Platform Status](#platform-status).
 - `$extensions.spirit.docsite.tabs` lists the tabs in display order. The first tab must be `guidelines`, which is the component URL.
 - A tab can set `placeholder: true` when its page is not written yet. The page stays on the docsite, and the LLM exports (`llms.txt`, `llms-full.txt`, and `?format=md`) skip it.
 - A source `path` is relative to the folder of the spec, the way DSDS resolves relative paths.
+
+## Platform Status
+
+The detail header shows the status under "Copy page". An experimental component also has an "Unstable" tag there, from `metadata.status`. Stable is the default and has no tag. The Markdown exports list the platforms too, and always say "Stable" or "Unstable".
+
+- `figma`, `web`, and `react` are all required, and no other platform is allowed. The docsite shows `web` as "Web Package" and `react` as "React Package".
+- `status` is `up-to-date`, `outdated`, or `not-available`.
+- `tooltip` is an optional text. It can contain inline Markdown links, for example `Available only as [typography helpers](/helpers/typography).`, and no other Markdown. A link target is a site path that starts with one `/`, or an absolute `https` URL. The tooltip of the platform always shows the status, for example "Web Package: Not available", and this text below it.
+
+An unknown platform, an unknown status, an empty tooltip, or a wrong link target fails the build and names the component.
 
 ## Tabs
 
@@ -94,7 +113,7 @@ cd /tmp/dsds && npm ci
 node scripts/validate/validate.js --strict <repo>/docs/spirit.dsds.yaml <repo>/docs/components/*/*.dsds.yaml
 ```
 
-The validator checks the DSDS fields. It skips `$extensions`, so the docsite loader checks the `spirit.docsite` tabs.
+The validator checks the DSDS fields. It skips `$extensions`, so the docsite loader checks the `spirit.docsite` platforms and tabs.
 
 [component-categories]: ./component-categories.yaml
 [dsds]: https://designsystemdocspec.org/v0.25.1/

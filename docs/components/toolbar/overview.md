@@ -2,24 +2,6 @@
 title: Toolbar
 ---
 
-#### Component Status
-
-Figma
-
-\-
-
-Status
-
-Stable
-
-HTML
-
-\-
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 A **Toolbar** groups **three or more frequently used, persistent actions** (such as document or editor controls) into a single Tab stop with arrow-key navigation. Unlike **Navigation**, which represents a site or section landmark, Toolbar is strictly for contextual actions and composes with **Navigation** for horizontal or vertical layout.

@@ -2,24 +2,6 @@
 title: File
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ## Design Usage
 
 File represents a selected file and its upload state.  

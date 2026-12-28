@@ -2,24 +2,6 @@
 title: Container
 ---
 
-#### Component Status
-
-Figma
-
-Not available
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 A **Container** is a structural utility that provides **consistent width, alignment, and padding** for page content. It is typically placed **inside a Section** to ensure content is aligned with the grid and adapts fluidly across different devices and viewports.

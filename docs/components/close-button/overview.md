@@ -2,24 +2,6 @@
 title: Close Button
 ---
 
-#### Component Status
-
-Figma
-
-\-
-
-Status
-
-Stable
-
-HTML
-
-\-
-
-React
-
-Up to date
-
 Used in: [Modal](/components/modal), [Toast](/components/toast), [Tooltip](/components/tooltip)
 
 Drawer does **not** include CloseButton automatically. DrawerPanelHeader accepts arbitrary children, and the developer is expected to place and configure CloseButton inside it manually.

@@ -2,24 +2,6 @@
 title: Matrix
 ---
 
-#### Component Status
-
-Figma
-
-Not available
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 The **Matrix** is a layout utility used to create **uniform grid patterns** where items in the same row are horizontally aligned. Unlike **Grid**, which is flexible and adaptive, Matrix ensures consistent alignment and equal sizing of items across rows, making layouts appear balanced and predictable.

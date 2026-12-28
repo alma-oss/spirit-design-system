@@ -2,24 +2,6 @@
 title: Visually Hidden
 ---
 
-#### Component Status
-
-Figma
-
-\-
-
-Status
-
-Stable
-
-HTML
-
-\-
-
-React
-
-Up to date
-
 Used in: [CharacterCounter](/components/character-counter), [CloseButton](/components/close-button), ContextualHelp, [FieldGroup](/components/field-group), [File](/components/file), [Pagination](/components/pagination), [SegmentedControl](/components/segmented-control), [SplitButton](/components/split-button), [UNSTABLE\_Combobox](/components/unstable-combobox), [UNSTABLE\_Picker](/components/unstable-picker)
 
 ### **Design Usage**

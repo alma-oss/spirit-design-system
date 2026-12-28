@@ -2,24 +2,6 @@
 title: Tooltip
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### Design Usage
 
 A **Tooltip** provides short, auxiliary information on **hover, focus, or tap** without cluttering the UI. It clarifies an element’s purpose or explains a control briefly, then dismisses when the user moves away.

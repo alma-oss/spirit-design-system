@@ -2,24 +2,6 @@
 title: Field Group
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 **Field Group** groups **related form controls** into a single, meaningful unit using the native &lt;fieldset> element with a &lt;legend>. It’s most commonly used for **Checkbox** sets (multi-select) and **Radio** groups (single-select) so users and assistive technologies understand the question and its related options as one control group. A Field Group can also include **group-level Helper Text** and **group-level Validation Text** that apply to all options inside.

@@ -79,6 +79,7 @@ const createFixture = async (): Promise<DocumentedPageOptions> => {
       description: Triggers an action.
       $extensions:
         spirit.docsite:
+          platforms: { figma: { status: up-to-date }, web: { status: not-available, tooltip: 'Use [links](/helpers/links).' }, react: { status: outdated } }
           tabs:
             - { id: guidelines, source: { kind: markdown, path: ./overview.md } }
             - { id: design, source: { kind: markdown, path: ./design.md } }
@@ -94,6 +95,7 @@ const createFixture = async (): Promise<DocumentedPageOptions> => {
       description: Tags label a value.
       $extensions:
         spirit.docsite:
+          platforms: { figma: { status: up-to-date }, web: { status: not-available, tooltip: Use a link. }, react: { status: outdated } }
           tabs:
             - { id: guidelines, placeholder: true, source: { kind: markdown, path: ./overview.md } }
             - { id: react, source: { kind: markdown, path: ${reactReadme('Tag')} } }
@@ -172,6 +174,28 @@ describe('fetchDocumentedPage', () => {
     expect(overview).toContain('# Ignored Heading');
     expect(overview).not.toContain('---');
     expect(overview).not.toContain('Quiet surface for the design tab.');
+  });
+
+  it('should put the component status of the spec below the title of the guidelines only', async () => {
+    const options = await createFixture();
+
+    await expect(fetchDocumentedPage(['components', 'button'], options)).resolves.toContain(
+      [
+        '# Ignored Heading',
+        '',
+        '## Component Status',
+        '',
+        '- Status: Stable',
+        '- Figma: Up to date',
+        '- Web Package: Not available (Use [links](/helpers/links).)',
+        '- React Package: Outdated',
+        '',
+        '```scss',
+      ].join('\n'),
+    );
+    await expect(fetchDocumentedPage(['components', 'button', 'design'], options)).resolves.not.toContain(
+      'Component Status',
+    );
   });
 
   it('should return one declared tab, and nothing for an undeclared tab, a preview, or a helper url', async () => {

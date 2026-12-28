@@ -3,8 +3,17 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from 'path';
 import { getRepoRoot } from '@local/config/paths';
 import { componentDocsDirectory } from '@local/domains/routing/routes';
 import { parse as parseYaml } from 'yaml';
+import {
+  COMPONENT_PLATFORMS,
+  COMPONENT_PLATFORM_STATUSES,
+  type ComponentPlatform,
+  type ComponentPlatformInfo,
+  type ComponentPlatformStatus,
+  type ComponentPlatforms,
+} from '../utils/componentPlatforms';
 import { slugToComponentName, slugToDocsFolder, toUnstableSlug } from '../utils/componentSlug';
 import { isRecord } from '../utils/isRecord';
+import { isPlatformTooltipHref, parsePlatformTooltip } from '../utils/platformTooltip';
 
 /**
  * Component specs: one Design System Documentation Schema (DSDS) document per component, listed in the global
@@ -51,6 +60,10 @@ export interface ComponentSpec {
   description: string;
   /** Figma link from the `rel: design` ref, shown in the page header. */
   figmaUrl?: string;
+  /** True for `status: experimental`, shown as "Unstable". */
+  isExperimental: boolean;
+  /** Status of the component in Figma, Web, and React, shown in the page header. */
+  platforms: ComponentPlatforms;
   tabs: ComponentSpecTab[];
 }
 
@@ -217,6 +230,70 @@ const parseTabs = (specId: string, tabs: unknown, documentFolder: string, repoRo
   return parsed;
 };
 
+const parsePlatform = (specId: string, platform: ComponentPlatform, value: unknown): ComponentPlatformInfo => {
+  const label = `component "${specId}", platform "${platform}"`;
+
+  if (!isRecord(value)) {
+    throw new ComponentSpecError(`${label}: a map with a "status" is required.`);
+  }
+
+  const { status, tooltip } = value;
+
+  if (!COMPONENT_PLATFORM_STATUSES.includes(status as ComponentPlatformStatus)) {
+    throw new ComponentSpecError(
+      `${label}: unknown status "${String(status)}", expected one of ${COMPONENT_PLATFORM_STATUSES.join(', ')}.`,
+    );
+  }
+
+  if (tooltip !== undefined && !isNonEmptyString(tooltip)) {
+    throw new ComponentSpecError(`${label}: "tooltip" must be a non-empty text.`);
+  }
+
+  const links = parsePlatformTooltip(tooltip ?? '').filter(({ href }) => href !== undefined);
+
+  links.forEach(({ text, href = '' }) => {
+    if (!isNonEmptyString(text)) {
+      throw new ComponentSpecError(`${label}: "tooltip" link to "${href}" must have a text.`);
+    }
+
+    if (!isPlatformTooltipHref(href)) {
+      throw new ComponentSpecError(
+        `${label}: "tooltip" link target must be a site path starting with one "/" or an absolute https URL, got "${href}".`,
+      );
+    }
+  });
+
+  return { status: status as ComponentPlatformStatus, ...(tooltip !== undefined && { tooltip: tooltip.trim() }) };
+};
+
+/**
+ * Status of a component on every platform. All platforms are required, so a missing one is never shown as a guess.
+ *
+ * @param specId Component id
+ * @param platforms `platforms` of the docsite extension
+ */
+const parsePlatforms = (specId: string, platforms: unknown): ComponentPlatforms => {
+  if (!isRecord(platforms)) {
+    throw new ComponentSpecError(
+      `component "${specId}": "$extensions.${COMPONENT_SPECS_EXTENSION}.platforms" must list ${COMPONENT_PLATFORMS.join(', ')}.`,
+    );
+  }
+
+  const unknownPlatform = Object.keys(platforms).find((key) => !COMPONENT_PLATFORMS.includes(key as ComponentPlatform));
+
+  if (unknownPlatform !== undefined) {
+    throw new ComponentSpecError(
+      `component "${specId}": unknown platform "${unknownPlatform}", expected one of ${COMPONENT_PLATFORMS.join(', ')}.`,
+    );
+  }
+
+  return {
+    figma: parsePlatform(specId, 'figma', platforms.figma),
+    web: parsePlatform(specId, 'web', platforms.web),
+    react: parsePlatform(specId, 'react', platforms.react),
+  };
+};
+
 /**
  * The Figma link of a component: its `rel: design` ref. A component may have at most one, and it must be
  * an absolute `https` URL, because the page header links to it.
@@ -289,6 +366,8 @@ export const parseComponentSpec = (raw: string, expectedId: string, repoRoot: st
     name,
     description,
     ...(figmaUrl && { figmaUrl }),
+    isExperimental,
+    platforms: parsePlatforms(slug, docsite.platforms),
     tabs: parseTabs(slug, docsite.tabs, documentFolder, repoRoot),
   };
 };

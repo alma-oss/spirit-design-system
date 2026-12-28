@@ -2,28 +2,6 @@
 title: Input Addon
 ---
 
-#### Component checklist
-
-Is documented
-
-Status
-
-The component has a health status indicated
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
-Documentation link
-
-\-
-
 Used in: [Text Field](/components/text-field), [Text Area](/components/text-area)
 
 ### Design Usage

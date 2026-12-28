@@ -2,24 +2,6 @@
 title: Spinner
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 A **Spinner** is an animated indicator used to show that **content or a process is loading**, when the duration or structure of the loading state is **unknown**. Unlike **Skeleton**, which shows a preview layout, Spinner conveys that the system is busy without implying a specific structure.

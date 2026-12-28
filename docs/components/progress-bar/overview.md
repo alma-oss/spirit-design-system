@@ -2,24 +2,6 @@
 title: Progress Bar
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### Design Usage
 
 **ProgressBar** shows how far an ongoing task or process has progressed toward completion. It can be used as a standalone progress indicator with an accessible name, or as a form-like element with a visible Label, value information, HelperText, and validation feedback. It can also be composed inside File to communicate the progress of an individual file upload. The component is based on the native HTML &lt;progress> element.

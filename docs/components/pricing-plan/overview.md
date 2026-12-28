@@ -2,24 +2,6 @@
 title: Pricing Plan
 ---
 
-#### Component Status
-
-Figma
-
-\-
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### Overview
 
 A **Pricing Plan** presents one or more purchasable options in a consistent, comparable layout. It typically appears as a set of plan cards (e.g., Free/Pro/Enterprise) with a shared anatomy, allowing users to compare and select quickly.

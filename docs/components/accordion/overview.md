@@ -2,24 +2,6 @@
 title: Accordion
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 The **Accordion** component organizes content into **collapsible sections**. It allows users to expand one or more panels to reveal additional details, while keeping the interface compact and scannable. Accordions work well for **structured, related content** where not all information needs to be visible at once.

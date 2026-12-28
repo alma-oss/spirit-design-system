@@ -2,24 +2,6 @@
 title: Footer
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ### **Design Usage**
 
 The **Footer** component provides the structural building blocks needed to create consistent, responsive page footers across Spirit-based applications.

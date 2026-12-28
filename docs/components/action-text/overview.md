@@ -2,24 +2,6 @@
 title: Action Text
 ---
 
-#### Component Status
-
-Figma
-
-\-
-
-Status
-
-Stable
-
-HTML
-
-\-
-
-React
-
-Up to date
-
 ### Design Usage
 
 ActionText is a typography utility intended for short text associated with actions and interactive UI.  

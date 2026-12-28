@@ -2,24 +2,6 @@
 title: File Upload
 ---
 
-#### Component Status
-
-Figma
-
-Up to date
-
-Status
-
-Stable
-
-HTML
-
-Up to date
-
-React
-
-Up to date
-
 ## Design Usage
 
 File Upload provides an interface to select and upload files.  
