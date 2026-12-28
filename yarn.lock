@@ -153,6 +153,25 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@alma-oss/spirit-component-readme@workspace:scripts/component-readme":
+  version: 0.0.0-use.local
+  resolution: "@alma-oss/spirit-component-readme@workspace:scripts/component-readme"
+  dependencies:
+    "@swc/core": "catalog:build"
+    "@swc/jest": "catalog:test"
+    "@types/node": "catalog:types"
+    jest: "catalog:test"
+    jest-config-spirit: "workspace:^"
+    npm-run-all2: "catalog:script"
+    prettier: "catalog:lint"
+    react-docgen-typescript: "catalog:script"
+    sade: "catalog:script"
+    tsx: "catalog:script"
+    typescript: "catalog:types"
+    yaml: "catalog:script"
+  languageName: unknown
+  linkType: soft
+
 "@alma-oss/spirit-design-tokens@npm:4.0.3":
   version: 4.0.3
   resolution: "@alma-oss/spirit-design-tokens@npm:4.0.3"
@@ -28492,7 +28511,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-docgen-typescript@npm:^2.2.2":
+"react-docgen-typescript@npm:2.4.0, react-docgen-typescript@npm:^2.2.2":
   version: 2.4.0
   resolution: "react-docgen-typescript@npm:2.4.0"
   peerDependencies:

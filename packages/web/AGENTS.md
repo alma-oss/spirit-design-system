@@ -12,7 +12,7 @@ Example of the component folder:
 ├── _theme.scss         # theme tokens (optional)
 ├── _tools.scss         # the component's mixins (optional)
 ├── index.scss          # forwards the partials; register the component in src/scss/components/index.scss
-├── README.md           # documents the markup; keep its examples identical to the web-react package README
+├── README.md           # documents the markup; keep its examples identical to the web-react package README, built from `docs/components/<slug>/sections` when the spec has `$extensions.spirit.readme`
 ├── preview.html        # bare demo content, the docsite reads it directly
 └── index.html          # layout shell that includes the preview through a Handlebars partial
 ```

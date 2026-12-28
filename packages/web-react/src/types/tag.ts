@@ -18,9 +18,29 @@ export type TagSize<S> = SizeExtendedDictionaryType | S;
 
 /** ===== INTERNAL API ===== */
 export interface TagProps<C = void, S = void> extends ChildrenProps, StyleProps {
+  /**
+   * The color variant of the tag, either an emotion color, `neutral` or `selected`.
+   *
+   * @default 'neutral'
+   */
   color?: TagColor<C>;
+  /**
+   * Whether the tag is disabled.
+   *
+   * @default false
+   */
   isDisabled?: boolean;
+  /**
+   * Whether the subtle color variant of the tag is used.
+   *
+   * @default false
+   */
   isSubtle?: boolean;
+  /**
+   * The size variant of the tag.
+   *
+   * @default 'medium'
+   */
   size?: TagSize<S>;
   /** Hyphens strategy applied to the tag content. */
   textHyphens?: TextHyphensType;
