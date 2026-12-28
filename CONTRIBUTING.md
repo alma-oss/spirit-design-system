@@ -291,7 +291,7 @@ npx mcp-add --type http --url "http://localhost:6006/mcp" --scope project
 npx mcp-add --type http --url "https://spirit-design-system-storybook.netlify.app/mcp" --scope project
 ```
 
-The Netlify endpoint is backed by a Netlify Function (`apps/storybook/netlify/functions/storybook-mcp.mjs`) that serves MCP from Storybook manifests generated in the static build. Keep this function and the `/mcp` redirect in sync when changing Storybook hosting configuration.
+The Netlify endpoint is backed by a Netlify Function (`apps/storybook/netlify/functions/storybook-mcp.mjs`) that serves MCP from Storybook manifests generated in the static build. The function sets its own `/mcp` route through `config.path`, so it needs no redirect in `netlify.toml`.
 See [Storybook MCP overview][storybook-mcp-overview] and [sharing guidance][storybook-mcp-sharing] for upstream details.
 
 ### End-to-End Testing

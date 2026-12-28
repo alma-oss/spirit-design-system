@@ -43,9 +43,3 @@ for = "/*"
 [headers.values]
 # see a list of allowed values here: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Origin
 access-control-allow-origin = "*"
-
-[[redirects]]
-from = "/mcp"
-to = "/.netlify/functions/storybook-mcp"
-status = 200
-force = true
