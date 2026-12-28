@@ -1,0 +1,14 @@
+@use '../settings/feature-flags';
+@use '../tools/focus-ring';
+
+// @deprecated The feature flag will be removed in the next major version.
+// Migration: delete this feature flag and apply the adaptive focus ring by default.
+// @see https://almacareer.atlassian.net/browse/DS-XXXX
+@if feature-flags.$enable-v6-adaptive-focus-ring {
+    @include focus-ring.global-rules();
+}
+
+// @deprecated The feature flag will be removed in the next major version.
+// Migration: delete this feature flag and apply the adaptive focus ring by default.
+// @see https://almacareer.atlassian.net/browse/DS-XXXX
+@include focus-ring.global-rules($scope: '.spirit-feature-enable-v6-adaptive-focus-ring');

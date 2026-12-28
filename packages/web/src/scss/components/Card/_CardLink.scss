@@ -1,4 +1,6 @@
+@use '../../settings/feature-flags';
 @use '../../tools/pseudo-element';
+@use 'tools';
 
 .CardLink:first-of-type {
     @include pseudo-element.stretch();
@@ -10,3 +12,15 @@
         text-decoration: none;
     }
 }
+
+// @deprecated The feature flag will be removed in the next major version.
+// Migration: delete this feature flag and apply the adaptive focus ring of the stretched `CardLink` by default.
+// @see https://almacareer.atlassian.net/browse/DS-XXXX
+@if feature-flags.$enable-v6-adaptive-focus-ring {
+    @include tools.adaptive-focus-ring-stretched-link();
+}
+
+// @deprecated The feature flag will be removed in the next major version.
+// Migration: delete this feature flag and apply the adaptive focus ring of the stretched `CardLink` by default.
+// @see https://almacareer.atlassian.net/browse/DS-XXXX
+@include tools.adaptive-focus-ring-stretched-link($scope: '.spirit-feature-enable-v6-adaptive-focus-ring');
