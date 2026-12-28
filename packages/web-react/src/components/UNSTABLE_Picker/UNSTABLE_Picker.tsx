@@ -184,7 +184,7 @@ const _UNSTABLE_Picker = (props: SpiritUnstablePickerProps, ref: ForwardedRef<Sp
     isAggregated,
   });
 
-  const { getKeyboardGridRowProps, removeTagAtIndex } = useSelectionAria({
+  const { getKeyboardGridRowProps, removeTagAtIndex, isFocusWithin } = useSelectionAria({
     isDisabled,
     isPopoverOpen: isOpen,
     onRemoveAtIndex: (index) => {
@@ -308,7 +308,8 @@ const _UNSTABLE_Picker = (props: SpiritUnstablePickerProps, ref: ForwardedRef<Sp
                   isDisabled={isDisabled}
                   role={selectedPickerItems.length ? 'grid' : 'group'}
                   aria-label={resolvedSelectionAriaLabel}
-                  aria-live="off"
+                  tabIndex={-1}
+                  aria-live={isFocusWithin ? 'polite' : 'off'}
                   aria-atomic={false}
                   aria-relevant="additions"
                 >
