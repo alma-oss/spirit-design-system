@@ -22,5 +22,5 @@ It provides a comprehensive set of packages for building consistent UIs across A
 - [Support Slack channel][support-slack-channel]
 
 [github-repository]: https://github.com/alma-oss/spirit-design-system
-[spirit-website]: https://spiritdesignsystem.com
+[spirit-website]: https://spirit.design
 [support-slack-channel]: https://almamedia.slack.com/archives/C068XPSDWQN

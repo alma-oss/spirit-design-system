@@ -358,7 +358,7 @@ The original data is then generated next to the other outputs and stored in the 
 - \_original-groups.json
 
 [access]: #access
-[alma-career]: https://github.com/lmc-eu
+[alma-career]: https://almacareer.com
 [automated-delivery]: ../README.md#automated-delivery
 [figma-adapter]: #figma-adapter
 [figma-webhooks]: ../README.md#figma-webhooks

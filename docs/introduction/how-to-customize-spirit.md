@@ -24,6 +24,6 @@ Other styles can be customized unfortunately only at your own risk due to the po
 
 ### Code setup
 
-- All sources are in the [Spirit Github repository](https://github.com/lmc-eu/spirit-design-system)
+- All sources are in the [Spirit Github repository](https://github.com/alma-oss/spirit-design-system)
 
 - Ask your designer for the Figma file

@@ -9,7 +9,7 @@ metadata:
     backstage.io/source-location: url:https://github.com/alma-oss/spirit-design-system/tree/main/packages/analytics
     ac/communication-channel: https://almamedia.slack.com/archives/C068XPSDWQN
   links:
-    - url: https://spiritdesignsystem.com
+    - url: https://spirit.design
       title: Spirit Design System website
     - url: https://backstage.almacareer.tech/catalog/default/component/designSystems-spiritWebReact/docs
       title: Main Developer Documentation
@@ -39,7 +39,7 @@ metadata:
     backstage.io/source-location: url:https://github.com/alma-oss/spirit-design-system/tree/main/packages/codemods
     ac/communication-channel: https://almamedia.slack.com/archives/C068XPSDWQN
   links:
-    - url: https://spiritdesignsystem.com
+    - url: https://spirit.design
       title: Spirit Design System website
     - url: https://backstage.almacareer.tech/catalog/default/component/designSystems-spiritWebReact/docs
       title: Main Developer Documentation
@@ -69,7 +69,7 @@ metadata:
     backstage.io/source-location: url:https://github.com/alma-oss/spirit-design-system/tree/main/packages/design-tokens
     ac/communication-channel: https://almamedia.slack.com/archives/C068XPSDWQN
   links:
-    - url: https://spiritdesignsystem.com
+    - url: https://spirit.design
       title: Spirit Design System website
     - url: https://backstage.almacareer.tech/catalog/default/component/designSystems-spiritWebReact/docs
       title: Main Developer Documentation
@@ -98,7 +98,7 @@ metadata:
     backstage.io/source-location: url:https://github.com/alma-oss/spirit-design-system/tree/main/packages/icons
     ac/communication-channel: https://almamedia.slack.com/archives/C068XPSDWQN
   links:
-    - url: https://spiritdesignsystem.com
+    - url: https://spirit.design
       title: Spirit Design System website
     - url: https://backstage.almacareer.tech/catalog/default/component/designSystems-spiritWebReact/docs
       title: Main Developer Documentation
@@ -128,7 +128,7 @@ metadata:
     backstage.io/source-location: url:https://github.com/alma-oss/spirit-design-system/tree/main/packages/web
     ac/communication-channel: https://almamedia.slack.com/archives/C068XPSDWQN
   links:
-    - url: https://spiritdesignsystem.com
+    - url: https://spirit.design
       title: Spirit Design System website
     - url: https://backstage.almacareer.tech/catalog/default/component/designSystems-spiritWeb/docs
       title: Main Developer Documentation
@@ -164,7 +164,7 @@ metadata:
     - spirit
     - webreact
   links:
-    - url: https://spiritdesignsystem.com
+    - url: https://spirit.design
       title: Spirit Design System website
     - url: https://almamedia.slack.com/archives/C068XPSDWQN
       title: Support spirit-design-system Slack channel
