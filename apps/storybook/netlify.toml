@@ -13,7 +13,7 @@ functions = "/apps/storybook/netlify/functions/"
 # Disable connection to NX Cloud
 # @see: https://nx.dev/docs/reference/nx-cloud/config#disabling-connections-to-nx-cloud
 NX_NO_CLOUD = "true"
-# Add the Story UI workspace, see storyUi.ts. STORY_UI_TOKEN is set per context in the Netlify UI.
+# Add the Story UI workspace, see storyUi.ts.
 STORY_UI = "true"
 
 # Directory that contains the deploy-ready HTML files and

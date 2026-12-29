@@ -27,19 +27,14 @@ const serverByHost = () => {
 };
 
 /**
- * Tells the workspace which server to call and with which token.
+ * Tells the workspace which server to call. The server has no login.
  *
  * @returns {string} Script for the head of the manager.
  */
 const storyUiHead = () => {
-  const { STORY_UI_TOKEN: token, STORY_UI_URL: url } = process.env;
+  const { STORY_UI_URL: url } = process.env;
 
-  return [
-    '<script>',
-    `window.__STORY_UI_EDGE_URL__ = ${url ? toScriptValue(url) : serverByHost()};`,
-    token ? `window.__STORY_UI_TOKEN__ = ${toScriptValue(token)};` : '',
-    '</script>',
-  ].join('\n');
+  return `<script>window.__STORY_UI_EDGE_URL__ = ${url ? toScriptValue(url) : serverByHost()};</script>`;
 };
 
 export { isStoryUi, storyUiHead, storyUiManagerEntry };

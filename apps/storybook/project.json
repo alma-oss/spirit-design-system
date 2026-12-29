@@ -13,7 +13,6 @@
         "^default",
         "{workspaceRoot}/static/assets/images/**/*",
         { "env": "STORY_UI" },
-        { "env": "STORY_UI_TOKEN" },
         { "env": "STORY_UI_URL" }
       ]
     },

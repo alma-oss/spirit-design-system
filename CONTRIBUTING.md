@@ -299,10 +299,10 @@ See [Storybook MCP overview][storybook-mcp-overview] and [sharing guidance][stor
 [Story UI][story-ui] generates screens from a text prompt, using the Spirit components.
 The generation runs on a shared server, which is deployed from [`designSystems-spiritApps`][story-ui-server].
 
-To use it locally, you need the VPN or the corporate network, and the token of the development server. Ask the maintainers for it.
+To use it locally, you need the VPN or the corporate network.
 
 ```bash
-STORY_UI_TOKEN=<token> yarn storybook:ui
+yarn storybook:ui
 ```
 
 Then select **Story UI** in the toolbar of any story. If Chrome asks to let the page access devices on your local network, allow it.
@@ -311,9 +311,7 @@ A generated screen is saved on the server, so open the address of the server to 
 
 Netlify deploys include Story UI too, deploy previews use the development server and production uses the production server.
 `yarn storybook` and Chromatic do not include it.
-Netlify needs the variable `STORY_UI_TOKEN` with the token of the server for each context.
-Do not mark it with "Contains secret values", or the build fails.
-The token is built into the page, so anyone who can open the Storybook can read it. The server is protected by being reachable only from the VPN and the corporate network.
+The server has no login, it is protected by being reachable only from the VPN and the corporate network.
 
 `@tpitre/story-ui` is patched in `.yarn/patches/`, because the Storybook manager runs a different React than the project. Check the patch when you upgrade the package.
 
