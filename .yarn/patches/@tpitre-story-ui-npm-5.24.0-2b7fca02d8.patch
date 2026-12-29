@@ -1,0 +1,83 @@
+diff --git a/dist/templates/StoryUI/DesignContextPanel.js b/dist/templates/StoryUI/DesignContextPanel.js
+index 74f605a7825edd63e4495e8b66661b8c36196df4..15d3b86d067bce176006081600d60d0320ecb004 100644
+--- a/dist/templates/StoryUI/DesignContextPanel.js
++++ b/dist/templates/StoryUI/DesignContextPanel.js
+@@ -1,4 +1,4 @@
+-import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
++import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "./jsxRuntime.js";
+ /**
+  * Design Context editor.
+  *
+diff --git a/dist/templates/StoryUI/HandoffDialog.js b/dist/templates/StoryUI/HandoffDialog.js
+index f1f468d1495cea52eb7b367bb39e50c760aa09f1..c40d3f8500fcbce735b72090b624fd16518030e6 100644
+--- a/dist/templates/StoryUI/HandoffDialog.js
++++ b/dist/templates/StoryUI/HandoffDialog.js
+@@ -1,4 +1,4 @@
+-import { jsxs as _jsxs, jsx as _jsx, Fragment as _Fragment } from "react/jsx-runtime";
++import { jsxs as _jsxs, jsx as _jsx, Fragment as _Fragment } from "./jsxRuntime.js";
+ /**
+  * Handoff dialog — take a finished story to a branch, and optionally a PR.
+  *
+diff --git a/dist/templates/StoryUI/StoryUIPanel.js b/dist/templates/StoryUI/StoryUIPanel.js
+index 1f5768383595096afc0640e5cdcf282ed4fc9a42..a9878af33da403c3ac718eee564862dc4863a0a5 100644
+--- a/dist/templates/StoryUI/StoryUIPanel.js
++++ b/dist/templates/StoryUI/StoryUIPanel.js
+@@ -1,4 +1,4 @@
+-import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
++import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "./jsxRuntime.js";
+ /**
+  * StoryUIPanel - AI-powered Storybook story generator
+  *
+diff --git a/dist/templates/StoryUI/VerificationBadge.js b/dist/templates/StoryUI/VerificationBadge.js
+index 3b56610166f0df0b3332da8b9fd23f51ca097423..1a7c76963cbcc1ba7b414b47d641de6f4b18f2b4 100644
+--- a/dist/templates/StoryUI/VerificationBadge.js
++++ b/dist/templates/StoryUI/VerificationBadge.js
+@@ -1,4 +1,4 @@
+-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
++import { jsx as _jsx, jsxs as _jsxs } from "./jsxRuntime.js";
+ /**
+  * Verification badge — what the browser actually observed after rendering.
+  *
+diff --git a/dist/templates/StoryUI/jsxRuntime.js b/dist/templates/StoryUI/jsxRuntime.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..3a57b436518030d44df0e96c7cee4778f356775e
+--- /dev/null
++++ b/dist/templates/StoryUI/jsxRuntime.js
+@@ -0,0 +1,7 @@
++// The manager of Storybook runs its own React 18 and shares only `react`, not `react/jsx-runtime`. The runtime of a
++// project with React 19 would be bundled with these files and crash the whole manager.
++import React from 'react';
++
++export const jsx = (type, props, key) => React.createElement(type, key === undefined ? props : { ...props, key });
++export const jsxs = jsx;
++export const Fragment = React.Fragment;
+diff --git a/dist/templates/StoryUI/manager.js b/dist/templates/StoryUI/manager.js
+index ec3b8b66e05e5a441afb3f4e611bd03b689b5ed8..34a3ed97148ab4deff2a60cd1046c8a148c87522 100644
+--- a/dist/templates/StoryUI/manager.js
++++ b/dist/templates/StoryUI/manager.js
+@@ -1,4 +1,4 @@
+-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
++import { jsx as _jsx, jsxs as _jsxs } from "./jsxRuntime.js";
+ /**
+  * Story UI — Storybook manager addon.
+  *
+diff --git a/dist/templates/StoryUI/voice/VoiceCanvas.js b/dist/templates/StoryUI/voice/VoiceCanvas.js
+index 396d7b2cb766af004224f8a06c8187e08e96d28a..364ef53940fda5ef6296fb00f7b0168617e98140 100644
+--- a/dist/templates/StoryUI/voice/VoiceCanvas.js
++++ b/dist/templates/StoryUI/voice/VoiceCanvas.js
+@@ -1,4 +1,4 @@
+-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
++import { jsx as _jsx, jsxs as _jsxs } from "../jsxRuntime.js";
+ /**
+  * VoiceCanvas v6 — Jev decisions first, LLM generation when needed
+  *
+diff --git a/dist/templates/StoryUI/voice/VoiceControls.js b/dist/templates/StoryUI/voice/VoiceControls.js
+index 426a01bd26a3cd62b9ce06d71ee2e3e4380f74a3..68dca5783534d2a2e4aca11479c8c47eadd17acc 100644
+--- a/dist/templates/StoryUI/voice/VoiceControls.js
++++ b/dist/templates/StoryUI/voice/VoiceControls.js
+@@ -1,4 +1,4 @@
+-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
++import { jsx as _jsx, jsxs as _jsxs } from "../jsxRuntime.js";
+ import { useCallback, useRef, useState, useEffect } from 'react';
+ import { useVoiceInput } from './useVoiceInput';
+ import { parseVoiceCommand } from './voiceCommands';
