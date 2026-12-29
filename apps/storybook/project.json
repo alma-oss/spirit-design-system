@@ -8,7 +8,13 @@
       "outputs": ["{projectRoot}/build"],
       "cache": true,
       "dependsOn": ["^build", "@alma-oss/spirit-icons:build", "@alma-oss/spirit-web-react:build"],
-      "inputs": ["default", "^default", "{workspaceRoot}/static/assets/images/**/*"]
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/static/assets/images/**/*",
+        { "env": "STORY_UI" },
+        { "env": "STORY_UI_URL" }
+      ]
     },
     "start": {
       "dependsOn": ["@alma-oss/spirit-icons:build"]

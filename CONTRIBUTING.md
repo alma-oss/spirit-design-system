@@ -294,6 +294,27 @@ npx mcp-add --type http --url "https://spirit-design-system-storybook.netlify.ap
 The Netlify endpoint is backed by a Netlify Function (`apps/storybook/netlify/functions/storybook-mcp.mjs`) that serves MCP from Storybook manifests generated in the static build. Keep this function and the `/mcp` redirect in sync when changing Storybook hosting configuration.
 See [Storybook MCP overview][storybook-mcp-overview] and [sharing guidance][storybook-mcp-sharing] for upstream details.
 
+### Story UI
+
+[Story UI][story-ui] generates screens from a text prompt, using the Spirit components.
+The generation runs on a shared server, which is deployed from [`designSystems-spiritApps`][story-ui-server].
+
+To use it locally, you need the VPN or the corporate network.
+
+```bash
+yarn storybook:ui
+```
+
+Then select **Story UI** in the toolbar of any story. If Chrome asks to let the page access devices on your local network, allow it.
+To use a server that runs on your computer instead, add `STORY_UI_URL=http://localhost:4001`.
+A generated screen is saved on the server, so open the address of the server to see it rendered.
+
+Netlify deploys include Story UI too, deploy previews use the development server and production uses the production server.
+`yarn storybook` and Chromatic do not include it.
+The server has no login, it is protected by being reachable only from the VPN and the corporate network.
+
+`@tpitre/story-ui` is patched in `.yarn/patches/`, because the Storybook manager runs a different React than the project. Check the patch when you upgrade the package.
+
 ### End-to-End Testing
 
 For detailed information about writing and extending E2E tests, see the [E2E Testing Guidelines][e2e-testing] and [Accessibility Testing][accessibility-testing].
@@ -478,4 +499,6 @@ After the release notes are ready, you can publish them (copy&paste from canvas)
 [release-notes-template]: https://almamedia.slack.com/docs/T0325RBAD/F08D6U6EAKH
 [storybook-mcp-overview]: https://storybook.js.org/docs/ai/mcp/overview
 [storybook-mcp-sharing]: https://storybook.js.org/docs/ai/mcp/sharing
+[story-ui]: https://github.com/southleft/story-ui
+[story-ui-server]: https://github.com/almacareer/designSystems-spiritApps/tree/main/apps/story-ui
 [typescript]: https://www.typescriptlang.org/

@@ -26,6 +26,7 @@
     "@storybook/mcp": "catalog:storybook",
     "@storybook/react": "catalog:storybook",
     "@storybook/react-vite": "catalog:storybook",
+    "@tpitre/story-ui": "catalog:storybook",
     "@vitejs/plugin-react": "catalog:build",
     "postcss": "catalog:build",
     "react": "catalog:frontend",

@@ -3,6 +3,7 @@ import { fileURLToPath } from 'url';
 import { type StorybookConfig } from '@storybook/react-vite';
 import react from '@vitejs/plugin-react';
 import { mergeConfig } from 'vite';
+import { isStoryUi, storyUiHead, storyUiManagerEntry } from './storyUi';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
@@ -34,6 +35,11 @@ const config: StorybookConfig = {
   core: {
     disableTelemetry: true,
     crossOriginIsolated: false,
+  },
+
+  ...isStoryUi && {
+    managerEntries: (entries: string[] = []) => [...entries, storyUiManagerEntry],
+    managerHead: (head = '') => `${head}${storyUiHead()}`,
   },
 
   async viteFinal(viteConfig) {
