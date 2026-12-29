@@ -10,6 +10,7 @@ const DEVELOPMENT_SERVER = 'https://story-ui.spirit-dev.almacareer.net';
 
 const isStoryUi = process.env.STORY_UI === 'true';
 
+// By its path, the package does not export the file which registers the page and the toolbar button.
 const managerPath = '../../node_modules/@tpitre/story-ui/dist/templates/StoryUI/manager.js';
 const storyUiManagerEntry = fileURLToPath(new URL(managerPath, import.meta.url));
 
