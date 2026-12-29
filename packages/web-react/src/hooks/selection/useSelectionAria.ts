@@ -25,6 +25,12 @@ export interface UseSelectionAriaProps {
   /** The selection element (`role="grid"`) — used to focus tag rows after arrow navigation or removal */
   selectionRef?: RefObject<HTMLElement | null>;
   /**
+   * The whole control, including its popover. A newly added tag receives focus only while focus
+   * is inside this element, so a selection restored or changed from outside does not move focus.
+   * Defaults to `selectionRef`.
+   */
+  containerRef?: RefObject<HTMLElement | null>;
+  /**
    * When the popover is open and owns focus, do not move focus to tags and take tags
    * out of the tab order until the popover closes.
    */
@@ -58,6 +64,24 @@ const focusTagRow = (selectionRef: RefObject<HTMLElement | null> | undefined, ro
 };
 
 /**
+ * Check whether the focused element is inside the given element.
+ *
+ * @param elementRef Element to check
+ * @returns `true` when the focused element is the element itself or one of its descendants
+ */
+const isFocusWithin = (elementRef: RefObject<HTMLElement | null> | undefined) => {
+  const element = elementRef?.current;
+
+  if (!element) {
+    return false;
+  }
+
+  const { activeElement } = element.ownerDocument;
+
+  return activeElement != null && element.contains(activeElement);
+};
+
+/**
  * Keyboard and roving tabindex behaviour for a selection grid (`role="grid"`):
  * one tab stop per row, arrow / Home / End navigation, Delete & Backspace
  * to remove, and secondary controls participating in the tab order while the row contains focus.
@@ -68,6 +92,7 @@ const focusTagRow = (selectionRef: RefObject<HTMLElement | null> | undefined, ro
  * @param props Hook configuration
  * @param props.onRemoveAtIndex
  * @param props.selectionRef
+ * @param props.containerRef
  * @param props.tagCount
  * @param props.isPopoverOpen
  * @param props.isDisabled
@@ -78,6 +103,7 @@ const focusTagRow = (selectionRef: RefObject<HTMLElement | null> | undefined, ro
 export const useSelectionAria = ({
   onRemoveAtIndex,
   selectionRef,
+  containerRef,
   tagCount,
   isPopoverOpen = false,
   isDisabled = false,
@@ -121,7 +147,9 @@ export const useSelectionAria = ({
     if (tagCountDifference > 0) {
       setActiveTagIndex(lastRowIndex);
 
-      if (!isPopoverOpen) {
+      // Only follow an addition the user made inside the control. A change of controlled
+      // `selectedKeys` from outside the component must not steal focus.
+      if (!isPopoverOpen && isFocusWithin(containerRef ?? selectionRef)) {
         pendingFocusRowRef.current = lastRowIndex;
       }
     } else if (tagCountDifference < 0) {
@@ -129,7 +157,7 @@ export const useSelectionAria = ({
     }
 
     prevTagCountRef.current = tagCount;
-  }, [isPopoverOpen, tagCount]);
+  }, [containerRef, isPopoverOpen, selectionRef, tagCount]);
 
   useIsomorphicLayoutEffect(() => {
     const rowIndex = pendingFocusRowRef.current;

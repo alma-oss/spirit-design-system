@@ -244,6 +244,15 @@ describe('UNSTABLE_Picker', () => {
     expect(czech).toHaveFocus();
   });
 
+  it('should not move focus to a tag when the selection is restored from outside after mount', () => {
+    const { rerender } = render(<TestPicker selectedKeys={[]} />);
+
+    rerender(<TestPicker selectedKeys={['cs']} />);
+
+    expect(screen.getByRole('row', { name: 'Czech' })).not.toHaveFocus();
+    expect(document.body).toHaveFocus();
+  });
+
   it('should close popover and move focus to trigger when Tab leaves last focusable in popover', async () => {
     render(<TestPicker />);
     fireEvent.click(screen.getByRole('button', { name: 'Add' }));
